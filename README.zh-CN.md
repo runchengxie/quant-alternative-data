@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+[复核 27 份漏检报告](docs/exceptions.zh-CN.md)
+
 [互动研究页](https://runchengxie.github.io/quant-alternative-data/#zh)
 
 [100 份真实年报的覆盖试验](docs/pilot.zh-CN.md) · [九个研究方向与候选数据源](docs/directions.zh-CN.md)

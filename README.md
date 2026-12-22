@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[Review of 27 missed filings](docs/exceptions.md)
+
 [Interactive study](https://runchengxie.github.io/quant-alternative-data/)
 
 [Coverage across 100 real filings](docs/pilot.md) · [Nine research directions and data sources](docs/directions.md)

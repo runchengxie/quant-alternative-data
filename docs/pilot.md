@@ -2,7 +2,9 @@
 
 [简体中文](pilot.zh-CN.md) · [Research directions](directions.md) · [Source index](../studies/filings.csv)
 
-An exact header located candidate tables in 73 filings. Requiring five uninterrupted matches retained only 8 of 20 issuers. A complete-case sample would favor consistent formatting. Review the 27 misses before expanding coverage.
+[Review of 27 missed filings](exceptions.md)
+
+An exact header located candidate tables in 73 filings. Requiring five uninterrupted matches retained only 8 of 20 issuers. A complete-case sample would favor consistent formatting. The follow-up review linked above examines these misses.
 
 ## Three manual matches
 
