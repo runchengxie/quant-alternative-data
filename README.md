@@ -2,6 +2,13 @@
 
 [简体中文](README.zh-CN.md)
 
+[Interactive study](https://runchengxie.github.io/quant-alternative-data/)
+
+[Coverage across 100 real filings](docs/pilot.md) · [Nine research directions and data sources](docs/directions.md)
+
+## Synthetic example
+
+
 Can public disclosures distinguish a prototype from a product that customers actually receive? This first study builds a dated record of R&D milestones for Chinese equity research. It uses **nine fictional disclosures covering four projects at three issuers**. No stock returns or predictive results are reported.
 
 ## Reconstruct a morning snapshot

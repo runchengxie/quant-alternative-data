@@ -2,6 +2,13 @@
 
 [English](README.md)
 
+[互动研究页](https://runchengxie.github.io/quant-alternative-data/#zh)
+
+[100 份真实年报的覆盖试验](docs/pilot.zh-CN.md) · [九个研究方向与候选数据源](docs/directions.zh-CN.md)
+
+## 虚构案例演示
+
+
 一家企业披露了研发样品，客户何时真正收到量产产品？第一个课题为 A 股研究整理每个时间点能看到的研发进展。示例使用 **3 家虚构公司、4 个项目、9 条披露记录**，尚未检验盈利预测或股票收益。
 
 ## 还原当日开盘前可见的记录
