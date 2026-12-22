@@ -1,0 +1,10 @@
+issuer,project,event,revision,public_date,first_seen,stage,source
+DEMO-A,Sensor,E1,1,2023-04-12,2023-04-12,prototype,example-01-p8
+DEMO-A,Sensor,E2,1,2024-03-15,2024-03-15,customer_validation,example-02-p9
+DEMO-A,Sensor,E3,1,2024-07-03,2024-07-08,batch_delivery,example-03-p2
+DEMO-A,Sensor,E3,2,2024-07-20,2024-07-20,pilot,example-04-p1
+DEMO-A,Optics,E4,1,2023-06-12,2023-06-13,prototype,example-05-p5
+DEMO-B,Ceramics,E5,1,2023-03-21,2023-03-21,customer_validation,example-06-p3
+DEMO-B,Ceramics,E6,1,2024-07-01,2024-07-01,cancelled,example-07-p6
+DEMO-C,Drive,E7,1,2024-07-01,2024-07-01,award,example-08-p3
+DEMO-C,Drive,E8,1,2024-07-15,2024-07-15,batch_delivery,example-09-p4
