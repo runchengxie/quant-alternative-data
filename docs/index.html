@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R&amp;D disclosure atlas · A 股研发披露</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#143637;background:#f7f7f2;font:16px/1.65 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:28px 5% 60px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-size:13px;letter-spacing:1.5px;border-bottom:1px solid #abc0b6;padding-bottom:19px}h1{font:normal clamp(34px,5vw,64px)/1.22 Georgia,serif;max-width:850px;margin:40px 0 20px}p{max-width:730px}a{color:#086659;text-underline-offset:4px}button,select{font:inherit;background:transparent;padding:5px 12px;border:1px solid #829d95;border-radius:6px;color:inherit;cursor:pointer}section{padding:22px 0;border-top:1px solid #abc0b6;margin-top:32px}h2{font-size:21px;margin:6px 0 16px}.bar{display:grid;grid-template-columns:50px 1fr 65px;gap:14px;align-items:center;margin:13px 0;font-variant-numeric:tabular-nums}.bar i{background:#e2e6df;display:block}.bar b{display:block;height:16px;background:#127766}.bar span{text-align:right}small{display:block;color:#48625d;margin:16px 0}nav{justify-content:flex-start;gap:20px}strong{color:#07685c}footer{font-size:14px}#detail{min-height:60px}
+</style>
+<main>
+<header>ALTERNATIVE DATA　/　01 <button id="switch" type="button">中文</button></header>
+<h1 id="title">Can we follow R&amp;D projects across annual reports?</h1>
+<p id="lead"></p>
+<section><div class="line"><h2 id="chart"></h2><select id="metric" aria-labelledby="chart"></select></div>
+<div id="bars" aria-live="polite"></div><small id="note"></small></section>
+<section><h2 id="case"></h2><select id="project" aria-labelledby="case"></select><p id="detail" aria-live="polite"></p>
+<nav><a href="https://static.cninfo.com.cn/finalpage/2025-04-29/1223371383.PDF#page=34">2024 · p.34 ↗</a><a href="https://static.cninfo.com.cn/finalpage/2026-04-28/1225208488.PDF#page=35">2025 · pp.35–36 ↗</a></nav></section>
+<footer><nav id="links"></nav><small id="limit"></small></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const values=[[12,13,16,15,17],[18,18,19,16,19],[20,20,20,20,20]];
+const labels={
+en:['Can we follow R&D projects across annual reports?','Of 100 reports, 73 matched one exact project table header. Only 8 of 20 issuers matched every year. A fixed template favors consistent formatting.','Reports with a match','Exact table header|Project progress|R&D spending','20 Shenzhen issuers per year. Whitespace removed before matching. A missing heading does not imply missing R&D.','Inovance · Three projects, two reports','Frameless motor|Linear actuator|Micro planetary reducer','Planning → Validation|Development → Validation|Development → Development','The labels describe disclosures. Customer acceptance and deliveries remain unconfirmed.','Study|Research map|Source CSV','Convenience sample · FY2021–25 · No return test · Updated 2026-12-22'],
+zh:['年报里的研发项目，能连续追踪五年吗？','100 份年报中，73 份匹配了固定的项目表头，只有 8 家公司连续五年都匹配。仅依赖固定模板，会偏向披露格式稳定的公司。','各财年匹配份数','连续三列表头|项目进展|研发投入','每年 20 家深市公司。全文去除空白后匹配。未找到表头不能说明企业没有研发活动。','汇川技术 · 三个项目，两份年报','高功率密度无框电机|直线执行器|微型行星减速器','计划 → 验证|开发 → 验证|开发 → 开发','阶段来自年报披露，尚不能确认客户验收或批量交付。','研究全文|研究地图|逐份来源 CSV','便利样本 · 2021 至 2025 财年 · 尚未检验收益 · 2026-12-22 更新']};
+let lang=location.hash==='#zh'?'zh':'en';
+function render(){
+const t=labels[lang],zh=lang==='zh',suffix=zh?'.zh-CN':'';
+document.documentElement.lang=zh?'zh-CN':'en';
+el('switch').textContent=zh?'English':'中文';
+for(const [id,i] of Object.entries({title:0,lead:1,chart:2,note:4,case:5,limit:10}))el(id).textContent=t[i];
+for(const [id,i] of [['metric',3],['project',6]]){
+const s=el(id),index=Math.max(0,s.selectedIndex);
+s.replaceChildren(...t[i].split('|').map(x=>new Option(x)));s.selectedIndex=index;
+}
+el('bars').innerHTML=values[el('metric').selectedIndex].map((v,i)=>'<div class="bar">'+(2021+i)+'<i><b style="width:'+v*5+'%"></b></i><span>'+v+' / 20</span></div>').join('');
+el('detail').textContent=t[7].split('|')[el('project').selectedIndex]+'　'+t[8];
+const root='https://github.com/runchengxie/quant-alternative-data/blob/main/';
+el('links').replaceChildren(...t[9].split('|').map((x,i)=>{const a=document.createElement('a');a.textContent=x;a.href=root+['docs/pilot'+suffix+'.md','docs/directions'+suffix+'.md','studies/filings.csv'][i];return a}));
+}
+el('switch').onclick=()=>{lang=lang==='en'?'zh':'en';location.hash=lang;render()};
+el('project').onchange=el('metric').onchange=render;render();
+</script></html>
