@@ -1,6 +1,6 @@
 # Alternative data research for Chinese equities
 
-[简体中文](directions.zh-CN.md) · [Filing pilot](pilot.md) · [Study protocol](rd.md)
+[简体中文](directions.zh-CN.md) · [Filing pilot](pilot.md) · [Study protocol](rd.md) · [Research backlog](todo.md)
 
 Establish investment and operating outcomes before testing market pricing. Only annual disclosure coverage and three manual matches have been examined. Other sources are leads. Acquisition, permission and historical coverage are unconfirmed.
 

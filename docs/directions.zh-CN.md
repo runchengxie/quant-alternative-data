@@ -1,6 +1,6 @@
 # A 股另类数据研究地图
 
-[English](directions.md) · [年报试验](pilot.zh-CN.md) · [检验方案](rd.zh-CN.md)
+[English](directions.md) · [年报试验](pilot.zh-CN.md) · [检验方案](rd.zh-CN.md) · [研究待办](todo.zh-CN.md)
 
 先回答企业有没有投入、结果能否验证，再问市场是否已经定价。首轮只核对了年报可提取性和三个项目，其余为研究设计。表中列出的是候选来源，不表示已有数据、授权或可复现的历史覆盖。
 
