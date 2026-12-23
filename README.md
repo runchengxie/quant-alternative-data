@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[US and A-share research backlog](docs/todo.md)
+
 [Review of 27 missed filings](docs/exceptions.md)
 
 [Interactive study](https://runchengxie.github.io/quant-alternative-data/)
