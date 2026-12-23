@@ -45,7 +45,21 @@ These are candidates. Record permissions, historical versions, coverage dates, g
 
 **Joint tests.** Cross technology, workforce, brand, customer and execution scores with valuation. An optional extension covers 2019–2025 reports from about 100 automation, robotics and semiconductor equipment firms, distinct from the existing 100 reports. Review project matching, stalls and time to commercialization. Check revenue, margins and ROIC over the next two years, then industry-relative returns at 6, 12 and 24 months on matured samples. Keep the independent design in #4 unchanged.
 
-**X1 market controls.** Add overnight US returns, early Japanese and Korean trading, published Hong Kong closes, gold and silver, weekend BTC and ETH returns and REIT prices separately. Distinguish index direction from sector rankings and control for holiday length. See the [cross-market plan](https://github.com/runchengxie/global-market-research/blob/main/docs/research/asia-crypto-signals.md) for timing and daily data gaps.
+## X1 cross-market and cross-asset tests
+
+Start with M1 semiconductor equipment and M2 copper supply chains. All items are hypotheses. Use the [global-market-research timing plan](https://github.com/runchengxie/global-market-research/blob/main/docs/research/asia-crypto-signals.md) for market data. This project links companies, products and events to test whether operating evidence improves forecasts. Exchange versioned tables with instrument, market, time zone, cutoff, actual availability, units, source and version.
+
+- [ ] M1 Overseas equities. Aggregate overnight US, early Japanese and Korean, and available Hong Kong returns by theme. For semiconductor equipment, does adding customer capex guidance improve supplier rankings over theme returns alone?
+- [ ] M2 Commodity futures. Compare copper, crude oil, gold, silver and processing spreads. Use contemporaneous disclosures of products, input costs and hedges to separate producers from users. Test next-quarter margins and within-industry rankings. Flag rolls and assign night sessions to trading dates.
+- [ ] M3 Equity index futures. Align cash and futures hours and control for dividends and expiry. Test basis changes for index direction and separately compare high- and low-beta stocks.
+- [ ] M4 Sovereign bonds and rates. Test yield and curve slope changes separately. Group by refinancing needs and valuation and compare growth with value.
+- [ ] M5 FX. Compare onshore and offshore renminbi rates and dollar moves. Separate export revenue, imports, foreign debt and hedges. Validate against FX gains and earnings revisions.
+- [ ] M6 Corporate credit. Match maturities for credit spreads and verify issuer, guarantor and listed parent links. Test risk events against debt schedules and exclude stale quotes.
+- [ ] M7 Crypto. Separate BTC and ETH overnight, weekend and holiday returns and volatility. Control for window length and US returns. Test broad risk appetite first, then firms with disclosed exposure separately.
+- [ ] M8 REITs. Separate traded prices from operating disclosures. Control for rates and compare occupancy, rents, traffic and distributable cash flow by asset type such as logistics parks and toll roads. Verify economic ownership.
+- [ ] M9 Options and volatility. Match tenor and moneyness and remove illiquid quotes. Test implied volatility, skew and term structure against future volatility and drawdowns. Evaluate direction separately.
+
+Compare a domestic price and volume baseline, then add market signals, then company events or exposures. Stop at the second step for market-only hypotheses. Run rolling tests on matched dates and instruments, separating pre-open from intraday decisions. Report index direction, industry ranks, stock ranks or operating outcomes separately. Log gaps, trading constraints and negative findings. Never reconstruct early trading from same-day closes when timestamps are missing.
 
 ## Public evidence
 
