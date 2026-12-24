@@ -1,0 +1,90 @@
+# CN1 holdout: unseen companies and blinded review
+
+[简体中文](README.zh-CN.md) · [Study protocol](../docs/rd.md) · [Development pilot](../docs/pilot.md) · [Issue #4](https://github.com/runchengxie/quant-alternative-data/issues/4)
+
+The protocol fixes ten unseen companies and three fiscal years before anyone opens their reports. No holdout report has been downloaded, no manifest filled in and no label assigned. Both reviews are pending.
+
+## What is frozen
+
+[protocol.json](protocol.json) records the base commit, parser version, rule files and their hashes. The tools stop if any of those files changes. A change of rules needs a new protocol version and a new unseen sample.
+
+| Choice | Frozen value |
+|---|---|
+| Universe | 244 companies in class 34, general equipment, in the [second-half 2023 classification](https://capco.org.cn/xhgg/hyfl/hyfljg/202404/20240403/j_2024040315552200017121310425305369.html) published April 3, 2024 |
+| Market | Shenzhen codes starting 00 or 30, as in the pilot |
+| Excluded | The 20 development issuers. Kinco (688160) is listed separately because one of its shipment figures was read during the evidence search below. |
+| Years | FY2023, FY2024 and FY2025 |
+| Draw | The ten lowest SHA-256 values of `cn1-holdout-v1:<code>`, without replacement |
+
+[universe.csv](universe.csv) was extracted from the PDF whose link and hash are in the protocol. Its codes, names and class were the only holdout information read. An older classification limits the bias from later delistings, but the choice of industry, market and years was made in 2026. This sample cannot support a historical trading claim.
+
+## Run
+
+Use Python 3.11+ from the repository root. Keep manifests in progress, PDFs and completed forms outside Git.
+
+```sh
+python3 -m cn1_holdout.holdout draw
+python3 -m cn1_holdout.holdout manifest /path/to/manifest.csv
+python3 -m cn1_holdout.holdout forms /path/to/manifest.csv /path/to/forms
+python3 -m cn1_holdout.holdout reviews /path/to/manifest.csv /path/to/forms/review_A.csv /path/to/forms/review_B.csv
+```
+
+## Sample manifest
+
+Start from [manifest_template.csv](manifest_template.csv). Every company and year needs a row, even when the report is missing. Never replace a company after the draw.
+
+| Field | Meaning |
+|---|---|
+| code, year | Six-digit code and fiscal year |
+| status | `present` or `missing` |
+| revision | 1 for the original. Each correction is an added row, numbered in order. |
+| url, sha256 | CNINFO filing link and hash of the file |
+| public_date | Publication date of this version in China. It must match the date in the link. |
+| observed_at | When this project first retrieved the version or confirmed it was missing. Include the time zone. |
+| missing_reason | `not_published`, `delisted`, `not_found`, `access_failed` or `unknown` |
+| provenance | Query or page used to find the report, or to conclude it is missing |
+| protocol_sha256 | Value printed by `draw` |
+
+The check rejects development issuers, filings and hashes, companies outside the draw, absent years, duplicates, broken revision sequences and times that are impossible or lack a zone. It does not open links or PDFs, so it cannot show that a link, hash or stated time is true.
+
+## Two blinded forms
+
+`forms` writes one form per reviewer in different orders. A coordinator keeps the manifest and gives each reviewer the PDFs, renamed to the sample ID. Forms omit the code, link, returns, model output and the other reviewer's labels. The PDF still shows the company name, so this does not blind the issuer.
+
+Reviewers work alone and label only what the report says. Add a row for each project by copying the starter row.
+
+| Field | Allowed values |
+|---|---|
+| reviewer, reviewed_at | Reviewer's own identifier and actual time with zone, on every row |
+| table_found | `yes`, `no`, `unknown`. For the last two, leave project fields blank and explain in note. |
+| project_name, item, page | Name as printed, row number if any, and PDF page |
+| stage | `plan`, `development`, `validation`, `customer_acceptance`, `pilot_production`, `award`, `batch_delivery`, `terminated`, `unknown` |
+| delivery_evidence, delivery_page | `yes`, `no`, `unknown`. Yes means the report states a completed delivery of this project. Plans, samples and awards do not qualify. |
+| continuity | Compared with the previous sampled year: `same`, `renamed`, `no_followup`, `unknown`. Use `unknown` for the first year. |
+| note | Required for any unknown value |
+
+If a project in the previous year has no later row, record `no_followup` on the earlier row. Silence does not establish termination. Validation does not establish customer acceptance.
+
+Forms use the original report. Later corrections stay in the manifest and do not overwrite it. `reviews` reports `pending_review`, `invalid` or `complete_not_adjudicated`. Independence is always `not_verified`, since two different names do not show that people worked separately.
+
+## Public evidence for the three Inovance projects
+
+These are development data and never enter the holdout. [Seven leads](development/inovance_leads.csv) were retrieved on December 24, 2026. All remain unreviewed.
+
+| Project | Closest public statement | Why it stays unknown |
+|---|---|---|
+| Frameless motor | [First-half 2026 report, page 25](https://static.cninfo.com.cn/finalpage/2026-08-29/1225524610.PDF#page=25): small-batch use at a humanoid manufacturer. [October 28 record, pages 1 and 3](https://static.cninfo.com.cn/finalpage/2026-10-28/1225635636.PDF#page=3): batch delivery of motors and bionic arms. | Neither names the high power density project |
+| Linear actuator | [July 27 record, pages 4–5](https://static.cninfo.com.cn/finalpage/2026-07-27/1225443567.PDF#page=5): product launched | No actuator delivery reported |
+| Micro planetary reducer | Only the FY2025 project row, still in development | No commercial statement found |
+
+The October record expects orders and revenue at the ten-million level (千万级) for the year. It combines products and is not recognized revenue.
+
+**Counterexample.** A [September 18 news item](https://www.ijiwei.com/n/1109996) credits Inovance with shipping 113,600 frameless motors, up 422.90%. The same figures appear in [Kinco's first-half report, page 15](https://static.cninfo.com.cn/finalpage/2026-08-26/1225503327.PDF#page=15) and not in Inovance's. Check attribution in filings before using news.
+
+The search covered 22 Inovance investor records from April 7, 2025 to November 30, 2026, the FY2024 and FY2025 annual reports and both first-half reports. Text extraction misses names split across lines, so a missing match does not prove that no statement exists.
+
+## Still open
+
+- Retrieve the 30 reports and complete the manifest with actual observation times.
+- Have two people review independently, then compare and resolve their labels.
+- Measure table recall, stage accuracy and false delivery claims. Nothing here measures them.
