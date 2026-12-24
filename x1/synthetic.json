@@ -1,0 +1,305 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC FIXTURE. Every company, event, link, time and return is invented. Not evidence.",
+  "entities": [
+    {
+      "id": "SYN:FAB",
+      "name": "Synthetic chipmaker",
+      "side": "overseas"
+    },
+    {
+      "id": "SYN:TOOL",
+      "name": "Synthetic overseas toolmaker",
+      "side": "overseas"
+    },
+    {
+      "id": "SYN:SUPPLIER",
+      "name": "Synthetic supplier",
+      "side": "a_share"
+    },
+    {
+      "id": "SYN:RIVAL",
+      "name": "Synthetic rival",
+      "side": "a_share"
+    },
+    {
+      "id": "SYN:STALE",
+      "name": "Synthetic stale",
+      "side": "a_share"
+    },
+    {
+      "id": "SYN:UNKNOWN",
+      "name": "Synthetic unknown",
+      "side": "a_share"
+    },
+    {
+      "id": "SYN:CONTROL",
+      "name": "Synthetic control",
+      "side": "a_share"
+    }
+  ],
+  "events": [
+    {
+      "id": "fab-capex",
+      "revision": 1,
+      "source": "synthetic:fab-capex",
+      "source_version": "fixture-r1",
+      "location": "invented",
+      "published": "2030-02-04T16:00:00-05:00",
+      "first_seen": "2030-02-05T07:00:00+08:00",
+      "reviewer": "synthetic reviewer",
+      "unknowns": [],
+      "issuer": "SYN:FAB",
+      "kind": "capex",
+      "change": "increase",
+      "summary": "Invented event",
+      "valid_from": null,
+      "valid_to": null
+    },
+    {
+      "id": "tool-orders",
+      "revision": 1,
+      "source": "synthetic:tool-orders",
+      "source_version": "fixture-r1",
+      "location": "invented",
+      "published": "2030-03-04T15:00:00+09:00",
+      "first_seen": "2030-03-04T15:00:00+08:00",
+      "reviewer": "synthetic reviewer",
+      "unknowns": [],
+      "issuer": "SYN:TOOL",
+      "kind": "order_intake",
+      "change": "increase",
+      "summary": "Invented event",
+      "valid_from": null,
+      "valid_to": null
+    }
+  ],
+  "links": [
+    {
+      "id": "supplier-fab",
+      "revision": 1,
+      "source": "synthetic:supplier-fab",
+      "source_version": "fixture-r1",
+      "location": "invented",
+      "published": "2030-01-02+08:00",
+      "first_seen": "2030-01-03T09:00:00+08:00",
+      "reviewer": "synthetic reviewer",
+      "unknowns": [],
+      "a_share": "SYN:SUPPLIER",
+      "overseas": "SYN:FAB",
+      "relation": "supplier",
+      "summary": "Invented relationship",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2029-12-31"
+    },
+    {
+      "id": "supplier-tool",
+      "revision": 1,
+      "source": "synthetic:supplier-tool",
+      "source_version": "fixture-r1",
+      "location": "invented",
+      "published": "2030-01-02+08:00",
+      "first_seen": "2030-01-03T09:00:00+08:00",
+      "reviewer": "synthetic reviewer",
+      "unknowns": [],
+      "a_share": "SYN:SUPPLIER",
+      "overseas": "SYN:TOOL",
+      "relation": "none_found",
+      "summary": "Invented relationship",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2029-12-31"
+    },
+    {
+      "id": "rival-fab",
+      "revision": 1,
+      "source": "synthetic:rival-fab",
+      "source_version": "fixture-r1",
+      "location": "invented",
+      "published": "2030-01-02+08:00",
+      "first_seen": "2030-01-03T09:00:00+08:00",
+      "reviewer": "synthetic reviewer",
+      "unknowns": [],
+      "a_share": "SYN:RIVAL",
+      "overseas": "SYN:FAB",
+      "relation": "none_found",
+      "summary": "Invented relationship",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2029-12-31"
+    },
+    {
+      "id": "rival-tool",
+      "revision": 1,
+      "source": "synthetic:rival-tool",
+      "source_version": "fixture-r1",
+      "location": "invented",
+      "published": "2030-01-02+08:00",
+      "first_seen": "2030-01-03T09:00:00+08:00",
+      "reviewer": "synthetic reviewer",
+      "unknowns": [],
+      "a_share": "SYN:RIVAL",
+      "overseas": "SYN:TOOL",
+      "relation": "competitor",
+      "summary": "Invented relationship",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2029-12-31"
+    },
+    {
+      "id": "stale-fab",
+      "revision": 1,
+      "source": "synthetic:stale-fab",
+      "source_version": "fixture-r1",
+      "location": "invented",
+      "published": "2027-01-05+08:00",
+      "first_seen": "2027-01-06T09:00:00+08:00",
+      "reviewer": "synthetic reviewer",
+      "unknowns": [],
+      "a_share": "SYN:STALE",
+      "overseas": "SYN:FAB",
+      "relation": "supplier",
+      "summary": "Invented relationship",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2026-12-31"
+    },
+    {
+      "id": "unknown-fab",
+      "revision": 1,
+      "source": "synthetic:unknown-fab",
+      "source_version": "fixture-r1",
+      "location": "invented",
+      "published": "2030-01-02+08:00",
+      "first_seen": "2030-01-03T09:00:00+08:00",
+      "reviewer": "synthetic reviewer",
+      "unknowns": [],
+      "a_share": "SYN:UNKNOWN",
+      "overseas": "SYN:FAB",
+      "relation": "unknown",
+      "summary": "Invented relationship",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2029-12-31"
+    },
+    {
+      "id": "control-fab",
+      "revision": 1,
+      "source": "synthetic:control-fab",
+      "source_version": "fixture-r1",
+      "location": "invented",
+      "published": "2030-01-02+08:00",
+      "first_seen": "2030-01-03T09:00:00+08:00",
+      "reviewer": "synthetic reviewer",
+      "unknowns": [],
+      "a_share": "SYN:CONTROL",
+      "overseas": "SYN:FAB",
+      "relation": "none_found",
+      "summary": "Invented relationship",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2029-12-31"
+    },
+    {
+      "id": "control-tool",
+      "revision": 1,
+      "source": "synthetic:control-tool",
+      "source_version": "fixture-r1",
+      "location": "invented",
+      "published": "2030-01-02+08:00",
+      "first_seen": "2030-01-03T09:00:00+08:00",
+      "reviewer": "synthetic reviewer",
+      "unknowns": [],
+      "a_share": "SYN:CONTROL",
+      "overseas": "SYN:TOOL",
+      "relation": "none_found",
+      "summary": "Invented relationship",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2029-12-31"
+    }
+  ],
+  "panel": [
+    {
+      "decision": "2030-02-05T09:00:00+08:00",
+      "a_share": "SYN:SUPPLIER",
+      "theme_return": 0.01,
+      "theme_available": "2030-02-05T06:00:00+08:00",
+      "outcome": 0.02,
+      "outcome_available": "2030-02-05T16:00:00+08:00"
+    },
+    {
+      "decision": "2030-02-05T09:00:00+08:00",
+      "a_share": "SYN:RIVAL",
+      "theme_return": 0.01,
+      "theme_available": "2030-02-05T06:00:00+08:00",
+      "outcome": 0.012,
+      "outcome_available": "2030-02-05T16:00:00+08:00"
+    },
+    {
+      "decision": "2030-02-05T09:00:00+08:00",
+      "a_share": "SYN:STALE",
+      "theme_return": 0.01,
+      "theme_available": "2030-02-05T06:00:00+08:00",
+      "outcome": 0.01,
+      "outcome_available": "2030-02-05T16:00:00+08:00"
+    },
+    {
+      "decision": "2030-02-05T09:00:00+08:00",
+      "a_share": "SYN:UNKNOWN",
+      "theme_return": 0.01,
+      "theme_available": "2030-02-05T06:00:00+08:00",
+      "outcome": 0.015,
+      "outcome_available": "2030-02-05T16:00:00+08:00"
+    },
+    {
+      "decision": "2030-02-05T09:00:00+08:00",
+      "a_share": "SYN:CONTROL",
+      "theme_return": 0.01,
+      "theme_available": "2030-02-05T06:00:00+08:00",
+      "outcome": 0.01,
+      "outcome_available": "2030-02-05T16:00:00+08:00"
+    },
+    {
+      "decision": "2030-03-05T09:00:00+08:00",
+      "a_share": "SYN:SUPPLIER",
+      "theme_return": 0.0,
+      "theme_available": "2030-03-05T06:00:00+08:00",
+      "outcome": 0.004,
+      "outcome_available": "2030-03-05T16:00:00+08:00"
+    },
+    {
+      "decision": "2030-03-05T09:00:00+08:00",
+      "a_share": "SYN:RIVAL",
+      "theme_return": 0.0,
+      "theme_available": "2030-03-05T06:00:00+08:00",
+      "outcome": 0.006,
+      "outcome_available": "2030-03-05T16:00:00+08:00"
+    },
+    {
+      "decision": "2030-03-05T09:00:00+08:00",
+      "a_share": "SYN:STALE",
+      "theme_return": 0.0,
+      "theme_available": "2030-03-05T06:00:00+08:00",
+      "outcome": 0.0,
+      "outcome_available": "2030-03-05T16:00:00+08:00"
+    },
+    {
+      "decision": "2030-03-05T09:00:00+08:00",
+      "a_share": "SYN:UNKNOWN",
+      "theme_return": 0.0,
+      "theme_available": "2030-03-05T06:00:00+08:00",
+      "outcome": null,
+      "outcome_available": null
+    },
+    {
+      "decision": "2030-03-05T09:00:00+08:00",
+      "a_share": "SYN:CONTROL",
+      "theme_return": 0.0,
+      "theme_available": "2030-03-05T06:00:00+08:00",
+      "outcome": 0.002,
+      "outcome_available": "2030-03-05T16:00:00+08:00"
+    }
+  ]
+}
