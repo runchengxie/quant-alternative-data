@@ -266,6 +266,8 @@ def load(path=Path(__file__).with_name("pilot.json")):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ticker", choices=("INTC", "AMD"), default="INTC",
+                        help="Select the issuer for comparison. --verify still checks all files.")
     parser.add_argument("--as-of", type=timestamp, help="ISO time with zone. Default is hindsight.")
     parser.add_argument("--verify", type=Path, metavar="DIR", help="check downloaded filings")
     args = parser.parse_args()
@@ -274,12 +276,13 @@ def main():
         result = verify(data, args.verify)
     else:
         result = {
+            "ticker": args.ticker,
             "view": args.as_of or "hindsight, not a replay",
             "peers": {peer["ticker"]: peer["status"] for peer in data["peers"]},
-            "comparison": compare(data, "INTC", (2026, 1), (2026, 2), args.as_of),
-            "revenue_growth": revenue_growth(data, "INTC", (2026, 2), args.as_of),
-            "next_revenue_growth": revenue_growth(data, "INTC", (2026, 3), args.as_of),
-            "point_in_time_join": join(data, "INTC", (2026, 1), (2026, 2), [], {},
+            "comparison": compare(data, args.ticker, (2026, 1), (2026, 2), args.as_of),
+            "revenue_growth": revenue_growth(data, args.ticker, (2026, 2), args.as_of),
+            "next_revenue_growth": revenue_growth(data, args.ticker, (2026, 3), args.as_of),
+            "point_in_time_join": join(data, args.ticker, (2026, 1), (2026, 2), [], {},
                                        args.as_of or datetime.now().astimezone())["status"],
         }
     print(json.dumps(result, ensure_ascii=False, indent=2, default=str))

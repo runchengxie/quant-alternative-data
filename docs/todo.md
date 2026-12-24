@@ -8,7 +8,7 @@ Start with earnings Q&A and R&D milestones because both can be checked against t
 
 | Track | Evidence so far | Next step |
 |---|---|---|
-| [US1](../us1/README.md) | Only Intel has two quarters of filings among ten firms. Missing publication times prevent replay. | Verify release times, the other nine firms' filings, licensed Q&A and actual prices. |
+| [US1](../us1/README.md) | Intel and AMD have two quarters of filings among ten firms. Missing publication times prevent replay. | Verify release times, the other eight firms' filings, licensed Q&A and actual prices. |
 | [CN1](../cn1_holdout/README.md) | Ten unseen issuers, three fiscal years and blinded forms are fixed. None of seven Inovance leads confirms delivery for a specific project. | All 30 PDFs passed file checks. Two independent reviews are pending. |
 | [X1](../x1/README.md) | Three comparisons tested on synthetic events and links only. | Verify public events, relationship validity and unlinked controls. |
 | [M1 and M2](../market_baselines/README.md) | Synthetic prices test time zones, night sessions and contract rolls. | Verify trading calendars and price data permissions before aligning events. |
