@@ -4,6 +4,15 @@
 
 Start with earnings Q&A and R&D milestones because both can be checked against the original disclosure. Pick one market, source and target per experiment. Follow [#4](https://github.com/runchengxie/quant-alternative-data/issues/4) for independent validation of A-share R&D extraction. The original 100 filings remain development data.
 
+## Pilot status on 2026-12-24
+
+| Track | Evidence so far | Next step |
+|---|---|---|
+| [US1](../us1/README.md) | Only Intel has two quarters of filings among ten firms. Missing publication times prevent replay. | Verify release times, the other nine firms' filings, licensed Q&A and actual prices. |
+| [CN1](../cn1_holdout/README.md) | Ten unseen issuers, three fiscal years and blinded forms are fixed. None of seven Inovance leads confirms delivery for a specific project. | Document a source or missing reason for each of 30 issuer-years, then collect two independent reviews. |
+| [X1](../x1/README.md) | Three comparisons tested on synthetic events and links only. | Verify public events, relationship validity and unlinked controls. |
+| [M1 and M2](../market_baselines/README.md) | Synthetic prices test time zones, night sessions and contract rolls. | Verify trading calendars and price data permissions before aligning events. |
+
 ## First deliverables
 
 - [ ] **US1 Standalone US stock selection.** Choose ten peers and two adjacent reporting periods. Pair 10-Q, 10-K or 8-K earnings exhibits with licensed call transcripts. Label changes in orders, pricing, inventory and guidance. Separate management responses from analyst questions. Check subsequent revenue growth and separately measure 5- and 20-day industry-relative returns after release. Keep a filings-only baseline when transcripts are missing.
