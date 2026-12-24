@@ -4,7 +4,7 @@
 
 Start with earnings Q&A and R&D milestones because both can be checked against the original disclosure. Pick one market, source and target per experiment. Follow [#4](https://github.com/runchengxie/quant-alternative-data/issues/4) for independent validation of A-share R&D extraction. The original 100 filings remain development data.
 
-[Six-market coverage and expansion](markets.md)
+[Six-market coverage and expansion](markets.md) · [Ten-year universe and filing intake](universe.md)
 
 ## Pilot status on 2026-12-24
 
