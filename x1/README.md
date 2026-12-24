@@ -9,9 +9,14 @@ When an overseas chipmaker raises capital spending, does a disclosed supply rela
 Python 3.11+ standard library, from the repository root:
 
 ```sh
+python3 x1/compare.py x1/public.json --as-of 2026-12-25T09:00:00+08:00
 python3 x1/compare.py x1/synthetic.json --as-of 2030-12-31T00:00:00+08:00
 python3 -B -m unittest
 ```
+
+## Public supplier evidence
+
+[The 2025 annual report](https://static.cninfo.com.cn/finalpage/2026-04-16/1225108970.PDF#page=22) identifies KFMI as a supplier of sputtering targets to TSMC. The reporting period ends on 2025-12-31. The disclosure does not establish contract dates, order amounts or participation in equipment expansion. The record awaits review. With no verified overseas event or returns, the public example produces no score.
 
 ## Rules
 

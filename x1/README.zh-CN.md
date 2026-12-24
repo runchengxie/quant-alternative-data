@@ -9,9 +9,14 @@
 只需 Python 3.11 或更高版本的标准库，在仓库根目录执行：
 
 ```sh
+python3 x1/compare.py x1/public.json --as-of 2026-12-25T09:00:00+08:00
 python3 x1/compare.py x1/synthetic.json --as-of 2030-12-31T00:00:00+08:00
 python3 -B -m unittest
 ```
+
+## 公开供应关系
+
+[江丰电子 2025 年年报第 22 页](https://static.cninfo.com.cn/finalpage/2026-04-16/1225108970.PDF#page=22)披露，公司向台积电供应超高纯溅射靶材。报告期末为 2025 年 12 月 31 日。材料供应关系不能证明合同起止日期、订单金额或参与扩产设备项目。记录待复核，尚无已核实的海外事件和收益，公开样例不产生评分。
 
 ## 规则
 
