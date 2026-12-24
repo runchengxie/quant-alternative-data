@@ -1,0 +1,42 @@
+{
+  "synthetic": false,
+  "note": "One supplier disclosure only. No verified capex event, orders or returns.",
+  "entities": [
+    {
+      "id": "TWSE:2330",
+      "name": "TSMC",
+      "side": "overseas"
+    },
+    {
+      "id": "SZSE:300666",
+      "name": "Jiangfeng Electronics (KFMI)",
+      "side": "a_share"
+    }
+  ],
+  "events": [],
+  "links": [
+    {
+      "id": "kfmi-tsmc-targets-fy2025",
+      "revision": 1,
+      "source": "https://static.cninfo.com.cn/finalpage/2026-04-16/1225108970.PDF",
+      "first_seen": "2026-12-24T10:28:54.8160210-05:00",
+      "source_version": "sha256:c5108e68fba47734e5275e82e21664e36cff35fbed126f77044cb53938f00597",
+      "location": "2025 annual report, PDF page 22",
+      "published": "2026-04-16+08:00",
+      "reviewer": null,
+      "unknowns": [
+        "contract dates",
+        "order amounts",
+        "connection to any new equipment project"
+      ],
+      "a_share": "SZSE:300666",
+      "overseas": "TWSE:2330",
+      "relation": "supplier",
+      "summary": "KFMI identifies TSMC as a customer for ultra-high-purity sputtering targets. This is a materials relationship.",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2025-12-31"
+    }
+  ],
+  "panel": []
+}

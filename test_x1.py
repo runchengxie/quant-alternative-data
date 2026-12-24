@@ -20,6 +20,22 @@ def find(records, name):
     return next(r for r in records if r["id"] == name)
 
 
+class PublicLinkTests(unittest.TestCase):
+    def test_materials_disclosure_alone_does_not_create_a_signal(self):
+        from x1.compare import visible, link_issues
+        data = validate(load("public.json"))
+        self.assertFalse(data["synthetic"])
+        link, = data["links"]
+        self.assertEqual((link["a_share"], link["overseas"]), ("SZSE:300666", "TWSE:2330"))
+        cutoff = moment(link["first_seen"])
+        self.assertFalse(list(visible(data["links"], cutoff)))
+        after = cutoff + timedelta(seconds=1)
+        self.assertEqual(len(list(visible(data["links"], after))), 1)
+        self.assertIn("unreviewed", link_issues(link, after, 730))
+        self.assertEqual(assess(data, after), [])
+        self.assertEqual(compare(data, after)["rows"], [])
+
+
 class SyntheticTests(unittest.TestCase):
     def setUp(self):
         self.data = validate(load("synthetic.json"))
