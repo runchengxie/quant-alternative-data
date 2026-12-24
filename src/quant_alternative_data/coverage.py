@@ -42,7 +42,7 @@ def run(contract, output, start=2016, end=2025, size=800):
 
     con = duckdb.connect(config={"threads": 2, "memory_limit": "1GB"})
     def read(path, cols, condition=""):
-        return con.execute("SELECT " + cols + " FROM read_parquet(?) " + condition,
+        return con.execute("SELECT " + cols + " FROM read_parquet(?, hive_partitioning=false) " + condition,
                            [str(path)]).fetchall()
 
     days = [str(d) for d, in read(source("trade_cal"), "cal_date",
@@ -62,7 +62,10 @@ def run(contract, output, start=2016, end=2025, size=800):
                 bucket = liquidity[r["trade_date"]]
                 if r["symbol"] in bucket:
                     raise ValueError("Duplicate liquidity member")
-                bucket[r["symbol"]] = float(r["liq_metric"])
+                metric = float(r["liq_metric"])
+                if not math.isfinite(metric):
+                    raise ValueError(f"Nonfinite liquidity on {r['trade_date']}")
+                bucket[r["symbol"]] = metric
     output.mkdir(parents=True, exist_ok=False)
     counts, unique, ever, exited = [], set(), set(), set()
     digest = hashlib.sha256()
