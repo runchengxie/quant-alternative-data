@@ -2,7 +2,7 @@
 
 [English](README.md) · [研究方案](../docs/rd.zh-CN.md) · [开发样本](../docs/pilot.zh-CN.md) · [Issue #4](https://github.com/runchengxie/quant-alternative-data/issues/4)
 
-在打开任何留出公司的年报之前，先固定十家未见公司和三个财年。目前没有下载留出年报，没有填写样本清单，也没有任何标注。两份复核均待完成。
+先固定十家公司和三个财年，再于 2026 年 12 月 24 日从巨潮资讯取得 2023 至 2025 年的 30 份年报。本地清单、文件指纹和两张空白复核表均通过校验。两位复核人均未提交标注。本次取得文件的时间不能证明历史可得性。
 
 仓库文本和协议的指纹统一按 LF 换行计算。PDF 指纹仍按原始字节计算。
 
@@ -64,6 +64,8 @@ python3 -m cn1_holdout.holdout reviews /path/to/manifest.csv /path/to/forms/revi
 | delivery_evidence, delivery_page | `yes`、`no`、`unknown`。只有报告写明该项目已完成交付才填 yes，计划、送样和中标不算 |
 | continuity | 与样本中上一财年相比：`same` 相同、`renamed` 改名、`no_followup` 无后续、`unknown` 未知。第一年填 unknown |
 | note | 任一项为 unknown 时必填 |
+
+有序号时填写正整数，没有则留空。每家公司最早可用的一期不能标为沿用或改名。
 
 上一年的项目后来不再出现时，在较早的那一行填 `no_followup`。没有披露不等于终止，验证也不等于客户验收。
 

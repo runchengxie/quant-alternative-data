@@ -251,10 +251,15 @@ def form_errors(rows, targets, now):
             if not row["note"].strip():
                 fail("explain why no table was located")
             continue
+        if target["year"] == str(min(t["year"] for t in targets.values()
+                                     if t["code"] == target["code"])) and row["continuity"] in {"same", "renamed"}:
+            fail("first available report has no previous project to match")
         for field, allowed in (("stage", STAGES), ("delivery_evidence", ANSWERS),
                                ("continuity", CONTINUITY)):
             if row[field] not in allowed:
                 fail(f"invalid {field}")
+        if row["item"] and not re.fullmatch(r"[1-9][0-9]*", row["item"]):
+            fail("item must be blank or a positive integer")
         if not row["project_name"].strip():
             fail("missing project_name")
         if not re.fullmatch(r"[1-9][0-9]*", row["page"]):
@@ -274,7 +279,7 @@ def form_errors(rows, targets, now):
             errors.append(f"{key}: report is absent from the form")
         if len({row["table_found"] for row in entries}) > 1:
             errors.append(f"{key}: table_found differs between rows")
-        projects = [(row["project_name"], row["item"], row["page"]) for row in entries]
+        projects = [(row["project_name"].strip(), row["item"].strip(), row["page"]) for row in entries]
         if len(set(projects)) < len(projects):
             errors.append(f"{key}: duplicate project row")
     if len({row["reviewer"].strip() for row in rows} - {""}) > 1:

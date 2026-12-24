@@ -168,7 +168,8 @@ class SyntheticReviewTests(SyntheticCase):
         return [row | {"reviewer": reviewer, "reviewed_at": "2029-02-01T09:00:00+08:00",
                        "table_found": "yes", "project_name": "Synthetic project",
                        "item": "1", "page": "2", "stage": "validation",
-                       "delivery_evidence": "no", "continuity": "same"}
+                       "delivery_evidence": "no", "continuity": "unknown",
+                       "note": "No comparison in this fixture"}
                 for row in blank_form(self.targets, slot)]
 
     def test_blank_forms_are_blinded_and_pending(self):
@@ -205,6 +206,17 @@ class SyntheticReviewTests(SyntheticCase):
         same = review_status(first, self.completed("B", "reviewer x "), self.targets, self.now)
         self.assertEqual(same["state"], "invalid")
 
+    def test_duplicate_with_padding_and_conflicting_stage(self):
+        form = self.completed("A", "X")
+        duplicate = form[0] | {"project_name": " Synthetic project　", "stage": "award"}
+        self.assertIn("duplicate project", str(form_errors(form + [duplicate], self.targets, self.now)))
+
+    def test_prior_project_requires_an_earlier_report(self):
+        form = self.completed("A", "X")
+        row = min(form, key=lambda r: self.targets[r["sample_id"]]["year"])
+        row["continuity"] = "same"
+        self.assertIn("no previous project", str(form_errors(form, self.targets, self.now)))
+
     def test_invalid_labels(self):
         form = self.completed("A", "Reviewer X")
         for changes, message in [
@@ -215,7 +227,8 @@ class SyntheticReviewTests(SyntheticCase):
             ({"sha256": "0" * 64}, "do not match"),
             ({"stage": "sold"}, "invalid stage"),
             ({"page": ""}, "page must"),
-            ({"stage": "unknown"}, "explain unknown"),
+            ({"stage": "unknown", "note": ""}, "explain unknown"),
+            ({"item": "-1"}, "item must"),
             ({"delivery_evidence": "yes"}, "needs a page"),
             ({"delivery_page": "3"}, "needs delivery evidence"),
             ({"table_found": "no"}, "located table"),
