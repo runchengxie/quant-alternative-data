@@ -2,9 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [Home](../README.md) · [Backlog](../docs/todo.md)
 
-Did a company's own statements about orders, prices, inventory and guidance change between two quarters, and what followed? This pilot compares Intel's Q1 and Q2 2026 filings. It covers **one of ten planned issuers**, so it tests the process and says nothing about stock selection.
+This pilot compares Q1 and Q2 2026 disclosures from Intel and AMD. Coverage is two of ten issuers and cannot support a stock selection claim.
 
-## What the filings show
+## Intel
 
 | Topic | Q1 2026 | Q2 2026 | Source |
 |---|---|---|---|
@@ -18,6 +18,12 @@ The price rows are growth rates. Intel attributes them to a richer product mix a
 
 Revenue grew 25.4% year over year in Q2. In the following quarter it grew 20.9%. Both are calculated from the two figures in the same release. Intel deconsolidated Altera on September 12, 2025, which affects comparability. These growth rates are seen in hindsight.
 
+## AMD
+
+The [Q1 release](https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000072/q12026991.htm) and [Q2 release](https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000121/q22026991.htm) show inventories rising from $8,045 million to $8,468 million. The midpoint of next-quarter revenue guidance moved from $11.2 billion to $13 billion. Both estimates had a ±$300 million range. They refer to different quarters. The pilot stores the midpoints separately from Intel's range metric.
+
+Only revenue, inventories and guidance are coded for AMD. Empty price or order fields indicate no extraction. The next-quarter outcome is still missing. The sample was selected after publication. Exact release times remain unverified, so these records cannot enter a historical replay.
+
 ## What is missing
 
 - **Q&A.** No licensed transcript was available, so only the filings-only baseline is reported.
@@ -26,7 +32,7 @@ Revenue grew 25.4% year over year in Q2. In the following quarter it grew 20.9%.
 - **Other issuers.** The other nine are listed as `not_collected`.
 - **Second review.** One pass extracted these records. No independent reviewer has checked them.
 
-The files came from [Intel's own investor site](https://www.intc.com/filings-reports/all-sec-filings), which hosts copies of its SEC filings. SEC.gov refused automated requests from this environment, so the copies were not compared with EDGAR.
+The Intel files came from [Intel's own investor site](https://www.intc.com/filings-reports/all-sec-filings), which hosts copies of its SEC filings. SEC.gov refused automated requests from this environment, so the copies were not compared with EDGAR.
 
 The ten names are a researcher-defined semiconductor group. The list was fixed on December 24, 2026, before any returns were examined, but after these Intel results were public. Intel was chosen because its filings could be downloaded. Neither choice is free of selection bias.
 
@@ -36,13 +42,14 @@ Run from the repository root with Python 3.11+ and its standard library.
 
 ```sh
 python3 -B -m us1.pilot
+python3 -B -m us1.pilot --ticker AMD
 python3 -B -m us1.pilot --as-of 2026-12-31T00:00:00+00:00
 python3 -B -m unittest test_us1
 ```
 
-The first command is a hindsight view. The second finds nothing usable because publication times are unknown.
+The first two commands show hindsight views. The third finds nothing usable because publication times are unknown.
 
-To check the records against the source documents, download the five files outside Git and verify their hashes and quotes.
+To check the records against the source documents, download the seven files outside Git and verify their hashes and quotes.
 
 ```sh
 mkdir -p outputs/us1

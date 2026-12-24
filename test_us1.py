@@ -17,10 +17,19 @@ class PilotTests(unittest.TestCase):
     def setUp(self):
         self.data = load()
 
-    def test_ten_peers_and_one_collected(self):
+    def test_ten_peers_and_two_collected(self):
         self.assertEqual([p["ticker"] for p in self.data["peers"] if p["status"] == "collected"],
-                         ["INTC"])
-        self.assertEqual({s["ticker"] for s in self.data["sources"]}, {"INTC"})
+                         ["INTC", "AMD"])
+        self.assertEqual({s["ticker"] for s in self.data["sources"]}, {"INTC", "AMD"})
+
+    def test_amd_midpoint_and_inventory(self):
+        base = compare(self.data, "AMD", Q1, Q2)["disclosure_only"]
+        self.assertEqual(base["inventory"]["changes"][0]["midpoint_change"], 423)
+        self.assertEqual(base["guidance"]["changes"][0]["midpoint_change"], 1.8)
+        self.assertEqual(revenue_growth(self.data, "AMD", Q2)["value"], round(11536 / 7685 - 1, 6))
+        self.assertIsNone(revenue_growth(self.data, "AMD", Q3)["value"])
+        self.assertEqual(join(self.data, "AMD", Q1, Q2, [], {}, datetime.now(timezone.utc))["status"],
+                         "undated_release")
 
     def test_disclosure_only_baseline(self):
         result = compare(self.data, "INTC", Q1, Q2)

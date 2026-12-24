@@ -10,7 +10,7 @@
     {
       "ticker": "AMD",
       "name": "Advanced Micro Devices",
-      "status": "not_collected"
+      "status": "collected"
     },
     {
       "ticker": "NVDA",
@@ -137,6 +137,40 @@
       "filed_date": "2026-10-29",
       "published_at": null,
       "first_seen_at": "2026-12-24T14:28:48+00:00",
+      "license": null
+    },
+    {
+      "id": "AMD-2026Q1-8K",
+      "ticker": "AMD",
+      "year": 2026,
+      "quarter": 1,
+      "event": "earnings_release",
+      "revision": 1,
+      "kind": "filing",
+      "form": "8-K exhibit 99.1",
+      "accession": "0000002488-26-000072",
+      "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000072/q12026991.htm",
+      "sha256": "bb91475bc96ba3c639f38f91a9b82f16e4913b01a308304adefd0542871a6806",
+      "filed_date": "2026-05-05",
+      "published_at": null,
+      "first_seen_at": "2026-12-24T10:23:34.7296231-05:00",
+      "license": null
+    },
+    {
+      "id": "AMD-2026Q2-8K",
+      "ticker": "AMD",
+      "year": 2026,
+      "quarter": 2,
+      "event": "earnings_release",
+      "revision": 1,
+      "kind": "filing",
+      "form": "8-K exhibit 99.1",
+      "accession": "0000002488-26-000121",
+      "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000121/q22026991.htm",
+      "sha256": "c25d549e78bd0a22bb8aeaf50a32e67f86ba072f56bff9e5387adad639ca0460",
+      "filed_date": "2026-08-04",
+      "published_at": null,
+      "first_seen_at": "2026-12-24T10:23:35.2270800-05:00",
       "license": null
     }
   ],
@@ -308,6 +342,102 @@
       "section": "filing",
       "location": "Management's Discussion and Analysis, segment revenue",
       "quote": "due to ASP increases of 48% and 38%, respectively"
+    },
+    {
+      "source": "AMD-2026Q1-8K",
+      "topic": "revenue",
+      "metric": "revenue",
+      "unit": "USD million",
+      "low": 10253,
+      "high": 10253,
+      "role": "management",
+      "section": "filing",
+      "location": "Statements of operations, current quarter",
+      "quote": "Net revenue $ 10,253"
+    },
+    {
+      "source": "AMD-2026Q1-8K",
+      "topic": "revenue",
+      "metric": "revenue_prior_year",
+      "unit": "USD million",
+      "low": 7438,
+      "high": 7438,
+      "role": "management",
+      "section": "filing",
+      "location": "Statements of operations, year-ago quarter",
+      "quote": "$ 7,438"
+    },
+    {
+      "source": "AMD-2026Q1-8K",
+      "topic": "inventory",
+      "metric": "total_inventories",
+      "unit": "USD million",
+      "low": 8045,
+      "high": 8045,
+      "role": "management",
+      "section": "filing",
+      "location": "Balance sheets, quarter end",
+      "quote": "Inventories 8,045"
+    },
+    {
+      "source": "AMD-2026Q1-8K",
+      "topic": "guidance",
+      "metric": "next_quarter_revenue_midpoint",
+      "unit": "USD billion",
+      "low": 11.2,
+      "high": 11.2,
+      "role": "management",
+      "section": "filing",
+      "location": "Current Outlook",
+      "quote": "$11.2 billion, plus or minus $300 million"
+    },
+    {
+      "source": "AMD-2026Q2-8K",
+      "topic": "revenue",
+      "metric": "revenue",
+      "unit": "USD million",
+      "low": 11536,
+      "high": 11536,
+      "role": "management",
+      "section": "filing",
+      "location": "Statements of operations, current quarter",
+      "quote": "Net revenue $ 11,536"
+    },
+    {
+      "source": "AMD-2026Q2-8K",
+      "topic": "revenue",
+      "metric": "revenue_prior_year",
+      "unit": "USD million",
+      "low": 7685,
+      "high": 7685,
+      "role": "management",
+      "section": "filing",
+      "location": "Statements of operations, year-ago quarter",
+      "quote": "$ 7,685"
+    },
+    {
+      "source": "AMD-2026Q2-8K",
+      "topic": "inventory",
+      "metric": "total_inventories",
+      "unit": "USD million",
+      "low": 8468,
+      "high": 8468,
+      "role": "management",
+      "section": "filing",
+      "location": "Balance sheets, quarter end",
+      "quote": "Inventories 8,468"
+    },
+    {
+      "source": "AMD-2026Q2-8K",
+      "topic": "guidance",
+      "metric": "next_quarter_revenue_midpoint",
+      "unit": "USD billion",
+      "low": 13,
+      "high": 13,
+      "role": "management",
+      "section": "filing",
+      "location": "Current Outlook",
+      "quote": "$13 billion, plus or minus $300 million"
     }
   ]
 }
