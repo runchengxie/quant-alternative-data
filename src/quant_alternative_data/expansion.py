@@ -21,8 +21,11 @@ def plan():
             if row["industry_code"] != sector or not code.startswith(tuple(protocol["code_prefixes"])):
                 continue
             role = "holdout" if code in holdout else "development" if code in prior else "candidate"
-            frame.append(dict(market="CN", security_id=code, issuer_id="CN:"+code,
-                              sector=sector, role=role))
+            candidate = dict(market="CN", security_id=code, issuer_id="CN:" + code,
+                             sector=sector, role="candidate")
+            frame.append(candidate)
+            if role != "candidate":
+                frame.append(dict(candidate, role=role))
     result = draw_plan(frame, {("CN", sector): 30}, "cn-expansion-v1")
     result["fiscal_years"] = protocol["fiscal_years"]
     return result

@@ -19,6 +19,9 @@ SECURITY_ID = {
     "TW": re.compile(r"[0-9]{4}([0-9]{2}|[A-Z])?"),
 }
 MARKETS = tuple(SECURITY_ID)
+# Verified pairs for this research snapshot only. See docs/markets.md.
+# Route listing-based identifiers through the same issuer before exclusion.
+ALIASES = {"HK:02208": "CN:002202", "HK:00981": "CN:688981"}
 # Uppercase only, so case or spacing variants cannot hide a prior issuer.
 ISSUER_ID = re.compile(r"[A-Z0-9][A-Z0-9._:-]{0,63}")
 PLACEHOLDERS = {"NA", "N/A", "N.A.", "NAN", "NONE", "NULL", "UNKNOWN", "TBD", "-"}
@@ -34,6 +37,8 @@ def _sector_ok(value):
 
 
 def _row_error(row):
+    if not isinstance(row, dict):
+        return "expected a row dictionary"
     for field in FIELDS:
         if not isinstance(row.get(field), str):
             return f"{field} is missing or not text"
@@ -56,7 +61,14 @@ def _validate(frame):
     for number, row in enumerate(frame, 1):
         error = _row_error(row)
         if not error:
-            market, security, issuer, sector, role = record = tuple(row[f] for f in FIELDS)
+            market, security, issuer, sector, role = (row[f] for f in FIELDS)
+            issuer = ALIASES.get(issuer, issuer)
+            listing = f"{market}:{security}"
+            if listing in ALIASES or listing in ALIASES.values():
+                if issuer != ALIASES.get(listing, listing):
+                    errors.append(f"row {number}: inconsistent issuer for {listing}")
+                    continue
+            record = (market, security, issuer, sector, role)
             if (market, security, role) in seen:
                 error = f"duplicate {role} row for {market} {security}"
             elif issuers.setdefault((market, security), issuer) != issuer:
@@ -118,7 +130,7 @@ def _allocate(options, targets):
 def draw_plan(frame, targets, seed):
     """Return a JSON-ready plan.
 
-    `frame` is an iterable of mappings with FIELDS; `targets` maps (market, sector) to an
+    `frame` is an iterable of dictionaries with FIELDS; `targets` maps (market, sector) to an
     issuer count. Issuers with any development or holdout row are excluded in all markets.
     Invalid input raises ValueError; a stratum that cannot be filled is reported as short.
     """

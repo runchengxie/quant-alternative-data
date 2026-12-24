@@ -1,7 +1,8 @@
 """Audit the IR index separately from the SEC exhibit pilot."""
 import csv
 from collections import Counter
-from datetime import date
+from datetime import date, datetime, time
+from zoneinfo import ZoneInfo
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
@@ -32,7 +33,8 @@ def audit(rows, as_of):
             received and not re.fullmatch("[a-f0-9]{64}", row["sha256"])
         ):
             raise ValueError("Receipt requires a matching hash field")
-        if released and received and received < released:
+        lower_bound = released or datetime.combine(day, time.min, ZoneInfo("America/New_York"))
+        if received and received < lower_bound:
             raise ValueError("Receipt precedes publication")
         ready = available_at(dict(published_at=released, first_seen_at=received))
         counts["announcements"] += 1

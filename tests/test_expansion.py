@@ -14,6 +14,7 @@ class ExpansionTests(unittest.TestCase):
         prior = set(p["development_issuers"]) | set(p["exposed_issuers"]) | set(frozen_sample(p))
         saved = json.loads((ROOT / "studies/cn-expansion-v1.json").read_text())
         self.assertEqual(plan(), saved)
+        self.assertEqual(saved["strata"][0]["excluded_prior"], 20)
         codes = {r["security_id"] for r in saved["selected"]}
         self.assertEqual(len(codes), 30)
         self.assertFalse(codes & prior)
@@ -42,6 +43,25 @@ class ExpansionTests(unittest.TestCase):
             audit(rows + rows[:1], "2026-12-25T00:00:00Z")
         with self.assertRaises(ValueError):
             audit([dict(rows[0], first_seen_at="2025-01-01T00:00:00Z")], "2026-12-25T00:00:00Z")
+
+    def test_untimed_release_still_has_a_date_bound(self):
+        with INDEX.open(encoding="utf8") as f:
+            row = next(r for r in csv.DictReader(f) if r["ticker"] == "NVDA")
+        with self.assertRaises(ValueError):
+            audit([dict(row, first_seen_at="2026-05-20T03:59:59Z")], "2026-12-25T00:00:00Z")
+        result = audit([dict(row, first_seen_at="2026-05-20T04:00:00Z")], "2026-12-25T00:00:00Z")
+        self.assertEqual(result["visible"], 0)
+
+    def test_prior_a_share_blocks_h_share_alias(self):
+        from src.quant_alternative_data.sampling import draw_plan
+        for cn, hk in [("002202", "02208"), ("688981", "00981")]:
+            frame = [dict(market=m, security_id=s, issuer_id=m+":"+s, sector="S", role=r)
+                     for m, s, r in [("CN", cn, "holdout"), ("HK", hk, "candidate")]]
+            result = draw_plan(frame, {("HK", "S"): 1}, "test")
+            self.assertEqual(result["selected"], [])
+            self.assertEqual(result["strata"][0]["excluded_prior"], 1)
+            with self.assertRaises(ValueError):
+                draw_plan([dict(frame[1], issuer_id="OTHER")], {("HK", "S"): 1}, "test")
 
     def test_late_budget_has_no_usable_window(self):
         data = validate(json.loads((ROOT / "x1/public.json").read_text(encoding="utf8")))

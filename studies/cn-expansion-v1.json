@@ -1,6 +1,6 @@
 {
   "seed": "cn-expansion-v1",
-  "frame_sha256": "ebdc5083b854b951714c714939d693713a3b288a02a8a9359e36bafc1bd2a1c5",
+  "frame_sha256": "61e0d6e6a11e2b1e0da27037c2988c22e50fd2255f79eafe2c072c0ad9d70162",
   "selected": [
     {
       "market": "CN",
@@ -189,7 +189,7 @@
       "sector": "34",
       "target": 30,
       "eligible": 119,
-      "excluded_prior": 0,
+      "excluded_prior": 20,
       "selected": 30,
       "shortfall": 0
     }
