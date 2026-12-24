@@ -8,7 +8,13 @@ An exact header located candidate tables in 73 filings. Requiring five uninterru
 
 ## Three manual matches
 
-Compare Inovance's [FY2024 report, page 34, rows 64–66](https://static.cninfo.com.cn/finalpage/2025-04-29/1223371383.PDF#page=34) with [FY2025, pages 35–36, rows 57–59](https://static.cninfo.com.cn/finalpage/2026-04-28/1225208488.PDF#page=35), published April 29, 2025 and April 28, 2026. Names and objectives matched even though row numbers changed.
+Compare Inovance's [FY2024 report, page 34, rows 64–66](https://static.cninfo.com.cn/finalpage/2025-04-29/1223371383.PDF#page=34) with [FY2025, pages 35–36, rows 57–59](https://static.cninfo.com.cn/finalpage/2026-04-28/1225208488.PDF#page=35), published April 29, 2025 and April 28, 2026. Purposes and targets matched even though row numbers changed. FY2024 names end in 项目 ("project"), which FY2025 omits.
+
+| FY2024 name | Page, item | FY2025 name | Page, item |
+|---|---|---|---|
+| 直线执行器项目 | 34, 64 | 直线执行器 | 35, 57 |
+| 高功率密度无框电机项目 | 34, 65 | 高功率密度无框电机 | 35, 58 |
+| 微型行星减速器项目 | 34, 66 | 微型行星减速器 | 36, 59 |
 
 | Project | FY2024 | FY2025 | Interpretation |
 |---|---|---|---|
@@ -20,11 +26,11 @@ Two selected projects reached validation. This cannot estimate a company-wide tr
 
 ## Replay the CN1 development example
 
-Run `python3 cn1.py` from the repository root. The JSON retains the [indexed](../studies/filings.csv) URLs and hashes, publication dates and the page and row ranges above. The ranges cover the three projects together. The review records objective agreement without publishing individual objectives or precise row locations. G1–G3 encode those manual judgments. They need independent review.
+Run `python3 cn1.py` from the repository root. The JSON retains the [indexed](../studies/filings.csv) URLs and hashes, publication dates and each project's raw name, page and item number. G1–G3 encode the manual judgment that the purpose and target columns match, without reproducing that text. They need independent review.
 
-Each pair points to zero-based positions in the two project lists. A shared name or objective identifies candidates. Only a unique match in both directions with both fields equal counts. Review `ambiguous` for competing candidates or conflicting or incomplete fields, `possible_rename` for a changed name with the same objective, `possible_split` for multiple distinct successors and `missing_before` or `missing_after` for unmatched rows. These flags describe the selected rows only.
+Each pair points to zero-based positions in the two project lists. A shared name or objective identifies candidates. Only a unique match in both directions with both fields equal counts. `REVIEWED_ALIASES` treats the names in the three pairs above as equal, and only for those pages, items and file hashes. The output shows both raw names and a `normalization_reason`. There is no general suffix rule, so any other name change is still flagged. Review `ambiguous` for competing candidates or conflicting or incomplete fields, `possible_rename` for a changed name with the same objective, `possible_split` for multiple distinct successors and `missing_before` or `missing_after` for unmatched rows. These flags describe the selected rows only.
 
-Orders, shipment, customer acceptance and recognized revenue each remain `unknown` for every project. Segment sales cannot substantiate a project claim. Reviewer, counterevidence and first observation are unrecorded. Revision 1 identifies the indexed baseline. With `--as-of YYYY-MM-DD`, the [snapshot rules](rd.md) select a complete version of each report before pairing. The result is `null` until both reports are visible. Neither has a documented first observation, so only synthetic tests exercise dated comparisons.
+Orders, shipment, customer acceptance and recognized revenue each remain `unknown` for every project. Segment sales cannot substantiate a project claim. Reviewer, counterevidence and first observation are unrecorded. Revision 1 identifies the indexed baseline. Revisions below 1 raise an error with or without a cutoff. With `--as-of YYYY-MM-DD`, the [snapshot rules](rd.md) select a complete version of each report before pairing. The result is `null` until both reports are visible. Neither has a documented first observation, so only synthetic tests exercise dated comparisons.
 
 ## Selection and measurement
 

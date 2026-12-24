@@ -18,6 +18,12 @@ class Project:
     shipment: str = "unknown"
     customer_acceptance: str = "unknown"
     recognized_revenue: str = "unknown"
+    page: int | None = None
+    item: int | None = None
+
+    @property
+    def reference(self):
+        return self.page, self.item, self.name
 
 
 @dataclass(frozen=True)
@@ -36,23 +42,37 @@ class Report:
     counterevidence: str | None = None
 
 
+SUFFIX_REASON = ("FY2024 appends the generic suffix 项目 and FY2025 omits it; "
+                 "the purpose and target columns match in both reports")
+
+# Keyed by both file hashes, so a corrected report needs a new review.
+REVIEWED_ALIASES = {
+    ("271b6fa60c77754161e3087d043b117cf301303fa2e745e96c9c88bf569d6ef5",
+     "622e4c655a31d41eca5e18fde18be214aeddef7d8a29a51d429efa1f322f8f01"): {
+        ((34, 64, "直线执行器项目"), (35, 57, "直线执行器")): SUFFIX_REASON,
+        ((34, 65, "高功率密度无框电机项目"), (35, 58, "高功率密度无框电机")): SUFFIX_REASON,
+        ((34, 66, "微型行星减速器项目"), (36, 59, "微型行星减速器")): SUFFIX_REASON,
+    },
+}
+
+
 def inovance_reports():
-    # Local keys encode the pilot's manual objective matches, not objective text.
+    # Local keys encode manual purpose-and-target matches, not the disclosed text.
     with INDEX.open(encoding="utf-8", newline="") as stream:
         filings = {row["year"]: row for row in csv.DictReader(stream)
                    if row["code"] == "300124"}
     return (
         Report("300124", 2024, filings["2024"]["url"], filings["2024"]["sha256"],
                "34", "64-66", date(2025, 4, 29), None, (
-                   Project("直线执行器", "G1", "development"),
-                   Project("高功率密度无框电机", "G2", "planning"),
-                   Project("微型行星减速器", "G3", "development"),
+                   Project("直线执行器项目", "G1", "development", page=34, item=64),
+                   Project("高功率密度无框电机项目", "G2", "planning", page=34, item=65),
+                   Project("微型行星减速器项目", "G3", "development", page=34, item=66),
                )),
         Report("300124", 2025, filings["2025"]["url"], filings["2025"]["sha256"],
                "35-36", "57-59", date(2026, 4, 28), None, (
-                   Project("直线执行器", "G1", "validation"),
-                   Project("高功率密度无框电机", "G2", "validation"),
-                   Project("微型行星减速器", "G3", "development"),
+                   Project("直线执行器", "G1", "validation", page=35, item=57),
+                   Project("高功率密度无框电机", "G2", "validation", page=35, item=58),
+                   Project("微型行星减速器", "G3", "development", page=36, item=59),
                )),
     )
 
@@ -61,17 +81,22 @@ def same_goal(left, right):
     return bool(left.goal_key and left.goal_key.strip() and left.goal_key == right.goal_key)
 
 
-def candidates(project, rows):
-    return [i for i, row in enumerate(rows)
-            if (project.name.strip() and project.name == row.name) or same_goal(project, row)]
+def same_name(left, right, aliases):
+    return bool(left.name.strip() and left.name == right.name
+                or (left.reference, right.reference) in aliases)
 
 
-def pair_projects(before, after):
+def pair_projects(before, after, aliases=None):
     """Keep candidate indices for review, accepting only reciprocal, unique matches."""
-    forward = [candidates(row, after) for row in before]
-    backward = [candidates(row, before) for row in after]
+    aliases = aliases or {}
+    forward = [[j for j, right in enumerate(after)
+                if same_name(left, right, aliases) or same_goal(left, right)]
+               for left in before]
+    backward = [[i for i, choices in enumerate(forward) if j in choices]
+                for j in range(len(after))]
     for i, choices in enumerate(forward):
         flags = []
+        reason = None
         if not choices:
             flags.append("missing_after")
         elif len(choices) > 1 or len(backward[choices[0]]) > 1:
@@ -83,17 +108,26 @@ def pair_projects(before, after):
             names_known = before[i].name.strip() and later.name.strip()
             if not names_known or not same_goal(before[i], later):
                 flags.append("ambiguous")
-            elif before[i].name != later.name:
+            elif not same_name(before[i], later, aliases):
                 flags.append("possible_rename")
-        yield {"before": i, "after_candidates": choices, "matched": not flags, "flags": flags}
+            else:
+                reason = aliases.get((before[i].reference, later.reference))
+        yield {"before": i, "after_candidates": choices, "before_name": before[i].name,
+               "after_names": [after[j].name for j in choices],
+               "normalization_reason": reason, "matched": not flags, "flags": flags}
     for j, choices in enumerate(backward):
         if not choices:
-            yield {"before": None, "after_candidates": [j], "matched": False,
-                   "flags": ["missing_before"]}
+            yield {"before": None, "after_candidates": [j], "before_name": None,
+                   "after_names": [after[j].name], "normalization_reason": None,
+                   "matched": False, "flags": ["missing_before"]}
 
 
 def compare(reports, cutoff=None):
     """Compare two reports retrospectively or replay complete report revisions."""
+    reports = list(reports)
+    for report in reports:
+        if report.revision < 1:
+            raise ValueError(f"Invalid revision {report.revision} for {report.issuer} {report.year}")
     if cutoff is not None:
         reports = [current for _, _, current in visible_versions(
             reports, cutoff, lambda report: (report.issuer, report.year)
@@ -107,7 +141,10 @@ def compare(reports, cutoff=None):
         "as_of": cutoff,
         "before": asdict(before),
         "after": asdict(after),
-        "pairs": list(pair_projects(before.projects, after.projects)),
+        "pairs": list(pair_projects(
+            before.projects, after.projects,
+            REVIEWED_ALIASES.get((before.sha256, after.sha256)),
+        )),
     }
 
 
