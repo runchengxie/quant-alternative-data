@@ -1,0 +1,313 @@
+{
+  "industry": "US semiconductors, researcher-defined",
+  "universe_frozen": "2026-12-24",
+  "peers": [
+    {
+      "ticker": "INTC",
+      "name": "Intel",
+      "status": "collected"
+    },
+    {
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices",
+      "status": "not_collected"
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "status": "not_collected"
+    },
+    {
+      "ticker": "AVGO",
+      "name": "Broadcom",
+      "status": "not_collected"
+    },
+    {
+      "ticker": "QCOM",
+      "name": "Qualcomm",
+      "status": "not_collected"
+    },
+    {
+      "ticker": "TXN",
+      "name": "Texas Instruments",
+      "status": "not_collected"
+    },
+    {
+      "ticker": "ADI",
+      "name": "Analog Devices",
+      "status": "not_collected"
+    },
+    {
+      "ticker": "MU",
+      "name": "Micron Technology",
+      "status": "not_collected"
+    },
+    {
+      "ticker": "ON",
+      "name": "onsemi",
+      "status": "not_collected"
+    },
+    {
+      "ticker": "MCHP",
+      "name": "Microchip Technology",
+      "status": "not_collected"
+    }
+  ],
+  "sources": [
+    {
+      "id": "INTC-2026Q1-8K",
+      "ticker": "INTC",
+      "year": 2026,
+      "quarter": 1,
+      "event": "earnings_release",
+      "revision": 1,
+      "kind": "filing",
+      "form": "8-K exhibit 99.1",
+      "accession": "0000050863-26-000077",
+      "url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000077/q126earningsrelease.htm",
+      "sha256": "1c30c656e3d1720c806e34db227f3bcb8444a1313e8839ac4f0b43229e377503",
+      "filed_date": "2026-04-23",
+      "published_at": null,
+      "first_seen_at": "2026-12-24T14:28:58+00:00",
+      "license": null
+    },
+    {
+      "id": "INTC-2026Q1-10Q",
+      "ticker": "INTC",
+      "year": 2026,
+      "quarter": 1,
+      "event": "quarterly_report",
+      "revision": 1,
+      "kind": "filing",
+      "form": "10-Q",
+      "accession": "0000050863-26-000079",
+      "url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000079/intc-20260328.htm",
+      "sha256": "7e503a71a183a15ce714f9a4c3707d0622caae50fc0cc400b1c1c0d49d671244",
+      "filed_date": "2026-04-24",
+      "published_at": null,
+      "first_seen_at": "2026-12-24T14:29:07+00:00",
+      "license": null
+    },
+    {
+      "id": "INTC-2026Q2-8K",
+      "ticker": "INTC",
+      "year": 2026,
+      "quarter": 2,
+      "event": "earnings_release",
+      "revision": 1,
+      "kind": "filing",
+      "form": "8-K exhibit 99.1",
+      "accession": "0000050863-26-000155",
+      "url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000155/q226earningsrelease.htm",
+      "sha256": "5f96b4384df429c9e13a4a11378b29f7ed0ca8318050dc5f310f194895894e53",
+      "filed_date": "2026-07-23",
+      "published_at": null,
+      "first_seen_at": "2026-12-24T14:29:01+00:00",
+      "license": null
+    },
+    {
+      "id": "INTC-2026Q2-10Q",
+      "ticker": "INTC",
+      "year": 2026,
+      "quarter": 2,
+      "event": "quarterly_report",
+      "revision": 1,
+      "kind": "filing",
+      "form": "10-Q",
+      "accession": "0000050863-26-000157",
+      "url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000157/intc-20260627.htm",
+      "sha256": "23bf9b8f45c8a4412245f9919fcbf124d0aa1af3bd949af671a4cce68fc2acda",
+      "filed_date": "2026-07-24",
+      "published_at": null,
+      "first_seen_at": "2026-12-24T14:29:09+00:00",
+      "license": null
+    },
+    {
+      "id": "INTC-2026Q3-8K",
+      "ticker": "INTC",
+      "year": 2026,
+      "quarter": 3,
+      "event": "earnings_release",
+      "revision": 1,
+      "kind": "filing",
+      "form": "8-K exhibit 99.1",
+      "accession": "0000050863-26-000188",
+      "url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000188/q326earningsrelease.htm",
+      "sha256": "e985dd13a073d16f89d84d849e9f3b00b4844a6a727805daed7991523e23821b",
+      "filed_date": "2026-10-29",
+      "published_at": null,
+      "first_seen_at": "2026-12-24T14:28:48+00:00",
+      "license": null
+    }
+  ],
+  "statements": [
+    {
+      "source": "INTC-2026Q1-8K",
+      "topic": "revenue",
+      "metric": "revenue",
+      "unit": "USD million",
+      "low": 13577,
+      "high": 13577,
+      "role": "management",
+      "section": "filing",
+      "location": "Consolidated Condensed Statements of Operations",
+      "quote": "Net revenue $ 13,577 $ 12,667"
+    },
+    {
+      "source": "INTC-2026Q1-8K",
+      "topic": "revenue",
+      "metric": "revenue_prior_year",
+      "unit": "USD million",
+      "low": 12667,
+      "high": 12667,
+      "role": "management",
+      "section": "filing",
+      "location": "Consolidated Condensed Statements of Operations",
+      "quote": "Net revenue $ 13,577 $ 12,667"
+    },
+    {
+      "source": "INTC-2026Q2-8K",
+      "topic": "revenue",
+      "metric": "revenue",
+      "unit": "USD million",
+      "low": 16128,
+      "high": 16128,
+      "role": "management",
+      "section": "filing",
+      "location": "Consolidated Condensed Statements of Operations",
+      "quote": "Net revenue $ 16,128 $ 12,859"
+    },
+    {
+      "source": "INTC-2026Q2-8K",
+      "topic": "revenue",
+      "metric": "revenue_prior_year",
+      "unit": "USD million",
+      "low": 12859,
+      "high": 12859,
+      "role": "management",
+      "section": "filing",
+      "location": "Consolidated Condensed Statements of Operations",
+      "quote": "Net revenue $ 16,128 $ 12,859"
+    },
+    {
+      "source": "INTC-2026Q3-8K",
+      "topic": "revenue",
+      "metric": "revenue",
+      "unit": "USD million",
+      "low": 16513,
+      "high": 16513,
+      "role": "management",
+      "section": "filing",
+      "location": "Consolidated Condensed Statements of Operations",
+      "quote": "Net revenue $ 16,513 $ 13,653"
+    },
+    {
+      "source": "INTC-2026Q3-8K",
+      "topic": "revenue",
+      "metric": "revenue_prior_year",
+      "unit": "USD million",
+      "low": 13653,
+      "high": 13653,
+      "role": "management",
+      "section": "filing",
+      "location": "Consolidated Condensed Statements of Operations",
+      "quote": "Net revenue $ 16,513 $ 13,653"
+    },
+    {
+      "source": "INTC-2026Q1-8K",
+      "topic": "guidance",
+      "metric": "next_quarter_revenue",
+      "unit": "USD billion",
+      "low": 13.8,
+      "high": 14.8,
+      "role": "management",
+      "section": "filing",
+      "location": "Business Outlook",
+      "quote": "Revenue $13.8-14.8 billion"
+    },
+    {
+      "source": "INTC-2026Q1-8K",
+      "topic": "inventory",
+      "metric": "total_inventories",
+      "unit": "USD million",
+      "low": 12426,
+      "high": 12426,
+      "role": "management",
+      "section": "filing",
+      "location": "Consolidated Condensed Balance Sheets",
+      "quote": "Finished goods 2,504 2,785 12,426 11,618"
+    },
+    {
+      "source": "INTC-2026Q2-8K",
+      "topic": "guidance",
+      "metric": "next_quarter_revenue",
+      "unit": "USD billion",
+      "low": 15.8,
+      "high": 16.8,
+      "role": "management",
+      "section": "filing",
+      "location": "Business Outlook",
+      "quote": "Revenue $15.8-16.8 billion"
+    },
+    {
+      "source": "INTC-2026Q2-8K",
+      "topic": "inventory",
+      "metric": "total_inventories",
+      "unit": "USD million",
+      "low": 12492,
+      "high": 12492,
+      "role": "management",
+      "section": "filing",
+      "location": "Consolidated Condensed Balance Sheets",
+      "quote": "Finished goods 2,761 2,785 12,492 11,618"
+    },
+    {
+      "source": "INTC-2026Q1-10Q",
+      "topic": "prices",
+      "metric": "client_asp_yoy",
+      "unit": "percent",
+      "low": 16,
+      "high": 16,
+      "role": "management",
+      "section": "filing",
+      "location": "Management's Discussion and Analysis, segment revenue",
+      "quote": "primarily driven by a 16% increase in ASPs"
+    },
+    {
+      "source": "INTC-2026Q1-10Q",
+      "topic": "prices",
+      "metric": "server_asp_yoy",
+      "unit": "percent",
+      "low": 27,
+      "high": 27,
+      "role": "management",
+      "section": "filing",
+      "location": "Management's Discussion and Analysis, segment revenue",
+      "quote": "due to a 27% increase in server ASPs"
+    },
+    {
+      "source": "INTC-2026Q2-10Q",
+      "topic": "prices",
+      "metric": "client_asp_yoy",
+      "unit": "percent",
+      "low": 27,
+      "high": 27,
+      "role": "management",
+      "section": "filing",
+      "location": "Management's Discussion and Analysis, segment revenue",
+      "quote": "primarily driven by ASP increases of 27% and 22%, respectively"
+    },
+    {
+      "source": "INTC-2026Q2-10Q",
+      "topic": "prices",
+      "metric": "server_asp_yoy",
+      "unit": "percent",
+      "low": 48,
+      "high": 48,
+      "role": "management",
+      "section": "filing",
+      "location": "Management's Discussion and Analysis, segment revenue",
+      "quote": "due to ASP increases of 48% and 38%, respectively"
+    }
+  ]
+}
