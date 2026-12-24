@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Study protocol](../docs/rd.md) · [Development pilot](../docs/pilot.md) · [Issue #4](https://github.com/runchengxie/quant-alternative-data/issues/4)
 
-The protocol fixes ten unseen companies and three fiscal years before anyone opens their reports. No holdout report has been downloaded, no manifest filled in and no label assigned. Both reviews are pending.
+The ten issuers and three fiscal years were fixed before collection. On 2026-12-24 the coordinator retrieved 30 annual reports for 2023–2025 from CNINFO. The local manifest, file hashes and two blank review forms passed validation. Neither reviewer has supplied labels. Retrieval in 2026 does not establish earlier availability.
 
 Frozen repository text and protocol hashes normalize CRLF to LF. Compute each PDF hash from its original bytes.
 
@@ -64,6 +64,8 @@ Reviewers work alone and label only what the report says. Add a row for each pro
 | delivery_evidence, delivery_page | `yes`, `no`, `unknown`. Yes means the report states a completed delivery of this project. Plans, samples and awards do not qualify. |
 | continuity | Compared with the previous sampled year: `same`, `renamed`, `no_followup`, `unknown`. Use `unknown` for the first year. |
 | note | Required for any unknown value |
+
+Use positive integers for numbered items. Leave the item blank when absent. The first available report cannot establish a match to a previous project.
 
 If a project in the previous year has no later row, record `no_followup` on the earlier row. Silence does not establish termination. Validation does not establish customer acceptance.
 
