@@ -11,6 +11,13 @@ Start with earnings Q&A and R&D milestones because both can be checked against t
 - [ ] **X1 Overseas events mapped to A-shares.** Start with semiconductor equipment. Track changes in capex guidance or orders in the US, Hong Kong, Japan and Korea. Link to A-share customers, suppliers and competitors using relationships public at the time. Record evidence, direction, effective dates and unknowns. Compare overseas industry returns alone, then add disclosures, then company links. Use unlinked peers as controls and distinguish demand growth from competitive pressure.
 - [ ] **Acceptance.** Record security and entity IDs, source location, publication and availability timestamps with zones, revisions, model version and human labels. Deliver sanitized examples, missed events and false positives, baseline comparisons and reproducible tests. Small samples test the process only. Freeze industries, dates, windows and unseen firms before scaling. Report missing and delisted firms separately.
 
+## CN1 pilot · What would establish commercial delivery?
+
+- [ ] Reuse the [three Inovance projects](pilot.md) as development examples. Match by objective and name, retain both source pages and check renamed, split or missing rows. Two moved to validation. Neither customer acceptance nor sales follow from that wording. Unchanged disclosure does not establish a stalled project.
+- [ ] Separate the reported R&D stage from evidence of orders, shipment, acceptance and recognized revenue. Record the project, claim, source version, page, publication and first observation, reviewer and counterevidence. Require a project-specific reference. Leave unsupported claims unknown, including when only segment sales are available.
+- [ ] Replay the [snapshot rules](rd.md) around each release and correction. Keep the old result before the later of publication and first observation. A retrospective download cannot establish historical availability. Test a revision, an ambiguous match and a missing date. Withhold undated evidence from backtests.
+- [ ] Publish a reviewed side-by-side comparison with a counterexample and source links before exposing a versioned public summary. Keep extraction and computation here. Consumers must handle missing fields and stale versions. Validate extraction on unseen issuers under #4 and report matching errors separately from commercial evidence. Do not infer a return signal from this case.
+
 ## Follow-up studies
 
 Test each idea in one market before adapting local sources in the other. Check comparability and entity ownership before expanding coverage.
