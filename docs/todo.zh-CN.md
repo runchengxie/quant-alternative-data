@@ -4,7 +4,7 @@
 
 先做业绩问答和研发进展，两者都能回到原文核对。每次只选一个市场、一种来源和一个预测目标。沿用 [#4](https://github.com/runchengxie/quant-alternative-data/issues/4) 验证 A 股研发披露的独立样本，不把原有 100 份年报当作新测试集。
 
-[六市场披露与扩样](markets.zh-CN.md)
+[六市场披露与扩样](markets.zh-CN.md) · [十年股票池与公告采集](universe.zh-CN.md)
 
 ## 试点进度（2026-12-24）
 
