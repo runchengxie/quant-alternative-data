@@ -1,5 +1,9 @@
 # US1 pilot · Two quarters of earnings disclosures
 
+[Six-market coverage and expansion](../docs/markets.md) · [IR CSV](announcements.csv)
+
+Time gaps here concern filing exhibits. The separate press release timestamps cannot date those exhibits.
+
 [简体中文](README.zh-CN.md) · [Home](../README.md) · [Backlog](../docs/todo.md)
 
 This pilot compares Q1 and Q2 2026 disclosures from Intel and AMD. Coverage is two of ten issuers and cannot support a stock selection claim.
@@ -29,7 +33,7 @@ Only revenue, inventories and guidance are coded for AMD. Empty price or order f
 - **Q&A.** No licensed transcript was available, so only the filings-only baseline is reported.
 - **Publication times.** The exact release times are unknown. The records keep filing dates and leave `published_at` empty. The point-in-time join therefore returns `undated_release` for Intel.
 - **Returns.** No price source was approved, so no 5- or 20-day return is reported. The calculation is tested on synthetic prices only.
-- **Other issuers.** The other nine are listed as `not_collected`.
+- **Other issuers.** The other eight are listed as `not_collected`.
 - **Second review.** One pass extracted these records. No independent reviewer has checked them.
 
 The Intel files came from [Intel's own investor site](https://www.intc.com/filings-reports/all-sec-filings), which hosts copies of its SEC filings. SEC.gov refused automated requests from this environment, so the copies were not compared with EDGAR.

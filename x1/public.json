@@ -1,6 +1,6 @@
 {
   "synthetic": false,
-  "note": "One supplier disclosure only. No verified capex event, orders or returns.",
+  "note": "Initial TSMC budget guidance and a materials disclosure. No verified equipment orders or returns.",
   "entities": [
     {
       "id": "TWSE:2330",
@@ -13,7 +13,29 @@
       "side": "a_share"
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "id": "tsmc-2026-initial-budget",
+      "revision": 1,
+      "issuer": "TWSE:2330",
+      "kind": "capex",
+      "change": "unknown",
+      "source": "https://investor.tsmc.com/chinese/encrypt/files/encrypt_file/reports/2026-01/51d09df96cd89ac19d65af39032b038dc2896a24/TSMC%204Q25%20Transcript.pdf",
+      "source_version": "sha256:ee9ea0fa8cd18e3bea90f5f082687492a2ce3900a16e217226811ae2a58d08b0",
+      "location": "4Q25 earnings call transcript, PDF p. 4",
+      "published": "2026-01-15+08:00",
+      "first_seen": "2026-12-24T16:29:25.161297+00:00",
+      "reviewer": null,
+      "unknowns": [
+        "exact transcript publication time",
+        "change relative to prior guidance",
+        "orders by supplier"
+      ],
+      "summary": "On 15 January TSMC forecast a 2026 capital budget of USD 52\u201356 billion. The date refers to the call. The transcript was obtained later.",
+      "valid_from": null,
+      "valid_to": null
+    }
+  ],
   "links": [
     {
       "id": "kfmi-tsmc-targets-fy2025",
