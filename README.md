@@ -4,6 +4,8 @@
 
 [Local archive and offline verification](docs/local-archive.md)
 
+[Import CNINFO and SEC filing indexes](docs/filings.md)
+
 [US and A-share research backlog](docs/todo.md)
 
 [Review of 27 missed filings](docs/exceptions.md)
