@@ -1,0 +1,210 @@
+{
+  "seed": "cn-expansion-v1",
+  "frame_sha256": "61e0d6e6a11e2b1e0da27037c2988c22e50fd2255f79eafe2c072c0ad9d70162",
+  "selected": [
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:301125",
+      "security_id": "301125"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:002523",
+      "security_id": "002523"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:002164",
+      "security_id": "002164"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:002204",
+      "security_id": "002204"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:300091",
+      "security_id": "300091"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:300095",
+      "security_id": "300095"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:002202",
+      "security_id": "002202"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:002046",
+      "security_id": "002046"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:301399",
+      "security_id": "301399"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:300943",
+      "security_id": "300943"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:002884",
+      "security_id": "002884"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:300152",
+      "security_id": "300152"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:300257",
+      "security_id": "300257"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:301279",
+      "security_id": "301279"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:002808",
+      "security_id": "002808"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:300342",
+      "security_id": "300342"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:301056",
+      "security_id": "301056"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:300420",
+      "security_id": "300420"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:002122",
+      "security_id": "002122"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:002367",
+      "security_id": "002367"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:301032",
+      "security_id": "301032"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:301559",
+      "security_id": "301559"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:301028",
+      "security_id": "301028"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:300990",
+      "security_id": "300990"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:301309",
+      "security_id": "301309"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:301548",
+      "security_id": "301548"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:000837",
+      "security_id": "000837"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:000410",
+      "security_id": "000410"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:301448",
+      "security_id": "301448"
+    },
+    {
+      "market": "CN",
+      "sector": "34",
+      "issuer_id": "CN:301232",
+      "security_id": "301232"
+    }
+  ],
+  "strata": [
+    {
+      "market": "CN",
+      "sector": "34",
+      "target": 30,
+      "eligible": 119,
+      "excluded_prior": 20,
+      "selected": 30,
+      "shortfall": 0
+    }
+  ],
+  "untargeted_strata": [],
+  "untargeted_markets": [
+    "HK",
+    "US",
+    "JP",
+    "KR",
+    "TW"
+  ],
+  "fiscal_years": [
+    2023,
+    2024,
+    2025
+  ]
+}

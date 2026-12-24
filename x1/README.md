@@ -16,7 +16,7 @@ python3 -B -m unittest
 
 ## Public supplier evidence
 
-[The 2025 annual report](https://static.cninfo.com.cn/finalpage/2026-04-16/1225108970.PDF#page=22) identifies KFMI as a supplier of sputtering targets to TSMC. The reporting period ends on 2025-12-31. The disclosure does not establish contract dates, order amounts or participation in equipment expansion. The record awaits review. With no verified overseas event or returns, the public example produces no score.
+[The 2025 annual report](https://static.cninfo.com.cn/finalpage/2026-04-16/1225108970.PDF#page=22) identifies KFMI as a supplier of sputtering targets to TSMC. The reporting period ends on 2025-12-31. The disclosure does not establish contract dates, order amounts or participation in equipment expansion. The record awaits review. The [initial budget and controls](../docs/markets.md) await review. The budget was recorded after the event window and produces no score.
 
 ## Rules
 

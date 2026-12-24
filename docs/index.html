@@ -13,7 +13,7 @@
 <section><h2 id="case"></h2><select id="project" aria-labelledby="case"></select><p id="detail" aria-live="polite"></p>
 <nav><a href="https://static.cninfo.com.cn/finalpage/2025-04-29/1223371383.PDF#page=34">2024 · p.34 ↗</a><a href="https://static.cninfo.com.cn/finalpage/2026-04-28/1225208488.PDF#page=35">2025 · pp.35–36 ↗</a></nav></section>
 <section aria-labelledby="progress"><h2 id="progress"></h2><div id="studies"></div>
-<a id="backlog"></a></section>
+<nav><a id="coverage"></a><a id="backlog"></a></nav></section>
 <footer><nav id="links"></nav><small id="limit"></small></footer>
 </main>
 <script>
@@ -25,16 +25,20 @@ zh:['年报里的研发项目，能连续追踪五年吗？','100 份年报中�
 const research = {
   en: {
     title: 'Research progress · 24 Dec 2026', more: 'Full backlog and acceptance criteria',
-    cn: ['A-share disclosures', 'We verified 30 reports from 10 additional companies. Two independent reviews are pending. These reports are separate from the 100 above.'],
-    us: ['US earnings', 'Intel and AMD account for two of ten planned issuers. Two quarters per issuer are available. Missing release times prevent historical replay.'],
-    cross: ['Supply chains', 'One disclosed materials relationship awaits review. It does not establish equipment orders. Event comparisons use synthetic inputs.'],
+    asia: ['Four Asian markets', 'One example each from Hong Kong, Japan, Korea and Taiwan. R&D expense and capex are measured separately.'],
+    coverage: 'Six markets · sample and sources',
+    cn: ['A-share disclosures', 'We verified 30 reports from 10 additional companies. Two independent reviews are pending. A separate expansion covers 30 more issuers and 90 issuer-years, with three extra versions.'],
+    us: ['US earnings', 'The index covers 20 releases from 10 issuers. Ten have publication times. All archived copies arrived too late for historical replay.'],
+    cross: ['Supply chains', 'The initial TSMC budget was recorded after the event window. One materials link awaits review. It does not establish equipment orders. Event comparisons use synthetic inputs.'],
     market: ['Market benchmarks', 'Simulated calendars test time zones, night sessions and contract rolls. No real returns have been measured.']
   },
   zh: {
     title: '研究进度 · 2026 年 12 月 24 日', more: '完整待办与验收条件',
-    cn: ['A 股披露', '另选 10 家公司，已核验 30 份年报文件，待两人独立标注。这批年报不计入上方的 100 份开发样本。'],
-    us: ['美股业绩', '计划研究 10 家公司，已对照英特尔和 AMD 各两个季度的公告。缺少准确发布时间，暂不能做历史回放。'],
-    cross: ['供应链', '已记录一条待复核的材料供应关系，尚不能据此推断设备订单。事件对比仅用合成数据。'],
+    asia: ['港股、日股、韩股和台股', '每个市场先核查一家公司，分开记录研发费用与资本开支。样本尚不足以比较市场表现。'],
+    coverage: '六市场样本与来源',
+    cn: ['A 股披露', '另选 10 家公司，已核验 30 份年报文件，待两人独立标注。扩样另取 30 家，覆盖 90 个公司年度，另存 3 份不同版本。'],
+    us: ['美股业绩', '已登记 10 家公司的 20 条业绩公告，其中 10 条标明发布时间。原件均为事后取得，暂不能做历史回放。'],
+    cross: ['供应链', '取得台积电初始资本预算时，事件窗口已经结束。一条材料供应关系待复核，不能据此推断设备订单。事件对比仅用合成数据。'],
     market: ['行情基准', '已用模拟交易日历检查时区、夜盘和换月处理，尚未检验真实收益。']
   }
 };
@@ -53,11 +57,13 @@ el('detail').textContent=t[7].split('|')[el('project').selectedIndex]+'　'+t[8]
 const root='https://github.com/runchengxie/quant-alternative-data/blob/main/';
 const copy=research[lang];
 el('progress').textContent=copy.title;
+el('coverage').textContent=copy.coverage;
+el('coverage').href=root+'docs/markets'+suffix+'.md';
 el('backlog').textContent=copy.more;
 el('backlog').href=root+'docs/todo'+suffix+'.md';
-el('studies').replaceChildren(...Object.entries({cn:'cn1_holdout',us:'us1',cross:'x1',market:'market_baselines'}).map(([key,folder])=>{
+el('studies').replaceChildren(...Object.entries({cn:'cn1_holdout',us:'us1',asia:null,cross:'x1',market:'market_baselines'}).map(([key,folder])=>{
   const p=document.createElement('p'),a=document.createElement('a');
-  a.href=root+folder+'/README'+suffix+'.md';
+  a.href=folder ? root+folder+'/README'+suffix+'.md' : el('coverage').href;
   a.textContent=copy[key][0];p.append(a,' · ',copy[key][1]);return p;
 }));
 el('links').replaceChildren(...t[9].split('|').map((x,i)=>{const a=document.createElement('a');a.textContent=x;a.href=root+['docs/pilot'+suffix+'.md','docs/exceptions'+suffix+'.md','docs/directions'+suffix+'.md','studies/filings.csv'][i];return a}));

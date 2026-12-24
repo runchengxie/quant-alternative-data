@@ -1,0 +1,21 @@
+ticker,fiscal_label,release_date,published_at,url,first_seen_at,sha256
+ADI,Q2 FY2026,2026-05-20,2026-05-20T07:01:00-04:00,https://investor.analog.com/news-releases/news-release-details/analog-devices-reports-record-fiscal-second-quarter-2026/,,
+ADI,Q3 FY2026,2026-08-19,2026-08-19T07:01:00-04:00,https://investor.analog.com/news-releases/news-release-details/analog-devices-reports-record-fiscal-third-quarter-2026/,,
+AMD,Q1 2026,2026-05-05,2026-05-05T16:15:00-04:00,https://ir.amd.com/news-events/press-releases/detail/1284/amd-reports-first-quarter-2026-financial-results,2026-12-24T16:42:27.911855+00:00,859b14e8916a39e77efd2872d1ca7b27a18457dbd52b45dad3db41d64beb7e95
+AMD,Q2 2026,2026-08-04,2026-08-04T16:15:00-04:00,https://ir.amd.com/news-events/press-releases/detail/1295/amd-reports-second-quarter-2026-financial-results,2026-12-24T16:42:31.419071+00:00,0d23f35dc40723ae3769d0b48b4409f8e27c33c87c9475e2fe42f93732d57a55
+AVGO,Q2 FY2026,2026-06-03,,https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-second-quarter-fiscal-year-2026-financial,,
+AVGO,Q3 FY2026,2026-09-02,,https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial,,
+INTC,Q1 2026,2026-04-23,2026-04-23T16:01:00-04:00,https://www.intc.com/news-events/press-releases/detail/1767/intel-reports-first-quarter-2026-financial-results,2026-12-24T16:42:34.600146+00:00,5b99d6e98142fcba195e69646f2ad2f96733f9b86f224c737a9268d35f735832
+INTC,Q2 2026,2026-07-23,2026-07-23T16:01:00-04:00,https://www.intc.com/news-events/press-releases/detail/1776/intel-reports-second-quarter-2026-financial-results,2026-12-24T16:42:38.280637+00:00,965dc8f0a688e48f085687cab9e378bc79dacd678a9b7d404b3793b038d3ac12
+MCHP,Q1 FY2027,2026-08-06,2026-08-06T16:15:00-04:00,https://ir.microchip.com/news-events/press-releases/detail/1409/microchip-technology-announces-financial-results-for-first-quarter-of-fiscal-year-2027,2026-12-24T16:35:57.614323+00:00,b21c6ad2fc30b2878937cc8972b9f95464018ff5c0e1f58167a32a891b160753
+MCHP,Q4 FY2026,2026-05-07,2026-05-07T16:15:00-04:00,https://ir.microchip.com/news-events/press-releases/detail/1387/microchip-technology-announces-financial-results-for-fourth-quarter-and-fiscal-year-2026,2026-12-24T16:35:55.899686+00:00,33f1d199156dded6369a8d8f158e06442bdc0116948706f6b0de08ab0352e623
+MU,Q3 FY2026,2026-06-24,,https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-Third-Quarter-of-Fiscal-2026/default.aspx,2026-12-24T16:35:50.010517+00:00,4ebf99b781b2b9f5a4036d16757a9d127f8fe01f8bafbdbfe74ecc79577dcac7
+MU,Q4 FY2026,2026-09-30,,https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/default.aspx,2026-12-24T16:35:51.691730+00:00,5fb3e82f2dcd594dc88cac2edc0dede678bd0bccb90886ea978a4f2a6882a033
+NVDA,Q1 FY2027,2026-05-20,,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2027,2026-12-24T16:35:42.017656+00:00,946497cccb124da621fa58d566ae0842307923c3b820d8fabd1e6c7675d93527
+NVDA,Q2 FY2027,2026-08-26,,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027,2026-12-24T16:35:43.214178+00:00,0b45cde53b6ca9bc1c71707638c0764dc72b4c167e4c764d7d98cd77f1db206d
+ON,Q1 2026,2026-05-04,2026-05-04T16:05:00-04:00,https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-first-quarter-2026-results,,
+ON,Q2 2026,2026-08-03,2026-08-03T16:05:00-04:00,https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-second-quarter-2026-results,,
+QCOM,Q2 FY2026,2026-04-29,,https://www.qualcomm.com/news/releases/2026/04/qualcomm-announces-second-quarter-fiscal-2026-results,,
+QCOM,Q3 FY2026,2026-07-29,,https://www.qualcomm.com/news/releases/2026/07/qualcomm-announces-third-quarter-fiscal-2026-results,,
+TXN,Q1 2026,2026-04-22,,https://investor.ti.com/news-releases/news-release-details/ti-reports-first-quarter-2026-financial-results-and-shareholder,,
+TXN,Q2 2026,2026-07-22,,https://investor.ti.com/news-releases/news-release-details/ti-reports-second-quarter-2026-financial-results-and-shareholder,,

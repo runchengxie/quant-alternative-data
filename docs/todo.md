@@ -4,13 +4,15 @@
 
 Start with earnings Q&A and R&D milestones because both can be checked against the original disclosure. Pick one market, source and target per experiment. Follow [#4](https://github.com/runchengxie/quant-alternative-data/issues/4) for independent validation of A-share R&D extraction. The original 100 filings remain development data.
 
+[Six-market coverage and expansion](markets.md)
+
 ## Pilot status on 2026-12-24
 
 | Track | Evidence so far | Next step |
 |---|---|---|
-| [US1](../us1/README.md) | Intel and AMD have two quarters of filings among ten firms. Missing publication times prevent replay. | Verify release times, the other eight firms' filings, licensed Q&A and actual prices. |
+| [US1](../us1/README.md) | 20 releases across ten issuers, ten with stated times. Intel and AMD have two quarters of filing comparisons. | Collect remaining originals and filings. Verify Q&A and price permissions. |
 | [CN1](../cn1_holdout/README.md) | Ten unseen issuers, three fiscal years and blinded forms are fixed. None of seven Inovance leads confirms delivery for a specific project. | All 30 PDFs passed file checks. Two independent reviews are pending. |
-| [X1](../x1/README.md) | One disclosed materials supplier awaits review. Only synthetic records enter comparisons. | Verify public events, relationship validity and unlinked controls. |
+| [X1](../x1/README.md) | Initial TSMC capex guidance and one materials link recorded. The event window expired. | Review validity dates and identify unlinked controls. |
 | [M1 and M2](../market_baselines/README.md) | Synthetic prices test time zones, night sessions and contract rolls. | Verify trading calendars and price data permissions before aligning events. |
 
 ## First deliverables
