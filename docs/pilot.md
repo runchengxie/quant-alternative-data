@@ -30,7 +30,26 @@ Run `python3 cn1.py` from the repository root. The JSON retains the [indexed](..
 
 Each pair points to zero-based positions in the two project lists. A shared name or objective identifies candidates. Only a unique match in both directions with both fields equal counts. `REVIEWED_ALIASES` treats the names in the three pairs above as equal, and only for those pages, items and file hashes. The output shows both raw names and a `normalization_reason`. There is no general suffix rule, so any other name change is still flagged. Review `ambiguous` for competing candidates or conflicting or incomplete fields, `possible_rename` for a changed name with the same objective, `possible_split` for multiple distinct successors and `missing_before` or `missing_after` for unmatched rows. These flags describe the selected rows only.
 
-Orders, shipment, customer acceptance and recognized revenue each remain `unknown` for every project. Segment sales cannot substantiate a project claim. Reviewer, counterevidence and first observation are unrecorded. Revision 1 identifies the indexed baseline. Revisions below 1 raise an error with or without a cutoff. With `--as-of YYYY-MM-DD`, the [snapshot rules](rd.md) select a complete version of each report before pairing. The result is `null` until both reports are visible. Neither has a documented first observation, so only synthetic tests exercise dated comparisons.
+Reviewer and first observation are unrecorded. Revision 1 identifies the indexed baseline. Revisions below 1 raise an error with or without a cutoff. With `--as-of YYYY-MM-DD`, the [snapshot rules](rd.md) select a complete version of each report before pairing. The result is `null` until both reports are visible. Neither has a documented first observation, so only synthetic tests exercise dated comparisons.
+
+## Check commercial evidence separately
+
+Run `python3 commercial.py`, optionally with `--as-of YYYY-MM-DD`. Orders, shipment, customer acceptance and recognized revenue are assessed one by one. The R&D stage is never an input, and support for one claim does not carry over to another. All four are `unknown` for the three Inovance projects, meaning no qualifying evidence is recorded here.
+
+Each `Evidence` record covers one claim and keeps the source link and file hash, location, publication and first observation dates, reviewer and counterevidence. It counts only when it names a project, points to a row in the visible version of a report and has a reviewer. Other records are listed under `held`:
+
+| Reason | Meaning |
+|---|---|
+| `not_project_specific` | Covers a product line, segment or company, such as segment sales |
+| `no_visible_project_row` | The cited row is not in a visible report version. A corrected report needs a new link. |
+| `ambiguous_project_row` | More than one row fits the reference |
+| `unreviewed` | No reviewer recorded |
+
+A claim is `supported`, `refuted` or `unknown`. It is `disputed` when findings conflict or supporting evidence has counterevidence. Evidence carries across years only when the two rows are an accepted match. Otherwise it stays with the row it cites.
+
+One real record shows the limit. [FY2025, page 27](https://static.cninfo.com.cn/finalpage/2026-04-28/1225208488.PDF#page=27) says first-generation components, including a frameless torque motor (无框力矩电机), were developed and delivered. The same passage says samples are being sent. It names no specific customer and does not use the project name in item 58, so it is held and shipment remains unknown.
+
+The cutoff follows the [snapshot rules](rd.md). A record counts only after both its dates, a correction replaces the earlier version only once it is visible, and undated records are left out entirely. Without a cutoff the output is a retrospective view that includes undated records. No Inovance source has a documented first observation, so its replay is empty at every date. Supported, refuted and corrected cases are tested with synthetic records only.
 
 ## Selection and measurement
 

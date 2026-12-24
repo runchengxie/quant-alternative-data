@@ -14,10 +14,6 @@ class Project:
     name: str
     goal_key: str | None
     rd_stage: str
-    order: str = "unknown"
-    shipment: str = "unknown"
-    customer_acceptance: str = "unknown"
-    recognized_revenue: str = "unknown"
     page: int | None = None
     item: int | None = None
 
@@ -122,8 +118,8 @@ def pair_projects(before, after, aliases=None):
                    "matched": False, "flags": ["missing_before"]}
 
 
-def compare(reports, cutoff=None):
-    """Compare two reports retrospectively or replay complete report revisions."""
+def visible_reports(reports, cutoff=None):
+    """Return the reports visible at the cutoff, ordered by fiscal year."""
     reports = list(reports)
     for report in reports:
         if report.revision < 1:
@@ -132,19 +128,27 @@ def compare(reports, cutoff=None):
         reports = [current for _, _, current in visible_versions(
             reports, cutoff, lambda report: (report.issuer, report.year)
         )]
-        if len(reports) < 2:
-            return None
-    before, after = sorted(reports, key=lambda report: report.year)
-    if before.issuer != after.issuer or before.year == after.year:
-        raise ValueError("Expected one issuer and two distinct fiscal years")
+    if len({r.issuer for r in reports}) > 1 or len({r.year for r in reports}) < len(reports):
+        raise ValueError("Expected one issuer and distinct fiscal years")
+    return sorted(reports, key=lambda report: report.year)
+
+
+def pair_reports(before, after):
+    return list(pair_projects(before.projects, after.projects,
+                              REVIEWED_ALIASES.get((before.sha256, after.sha256))))
+
+
+def compare(reports, cutoff=None):
+    """Compare two reports retrospectively or replay complete report revisions."""
+    reports = visible_reports(reports, cutoff)
+    if cutoff is not None and len(reports) < 2:
+        return None
+    before, after = reports
     return {
         "as_of": cutoff,
         "before": asdict(before),
         "after": asdict(after),
-        "pairs": list(pair_projects(
-            before.projects, after.projects,
-            REVIEWED_ALIASES.get((before.sha256, after.sha256)),
-        )),
+        "pairs": pair_reports(before, after),
     }
 
 

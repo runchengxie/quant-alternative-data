@@ -54,11 +54,11 @@ def load(path):
 
 
 def visible_versions(records, cutoff, event_key):
-    """Yield original and current versions for each visible event."""
+    """Yield original and current versions for each visible event, or all if cutoff is None."""
     events = {}
     for item in records:
         available = available_date(item.public_date, item.first_seen)
-        if available is not None and available < cutoff:
+        if cutoff is None or (available is not None and available < cutoff):
             key = event_key(item)
             versions = events.setdefault(key, {})
             if item.revision < 1 or item.revision in versions:
