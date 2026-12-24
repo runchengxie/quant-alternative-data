@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 from milestones import load, snapshot
 
-SAMPLE = Path(__file__).parent / "examples" / "disclosures.csv"
+SAMPLE = Path(__file__).resolve().parents[1] / "examples" / "disclosures.csv"
 
 
 class EvidenceTests(unittest.TestCase):

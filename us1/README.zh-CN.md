@@ -44,18 +44,22 @@ AMD 只提取了收入、库存和指引。价格与订单为空表示未提取�
 python3 -B -m us1.pilot
 python3 -B -m us1.pilot --ticker AMD
 python3 -B -m us1.pilot --as-of 2026-12-31T00:00:00+00:00
-python3 -B -m unittest test_us1
+python3 -B -m unittest tests.test_us1
 ```
 
 前两条命令给出事后视图。第三条找不到可用记录，因为发布时间未知。
 
 如需对照原文，把七份文件下载到 Git 之外，再核对哈希和引文。
 
+[配置归档路径](../docs/local-archive.zh-CN.md)
+
 ```sh
-mkdir -p outputs/us1
+root=$(python3 -B -m src.quant_alternative_data.archive path) || exit 1
+mkdir -p "$root/tasks" || exit 1
+run=$(mktemp -d "$root/tasks/us1-XXXXXXXX") || exit 1
 python3 -c "import json; print(*[s['url'] for s in json.load(open('us1/pilot.json'))['sources']], sep='\n')" |
-  (cd outputs/us1 && xargs -n 1 curl -fsSLO)
-python3 -B -m us1.pilot --verify outputs/us1
+  (cd "$run" && xargs -n 1 curl -fsSLO)
+python3 -B -m us1.pilot --verify "$run"
 ```
 
 ## 关联规则
@@ -69,4 +73,4 @@ python3 -B -m us1.pilot --verify outputs/us1
 
 调用方需要提供完整的交易日历，以及经过拆股和分红调整的价格。代码无法发现日历缺日或价格未调整。没有数字的表述暂不记录。
 
-[记录、引文和来源链接](pilot.json)。`test_us1.py` 中 `SyntheticTests` 的例子全部为虚构。
+[记录、引文和来源链接](pilot.json)。`tests/test_us1.py` 中 `SyntheticTests` 的例子全部为虚构。

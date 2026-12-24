@@ -1,0 +1,4 @@
+project = "quant-alternative-data"
+development = "raw/development"
+batch = "raw/intake"
+manifest = "verified-sources.json"

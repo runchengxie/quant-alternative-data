@@ -1,0 +1,90 @@
+import hashlib
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from src.quant_alternative_data.archive import (
+    Source, check, fetch, inventory, load_paths, manifest_sources,
+)
+
+
+class Response(io.BytesIO):
+    status = 200
+    headers = {}
+
+
+class ArchiveTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.file = self.root / "100.pdf"
+        self.body = b"%PDF-1.7\nexample\n%%EOF\n"
+        self.source = Source(self.file, hashlib.sha256(self.body).hexdigest(),
+                             "https://static.cninfo.com.cn/finalpage/2020-01-02/100.PDF")
+
+    def test_missing_and_corrupt_do_not_pass(self):
+        self.assertEqual(check(self.source), "missing")
+        self.file.write_bytes(b"other")
+        self.assertEqual(check(self.source), "mismatch")
+        with self.assertRaises(ValueError):
+            fetch(self.source)
+        self.assertEqual(self.file.read_bytes(), b"other")
+
+    def test_resume_and_repeat_without_network(self):
+        self.file.with_suffix(".pdf.part").write_bytes(self.body[:5])
+        reply = Response(self.body[5:])
+        reply.status = 206
+        reply.headers = {"Content-Range": f"bytes 5-{len(self.body)-1}/{len(self.body)}"}
+        with patch("src.quant_alternative_data.archive.request", return_value=reply) as get:
+            fetch(self.source)
+            fetch(self.source)
+            get.assert_called_once_with(self.source.url, 5)
+        self.assertEqual(self.file.read_bytes(), self.body)
+
+    def test_ignored_range_and_corrupt_response(self):
+        self.file.with_suffix(".pdf.part").write_bytes(b"partial")
+        with patch("src.quant_alternative_data.archive.request", return_value=Response(b"bad")):
+            with self.assertRaises(ValueError):
+                fetch(self.source)
+        self.assertFalse(self.file.exists())
+        with patch("src.quant_alternative_data.archive.request", return_value=Response(self.body)):
+            fetch(self.source)
+        self.assertEqual(check(self.source), "ok")
+
+    def test_bad_range_preserves_partial(self):
+        partial = self.file.with_suffix(".pdf.part")
+        partial.write_bytes(b"abc")
+        reply = Response(b"def")
+        reply.status = 206
+        reply.headers = {"Content-Range": "bytes 0-2/8"}
+        with patch("src.quant_alternative_data.archive.request", return_value=reply):
+            with self.assertRaises(ValueError):
+                fetch(self.source)
+        self.assertEqual(partial.read_bytes(), b"abc")
+
+    def test_manifest_rejects_escape_and_duplicate(self):
+        p = self.root / "index.json"
+        for names in [["../other"], ["/outside"], ["one", "one"], []]:
+            p.write_text(json.dumps({"files": [{"path": n, "sha256": self.source.sha256}
+                                               for n in names]}))
+            with self.assertRaises(ValueError):
+                manifest_sources(self.root, p)
+
+    def test_explicit_config_and_domain_separation(self):
+        c = self.root / "settings.toml"
+        c.write_text('project = "quant/quant-alternative-data"\ndevelopment = "tasks/baseline"\n')
+        paths = load_paths(self.root, c)
+        self.assertEqual(paths.development, self.root/"quant/quant-alternative-data/tasks/baseline")
+        for val in ["../bad", "quant/other", "/outside"]:
+            c.write_text(f'project = "{val}"\n')
+            with self.assertRaises(ValueError):
+                load_paths(self.root, c)
+
+    def test_development_registry(self):
+        sources = inventory(self.root)
+        self.assertEqual(len(sources), 100)
+        self.assertEqual(len({s.path for s in sources}), 100)

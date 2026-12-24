@@ -10,11 +10,16 @@ Do overseas chip stocks or copper spreads improve a forecast that already uses d
 
 Python 3.11+, standard library and system timezone data. From the repository root:
 
+[Configure archive paths](../docs/local-archive.md)
+
 ```sh
-python3 -m market_baselines.synthetic outputs/market-demo
-python3 -m market_baselines outputs/market-demo
-python3 -m market_baselines outputs/market-demo --json
-python3 -B -m unittest test_market_baselines
+root=$(python3 -B -m src.quant_alternative_data.archive path) || exit 1
+mkdir -p "$root/tasks" || exit 1
+run=$(mktemp -d "$root/tasks/market_baselines-XXXXXXXX") || exit 1
+python3 -m market_baselines.synthetic "$run"
+python3 -m market_baselines "$run"
+python3 -m market_baselines "$run" --json
+python3 -B -m unittest tests.test_market_baselines
 ```
 
 The first command writes the fixture. The second prints the comparison. `--json` adds each signal with its prices, times, revisions and sources.
