@@ -2,7 +2,7 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
-Start with earnings Q&A and R&D milestones because both can be checked against the original disclosure. All tasks below are open. Pick one market, source and target per experiment. Follow [#4](https://github.com/runchengxie/quant-alternative-data/issues/4) for independent validation of A-share R&D extraction. The original 100 filings remain development data.
+Start with earnings Q&A and R&D milestones because both can be checked against the original disclosure. Pick one market, source and target per experiment. Follow [#4](https://github.com/runchengxie/quant-alternative-data/issues/4) for independent validation of A-share R&D extraction. The original 100 filings remain development data.
 
 ## First deliverables
 
@@ -13,7 +13,7 @@ Start with earnings Q&A and R&D milestones because both can be checked against t
 
 ## CN1 pilot · What would establish commercial delivery?
 
-- [ ] Reuse the [three Inovance projects](pilot.md) as development examples. Match by objective and name, retain both source pages and check renamed, split or missing rows. Two moved to validation. Neither customer acceptance nor sales follow from that wording. Unchanged disclosure does not establish a stalled project.
+- [x] Reproduce the [three manual Inovance matches](pilot.md) as development examples using names and objective judgments. Retain both page ranges and flag ambiguous matches, possible renames, splits and missing rows. Two moved to R&D validation. Unchanged disclosure does not establish a stalled project.
 - [ ] Separate the reported R&D stage from evidence of orders, shipment, acceptance and recognized revenue. Record the project, claim, source version, page, publication and first observation, reviewer and counterevidence. Require a project-specific reference. Leave unsupported claims unknown, including when only segment sales are available.
 - [ ] Replay the [snapshot rules](rd.md) around each release and correction. Keep the old result before the later of publication and first observation. A retrospective download cannot establish historical availability. Test a revision, an ambiguous match and a missing date. Withhold undated evidence from backtests.
 - [ ] Publish a reviewed side-by-side comparison with a counterexample and source links before exposing a versioned public summary. Keep extraction and computation here. Consumers must handle missing fields and stale versions. Validate extraction on unseen issuers under #4 and report matching errors separately from commercial evidence. Do not infer a return signal from this case.

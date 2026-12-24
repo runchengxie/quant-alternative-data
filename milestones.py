@@ -10,6 +10,12 @@ STAGES = {"prototype", "customer_validation", "pilot", "award",
           "batch_delivery", "cancelled", "unknown"}
 
 
+def available_date(public_date, first_seen):
+    if public_date is None or first_seen is None:
+        return None
+    return max(public_date, first_seen)
+
+
 @dataclass(frozen=True)
 class Disclosure:
     issuer: str
@@ -23,7 +29,7 @@ class Disclosure:
 
     @property
     def available(self):
-        return max(self.public_date, self.first_seen)
+        return available_date(self.public_date, self.first_seen)
 
 
 def load(path):
@@ -47,20 +53,30 @@ def load(path):
             yield item
 
 
-def snapshot(records, cutoff):
-    """Choose the latest original event, then its latest visible revision."""
+def visible_versions(records, cutoff, event_key):
+    """Yield original and current versions for each visible event."""
     events = {}
     for item in records:
-        if item.available < cutoff:
-            key = (item.issuer, item.project, item.event)
-            events.setdefault(key, {})[item.revision] = item
+        available = available_date(item.public_date, item.first_seen)
+        if available is not None and available < cutoff:
+            key = event_key(item)
+            versions = events.setdefault(key, {})
+            if item.revision < 1 or item.revision in versions:
+                raise ValueError(f"Invalid or duplicate revision for {key}")
+            versions[item.revision] = item
 
-    projects = {}
     for key, versions in events.items():
         if 1 not in versions:
             raise ValueError(f"Missing visible original for {key}")
-        original = versions[1]
-        current = versions[max(versions)]
+        yield key, versions[1], versions[max(versions)]
+
+
+def snapshot(records, cutoff):
+    """Choose the latest original event, then its latest visible revision."""
+    projects = {}
+    for key, original, current in visible_versions(
+        records, cutoff, lambda item: (item.issuer, item.project, item.event)
+    ):
         by_date = projects.setdefault(key[:2], {})
         if original.public_date in by_date:
             raise ValueError(f"Ambiguous same-day events for {key[:2]}")

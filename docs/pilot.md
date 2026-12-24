@@ -18,6 +18,14 @@ Compare Inovance's [FY2024 report, page 34, rows 64–66](https://static.cninfo.
 
 Two selected projects reached validation. This cannot estimate a company-wide transition rate. Validation does not establish customer acceptance, batch deliveries or sales. Do not encode it as customer_validation without supporting evidence.
 
+## Replay the CN1 development example
+
+Run `python3 cn1.py` from the repository root. The JSON retains the [indexed](../studies/filings.csv) URLs and hashes, publication dates and the page and row ranges above. The ranges cover the three projects together. The review records objective agreement without publishing individual objectives or precise row locations. G1–G3 encode those manual judgments. They need independent review.
+
+Each pair points to zero-based positions in the two project lists. A shared name or objective identifies candidates. Only a unique match in both directions with both fields equal counts. Review `ambiguous` for competing candidates or conflicting or incomplete fields, `possible_rename` for a changed name with the same objective, `possible_split` for multiple distinct successors and `missing_before` or `missing_after` for unmatched rows. These flags describe the selected rows only.
+
+Orders, shipment, customer acceptance and recognized revenue each remain `unknown` for every project. Segment sales cannot substantiate a project claim. Reviewer, counterevidence and first observation are unrecorded. Revision 1 identifies the indexed baseline. With `--as-of YYYY-MM-DD`, the [snapshot rules](rd.md) select a complete version of each report before pairing. The result is `null` until both reports are visible. Neither has a documented first observation, so only synthetic tests exercise dated comparisons.
+
 ## Selection and measurement
 
 On December 22, 2026, we queried [CNINFO](https://www.cninfo.com.cn/) by code and annual report category for announcements from January 1, 2022 through December 1, 2026. The convenience sample includes 20 Shenzhen-listed automation, motor, component and related equipment companies selected retrospectively. Of 109 candidates we excluded explicitly cancelled versions and selected the earliest remaining filing per issuer and year, breaking ties by ascending file path. This fixes a text sample only. It cannot establish a historical investment universe or point-in-time availability.
