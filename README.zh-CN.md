@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+[本地归档与离线核验](docs/local-archive.zh-CN.md)
+
 [美股与 A 股研究待办](docs/todo.zh-CN.md)
 
 [复核 27 份漏检报告](docs/exceptions.zh-CN.md)

@@ -44,18 +44,22 @@ Run from the repository root with Python 3.11+ and its standard library.
 python3 -B -m us1.pilot
 python3 -B -m us1.pilot --ticker AMD
 python3 -B -m us1.pilot --as-of 2026-12-31T00:00:00+00:00
-python3 -B -m unittest test_us1
+python3 -B -m unittest tests.test_us1
 ```
 
 The first two commands show hindsight views. The third finds nothing usable because publication times are unknown.
 
 To check the records against the source documents, download the seven files outside Git and verify their hashes and quotes.
 
+[Configure archive paths](../docs/local-archive.md)
+
 ```sh
-mkdir -p outputs/us1
+root=$(python3 -B -m src.quant_alternative_data.archive path) || exit 1
+mkdir -p "$root/tasks" || exit 1
+run=$(mktemp -d "$root/tasks/us1-XXXXXXXX") || exit 1
 python3 -c "import json; print(*[s['url'] for s in json.load(open('us1/pilot.json'))['sources']], sep='\n')" |
-  (cd outputs/us1 && xargs -n 1 curl -fsSLO)
-python3 -B -m us1.pilot --verify outputs/us1
+  (cd "$run" && xargs -n 1 curl -fsSLO)
+python3 -B -m us1.pilot --verify "$run"
 ```
 
 ## Rules for the join
@@ -69,4 +73,4 @@ python3 -B -m us1.pilot --verify outputs/us1
 
 Callers must supply a complete trading calendar and prices adjusted for splits and dividends. The code cannot detect a missing session or an unadjusted price. Statements without a number are not recorded yet.
 
-[Records, quotes and source links](pilot.json). All examples in `test_us1.py` under `SyntheticTests` are fictional.
+[Records, quotes and source links](pilot.json). All examples in `tests/test_us1.py` under `SyntheticTests` are fictional.

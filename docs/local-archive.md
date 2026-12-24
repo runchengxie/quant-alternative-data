@@ -1,0 +1,22 @@
+# Local source archive
+
+[简体中文](local-archive.zh-CN.md) · [Home](../README.md)
+
+Run from the checkout with Python 3.11+ and an IANA time zone database. Implementation lives in `src/quant_alternative_data`, tests in `tests`. Existing commands still work. The frozen audit scripts and registry remain in place.
+
+Set CONFIG_ROOT for the process or pass `--workspace` with the absolute path to `CONFIG_ROOT/shared/workspace.toml` on archive commands. Its [roots] table supplies DATA_ROOT and CONFIG_ROOT. Environment values override the table. Copy [the example](../config/archive.example.toml) to `CONFIG_ROOT/projects/quant-alternative-data/archive.toml` and adjust the paths. Set project to the checkout path relative to CODE_ROOT, either `quant-alternative-data` or `quant/quant-alternative-data`. The archive resolves that path under DATA_ROOT. Keep originals, review forms and task outputs outside Git. A consumer can read the published summary without importing another project.
+
+Development points to the 100 PDFs in [the registry](../studies/filings.csv), named by lowercase URL basename. Batch holds a separate intake. Its UTF-8 JSON manifest contains a nonempty files array with unique batch-relative path and lowercase sha256 per file. Use a trusted manifest. Verification checks listed files only. Keep provenance alongside the files and record actual receipt times separately. A matching hash cannot establish historical availability.
+
+```sh
+python3 -B -m unittest
+python3 -B -m src.quant_alternative_data.archive path
+python3 -B -m src.quant_alternative_data.archive plan --set development
+python3 -B -m src.quant_alternative_data.archive verify --set batch
+python3 -B -m src.quant_alternative_data.archive verify --set all
+python3 -B -m src.quant_alternative_data.archive fetch --set development
+```
+
+Only the last command accesses the network. Run it explicitly, with one writer per directory. It skips verified PDFs, refuses changed originals and resumes partial downloads when supported. It requires hard links and keeps rejected downloads separate. Plan lists gaps. Verify fails on missing or changed files. Neither downloads intake files.
+
+When publishing new research, update both backlog translations and both languages of [Pages](index.html) together. Check the scope, source links, sample separation and limits. Keep independent validation pending until the reviews exist.

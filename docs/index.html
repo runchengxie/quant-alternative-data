@@ -12,14 +12,32 @@
 <div id="bars" aria-live="polite"></div><small id="note"></small></section>
 <section><h2 id="case"></h2><select id="project" aria-labelledby="case"></select><p id="detail" aria-live="polite"></p>
 <nav><a href="https://static.cninfo.com.cn/finalpage/2025-04-29/1223371383.PDF#page=34">2024 · p.34 ↗</a><a href="https://static.cninfo.com.cn/finalpage/2026-04-28/1225208488.PDF#page=35">2025 · pp.35–36 ↗</a></nav></section>
+<section aria-labelledby="progress"><h2 id="progress"></h2><div id="studies"></div>
+<a id="backlog"></a></section>
 <footer><nav id="links"></nav><small id="limit"></small></footer>
 </main>
 <script>
 const el=id=>document.getElementById(id);
 const values=[[12,13,16,15,17],[18,18,19,16,19],[20,20,20,20,20]];
 const labels={
-en:['Can we follow R&D projects across annual reports?','Of 100 reports, 73 matched one exact project table header. Only 8 of 20 issuers matched every year. A second rule located 22 more candidate tables, bringing coverage to 95.','Reports with a match','Exact table header|Project progress|R&D spending','20 Shenzhen issuers per year. Whitespace removed before matching. A missing heading does not imply missing R&D.','Inovance · Three projects, two reports','Frameless motor|Linear actuator|Micro planetary reducer','Planning → Validation|Development → Validation|Development → Development','The labels describe disclosures. Customer acceptance and deliveries remain unconfirmed.','Study|27 misses|Research map|Source CSV','Convenience sample · FY2021–25 · No return test · Updated 2026-12-22'],
-zh:['年报里的研发项目，能连续追踪五年吗？','100 份年报中，73 份匹配了固定的项目表头，只有 8 家公司连续五年都匹配。补充邻近字段规则后，又定位到 22 份候选表格，合计 95 份。','各财年匹配份数','连续三列表头|项目进展|研发投入','每年 20 家深市公司。全文去除空白后匹配。未找到表头不能说明企业没有研发活动。','汇川技术 · 三个项目，两份年报','高功率密度无框电机|直线执行器|微型行星减速器','计划 → 验证|开发 → 验证|开发 → 开发','阶段来自年报披露，尚不能确认客户验收或批量交付。','研究全文|27 份复核|研究地图|逐份来源 CSV','便利样本 · 2021 至 2025 财年 · 尚未检验收益 · 2026-12-22 更新']};
+en:['Can we follow R&D projects across annual reports?','Of 100 reports, 73 matched one exact project table header. Only 8 of 20 issuers matched every year. A second rule located 22 more candidate tables, bringing coverage to 95.','Reports with a match','Exact table header|Project progress|R&D spending','20 Shenzhen issuers per year. Whitespace removed before matching. A missing heading does not imply missing R&D.','Inovance · Three projects, two reports','Frameless motor|Linear actuator|Micro planetary reducer','Planning → Validation|Development → Validation|Development → Development','The labels describe disclosures. Customer acceptance and deliveries remain unconfirmed.','Study|27 misses|Research map|Source CSV','Convenience sample · FY2021–25 · No return test · Updated 2026-12-24'],
+zh:['年报里的研发项目，能连续追踪五年吗？','100 份年报中，73 份匹配了固定的项目表头，只有 8 家公司连续五年都匹配。补充邻近字段规则后，又定位到 22 份候选表格，合计 95 份。','各财年匹配份数','连续三列表头|项目进展|研发投入','每年 20 家深市公司。全文去除空白后匹配。未找到表头不能说明企业没有研发活动。','汇川技术 · 三个项目，两份年报','高功率密度无框电机|直线执行器|微型行星减速器','计划 → 验证|开发 → 验证|开发 → 开发','阶段来自年报披露，尚不能确认客户验收或批量交付。','研究全文|27 份复核|研究地图|逐份来源 CSV','便利样本 · 2021 至 2025 财年 · 尚未检验收益 · 2026-12-24 更新']};
+const research = {
+  en: {
+    title: 'Research progress · 24 Dec 2026', more: 'Full backlog and acceptance criteria',
+    cn: ['A-share disclosures', 'We verified 30 reports from 10 additional companies. Two independent reviews are pending. These reports are separate from the 100 above.'],
+    us: ['US earnings', 'Intel and AMD account for two of ten planned issuers. Two quarters per issuer are available. Missing release times prevent historical replay.'],
+    cross: ['Supply chains', 'One disclosed materials relationship awaits review. It does not establish equipment orders. Event comparisons use synthetic inputs.'],
+    market: ['Market benchmarks', 'Simulated calendars test time zones, night sessions and contract rolls. No real returns have been measured.']
+  },
+  zh: {
+    title: '研究进度 · 2026 年 12 月 24 日', more: '完整待办与验收条件',
+    cn: ['A 股披露', '另选 10 家公司，已核验 30 份年报文件，待两人独立标注。这批年报不计入上方的 100 份开发样本。'],
+    us: ['美股业绩', '计划研究 10 家公司，已对照英特尔和 AMD 各两个季度的公告。缺少准确发布时间，暂不能做历史回放。'],
+    cross: ['供应链', '已记录一条待复核的材料供应关系，尚不能据此推断设备订单。事件对比仅用合成数据。'],
+    market: ['行情基准', '已用模拟交易日历检查时区、夜盘和换月处理，尚未检验真实收益。']
+  }
+};
 let lang=location.hash==='#zh'?'zh':'en';
 function render(){
 const t=labels[lang],zh=lang==='zh',suffix=zh?'.zh-CN':'';
@@ -33,8 +51,18 @@ s.replaceChildren(...t[i].split('|').map(x=>new Option(x)));s.selectedIndex=inde
 el('bars').innerHTML=values[el('metric').selectedIndex].map((v,i)=>'<div class="bar">'+(2021+i)+'<i><b style="width:'+v*5+'%"></b></i><span>'+v+' / 20</span></div>').join('');
 el('detail').textContent=t[7].split('|')[el('project').selectedIndex]+'　'+t[8];
 const root='https://github.com/runchengxie/quant-alternative-data/blob/main/';
+const copy=research[lang];
+el('progress').textContent=copy.title;
+el('backlog').textContent=copy.more;
+el('backlog').href=root+'docs/todo'+suffix+'.md';
+el('studies').replaceChildren(...Object.entries({cn:'cn1_holdout',us:'us1',cross:'x1',market:'market_baselines'}).map(([key,folder])=>{
+  const p=document.createElement('p'),a=document.createElement('a');
+  a.href=root+folder+'/README'+suffix+'.md';
+  a.textContent=copy[key][0];p.append(a,' · ',copy[key][1]);return p;
+}));
 el('links').replaceChildren(...t[9].split('|').map((x,i)=>{const a=document.createElement('a');a.textContent=x;a.href=root+['docs/pilot'+suffix+'.md','docs/exceptions'+suffix+'.md','docs/directions'+suffix+'.md','studies/filings.csv'][i];return a}));
 }
 el('switch').onclick=()=>{lang=lang==='en'?'zh':'en';location.hash=lang;render()};
+window.onhashchange=()=>{lang=location.hash==='#zh'?'zh':'en';render()};
 el('project').onchange=el('metric').onchange=render;render();
 </script></html>

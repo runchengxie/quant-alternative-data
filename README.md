@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[Local archive and offline verification](docs/local-archive.md)
+
 [US and A-share research backlog](docs/todo.md)
 
 [Review of 27 missed filings](docs/exceptions.md)

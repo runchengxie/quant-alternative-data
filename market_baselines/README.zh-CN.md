@@ -10,11 +10,16 @@
 
 需要 Python 3.11+、标准库和系统时区数据。在仓库根目录执行：
 
+[配置归档路径](../docs/local-archive.zh-CN.md)
+
 ```sh
-python3 -m market_baselines.synthetic outputs/market-demo
-python3 -m market_baselines outputs/market-demo
-python3 -m market_baselines outputs/market-demo --json
-python3 -B -m unittest test_market_baselines
+root=$(python3 -B -m src.quant_alternative_data.archive path) || exit 1
+mkdir -p "$root/tasks" || exit 1
+run=$(mktemp -d "$root/tasks/market_baselines-XXXXXXXX") || exit 1
+python3 -m market_baselines.synthetic "$run"
+python3 -m market_baselines "$run"
+python3 -m market_baselines "$run" --json
+python3 -B -m unittest tests.test_market_baselines
 ```
 
 第一条命令写出样例，第二条打印对照结果。`--json` 另外列出每个信号所用的价格、时间、修订号和来源。
