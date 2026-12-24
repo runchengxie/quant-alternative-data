@@ -1,0 +1,62 @@
+{
+  "protocol_id": "cn1-holdout-v1",
+  "base_commit": "fb640b5acf5b084f66b38937b50609981518bd02",
+  "frozen_files": {
+    "studies/filings.csv": "2ef3256a2440b4d7c409bcbd8e8cb19961e8f6e2725bab2ceda65960445bab61",
+    "studies/exceptions.csv": "776076f29aee0e7d839bee57ff0487a6d86c42a5ebd371a0794c22d68327d436",
+    "audit_filings.py": "f346f9fd208cf95aa95ad904ff4037ceae6c0b304dd123873833c2264d358ec2",
+    "review_headers.py": "f4de124e474a923a598f7b38e4c1af75b982992a5793b2dd015df7ef28512b29"
+  },
+  "parser": "Poppler 26.12.0 pdftotext -layout -enc UTF-8, whitespace removed",
+  "rules": [
+    "exact_header",
+    "nearby_fields",
+    "exact_or_nearby"
+  ],
+  "development_issuers": [
+    "002050",
+    "002196",
+    "002249",
+    "002334",
+    "002472",
+    "002520",
+    "002527",
+    "002747",
+    "002896",
+    "002979",
+    "300001",
+    "300024",
+    "300083",
+    "300124",
+    "300161",
+    "300276",
+    "300484",
+    "300503",
+    "300607",
+    "300660"
+  ],
+  "exposed_issuers": {
+    "688160": "A first-half 2026 shipment figure was read while checking a misattributed news item about 300124."
+  },
+  "universe": {
+    "file": "cn1_holdout/universe.csv",
+    "sha256": "78511f3da47e52c0143e6f3c65dc605c7a25303a2df5f4e6b55db40e849273f2",
+    "source_page": "https://capco.org.cn/xhgg/hyfl/hyfljg/202404/20240403/j_2024040315552200017121310425305369.html",
+    "source_url": "https://sp.capco.org.cn:82/file/202603/hangyefenlei/2023xiaban/2023xiabangupiaodaima.pdf",
+    "source_sha256": "759a6b11a6b1d5e757ae9b726d956210c1649c6cd7ffa8789d524fd235037b05",
+    "source_public_date": "2024-04-03",
+    "retrieved_on": "2026-12-24",
+    "industry_code": "34"
+  },
+  "code_prefixes": [
+    "00",
+    "30"
+  ],
+  "issuer_count": 10,
+  "fiscal_years": [
+    2023,
+    2024,
+    2025
+  ],
+  "seed": "cn1-holdout-v1"
+}
