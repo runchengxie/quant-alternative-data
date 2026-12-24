@@ -4,6 +4,8 @@
 
 The protocol fixes ten unseen companies and three fiscal years before anyone opens their reports. No holdout report has been downloaded, no manifest filled in and no label assigned. Both reviews are pending.
 
+Frozen repository text and protocol hashes normalize CRLF to LF. Compute each PDF hash from its original bytes.
+
 ## What is frozen
 
 [protocol.json](protocol.json) records the base commit, parser version, rule files and their hashes. The tools stop if any of those files changes. A change of rules needs a new protocol version and a new unseen sample.

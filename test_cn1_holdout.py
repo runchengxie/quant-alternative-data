@@ -14,6 +14,16 @@ from commercial import CLAIMS, commercial_snapshot
 
 
 class FrozenProtocolTests(unittest.TestCase):
+    def test_protocol_hash_survives_windows_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "protocol.json"
+            path.write_bytes(b"a\nb\n")
+            expected = digest(path)
+            path.write_bytes(b"a\r\nb\r\n")
+            self.assertEqual(digest(path), expected)
+            path.write_bytes(b"a\r\nc\r\n")
+            self.assertNotEqual(digest(path), expected)
+
     def test_draw_is_reproducible_and_disjoint(self):
         protocol = load_protocol()
         sample = frozen_sample(protocol)

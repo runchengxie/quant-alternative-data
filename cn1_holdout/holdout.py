@@ -33,7 +33,8 @@ PROJECT_FIELDS = ("project_name", "item", "page", "stage", "delivery_evidence",
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """Hash repository text with Git LF endings, including on Windows."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def read_csv(path, fields):
