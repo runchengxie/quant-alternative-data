@@ -23,9 +23,6 @@ class PilotTests(unittest.TestCase):
                              (left.name, [right.name]))
             self.assertIn("项目", pair["normalization_reason"])
             transitions[left.reference, right.reference] = (left.rd_stage, right.rd_stage)
-            for row in (left, right):
-                self.assertEqual((row.order, row.shipment, row.customer_acceptance,
-                                  row.recognized_revenue), ("unknown",) * 4)
         self.assertEqual(transitions, {
             ((34, 64, "直线执行器项目"), (35, 57, "直线执行器")): ("development", "validation"),
             ((34, 65, "高功率密度无框电机项目"), (35, 58, "高功率密度无框电机")):

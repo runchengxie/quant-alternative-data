@@ -14,8 +14,10 @@ Start with earnings Q&A and R&D milestones because both can be checked against t
 ## CN1 pilot · What would establish commercial delivery?
 
 - [x] Reproduce the [three manual Inovance matches](pilot.md) as development examples using names and objective judgments. Retain both page ranges and flag ambiguous matches, possible renames, splits and missing rows. Two moved to R&D validation. Unchanged disclosure does not establish a stalled project.
-- [ ] Separate the reported R&D stage from evidence of orders, shipment, acceptance and recognized revenue. Record the project, claim, source version, page, publication and first observation, reviewer and counterevidence. Require a project-specific reference. Leave unsupported claims unknown, including when only segment sales are available.
-- [ ] Replay the [snapshot rules](rd.md) around each release and correction. Keep the old result before the later of publication and first observation. A retrospective download cannot establish historical availability. Test a revision, an ambiguous match and a missing date. Withhold undated evidence from backtests.
+- [x] Separate the reported R&D stage from [evidence of orders, shipment, acceptance and recognized revenue](pilot.md#check-commercial-evidence-separately). Record the project, claim, source version, page, publication and first observation, reviewer and counterevidence. Require a project-specific reference. Leave unsupported claims unknown, including when only segment sales are available.
+- [x] Replay the [snapshot rules](rd.md) around each release and correction using synthetic records. Keep the old result until both publication and first observation precede the cutoff. Test a revision, an ambiguous match and a missing date. Withhold undated evidence from replay.
+- [ ] Collect real project-level commercial evidence for the three projects, including delays and counterexamples, with an independent second review. None is recorded yet.
+- [ ] Document first observation for real sources so they can enter the replay. A retrospective download cannot establish historical availability.
 - [ ] Publish a reviewed side-by-side comparison with a counterexample and source links before exposing a versioned public summary. Keep extraction and computation here. Consumers must handle missing fields and stale versions. Validate extraction on unseen issuers under #4 and report matching errors separately from commercial evidence. Do not infer a return signal from this case.
 
 ## Follow-up studies
