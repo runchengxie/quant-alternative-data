@@ -35,7 +35,7 @@ from .archive import NoRedirect
 from .cn_collect import encode, read, save
 
 BASE = "https://static.cninfo.com.cn/"
-PATH = re.compile(r"finalpage/([0-9]{4}-[0-9]{2}-[0-9]{2})/([1-9][0-9]{0,19})\.PDF")
+PATH = re.compile(r"finalpage/([0-9]{4}-[0-9]{2}-[0-9]{2})/([1-9][0-9]{0,19})\.(?:PDF|pdf)")
 MAX_BYTES = 128 * 1024 * 1024
 TIMEOUT, DEADLINE = 45, 300
 
@@ -45,7 +45,7 @@ def locate(record, root):
     path = record.get("adjunct_path") if isinstance(record, dict) else None
     match = PATH.fullmatch(path) if isinstance(path, str) else None
     if not match or record.get("announcement_id") != match[2]:
-        raise ValueError("Expected adjunct_path finalpage/YYYY-MM-DD/announcement_id.PDF")
+        raise ValueError("Expected adjunct_path finalpage/YYYY-MM-DD/announcement_id.PDF or .pdf")
     date.fromisoformat(match[1])
     if not isinstance(root, Path) or not root.is_absolute():
         raise ValueError("Root must be an absolute Path")
