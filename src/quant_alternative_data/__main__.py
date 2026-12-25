@@ -17,6 +17,7 @@ COMMANDS = {
     "annual-windows": "evaluation.windows",
     "revenue-scan": "evaluation.receipts",
     "parser-benchmark": "evaluation.benchmarks.cli",
+    "income-check": "evaluation.income_check",
     "revenue-query": "evaluation.revenue_query",
     "us1": "research.us_earnings.pilot",
     "us-html": "research.us_earnings.local_html",

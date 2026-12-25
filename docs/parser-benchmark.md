@@ -43,3 +43,19 @@ python -m src.quant_alternative_data parser-benchmark "$Q" "$R"
 ```
 
 Only completed chunks count. The common prefix must match file hashes in order. The remaining 1,854 have no manual reference. Their exact-cent differences against the local scan include rounding. The private status file can be refreshed by the bounded finish.sh helper. No automatic publication.
+
+## Cross-check current revenue with Tushare
+
+Validate the private observation with quant-market-data-platform's `verify_observation` (2026-11-21 snapshot, platform e952518). Filter all nonempty income shards by six-digit sample code and December 31 fiscal year end. Keep every version and exchange suffix. Export ts_code, ann_date, f_ann_date, end_date, report_type, update_flag, revenue and total_revenue from the [income statement](https://tushare.pro/document/2?doc_id=33) unchanged to private CSV. Retain the snapshot reference and export time outside Git.
+
+```sh
+python -m src.quant_alternative_data income-check "$Q" "$R" "$R/income.csv" --precision "$R/precision.csv"
+```
+
+Omit the optional argument initially. After checking the summary pages, record sha256,page,step in CSV. For two decimals in thousands or ten thousands, use 10 or 100 CNY respectively. Rounding flags apply only to local summaries. Six of 1,900 files with multiple versions stay excluded. candidates covers the fixed scan. common_tools and leads cover chunks finished by all four tools.
+
+Compare CNY to cents. type1 and type5 mean a match on the consolidated or pre-adjustment statement alone, both means both support the value, and comparative_only matches only a later comparative. Flags can overlap. Check PDF URL dates against announcement and actual announcement dates on matching rows, update flags and conflicting consolidated amounts separately. Dates do not establish tradable timestamps. Ambiguous exchange suffixes block comparison. rounded and total_only remain in different.
+
+Of 879 local candidates, 863 matched on amount and actual announcement date and another 15 matched at displayed precision. [Livzon page 13](https://static.cninfo.com.cn/finalpage/2022-03-29/1212709566.PDF#page=13) uses thousands. The remaining [Aisidi summary on page 8](https://static.cninfo.com.cn/finalpage/2025-04-22/1223187822.PDF#page=8) explicitly uses [total operating revenue on page 84](https://static.cninfo.com.cn/finalpage/2025-04-22/1223187822.PDF#page=84). Preserve that definition without substitution. These results measure agreement only.
+
+In the first 290 reports, 116 of 117 additional leads agreed on amount and actual announcement date. In the remaining case, the consolidated amount wraps on [Guolian page 94](https://static.cninfo.com.cn/finalpage/2024-04-29/1219891507.PDF#page=94). Both readers returned the [parent amount on page 96](https://static.cninfo.com.cn/finalpage/2024-04-29/1219891507.PDF#page=96). Check the [summary on page 11](https://static.cninfo.com.cn/finalpage/2024-04-29/1219891507.PDF#page=11). review_leads lists amount or actual date discrepancies, conflicting consolidated amounts and pre-adjustment matches. Verify reader page hints. Keep the output private and review even unflagged leads before use.

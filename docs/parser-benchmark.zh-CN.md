@@ -43,3 +43,19 @@ python -m src.quant_alternative_data parser-benchmark "$Q" "$R"
 ```
 
 只统计已完成批次，交集按指纹顺序逐行核对。其余 1,854 份没有全量人工参照，按分和本地结果比较时可能包含舍入差异。finish.sh 可在限时内更新私有状态文件，不自动发布。
+
+## 用 Tushare 核对当期营收
+
+先由 quant-market-data-platform 的 `verify_observation` 校验私有快照（本次为 2026-11-21，平台版本 e952518）。从所有非空 income 分片按样本六位代码和财年末 1231 筛选，保留全部版本和交易所后缀。将 [利润表](https://tushare.pro/document/2?doc_id=33) 的 ts_code、ann_date、f_ann_date、end_date、report_type、update_flag、revenue、total_revenue 原样导出到私有 CSV。保留来源快照和导出时间，勿提交数据。
+
+```sh
+python -m src.quant_alternative_data income-check "$Q" "$R" "$R/income.csv" --precision "$R/precision.csv"
+```
+
+首次省略可选参数。对照原文后可用 sha256,page,step 记录摘要页精度。千元和万元各显示两位小数时分别填 10 和 100 元。只对本地摘要计算舍入标记。1,900 份中的 6 份多版本文件继续隔离。candidates 统计固定快照，common_tools 和 leads 只统计四套工具都完成的批次。
+
+按分比较人民币金额。type1 和 type5 分别表示只命中合并表或只命中调整前合并表，both 表示两者都命中。comparative_only 仅命中后期比较数。flags 可重叠，分别检查同一命中行的公告日或实际公告日与 PDF 网址日期、更新标记，以及同年合并表金额冲突。日期不代表可交易时刻。不同交易所出现相同代码时暂停判断。rounded 和 total_only 仍计入 different。
+
+本地 879 份中，863 份金额及实际公告日吻合，另 15 份按摘要精度吻合。[丽珠集团第 13 页](https://static.cninfo.com.cn/finalpage/2022-03-29/1212709566.PDF#page=13)按千元列报。余下 1 份[爱施德第 8 页](https://static.cninfo.com.cn/finalpage/2025-04-22/1223187822.PDF#page=8)明确采用[第 84 页营业总收入](https://static.cninfo.com.cn/finalpage/2025-04-22/1223187822.PDF#page=84)。保留摘要口径，禁止自动替换。这些数字只说明来源间的一致程度。
+
+前 290 份中，两套工具一致的 117 条新增线索有 116 条与快照金额及实际公告日吻合。另一条来自[国联股份第 94 页](https://static.cninfo.com.cn/finalpage/2024-04-29/1219891507.PDF#page=94)，合并金额跨行。两套工具都返回了[第 96 页母公司金额](https://static.cninfo.com.cn/finalpage/2024-04-29/1219891507.PDF#page=96)，可用[第 11 页摘要](https://static.cninfo.com.cn/finalpage/2024-04-29/1219891507.PDF#page=11)复核。review_leads 列出实际公告日或金额不符、合并表冲突、命中调整前版本的线索。页码来自解析器，仍需核对。输出仅供私下复核，未列出的线索也不自动入库。

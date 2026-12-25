@@ -99,7 +99,7 @@ def triage(results, n, start=0):
         results["local"][start:n], results["ashare"][start:n], results["moqian"][start:n], strict=True)))
 
 
-def snapshot(folder, sample, reference):
+def completed(folder, sample):
     results = {}
     for tool in TOOLS:
         rows = []
@@ -114,6 +114,11 @@ def snapshot(folder, sample, reference):
             rows.extend(part)
         check_order(rows, [r["sha256"] for r in sample[:len(rows)]])
         results[tool] = rows
+    return results
+
+
+def snapshot(folder, sample, reference):
+    results = completed(folder, sample)
     n = min(map(len, results.values()))
     return dict(total=len(sample), complete=n == len(sample), common=n,
                 processed={k:len(v) for k,v in results.items()},
