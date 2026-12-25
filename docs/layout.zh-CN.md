@@ -1,12 +1,13 @@
 # 代码和数据放在哪里？
 
-[English](layout.md) · [运行示例](getting-started.zh-CN.md) · [首页](../README.zh-CN.md)
+[English](layout.md) · [运行示例](getting-started.zh-CN.md) · [首页](../README.zh-CN.md) · [用 Java 核对年报](java-audit.zh-CN.md)
 
 在仓库根目录运行 `python3 -m src.quant_alternative_data --help` 查看命令。查看单个命令的选项时，可以运行 `python3 -m src.quant_alternative_data x1 --help`。
 
 ## 代码
 
-新功能放在 [src/quant_alternative_data](../src/quant_alternative_data/)，测试放在 [tests](../tests/)。
+Python 新功能放在 [src/quant_alternative_data](../src/quant_alternative_data/)，测试放在 [tests](../tests/)。
+[Java 年报核验工具](java-audit.zh-CN.md)是独立的 Maven 模块，放在 [src/java](../src/java/)。
 
 | 目录 | 职责 |
 |---|---|

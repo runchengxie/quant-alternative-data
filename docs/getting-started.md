@@ -1,6 +1,6 @@
 # Run your first example
 
-[简体中文](getting-started.zh-CN.md) · [Home](../README.md)
+[简体中文](getting-started.zh-CN.md) · [Home](../README.md) · [Java audit](java-audit.md)
 
 Use Python 3.11 or later from the checkout root. The examples below use the standard library and require no accounts or filing downloads.
 

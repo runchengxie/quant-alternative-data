@@ -1,6 +1,6 @@
 # 第一次运行
 
-[English](getting-started.md) · [首页](../README.zh-CN.md)
+[English](getting-started.md) · [首页](../README.zh-CN.md) · [用 Java 核对年报](java-audit.zh-CN.md)
 
 在仓库根目录使用 Python 3.11 或更高版本。下面的示例只用标准库，无需下载财报或配置账号。
 

@@ -6,3 +6,4 @@ data/
 outputs/
 *.sqlite*
 *.zip
+/src/java/target/
