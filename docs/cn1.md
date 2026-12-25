@@ -8,7 +8,7 @@ Frozen repository text and protocol hashes normalize CRLF to LF. Compute each PD
 
 ## What is frozen
 
-[protocol.json](../cn1_holdout/protocol.json) records the base commit, parser version, rule files and their hashes. The tools stop if any of those files changes. A change of rules needs a new protocol version and a new unseen sample.
+[protocol.json](../artifacts/cn1_holdout/protocol.json) records the base commit, parser version, rule files and their hashes. The tools stop if any of those files changes. A change of rules needs a new protocol version and a new unseen sample.
 
 | Choice | Frozen value |
 |---|---|
@@ -18,7 +18,7 @@ Frozen repository text and protocol hashes normalize CRLF to LF. Compute each PD
 | Years | FY2023, FY2024 and FY2025 |
 | Draw | The ten lowest SHA-256 values of `cn1-holdout-v1:<code>`, without replacement |
 
-[universe.csv](../cn1_holdout/universe.csv) was extracted from the PDF whose link and hash are in the protocol. Its codes, names and class were the only holdout information read. An older classification limits the bias from later delistings, but the choice of industry, market and years was made in 2026. This sample cannot support a historical trading claim.
+[universe.csv](../artifacts/cn1_holdout/universe.csv) was extracted from the PDF whose link and hash are in the protocol. Its codes, names and class were the only holdout information read. An older classification limits the bias from later delistings, but the choice of industry, market and years was made in 2026. This sample cannot support a historical trading claim.
 
 ## Run
 
@@ -34,7 +34,7 @@ python3 -m src.quant_alternative_data holdout differences /path/to/manifest.csv 
 
 ## Sample manifest
 
-Start from [manifest_template.csv](../cn1_holdout/manifest_template.csv). Every company and year needs a row, even when the report is missing. Never replace a company after the draw.
+Start from [manifest_template.csv](../artifacts/cn1_holdout/manifest_template.csv). Every company and year needs a row, even when the report is missing. Never replace a company after the draw.
 
 | Field | Meaning |
 |---|---|

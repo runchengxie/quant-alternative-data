@@ -8,9 +8,17 @@ import json
 from pathlib import Path
 import re
 
-from ...paths import DEVELOPMENT_INDEX, ROOT
+from ...paths import ARTIFACTS, DEVELOPMENT_INDEX
 
-FOLDER = ROOT / "cn1_holdout"
+FOLDER = ARTIFACTS / "cn1_holdout"
+UNIVERSE = FOLDER / "universe.csv"
+# The signed-off v1 protocol uses the original checkout names.
+FROZEN_PATHS = {
+    "studies/filings.csv": DEVELOPMENT_INDEX,
+    "studies/exceptions.csv": ARTIFACTS / "studies/exceptions.csv",
+    "audit_filings.py": FOLDER / "frozen/audit_filings.py.txt",
+    "review_headers.py": FOLDER / "frozen/review_headers.py.txt",
+}
 PROTOCOL = FOLDER / "protocol.json"
 CHINA = timezone(timedelta(hours=8))
 
@@ -65,9 +73,22 @@ def development_filings():
 def load_protocol(path=PROTOCOL):
     """Load the protocol only while every file it depends on is unchanged."""
     protocol = json.loads(path.read_text(encoding="utf-8"))
-    frozen = protocol["frozen_files"] | {
-        protocol["universe"]["file"]: protocol["universe"]["sha256"]}
-    changed = [name for name, expected in frozen.items() if digest(ROOT / name) != expected]
+    frozen = protocol["frozen_files"]
+    if frozen.keys() != FROZEN_PATHS.keys() or protocol["universe"]["file"] != "cn1_holdout/universe.csv":
+        raise ValueError("Changed frozen file list")
+    changed = [name for name, expected in frozen.items() if digest(FROZEN_PATHS[name]) != expected]
+    if digest(UNIVERSE) != protocol["universe"]["sha256"]:
+        changed.append("universe.csv")
+    # Only the package imports may differ from the hash-checked v1 sources.
+    for name, original, replacement in (
+        ("audit_filings.py", 'INDEX = Path(__file__).parent / "studies" / "filings.csv"',
+         "from ...paths import DEVELOPMENT_INDEX as INDEX"),
+        ("review_headers.py", "from audit_filings import INDEX, flags",
+         "from .audit_filings import INDEX, flags"),
+    ):
+        source = FROZEN_PATHS[name].read_text(encoding="utf-8")
+        if Path(__file__).with_name(name).read_text(encoding="utf-8") != source.replace(original, replacement, 1):
+            changed.append(name)
     if changed:
         raise ValueError(f"Changed since the freeze: {changed}")
     issuers = protocol["development_issuers"]
@@ -97,7 +118,7 @@ def draw(protocol, universe):
 
 
 def frozen_sample(protocol):
-    return draw(protocol, read_csv(ROOT / protocol["universe"]["file"],
+    return draw(protocol, read_csv(UNIVERSE,
                                    ["code", "name", "industry_code"]))
 
 

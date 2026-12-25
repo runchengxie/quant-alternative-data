@@ -8,7 +8,7 @@
 
 ## 已冻结的内容
 
-[protocol.json](../cn1_holdout/protocol.json) 记录基线提交、解析器版本、规则文件及其指纹。其中任一文件改变，程序即停止。修改规则须另立协议版本，并换用新的未见样本。
+[protocol.json](../artifacts/cn1_holdout/protocol.json) 记录基线提交、解析器版本、规则文件及其指纹。其中任一文件改变，程序即停止。修改规则须另立协议版本，并换用新的未见样本。
 
 | 选择 | 冻结值 |
 |---|---|
@@ -18,7 +18,7 @@
 | 财年 | 2023、2024、2025 |
 | 抽样 | 对 `cn1-holdout-v1:<代码>` 计算 SHA-256，取最小的十家，不替换 |
 
-[universe.csv](../cn1_holdout/universe.csv) 提取自协议中注明链接和指纹的 PDF。留出公司的信息只读取了代码、简称和行业分类。采用较早的分类可减轻后来退市造成的偏差，但行业、市场和财年都是 2026 年选定的，不能据此得出历史交易结论。
+[universe.csv](../artifacts/cn1_holdout/universe.csv) 提取自协议中注明链接和指纹的 PDF。留出公司的信息只读取了代码、简称和行业分类。采用较早的分类可减轻后来退市造成的偏差，但行业、市场和财年都是 2026 年选定的，不能据此得出历史交易结论。
 
 ## 运行
 
@@ -34,7 +34,7 @@ python3 -m src.quant_alternative_data holdout differences /path/to/manifest.csv 
 
 ## 样本清单
 
-从 [manifest_template.csv](../cn1_holdout/manifest_template.csv) 开始填写。每家公司每个财年都要有一行，缺失的报告也要记录。抽样后不得换公司。
+从 [manifest_template.csv](../artifacts/cn1_holdout/manifest_template.csv) 开始填写。每家公司每个财年都要有一行，缺失的报告也要记录。抽样后不得换公司。
 
 | 字段 | 含义 |
 |---|---|

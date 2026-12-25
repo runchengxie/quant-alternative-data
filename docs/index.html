@@ -81,7 +81,7 @@ el('studies').replaceChildren(...Object.entries({cn:'cn1',us:'us1',asia:null,cro
   a.href=guide ? root+'docs/'+guide+suffix+'.md' : el('coverage').href;
   a.textContent=copy[key][0];p.append(a,' · ',copy[key][1]);return p;
 }));
-el('links').replaceChildren(...t[9].split('|').map((x,i)=>{const a=document.createElement('a');a.textContent=x;a.href=root+['docs/pilot'+suffix+'.md','docs/exceptions'+suffix+'.md','docs/directions'+suffix+'.md','studies/filings.csv'][i];return a}));
+el('links').replaceChildren(...t[9].split('|').map((x,i)=>{const a=document.createElement('a');a.textContent=x;a.href=root+['docs/pilot'+suffix+'.md','docs/exceptions'+suffix+'.md','docs/directions'+suffix+'.md','artifacts/studies/filings.csv'][i];return a}));
 }
 el('switch').onclick=()=>{lang=lang==='en'?'zh':'en';location.hash=lang;render()};
 window.onhashchange=()=>{lang=location.hash==='#zh'?'zh':'en';render()};

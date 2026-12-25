@@ -1,6 +1,6 @@
 # 100 份年报中，哪些研发项目能跨年追踪？
 
-[English](pilot.md) · [研究方向](directions.zh-CN.md) · [逐份核对表](../studies/filings.csv)
+[English](pilot.md) · [研究方向](directions.zh-CN.md) · [逐份核对表](../artifacts/studies/filings.csv)
 
 [复核 27 份漏检报告](exceptions.zh-CN.md)
 
@@ -26,7 +26,7 @@
 
 ## 复现 CN1 开发样例
 
-在仓库根目录运行 `python3 -m src.quant_alternative_data cn1`。输出的 JSON 保留[索引](../studies/filings.csv)中的链接和文件指纹、披露日期，以及每个项目的原始名称、页码和序号。G1 至 G3 表示项目目的和目标两栏一致的人工判断，不收录原文，仍待独立复核。
+在仓库根目录运行 `python3 -m src.quant_alternative_data cn1`。输出的 JSON 保留[索引](../artifacts/studies/filings.csv)中的链接和文件指纹、披露日期，以及每个项目的原始名称、页码和序号。G1 至 G3 表示项目目的和目标两栏一致的人工判断，不收录原文，仍待独立复核。
 
 每组配对指向两期项目列表中从零开始的位置。名称或目标相同即可列为候选，只有双向唯一且两项都相同才确认配对。`REVIEWED_ALIASES` 仅把上表三组名称视为相同，并限定页码、序号和文件指纹。输出同时列出两期原始名称和归一理由 `normalization_reason`。程序没有通用的后缀规则，其他名称变化仍会标记。候选冲突、字段矛盾或不全标记为 `ambiguous`，同目标异名为 `possible_rename`，多个不同后续候选为 `possible_split`，缺少前期或后期对应行为 `missing_before` 或 `missing_after`。这些复核标记仅针对所选条目。
 
@@ -68,10 +68,10 @@
 
 ## 复核步骤
 
-按[索引](../studies/filings.csv)中的公开 URL 获取有权使用的 PDF，保存在仓库外，以公告编号和小写 .pdf 命名。在仓库根目录运行以下命令。程序核对 SHA-256 和逐份匹配结果，不联网。
+按[索引](../artifacts/studies/filings.csv)中的公开 URL 获取有权使用的 PDF，保存在仓库外，以公告编号和小写 .pdf 命名。在仓库根目录运行以下命令。程序核对 SHA-256 和逐份匹配结果，不联网。
 
 ```sh
-python3 audit_filings.py /path/to/pdfs
+python3 -m src.quant_alternative_data audit-filings /path/to/pdfs
 ```
 
 先复核缺失和跨年改名，再按[研究方案](rd.zh-CN.md)区分披露详尽程度和实际进展。第二位标注者尚未独立复核。2025 年报在 2026 年披露，披露后 12 个月的收益尚未完整。

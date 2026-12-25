@@ -24,6 +24,8 @@ Run the right-hand command from the repository root and append the same argument
 
 | Removed launcher | Replacement |
 |---|---|
+| `python3 audit_filings.py` | `python3 -m src.quant_alternative_data audit-filings` |
+| `python3 review_headers.py` | `python3 -m src.quant_alternative_data review-headers` |
 | `python3 cn1.py` | `python3 -m src.quant_alternative_data cn1` |
 | `python3 commercial.py` | `python3 -m src.quant_alternative_data commercial` |
 | `python3 milestones.py` | `python3 -m src.quant_alternative_data milestones` |
@@ -39,7 +41,7 @@ Update imports from the removed launchers too. Under `src.quant_alternative_data
 
 [artifacts](../artifacts/) holds small versioned inputs. The examples folder contains the fictional disclosures. The cn1 folder holds development leads, us1 holds releases and exhibits, and x1 separates public cases from synthetic records. The studies folder holds the expansion plan and source list. Keep PDFs, review forms and generated results in the [external archive](local-archive.md).
 
-The [blind review protocol](../cn1_holdout/protocol.json) pins paths and hashes. Keep the two audit scripts at the root, the [development registry](../studies/filings.csv) and [missed reports](../studies/exceptions.csv) in studies, and the [issuer list](../cn1_holdout/universe.csv) with the protocol. The draw command verifies them before selection. Leave the independent sample out of parser development.
+The [protocol](../artifacts/cn1_holdout/protocol.json) uses original paths as stable identifiers. The draw checks the frozen script snapshots, [registry](../artifacts/studies/filings.csv), [missed reports](../artifacts/studies/exceptions.csv) and issuer list. Only the two package imports may differ in the live scripts. Keep the blind sample out of development.
 
 ## Financial report evidence
 

@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ARTIFACTS = ROOT / "artifacts"
-DEVELOPMENT_INDEX = ROOT / "studies/filings.csv"
+DEVELOPMENT_INDEX = ARTIFACTS / "studies/filings.csv"
 
 _LEGACY_EXAMPLES = {
     Path("examples/disclosures.csv"),

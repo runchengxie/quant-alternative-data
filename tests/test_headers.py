@@ -1,7 +1,7 @@
 import csv
 import unittest
 
-from review_headers import INDEX, candidate_page
+from src.quant_alternative_data.research.cn_rd.review_headers import INDEX, candidate_page
 
 
 class HeaderChecks(unittest.TestCase):

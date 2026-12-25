@@ -1,0 +1,20 @@
+# Quant alternative data
+
+Read the workspace rules and [layout](docs/layout.md) before editing. Track research work in [the backlog](docs/todo.md) and [its translation](docs/todo.zh-CN.md). Keep the READMEs short and put technical instructions in paired docs.
+
+## Ownership and inputs
+
+- Put Python in `src/quant_alternative_data`. Register commands in `__main__.py` and run them with `python -m src.quant_alternative_data`. Keep Java in `src/java`. Do not restore root launchers.
+- Keep small, reviewed inputs under `artifacts/`. Resolve them through `paths.py`. Keep raw reports, labels and job outputs outside Git under `DATA_ROOT/quant/quant-alternative-data`, with a separate directory per task. Default to offline checks. An inventory does not authorize collection, scheduling or publication.
+- Preserve the [CN1 protocol](artifacts/cn1_holdout/protocol.json), its original identifiers, snapshots and study inputs. Never use blind cases for development. A rule change needs a new protocol and unseen sample. See [review procedure](docs/cn1.md).
+- Keep fiscal year, public time, observation time and revisions distinct. Retain missing cases and provenance. Count unique files separately from issuer-years. Keep synthetic examples separate from public evidence on Pages.
+
+## Verification
+
+Apply the [workspace selection of pstack methods](https://github.com/runchengxie/development-standards/blob/main/docs/pstack.md) even without installed skills. Keep a failing example for defects. For parsing changes compare identical inputs, including missing and revised reports. Trace affected CLI commands, manifests, Java consumers and Pages links. For speed claims record versions, sample, repeated timings and variability.
+
+From the checkout root run the applicable checks and report the revision, results and gaps.
+
+- Python 3.11+ with time zone data and DuckDB: `python -B -m unittest`. Check command help and run `python -B -m src.quant_alternative_data holdout draw` for protocol or layout changes. A relocation must preserve the entire draw.
+- Java 21 and Maven: `mvn -B -ntp -f src/java/pom.xml clean verify` for audit or registry changes.
+- Graph: `node tests/galaxy.test.mjs`. For changes to Pages check links in both languages and verify the deployed revision.

@@ -1,6 +1,6 @@
 # Reviewing the 27 missed annual reports
 
-[简体中文](exceptions.zh-CN.md) · [Pilot](pilot.md) · [Page log](../studies/exceptions.csv)
+[简体中文](exceptions.zh-CN.md) · [Pilot](pilot.md) · [Page log](../artifacts/studies/exceptions.csv)
 
 The union of two rules located candidate tables in 95 of 100 reports. Row extraction and longitudinal matching remain untested.
 
@@ -19,10 +19,10 @@ Leadshine FY2021 page 17 gives aggregate counts. The corresponding sections for 
 
 ## Reproduction and limits
 
-Join the page log to the [index](../studies/filings.csv) on code and year. review_page identifies the section inspected. Blank table_page indicates no identified header. Run with authorized copies.
+Join the page log to the [index](../artifacts/studies/filings.csv) on code and year. review_page identifies the section inspected. Blank table_page indicates no identified header. Run with authorized copies.
 
 ```sh
-python3 review_headers.py /path/to/pdfs
+python3 -m src.quant_alternative_data review-headers /path/to/pdfs
 ```
 
 A language model assisted review of layout text before rule design. Labels and rules share evidence, preventing independent estimates of model lift. The command verifies hashes, baseline flags and page locations, not label semantics. The pilot's Poppler warnings still apply.
