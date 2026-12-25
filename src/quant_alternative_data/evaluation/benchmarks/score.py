@@ -99,9 +99,9 @@ def triage(results, n, start=0):
         results["local"][start:n], results["ashare"][start:n], results["moqian"][start:n], strict=True)))
 
 
-def completed(folder, sample):
+def completed(folder, sample, tools=TOOLS):
     results = {}
-    for tool in TOOLS:
+    for tool in tools:
         rows = []
         for suffix in ["pilot", *range(40, len(sample), 50)]:
             path = folder / f"{tool}.{suffix}.jsonl"

@@ -3,7 +3,7 @@
 set -euo pipefail
 umask 077
 tool=$1
-case "$tool" in local|ashare|moqian|docling) ;; *) exit 2;; esac
+case "$tool" in local|ashare|moqian|statements|docling) ;; *) exit 2;; esac
 exec 9>"$tool.lock"
 flock -n 9
 for range in 0:4:repeat1 0:4:repeat2 0:40:pilot $(seq 40 50 1893); do

@@ -30,27 +30,27 @@ def index_income(rows):
     return index
 
 
-def classify(doc, value, index, step="0.01"):
+def classify(doc, value, index, step="0.01", *, field="revenue"):
     rows = index.get((doc["code"], doc["year"] + "1231"), [])
     if len({r["ts_code"] for r in rows}) > 1:
         return "ambiguous_security", []
-    usable = [r for r in rows if r["revenue"]]
+    usable = [r for r in rows if r[field]]
     if not usable:
-        return "no_revenue", []
+        return "no_" + field, []
     amount = cents(value)
-    hits = [r for r in usable if cents(r["revenue"]) == amount]
+    hits = [r for r in usable if cents(r[field]) == amount]
     flags = []
-    current = {cents(r["revenue"]) for r in usable if r["report_type"] == "1"}
+    current = {cents(r[field]) for r in usable if r["report_type"] == "1"}
     if len(current) > 1:
         flags.append("conflicting_type1")
     if not hits:
         for r in usable:
             if r["report_type"] == "4":
                 continue
-            if step != "0.01" and matches(r["revenue"], amount, step):
+            if step != "0.01" and matches(r[field], amount, step):
                 flags.append("rounded")
                 break
-        if any(r.get("total_revenue") and cents(r["total_revenue"]) == amount
+        if field == "revenue" and any(r.get("total_revenue") and cents(r["total_revenue"]) == amount
                and r["report_type"] != "4" for r in rows):
             flags.append("total_only")
         return "different", flags

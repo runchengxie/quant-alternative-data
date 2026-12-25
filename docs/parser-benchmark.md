@@ -59,3 +59,15 @@ Compare CNY to cents. type1 and type5 mean a match on the consolidated or pre-ad
 Of 879 local candidates, 863 matched on amount and actual announcement date and another 15 matched at displayed precision. [Livzon page 13](https://static.cninfo.com.cn/finalpage/2022-03-29/1212709566.PDF#page=13) uses thousands. The remaining [Aisidi summary on page 8](https://static.cninfo.com.cn/finalpage/2025-04-22/1223187822.PDF#page=8) explicitly uses [total operating revenue on page 84](https://static.cninfo.com.cn/finalpage/2025-04-22/1223187822.PDF#page=84). Preserve that definition without substitution. These results measure agreement only.
 
 In the first 290 reports, 116 of 117 additional leads agreed on amount and actual announcement date. In the remaining case, the consolidated amount wraps on [Guolian page 94](https://static.cninfo.com.cn/finalpage/2024-04-29/1219891507.PDF#page=94). Both readers returned the [parent amount on page 96](https://static.cninfo.com.cn/finalpage/2024-04-29/1219891507.PDF#page=96). Check the [summary on page 11](https://static.cninfo.com.cn/finalpage/2024-04-29/1219891507.PDF#page=11). review_leads lists amount or actual date discrepancies, conflicting consolidated amounts and pre-adjustment matches. Verify reader page hints. Keep the output private and review even unflagged leads before use.
+
+## All 1,894 filings and the three statements
+
+On 2026-12-25 both checksum lists passed for the completed run checked with `5c26d74`. Beyond the 879 local candidates, 772 leads surfaced and 243 reports still need parsing or review. Of the leads, 770 matched on amount and actual announcement date. Guolian had the wrong amount. [Create Century FY2021](https://static.cninfo.com.cn/finalpage/2022-03-07/1212522867.PDF#page=110) matched on amount but its URL date of 2022-03-07 differs from the original disclosure record dated 2022-02-19. Review the revision chain before inferring availability. Even matching records can have multiple versions.
+
+Reuse the same filings and Moqian environment in a separate private folder S. Run `bash batch.sh statements` with the same Q, H and PYTHONPATH. Export three CSVs as above, keeping the first six identity and revision fields. Add n_income (including minority interests) and rd_exp (R&D expense) to income.csv, total_assets and total_liab to balancesheet.csv and n_cashflow_act to cashflow.csv. Separate missing values from zero. R&D expense alone cannot measure total R&D investment.
+
+```sh
+python -m src.quant_alternative_data statement-check "$Q" "$S"
+```
+
+In the first 40 filings, 31 net profit, 31 R&D expense, 34 asset, 34 liability and 35 operating cash flow amounts matched at the actual announcement date. Of 200 fields, 8 differed and 12 were missing. Three statement location failures affected 15 fields. The review list also includes missing pages, conflicting consolidated values and pre-adjustment matches. Count only complete batches. Keep output and review lists private.

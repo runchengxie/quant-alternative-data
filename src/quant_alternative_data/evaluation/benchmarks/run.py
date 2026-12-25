@@ -18,7 +18,7 @@ def worker(tool):
                "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib",
                "--symlink", "usr/lib", "/lib64", "--symlink", "usr/bin", "/bin"]
     paths = ["env", "reader.py", "local_rules.py"]
-    extra = {"moqian":"moqian-fin-lens/src", "ashare":"a-share-financials"}.get(tool)
+    extra = {"statements":"moqian-fin-lens/src", "moqian":"moqian-fin-lens/src", "ashare":"a-share-financials"}.get(tool)
     if extra:
         paths.append(extra)
         command.extend(["--setenv", "PYTHONPATH", "/"+extra])
