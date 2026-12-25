@@ -307,16 +307,62 @@ def review_status(first, second, targets, now):
             "independence": "not_verified", "errors": errors}
 
 
+def review_differences(first, second, targets, now):
+    """Coordinator-only queue. Never infer consensus from incomplete forms."""
+    status = review_status(first, second, targets, now)
+    if status["state"] != "complete_not_adjudicated":
+        return status | {"comparison": None}
+
+    def index(rows):
+        grouped = {key: {} for key in targets}
+        for number, row in enumerate(rows, 2):
+            key = (row["project_name"].strip(), row["item"], row["page"])
+            grouped[row["sample_id"]][key] = (number, row)
+        return grouped
+
+    a, b = index(first), index(second)
+    queue = []
+    matched = 0
+    both_absent = 0
+    fields = ("stage", "delivery_evidence", "delivery_page", "continuity", "note")
+    for sample in sorted(targets):
+        left, right = a[sample], b[sample]
+        table_a = next(iter(left.values()))[1]["table_found"]
+        table_b = next(iter(right.values()))[1]["table_found"]
+        if table_a != table_b or table_a == "unknown":
+            queue.append({"sample_id": sample, "reason": "table_found" if table_a != table_b
+                          else "table_unknown"})
+            continue
+        if table_a == "no":
+            both_absent += 1
+            if next(iter(left.values()))[1]["note"] != next(iter(right.values()))[1]["note"]:
+                queue.append({"sample_id": sample, "reason": "absence_notes"})
+            continue
+        for key in sorted(left.keys() | right.keys()):
+            line_a, row_a = left.get(key, (None, None))
+            line_b, row_b = right.get(key, (None, None))
+            reference = {"sample_id": sample, "row_a": line_a, "row_b": line_b}
+            if row_a is None or row_b is None:
+                queue.append(reference | {"reason": "unmatched_project"})
+                continue
+            matched += 1
+            differences = [field for field in fields if row_a[field] != row_b[field]]
+            if differences:
+                queue.append(reference | {"reason": "labels", "fields": differences})
+    return status | {"comparison": {"matched_projects": matched,
+                                    "both_report_no_table": both_absent, "queue": queue}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("draw", help="print the frozen issuer list")
-    for name in ("manifest", "forms", "reviews"):
+    for name in ("manifest", "forms", "reviews", "differences"):
         command = commands.add_parser(name)
         command.add_argument("manifest", type=Path)
         if name == "forms":
             command.add_argument("directory", type=Path)
-        if name == "reviews":
+        if name in {"reviews", "differences"}:
             command.add_argument("form_a", type=Path)
             command.add_argument("form_b", type=Path)
     args = parser.parse_args()
@@ -341,8 +387,9 @@ def main():
             write_csv(args.directory / f"review_{slot}.csv", REVIEW_FIELDS,
                       blank_form(targets, slot))
     else:
-        result = review_status(read_csv(args.form_a, REVIEW_FIELDS),
-                               read_csv(args.form_b, REVIEW_FIELDS), targets, now)
+        check = review_differences if args.command == "differences" else review_status
+        result = check(read_csv(args.form_a, REVIEW_FIELDS),
+                       read_csv(args.form_b, REVIEW_FIELDS), targets, now)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         if result["errors"]:
             raise SystemExit(1)

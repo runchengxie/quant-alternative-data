@@ -25,16 +25,28 @@ class PublicLinkTests(unittest.TestCase):
         from src.quant_alternative_data.research.cross_market.compare import visible, link_issues
         data = validate(load("annual-unreviewed.json"))
         self.assertFalse(data["synthetic"])
-        self.assertEqual(len(data["links"]), 7)
+        self.assertEqual(len(data["links"]), 9)
         self.assertFalse(list(visible(data["links"], moment("2026-12-25T09:00:00+08:00"))))
         cutoff = moment("2026-12-25T17:30:00+08:00")
-        self.assertEqual(len(list(visible(data["links"], cutoff))), 7)
+        self.assertEqual(len(list(visible(data["links"], cutoff))), 9)
         self.assertEqual(assess(data, cutoff), [])
         for row in data["links"]:
             self.assertIn("unreviewed", link_issues(row, cutoff, 730))
             self.assertRegex(row["source_version"], r"^sha256:[0-9a-f]{64}$")
         acm = find(data["links"], "acm-hynix-fy2024")
         self.assertNotIn("stale", link_issues(acm, cutoff, 730))
+
+    def test_disclosed_buyer_cannot_receive_supplier_score(self):
+        from src.quant_alternative_data.research.cross_market.compare import assess_link
+        data = validate(load("annual-unreviewed.json"))
+        buyer = find(data["links"], "smartsens-tsmc-fy2024")
+        self.assertEqual((buyer["a_share"], buyer["overseas"], buyer["relation"]),
+                         ("SSE:688213", "TWSE:2330", "customer"))
+        event = {"kind": "capex", "change": "increase"}
+        result = assess_link(event, buyer | {"reviewer": "synthetic"},
+                             moment("2026-12-25T17:30:00+08:00"), 730)
+        self.assertIn("unresolved_direction", result["issues"])
+        self.assertEqual(result["contribution"], 0)
 
     def test_materials_disclosure_alone_does_not_create_a_signal(self):
         from src.quant_alternative_data.research.cross_market.compare import visible, link_issues

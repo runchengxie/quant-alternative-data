@@ -1,6 +1,6 @@
 # CN1 留出集：未见公司与双人盲审
 
-[English](cn1.md) · [研究方案](rd.zh-CN.md) · [开发样本](pilot.zh-CN.md) · [Issue #4](https://github.com/runchengxie/quant-alternative-data/issues/4)
+[English](cn1.md) · [研究方案](rd.zh-CN.md) · [开发样本](pilot.zh-CN.md) · [研究待办](todo.zh-CN.md)
 
 先固定十家公司和三个财年，再于 2026 年 12 月 24 日从巨潮资讯取得 2023 至 2025 年的 30 份年报。本地清单、文件指纹和两张空白复核表均通过校验。两位复核人均未提交标注。本次取得文件的时间不能证明历史可得性。
 
@@ -29,6 +29,7 @@ python3 -m src.quant_alternative_data holdout draw
 python3 -m src.quant_alternative_data holdout manifest /path/to/manifest.csv
 python3 -m src.quant_alternative_data holdout forms /path/to/manifest.csv /path/to/forms
 python3 -m src.quant_alternative_data holdout reviews /path/to/manifest.csv /path/to/forms/review_A.csv /path/to/forms/review_B.csv
+python3 -m src.quant_alternative_data holdout differences /path/to/manifest.csv /path/to/forms/review_A.csv /path/to/forms/review_B.csv
 ```
 
 ## 样本清单
@@ -87,8 +88,15 @@ python3 -m src.quant_alternative_data holdout reviews /path/to/manifest.csv /pat
 
 检索范围为汇川 2025 年 4 月 7 日至 2026 年 11 月 30 日的 22 份投资者关系记录、2024 和 2025 年报，以及两年的半年报。文本提取会漏掉跨行的名称，未匹配不能证明没有相关表述。
 
+## 协调人核对分歧
+
+两人分别交表后，协调人运行 `holdout differences`。表格未完成或校验失败时 `comparison` 为空，不比较部分答案。结果只供协调人使用，不分发给标注者。
+
+先查表格定位。两人都未找到表格的报告单列在 `both_report_no_table`，解释不同会进入队列。定位结果不同或均不确定时先复核原页。项目只按样本编号、去除首尾空白的项目名、序号和页码精确配对。改名、错页或单边记录均保留给人工处理。队列列出两份 CSV 的记录序号（表头算第 1 条），提示阶段、交付证据、交付页码、跨期连续性和备注的差异。
+
+`matched_projects` 仅统计匹配成功的行对。双方同填未知时仍是未知。空队列不能证明答案正确或两人独立。协调人须回看原文，分别记录姓名、裁定时间、依据和仍未解决的问题，原表不改。
+
 ## 尚未完成
 
-- 取得 30 份年报，按实际观察时间填写清单。
 - 由两人独立复核，再比较并裁定分歧。
 - 测量表格召回率、阶段准确率和交付误判。目前均未测量。

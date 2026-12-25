@@ -26,6 +26,11 @@
       "id": "SSE:688082",
       "name": "ACM Research (Shanghai)",
       "side": "a_share"
+    },
+    {
+      "id": "SSE:688213",
+      "name": "SmartSens",
+      "side": "a_share"
     }
   ],
   "links": [
@@ -186,6 +191,52 @@
       "overseas": "KRX:000660",
       "relation": "supplier",
       "summary": "ACM Shanghai identifies SK hynix Inc. as its customer in the glossary.",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2024-12-31"
+    },
+    {
+      "id": "smartsens-tsmc-fy2023",
+      "revision": 1,
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-27/1219885247.PDF",
+      "first_seen": "2026-12-25T08:59:21+00:00",
+      "source_version": "sha256:58c3d7a666c0991b622e391acb6e60c30701c41f323e3018b70953ced44304ab",
+      "location": "2023 annual report, PDF page 27",
+      "published": "2024-04-27+08:00",
+      "reviewer": null,
+      "unknowns": [
+        "contract dates",
+        "purchases from TSMC",
+        "effect of additional capacity",
+        "exact publication time"
+      ],
+      "a_share": "SSE:688213",
+      "overseas": "TWSE:2330",
+      "relation": "customer",
+      "summary": "SmartSens lists TSMC among its main suppliers in its discussion of outsourced manufacturing risks.",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2023-12-31"
+    },
+    {
+      "id": "smartsens-tsmc-fy2024",
+      "revision": 1,
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-19/1223155210.PDF",
+      "first_seen": "2026-12-25T08:59:23+00:00",
+      "source_version": "sha256:b7b35cba18f0e0253f5558c777a72e2aa3f85fdb6fd039e204584d0ba2aa937e",
+      "location": "2024 annual report, PDF page 28",
+      "published": "2025-04-19+08:00",
+      "reviewer": null,
+      "unknowns": [
+        "contract dates",
+        "purchases from TSMC",
+        "effect of additional capacity",
+        "exact publication time"
+      ],
+      "a_share": "SSE:688213",
+      "overseas": "TWSE:2330",
+      "relation": "customer",
+      "summary": "SmartSens lists TSMC among its main suppliers in its discussion of outsourced manufacturing risks.",
       "valid_from": null,
       "valid_to": null,
       "evidence_as_of": "2024-12-31"

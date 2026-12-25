@@ -2,21 +2,29 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
-Inventory A-share annual reports first. Continue earnings Q&A and R&D milestones as auditable pilots. Pick one market, source and target per experiment. Follow [#4](https://github.com/runchengxie/quant-alternative-data/issues/4) for independent validation of A-share R&D extraction. The original 100 filings remain development data.
+Inventory A-share annual reports first. Continue earnings Q&A and R&D milestones as auditable pilots. Pick one market, source and target per experiment. Follow the CN1 checklist below for independent validation of A-share R&D extraction. The original 100 filings remain development data.
 
 [Six-market coverage and expansion](markets.md) · [Ten-year universe and filing intake](universe.md)
 
-## Status and GitHub tasks on 2026-12-25
+## Task tracking and status on 2026-12-25
 
-Reconcile the filing universe and missing versions first. The archive check covered 1,000 distinct PDF hashes across 468 security codes and 997 issuer-years. Of 388 new pairs, 387 yielded text in both years. See the [screening notes](x1.md). The historical pool cannot serve as a market denominator. P0 still needs measured coverage and costs for a complete fiscal year.
+Track research here. The nine tasks from [issue #4](https://github.com/runchengxie/quant-alternative-data/issues/4) follow in order. The 22 tasks from [issue #6](https://github.com/runchengxie/quant-alternative-data/issues/6) appear under first deliverables (four), follow-up studies (R1–R8 and incremental testing) and cross-asset tests (M1–M9). Issue closure records migration only. Choose one independent deliverable at a time. When checking it off, include the commit, verification results, remaining gaps, data permissions and coverage, timing, reproduction steps and result links. Publish only authorized indexes, methods, examples and aggregates.
 
-| Tracker | Scope | Next check |
-|---|---|---|
-| P0–P6 below | Data, coverage and daily operations | Complete the 2026 publication window for FY2025 and reconcile missing filings and revisions |
-| [#4](https://github.com/runchengxie/quant-alternative-data/issues/4) · 9 items | Independent CN1 validation and follow-up studies | Check sampling and blinded forms against the [frozen protocol](cn1.md), keeping development separate |
-| [#6](https://github.com/runchengxie/quant-alternative-data/issues/6) · 22 items | US1, CN1, X1, acceptance, R1–R8, incremental testing and M1–M9 | Review X1 supply direction, dates and counterexamples before measuring incremental value |
+Reconcile the filing universe and missing versions first. The archive contains 1,000 distinct hashes across 468 security codes and 997 issuer-years. Of 388 new pairs, 387 yielded text directly in both years. One report received a separate OCR pass for search and still needs error checking. See [screening notes](x1.md). Complete the 2026 publication window for FY2025 and reconcile missing filings, revisions and costs. The historical pool cannot serve as a market denominator.
 
-The 25 unchecked items here overlap with both issues at different levels of detail. Some have working prototypes. Do not sum these counts or derive a completion rate from them.
+## Independent CN1 validation and fundamental tests
+
+Original baseline `66191a4`. See the [research map](directions.md), [study design](rd.md) and [27 missed reports](exceptions.md). Reserve the 100 FY2021–25 reports from 20 issuers for development. Rule design and review shared evidence, so these results cannot establish model improvement, fundamental predictability or returns.
+
+- [x] Freeze the development baseline. The [protocol](../cn1_holdout/protocol.json) in `ba90602` uses base `fb640b5` and Poppler 26.12.0 with `pdftotext -layout -enc UTF-8`. Strip whitespace and check 研发投入, 项目进展 and the header 主要研发项目名称项目目的项目进展. The union also accepts both 主要研发 and 拟达到 within 40 characters on either side of 项目目的 or 研发目的. At `7985aac`, `python3 -B -m unittest` passed 317 tests. Replaying the hash-matched `review_headers.py` on 100 originals yielded 73 exact and 93 nearby matches, with 95 candidates in the union.
+- [x] Freeze selection before inspecting results. The [draw](cn1.md) selected ten unseen general machinery issuers with three consecutive reports each for FY2023–25. Record announcement URLs, publication and revision dates, first observation, fingerprints and missing reasons by version. All 30 files were checked on 2026-12-24 (`5e49dd0`). Retrieval cannot establish earlier availability.
+- [x] Freeze [label instructions and two blinded forms](cn1.md) at `ba90602`. Distinguish planning, development, validation, customer acceptance, pilot production, award, batch delivery and termination. Preserve unknowns, renames and missing follow-ups. Keep future returns, predictions and the other person's answers hidden. This covers preparation only.
+- [ ] Complete independent acceptance. Reproduce the sample with `holdout draw` and validate the manifest and both forms against the [field guide](cn1.md). Check issuer separation, unique notices and recorded gaps. Sampling and validation tests exist. Two independent reviews, independence checks and adjudication remain pending.
+- [ ] Compare keywords, the union rule and a frozen model on identical pages. Report table recall, stage accuracy, false delivery claims, time and cost. Separate disagreements and parsing failures.
+- [ ] Build point-in-time project histories. Measure progression rates, time to first delivery and stalled shares. Keep absent disclosures missing and never backfill revisions.
+- [ ] Hold firms and years fixed. Compare next-year revenue growth errors for a fundamentals and price-volume baseline, then add disclosure count and length, then project progress.
+- [ ] Separately test subsequent 12-month industry-adjusted returns, turnover and costs on matured observations. Record suspensions, price limits and other trading restrictions.
+- [ ] Introduce hiring, patents, contract awards, brand and social data one at a time. Rerun benchmarks on identical coverage and synchronize reviewed results and limitations across both languages and the research site.
 
 ## Market-wide A-share research and daily updates
 
@@ -25,24 +33,24 @@ These are targets. Measure coverage by fiscal year and test signals by availabil
 - [ ] P0 Inventory existing storage, market data and filing archives. Check security histories, calendars, prices, adjustments, filing indexes and originals. List rights, owners, gaps, duplicates, free space and incremental costs by source and year. Estimate total costs from one measured fiscal year.
 - [ ] P1 Reconstruct issuers required to file each year. Start with FY2016–2025, add FY2011–2015 for fifteen years and assess FY2010 separately. Use historical listing status and reporting duties, including delisted firms, renamings, code changes and multiple listings. Report expected, acquired, parseable and missing issuer counts and rates by year, exchange and industry. Flag unknown denominators. Use the [two top-800 pools](universe.md) only as comparisons.
 - [ ] P2 Archive and parse reports. Keep checksums, pages, corrections and withdrawals by issuer, fiscal year, filing and version. Record publication, first observation and processing completion with time zones. Replay only versions meeting all three conditions before cutoff. Use backfills descriptively or from actual availability onward. Sample across years and layouts, reporting table location, field extraction and year-to-year matching errors separately.
-- [ ] P3 Register 10–20 candidate indicators. Extend the [annual panel](panel.md), starting with whether R&D progress improves next-period revenue growth forecasts. Then test delays and delivery, changes in management discussion and risk language, and customer and supplier concentration. Specify formulas, lags, missingness, baselines and counterexamples. Tag the 100 development reports, 90 exploratory reports and #4 blind sample separately. Check overlap and isolate holdouts.
+- [ ] P3 Register 10–20 candidate indicators. Extend the [annual panel](panel.md), starting with whether R&D progress improves next-period revenue growth forecasts. Then test delays and delivery, changes in management discussion and risk language, and customer and supplier concentration. Specify formulas, lags, missingness, baselines and counterexamples. Tag the 100 development reports, 90 exploratory reports and CN1 blind sample separately. Check overlap and isolate holdouts.
 - [ ] P4 Measure incremental value. Test operating forecasts first. Require point-in-time evidence for returns. Freeze horizons and rolling out-of-sample windows. On identical dates and securities compare size, valuation, profitability, growth, momentum and available expectations with and without candidate indicators. Report forecast errors, Rank IC before and after industry and size controls, ICIR, decay, turnover and net results. Document multiple testing, delistings, suspensions and null findings. Where timing fails, report coverage gaps only.
 - [ ] P5 Validate daily operation. Agree on versions, fields, owners and acceptance commands with market data, factor evaluation, backtest and daily report projects. Trial incremental runs each trading day and log delays, missing records and parsing failures. Test duplicate imports, corrections, recovery and alerts. Reconcile incremental runs with full rebuilds and prevent stale output from appearing current.
 - [ ] P6 Expand sources and markets. Add interim and quarterly reports, event filings, earnings calls, investor Q&A and site visits. Follow R1–R7 for patents, hiring, tenders and social media. Verify historical subsidiary links. Under the six-market plan assess 15–20 years for the US and ten each for Hong Kong, Japan and Korea. Continue Taiwan intake. Report actual start dates, rights and gaps per market.
 
-## Pilot status on 2026-12-24
+## Pilot status on 2026-12-25
 
 | Track | Evidence so far | Next step |
 |---|---|---|
 | [US1](us1.md) | 20 releases across ten issuers, ten with stated times. Intel and AMD have two quarters of filing comparisons. | Collect remaining originals and filings. Verify Q&A and price permissions. |
 | [CN1](cn1.md) | Ten unseen issuers, three fiscal years and blinded forms are fixed. None of seven Inovance leads confirms delivery for a specific project. | All 30 PDFs passed file checks. Two independent reviews are pending. |
-| [X1](x1.md) | [Semiconductor map](https://runchengxie.github.io/quant-alternative-data/industry.html#en) shows five unreviewed cases spanning materials, vaporizers, past customers and an unknown relationship. Both event windows expired. | Review validity dates and identify unlinked controls. |
+| [X1](x1.md) | [Semiconductor map](https://runchengxie.github.io/quant-alternative-data/industry.html#en) shows six unreviewed cases including SmartSens as a buyer from TSMC. Both event windows expired. | Review validity dates and identify unlinked controls. |
 | [M1 and M2](market-baselines.md) | Synthetic prices test time zones, night sessions and contract rolls. | Verify trading calendars and price data permissions before aligning events. |
 
 ## First deliverables
 
 - [ ] **US1 Standalone US stock selection.** Choose ten peers and two adjacent reporting periods. Pair 10-Q, 10-K or 8-K earnings exhibits with licensed call transcripts. Label changes in orders, pricing, inventory and guidance. Separate management responses from analyst questions. Check subsequent revenue growth and separately measure 5- and 20-day industry-relative returns after release. Keep a filings-only baseline when transcripts are missing.
-- [ ] **CN1 Standalone A-share selection.** Match CNINFO disclosures with investor relations records, earnings briefings and exchange Q&A from Shenzhen and Shanghai. Separate intent, signed contracts, acceptance, revenue recognition and delays. Deliver paired excerpts and counterexamples before comparing with project milestones in #4. Estimate weights and report results separately by market.
+- [ ] **CN1 Standalone A-share selection.** Match CNINFO disclosures with investor relations records, earnings briefings and exchange Q&A from Shenzhen and Shanghai. Separate intent, signed contracts, acceptance, revenue recognition and delays. Deliver paired excerpts and counterexamples before comparing with project milestones in the CN1 checklist. Estimate weights and report results separately by market.
 - [ ] **X1 Overseas events mapped to A-shares.** Start with semiconductor equipment. Track changes in capex guidance or orders in the US, Hong Kong, Japan and Korea. Link to A-share customers, suppliers and competitors using relationships public at the time. Record evidence, direction, effective dates and unknowns. Compare overseas industry returns alone, then add disclosures, then company links. Use unlinked peers as controls and distinguish demand growth from competitive pressure.
 - [ ] **Acceptance.** Record security and entity IDs, source location, publication and availability timestamps with zones, revisions, model version and human labels. Deliver sanitized examples, missed events and false positives, baseline comparisons and reproducible tests. Small samples test the process only. Freeze industries, dates, windows and unseen firms before scaling. Report missing and delisted firms separately.
 
@@ -53,11 +61,20 @@ These are targets. Measure coverage by fiscal year and test signals by availabil
 - [x] Replay the [snapshot rules](rd.md) around each release and correction using synthetic records. Keep the old result until both publication and first observation precede the cutoff. Test a revision, an ambiguous match and a missing date. Withhold undated evidence from replay.
 - [ ] Collect real project-level commercial evidence for the three projects, including delays and counterexamples, with an independent second review. None is recorded yet.
 - [ ] Document first observation for real sources so they can enter the replay. A retrospective download cannot establish historical availability.
-- [ ] Publish a reviewed side-by-side comparison with a counterexample and source links before exposing a versioned public summary. Keep extraction and computation here. Consumers must handle missing fields and stale versions. Validate extraction on unseen issuers under #4 and report matching errors separately from commercial evidence. Do not infer a return signal from this case.
+- [ ] Publish a reviewed side-by-side comparison with a counterexample and source links before exposing a versioned public summary. Keep extraction and computation here. Consumers must handle missing fields and stale versions. Validate extraction on unseen issuers under the CN1 protocol and report matching errors separately from commercial evidence. Do not infer a return signal from this case.
 
 ## Follow-up studies
 
 Test each idea in one market before adapting local sources in the other. Check comparability and entity ownership before expanding coverage.
+
+- [ ] R1 Talent flows, hiring and technical output
+- [ ] R2 Trademarks, brand searches and consumer demand
+- [ ] R3 Social posts, images, videos and product delivery
+- [ ] R4 Tenders, repeat orders, shipping and supply chains
+- [ ] R5 Industrial activity, satellite observations and capacity
+- [ ] R6 Governance, organization and management commitments
+- [ ] R7 Platform network effects and product approvals
+- [ ] R8 REITs, operating cash flow and cross-asset controls
 
 | ID | US inputs | A-share mapping and local inputs | Validation |
 |---|---|---|---|
@@ -71,7 +88,7 @@ Test each idea in one market before adapting local sources in the other. Check c
 | R8 REITs and real assets | Comparable rents, occupancy, lease expirations and visits | Logistics occupancy, toll traffic and operating disclosures | Predict cash flow by asset type. Treat commodity, crypto and REIT prices as cross-asset controls |
 
 - [ ] **Register one R1–R8 study.** Specify permissions, historical coverage and stopping criteria. Prefer R1 or R2. Use authorized public or aggregate data only. Do not publish personal records or restricted material.
-- [ ] **Measure incremental value.** Separate pre-open and intraday decisions, use only received versions and start intraday measurement at the next tradable point. Align holidays and daylight saving. On matched samples, compare fundamentals, price, volume, industry and disclosure length controls against augmented models. Report rolling forecast errors, rank correlations and bucket returns. Include turnover, costs and trading restrictions for portfolios. Track null results and multiple testing.
+- [ ] **Measure incremental value on matched rolling samples.** Separate pre-open and intraday decisions, use only received versions and start intraday measurement at the next tradable point. Align holidays and daylight saving. On matched samples, compare fundamentals, price, volume, industry and disclosure length controls against augmented models. Report rolling forecast errors, rank correlations and bucket returns. Include turnover, costs and trading restrictions for portfolios. Track null results and multiple testing.
 
 ## Additional sources and measures
 
@@ -87,7 +104,7 @@ These are candidates. Record permissions, historical versions, coverage dates, g
 | R6 Disclosure and expectations | Prospectuses, exchange responses, investor meetings, analyst sentiment, forecasts and consensus changes. Track repeated questions, specific evidence, inconsistencies, deadlines and delivery | Check impairments, defaults, earnings revisions and forecast errors. Separate management tone from question tone and control for analyst coverage |
 | R7 Sector events | Clinical registration, reimbursement lists, device registration, vehicle suppliers, game licenses and rankings, software releases, consumer filings, robot specifications and chip customer qualification | Measure time from approval or validation to launch, repeat purchases and revenue by sector. Separate delays, termination and lost follow-up |
 
-**Joint tests.** Cross technology, workforce, brand, customer and execution scores with valuation. An optional extension covers 2019–2025 reports from about 100 automation, robotics and semiconductor equipment firms, distinct from the existing 100 reports. Review project matching, stalls and time to commercialization. Check revenue, margins and ROIC over the next two years, then industry-relative returns at 6, 12 and 24 months on matured samples. Keep the independent design in #4 unchanged.
+**Joint tests.** Validate each source separately first. For a single target, cross technology, workforce, brand, customer and execution scores with valuation. An optional extension covers 2019–2025 reports from about 100 automation, robotics and semiconductor equipment firms, distinct from the existing 100 reports. Review project matching, stalls and time to commercialization. Check revenue, margins and ROIC over the next two years, then industry-relative returns at 6, 12 and 24 months on matured samples. Keep the independent design in the CN1 checklist unchanged.
 
 ## X1 cross-market and cross-asset tests
 
