@@ -2,28 +2,14 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R&amp;D disclosure atlas · A 股研发披露</title>
 <meta name="color-scheme" content="light dark">
-<script>
-const themeKey='quant-alternative-data.theme';
-const systemDark=matchMedia('(prefers-color-scheme: dark)');
-let appearance='system';
-try {
-  const saved=localStorage.getItem(themeKey);
-  if (saved==='light' || saved==='dark') appearance=saved;
-} catch {}
-function applyTheme(){
-  document.documentElement.dataset.theme=appearance==='system'
-    ? (systemDark.matches?'dark':'light') : appearance;
-}
-applyTheme();
-systemDark.addEventListener('change',applyTheme);
-</script>
+<script src="theme.js"></script>
 <link rel="stylesheet" href="atlas.css">
 <main>
 <header>ALTERNATIVE DATA　/　01 <div class="controls">
 <select id="appearance" aria-label="Appearance"></select>
 <button id="switch" type="button">中文</button>
 </div></header>
-<nav class="pages"><a id="changes" href="changes.html">Annual changes →</a></nav>
+<nav class="pages"><a id="changes" href="changes.html">Annual changes →</a><a id="map" href="industry.html">03　Industry map →</a></nav>
 <h1 id="title">Can we follow R&amp;D projects across annual reports?</h1>
 <p id="lead"></p>
 <section><div class="line"><h2 id="chart"></h2><select id="metric" aria-labelledby="chart"></select></div>
@@ -48,7 +34,7 @@ const research = {
     coverage: 'Six markets · sample and sources',
     cn: ['A-share disclosures', 'We verified 30 reports from 10 additional companies. Two independent reviews are pending. A separate expansion covers 30 more issuers and 90 issuer-years, with three extra versions.'],
     us: ['US earnings', 'The index covers 20 releases from 10 issuers. Ten have publication times. All archived copies arrived too late for historical replay.'],
-    cross: ['Supply chains', 'The initial TSMC budget was recorded after the event window. One materials link awaits review. It does not establish equipment orders. Event comparisons use synthetic inputs.'],
+    cross: ['Supply chains', 'Explore three cases involving TSMC and SK hynix on the industry map. Both events were observed too late. No new equipment orders have been verified.'],
     market: ['Market benchmarks', 'Simulated calendars test time zones, night sessions and contract rolls. No real returns have been measured.']
   },
   zh: {
@@ -58,28 +44,15 @@ const research = {
     coverage: '六市场样本与来源',
     cn: ['A 股披露', '另选 10 家公司，已核验 30 份年报文件，待两人独立标注。扩样另取 30 家，覆盖 90 个公司年度，另存 3 份不同版本。'],
     us: ['美股业绩', '已登记 10 家公司的 20 条业绩公告，其中 10 条标明发布时间。原件均为事后取得，暂不能做历史回放。'],
-    cross: ['供应链', '取得台积电初始资本预算时，事件窗口已经结束。一条材料供应关系待复核，不能据此推断设备订单。事件对比仅用合成数据。'],
+    cross: ['供应链', '产业图谱展示台积电和海力士的三组案例。两起事件都发现得太晚，尚未核实新增设备订单。'],
     market: ['行情基准', '已用模拟交易日历检查时区、夜盘和换月处理，尚未检验真实收益。']
   }
 };
-const themes={
-  en:{label:'Appearance',system:'System',light:'Light',dark:'Dark'},
-  zh:{label:'外观',system:'跟随系统',light:'浅色',dark:'深色'}
-};
-function renderAppearance(){
-  const menu=el('appearance'),copy=themes[lang];
-  menu.setAttribute('aria-label',copy.label);
-  menu.replaceChildren(...['system','light','dark'].map(key=>new Option(copy[key],key)));
-  menu.value=appearance;
-}
-el('appearance').onchange=event=>{
-  appearance=event.target.value;
-  applyTheme();
-  try {localStorage.setItem(themeKey,appearance)} catch {}
-};
 let lang=location.hash==='#zh'?'zh':'en';
 function render(){
-renderAppearance();
+renderAppearance(lang);
+el('map').href='industry.html#'+lang;
+el('map').textContent=lang==='zh'?'03　产业图谱 →':'03　Industry map →';
 const t=labels[lang],zh=lang==='zh',suffix=zh?'.zh-CN':'';
 document.documentElement.lang=zh?'zh-CN':'en';
 el('switch').textContent=zh?'English':'中文';

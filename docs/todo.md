@@ -24,7 +24,7 @@ These are targets. Measure coverage by fiscal year and test signals by availabil
 |---|---|---|
 | [US1](us1.md) | 20 releases across ten issuers, ten with stated times. Intel and AMD have two quarters of filing comparisons. | Collect remaining originals and filings. Verify Q&A and price permissions. |
 | [CN1](cn1.md) | Ten unseen issuers, three fiscal years and blinded forms are fixed. None of seven Inovance leads confirms delivery for a specific project. | All 30 PDFs passed file checks. Two independent reviews are pending. |
-| [X1](x1.md) | Initial TSMC capex guidance and one materials link recorded. The event window expired. | Review validity dates and identify unlinked controls. |
+| [X1](x1.md) | [Semiconductor map](https://runchengxie.github.io/quant-alternative-data/industry.html#en) shows one materials disclosure, one historical link and one unresolved case. Both event windows expired. | Review validity dates and identify unlinked controls. |
 | [M1 and M2](market-baselines.md) | Synthetic prices test time zones, night sessions and contract rolls. | Verify trading calendars and price data permissions before aligning events. |
 
 ## First deliverables

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semiconductor industry map · 半导体产业图谱</title>
+<meta name="color-scheme" content="light dark">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="industry.css">
+<main>
+<header>ALTERNATIVE DATA　/　03 <div class="controls">
+<select id="appearance" aria-label="Appearance"></select>
+<button id="switch" type="button">中文</button>
+</div></header>
+<nav class="pages"><a id="home" href="index.html"></a><a id="annual" href="changes.html"></a></nav>
+<h1 id="title"></h1>
+<p id="lead"></p>
+<div id="routes" role="group" aria-labelledby="title"></div>
+<section aria-live="polite" aria-atomic="true">
+  <strong id="status"></strong>
+  <h2 id="question"></h2>
+  <p id="finding"></p>
+  <p id="gap"></p>
+  <nav id="sources"></nav>
+</section>
+<footer><small id="limit"></small><a id="rules"></a></footer>
+</main>
+<script type="application/json" id="records">
+{
+  "tsmc-2026-initial-budget": "https://investor.tsmc.com/chinese/encrypt/files/encrypt_file/reports/2026-01/51d09df96cd89ac19d65af39032b038dc2896a24/TSMC%204Q25%20Transcript.pdf",
+  "kfmi-tsmc-targets-fy2025": "https://static.cninfo.com.cn/finalpage/2026-04-16/1225108970.PDF",
+  "skhynix-pt7-2026-07-22": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526311230/d121520d6k.htm",
+  "acm-skhynix-prospectus-2021": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2021-11-12/688082_20211112_1_j3KglZRC.pdf",
+  "acm-skhynix-annual-2025": "https://static.cninfo.com.cn/finalpage/2026-02-27/1224986438.PDF",
+  "hwatsing-skhynix-annual-2025": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225156951.PDF"
+}
+</script>
+<script src="industry.js"></script>
+</html>

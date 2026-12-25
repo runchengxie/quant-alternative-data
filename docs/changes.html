@@ -2,28 +2,14 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Annual changes · 年报变化</title>
 <meta name="color-scheme" content="light dark">
-<script>
-const themeKey='quant-alternative-data.theme';
-const systemDark=matchMedia('(prefers-color-scheme: dark)');
-let appearance='system';
-try {
-  const saved=localStorage.getItem(themeKey);
-  if (saved==='light' || saved==='dark') appearance=saved;
-} catch {}
-function applyTheme(){
-  document.documentElement.dataset.theme=appearance==='system'
-    ? (systemDark.matches?'dark':'light') : appearance;
-}
-applyTheme();
-systemDark.addEventListener('change',applyTheme);
-</script>
+<script src="theme.js"></script>
 <link rel="stylesheet" href="atlas.css">
 <main>
 <header>ALTERNATIVE DATA　/　02 <div class="controls">
 <select id="appearance" aria-label="Appearance"></select>
 <button id="switch" type="button">中文</button>
 </div></header>
-<nav class="pages"><a id="back" href="index.html">← 01</a></nav>
+<nav class="pages"><a id="back" href="index.html">← 01</a><a id="map" href="industry.html">03　Industry map →</a></nav>
 <h1 id="title"></h1>
 <p id="lead"></p>
 <section>
@@ -38,21 +24,6 @@ systemDark.addEventListener('change',applyTheme);
 </main>
 <script>
 const el=id=>document.getElementById(id);
-const themes={
-  en:{label:'Appearance',system:'System',light:'Light',dark:'Dark'},
-  zh:{label:'外观',system:'跟随系统',light:'浅色',dark:'深色'}
-};
-function renderAppearance(){
-  const menu=el('appearance'),copy=themes[lang];
-  menu.setAttribute('aria-label',copy.label);
-  menu.replaceChildren(...['system','light','dark'].map(key=>new Option(copy[key],key)));
-  menu.value=appearance;
-}
-el('appearance').onchange=event=>{
-  appearance=event.target.value;
-  applyTheme();
-  try {localStorage.setItem(themeKey,appearance)} catch {}
-};
 let lang=location.hash==='#zh'?'zh':'en';
 
 const copy={
@@ -85,7 +56,9 @@ function render(){
  const t=copy[lang], zh=lang==='zh';
  document.documentElement.lang=zh?'zh-CN':'en';
  document.title=t.title;
- renderAppearance();
+ renderAppearance(lang);
+el('map').href='industry.html#'+lang;
+el('map').textContent=lang==='zh'?'03　产业图谱 →':'03　Industry map →';
  el('switch').textContent=zh?'English':'中文';
  for(const key of ['title','lead','question','similar','method','scope','limits','sources','code','more','back']) el(key).textContent=t[key];
  el('back').href='index.html#'+lang;
