@@ -6,6 +6,8 @@ Run from the checkout with Python 3.11+ and an IANA time zone database. Implemen
 
 Set CONFIG_ROOT for the process or pass `--workspace` with the absolute path to `CONFIG_ROOT/shared/workspace.toml` on archive commands. Its [roots] table supplies DATA_ROOT and CONFIG_ROOT. Environment values override the table. Copy [the example](../config/archive.example.toml) to `CONFIG_ROOT/projects/quant-alternative-data/archive.toml` and adjust the paths. Set project to the checkout path relative to CODE_ROOT, either `quant-alternative-data` or `quant/quant-alternative-data`. The archive resolves that path under DATA_ROOT. Keep originals, review forms and task outputs outside Git. A consumer can read the published summary without importing another project.
 
+For a dedicated disk, set `project_root` in the private archive configuration to an existing absolute directory named `quant-alternative-data`. Use its canonical path outside Git. Keep project set. This overrides only this project’s storage location. An unavailable directory raises an error without falling back to the system disk. Use `python -m src.quant_alternative_data archive path` to resolve the directory for collection and task outputs. Update explicit paths and service arguments separately during migration.
+
 Development points to the 100 PDFs in [the registry](../artifacts/studies/filings.csv), named by lowercase URL basename. Batch holds a separate intake. Its UTF-8 JSON manifest contains a nonempty files array with unique batch-relative path and lowercase sha256 per file. Use a trusted manifest. Verification checks listed files only. Keep provenance alongside the files and record actual receipt times separately. A matching hash cannot establish historical availability.
 
 ```sh

@@ -84,6 +84,33 @@ class ArchiveTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 load_paths(self.root, c)
 
+    def test_private_project_root_without_workspace_relocation(self):
+        config = self.root / "archive.toml"
+        volume = self.root / "disk" / "quant-alternative-data"
+        volume.mkdir(parents=True)
+
+        def configure(root, batch="raw/intake"):
+            config.write_text('project = "quant/quant-alternative-data"\n'
+                              'development = "tasks/dev"\n'
+                              f'batch = "{batch}"\nproject_root = {json.dumps(str(root))}\n')
+
+        configure(volume)
+        paths = load_paths(self.root, config)
+        self.assertEqual(paths.project, volume)
+        self.assertEqual(paths.manifest, volume / "raw/intake/verified-sources.json")
+        self.assertEqual(paths.development, volume / "tasks/dev")
+        for invalid in ("quant-alternative-data", self.root, volume / "missing/quant-alternative-data"):
+            configure(invalid)
+            with self.assertRaises(ValueError):
+                load_paths(self.root, config)
+        configure(volume, "../escape")
+        with self.assertRaises(ValueError):
+            load_paths(self.root, config)
+        configure(volume)
+        (volume.parent / ".git").mkdir()
+        with self.assertRaises(ValueError):
+            load_paths(self.root, config)
+
     def test_development_registry(self):
         sources = inventory(self.root)
         self.assertEqual(len(sources), 100)

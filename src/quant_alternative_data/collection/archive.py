@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ..paths import DEVELOPMENT_INDEX as INDEX
+from ..storage import git_marker
 
 
 @dataclass(frozen=True)
@@ -43,7 +44,16 @@ def load_paths(data_root, config):
     project = settings["project"]
     if project not in ("quant-alternative-data", "quant/quant-alternative-data"):
         raise ValueError("Unexpected project")
-    root = child(data_root, project)
+    if "project_root" in settings:
+        value = settings["project_root"]
+        if not isinstance(value, str) or not Path(value).is_absolute():
+            raise ValueError("project_root must be an absolute path")
+        root = Path(value)
+        if (root.name != "quant-alternative-data" or not root.is_dir()
+                or root.resolve() != root or any(git_marker(p) for p in (root, *root.parents))):
+            raise ValueError("Expected an existing canonical project_root outside Git")
+    else:
+        root = child(data_root, project)
     batch = child(root, settings.get("batch", "."))
     return Paths(root, child(root, settings["development"]), batch,
                  child(batch, settings.get("manifest", "verified-sources.json")))
