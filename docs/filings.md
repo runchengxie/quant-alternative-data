@@ -17,6 +17,8 @@ This does not download documents or check pagination completeness. Title hints d
 
 ## Collect a bounded sample
 
+Use `python -m src.quant_alternative_data.cn_queue DIAGNOSTIC STOCKS OUTPUT` with a saved CNINFO stockList. The optional `--pilot DIRECTORY` checks completed 2016–2025 pages before excluding their exact code/orgId pairs. Review coverage.csv before passing issuers.txt to cn_collect. The directory is a lookup aid, not historical ownership evidence. Use `cn_versions.classify` on parsed rows to flag uncertain versions. For one reviewed row, `cn_pdf.fetch(row, absolute_path)` saves or verifies a PDF and receipt. Space requests apart, stop on refusal and retain the originals.
+
 For market data, [US universe](../src/quant_alternative_data/us_universe.py) takes a separate sessions CSV and point-in-time JSONL snapshots. Run `python -m src.quant_alternative_data.us_universe --help` for formats. SEC filings alone cannot supply this panel. [Factor probe](../src/quant_alternative_data/factor_probe.py) checks one high-minus-low period using complete signals dated before cutoff and supplied total returns. It charges both baskets and splits ties. It cannot establish execution feasibility.
 
 Use an empty task directory OUT outside Git. ISSUERS is a UTF-8 file with one verified stock code and CNINFO orgId per line, separated by a space, no header. DIAGNOSTIC is the [monthly coverage CSV](universe.md). Only run the last command with an authorized contact name and email supplied privately in SEC_IDENTITY.

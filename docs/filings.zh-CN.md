@@ -17,6 +17,8 @@ python -m src.quant_alternative_data.filings "$OUT/index.sqlite" --cik 2488 "$RA
 
 ## 采集指定样本
 
+运行 `python -m src.quant_alternative_data.cn_queue DIAGNOSTIC STOCKS OUTPUT`，其中 STOCKS 为已保存的巨潮 stockList 文件。可选参数 `--pilot DIRECTORY` 先核验 2016 至 2025 年已采集的分页，再排除代码和机构编号都匹配的任务。核对 coverage.csv 后再把 issuers.txt 交给 cn_collect。目录只用于查询，无法证明历史归属。用 `cn_versions.classify` 标记版本不确定的年报。对已核实的单条记录，调用 `cn_pdf.fetch(row, absolute_path)` 保存或核验 PDF 和回执。请求间留出间隔，遇到拒绝应停止，保留原件。
+
 [美股股票池](../src/quant_alternative_data/us_universe.py) 另需交易日历 CSV 和按当时可用信息构建的月度快照 JSONL。运行 `python -m src.quant_alternative_data.us_universe --help` 查看格式。仅靠 SEC 文件无法还原这个面板。[因子检验](../src/quant_alternative_data/factor_probe.py) 使用截止时点前的完整信号和另行提供的总收益率，计算单期高分组与低分组的收益差。两组都计成本，边界同分时平分权重。实际成交条件还需单独验证。
 
 OUT 指向仓库外的空任务目录。ISSUERS 为 UTF-8 文本，每行填一个核对过的证券代码和巨潮 orgId，以空格分隔，无表头。DIAGNOSTIC 指向[月末股票池明细](universe.zh-CN.md)。最后一条命令只在通过 SEC_IDENTITY 私下设置获授权的联系名称和邮箱后运行。

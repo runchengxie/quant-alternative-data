@@ -33,6 +33,7 @@ from hashlib import sha256
 import io
 import json
 from pathlib import Path
+from .storage import git_marker
 import shutil
 import tempfile
 from zoneinfo import ZoneInfo
@@ -153,7 +154,7 @@ def run(sessions_path, snapshots_path, output, from_year=2016, to_year=2025, top
     output = Path(output).resolve()
     if output.exists():
         raise ValueError("OUTPUT already exists")
-    if any((parent / ".git").exists() for parent in output.parents):
+    if any(git_marker(parent) for parent in output.parents):
         raise ValueError("OUTPUT must be outside any Git checkout")
     raw, digest = Path(sessions_path).read_bytes(), sha256()
     sessions = read_sessions(raw)
