@@ -9,7 +9,7 @@
 <select id="appearance" aria-label="Appearance"></select>
 <button id="switch" type="button">中文</button>
 </div></header>
-<nav class="pages"><a id="changes" href="changes.html">Annual changes →</a><a id="map" href="industry.html">03　Industry map →</a><a id="galaxy" href="galaxy.html">04　Galaxy demo →</a></nav>
+<nav class="pages"><a id="changes" href="changes.html">Annual changes →</a><a id="map" href="industry.html">03　Industry map →</a><a id="galaxy" href="galaxy.html">04　Galaxy demo →</a><a id="panel" href="coverage.html">05　Coverage →</a></nav>
 <h1 id="title">Can we follow R&amp;D projects across annual reports?</h1>
 <p id="lead"></p>
 <section><div class="line"><h2 id="chart"></h2><select id="metric" aria-labelledby="chart"></select></div>
@@ -51,6 +51,8 @@ const research = {
 let lang=location.hash==='#zh'?'zh':'en';
 function render(){
 renderAppearance(lang);
+el('panel').href='coverage.html#'+lang;
+el('panel').textContent=lang==='zh'?'05　年报覆盖 →':'05　Coverage →';
 el('galaxy').href='galaxy.html#'+lang;
 el('galaxy').textContent=lang==='zh'?'04　产业星系演示 →':'04　Galaxy demo →';
 el('map').href='industry.html#'+lang;

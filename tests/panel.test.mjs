@@ -1,0 +1,58 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+
+class Element {
+  children = [];
+  style = {};
+  value = '';
+  selectedIndex = 0;
+  append(...items) { this.children.push(...items); }
+  replaceChildren(...items) { this.children = items; }
+  setAttribute(name, value) { this[name] = value; }
+}
+function page(name,lang) {
+  const html = readFileSync('docs/'+name+'.html','utf8');
+  const nodes = {};
+  for (const [,id] of html.matchAll(/ id="([^"]+)"/g)) {
+    assert.ok(!nodes[id],id);
+    nodes[id] = new Element();
+  }
+  if (nodes.records) nodes.records.textContent = html.split('id="records">')[1].split('</script>')[0];
+  const document = {
+    getElementById:id=>nodes[id] || nodes.routes?.children.find(n=>n.id===id),
+    documentElement:{}, createElement:()=>new Element()
+  };
+  const script = name==='index' ? html.split('<script>')[1].split('</script>')[0] :
+    readFileSync('docs/'+name+'.js','utf8');
+  runInNewContext(script,{document,location:{hash:'#'+lang},window:{},Option:Element,renderAppearance(){}});
+  for (const node of Object.values(nodes)) if (node.href) {
+    const path = node.href.split('#')[0].replace('https://github.com/runchengxie/quant-alternative-data/blob/main/','');
+    assert.ok(existsSync(path.startsWith('docs/') ? path : 'docs/'+path),path);
+  }
+  return nodes;
+}
+for (const lang of ['en','zh']) {
+  test('coverage '+lang,()=>{
+    assert.equal(page('index',lang).panel.href,'coverage.html#'+lang);
+    const n = page('coverage',lang);
+    assert.equal(n.industry.href,'industry.html#'+lang);
+    assert.equal(n.bars.children.at(-1).children[2].textContent,'20');
+    for (const [metric,total] of [['1',1297],['2',528],['3',20]]) {
+      n.metric.value=metric;
+      n.metric.onchange();
+      assert.equal(n.bars.children.reduce((s,r)=>s+Number(r.children[2].textContent),0),total);
+    }
+  });
+  test('relationship filter '+lang,()=>{
+    const n=page('industry',lang);
+    for (const [value,count] of [['2330',3],['KFMI',2],['688082',1],['xxx',0],['',6]]) {
+      n.search.value=value;
+      n.search.oninput();
+      assert.equal(n.routes.children.filter(b=>!b.hidden).length,count);
+      assert.equal(n.relation.hidden,!count);
+      if (value==='688082') assert.match(n.sources.children[0].href,/#page=433$/);
+    }
+  });
+}

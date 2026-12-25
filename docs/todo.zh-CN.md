@@ -7,6 +7,8 @@
 [六市场披露与扩样](markets.zh-CN.md) · [十年股票池与公告采集](universe.zh-CN.md)
 
 ## 任务入口与进度（2026-12-25）
+[覆盖与原文查询](research-panel.zh-CN.md)记录了 1,300 份快照的增量核对和开发集预测试验。历史可用时间与独立验证仍待核查。
+
 
 本页统一维护研究任务。[原议题 #4](https://github.com/runchengxie/quant-alternative-data/issues/4) 的 9 项按顺序列在下方。[原议题 #6](https://github.com/runchengxie/quant-alternative-data/issues/6) 的 22 项分布在第一轮交付（4 项）、后续研究（R1–R8 和增量检验）及跨资产检验（M1–M9）。关闭议题只表示清单已迁移。每次选一条独立交付，完成后在这里勾选，附提交、验证结果、遗留问题、数据使用权限与覆盖、时间口径、复现步骤和结果链接。仅公开获准发布的索引、方法、样例和汇总。
 

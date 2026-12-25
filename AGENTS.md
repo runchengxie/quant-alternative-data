@@ -17,4 +17,4 @@ From the checkout root run the applicable checks and report the revision, result
 
 - Python 3.11+ with time zone data and DuckDB: `python -B -m unittest`. Check command help and run `python -B -m src.quant_alternative_data holdout draw` for protocol or layout changes. A relocation must preserve the entire draw.
 - Java 21 and Maven: `mvn -B -ntp -f src/java/pom.xml clean verify` for audit or registry changes.
-- Graph: `node tests/galaxy.test.mjs`. For changes to Pages check links in both languages and verify the deployed revision.
+- Graph: `node tests/galaxy.test.mjs && node tests/panel.test.mjs`. For changes to Pages check links in both languages and verify the deployed revision.

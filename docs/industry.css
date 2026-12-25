@@ -26,3 +26,5 @@
   #routes span:nth-child(2) {font-size:12px; gap:4px}
   #sources {align-items:start; flex-direction:column}
 }
+#routes button[hidden]{display:none}
+#search{font:inherit;width:min(100%,26rem);background:var(--paper);color:inherit;border:1px solid var(--border);padding:8px 12px;border-radius:6px}

@@ -135,6 +135,8 @@ function render() {
   const zh = location.hash === '#zh', lang = zh ? 'zh' : 'en', text = copy[lang];
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
   renderAppearance(lang);
+  el('coverage').href='coverage.html#'+lang;
+  el('coverage').textContent=lang==='zh'?'05　年报覆盖 →':'05　Coverage →';
   el('galaxy').href='galaxy.html#'+lang;
   el('galaxy').textContent=lang==='zh'?'04　产业星系演示 →':'04　Galaxy demo →';
   el('switch').textContent = zh ? 'English' : '中文';
@@ -160,7 +162,23 @@ function render() {
     }
     return button;
   }));
-  show(selected, text);
+  const search = el('search');
+  search.placeholder = zh ? '搜公司名或证券代码' : 'Search company or ticker';
+  search.setAttribute('aria-label', search.placeholder);
+  el('empty').textContent = zh ? '没有匹配的关系，试试 2330。' : 'No matching relationship. Try 2330.';
+  search.oninput = () => {
+    const term = search.value.trim().toLowerCase();
+    const matches = routes.filter(route => {
+      const names = [copy.en,copy.zh].flatMap(t => [t[route.id].from,t[route.id].to]);
+      const match = [route.code,route.target,...names].some(v => v.toLowerCase().includes(term));
+      el(route.id).hidden = !match;
+      return match;
+    });
+    el('empty').hidden = matches.length > 0;
+    el('relation').hidden = !matches.length;
+    if (matches.length) show(matches.includes(selected) ? selected : matches[0], text);
+  };
+  search.oninput();
 }
 window.onhashchange = render;
 render();

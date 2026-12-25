@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Annual report coverage · 年报覆盖</title>
+<meta name="color-scheme" content="light dark">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="atlas.css">
+<style>
+#totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px}
+#totals strong{display:block;font:normal clamp(29px,4vw,44px) Georgia,serif}
+#bars .bar{margin:7px 0}#bars b{height:12px}
+#scores .bar{grid-template-columns:minmax(100px,30%) 1fr 56px}
+#scores .bar:first-child b{background:var(--muted)}
+</style>
+<main>
+<header>ALTERNATIVE DATA　/　05 <div class="controls">
+<select id="appearance" aria-label="Appearance"></select>
+<button id="switch" type="button">中文</button></div></header>
+<nav class="pages"><a id="home" href="index.html"></a><a id="industry" href="industry.html"></a></nav>
+<small id="date"></small><h1 id="title"></h1>
+<div id="totals"></div><p id="note"></p>
+<section>
+<div class="line"><h2 id="chart"></h2><select id="metric" aria-labelledby="chart"></select></div>
+<small id="unit"></small><div id="bars" aria-live="polite"></div>
+<p id="simulation"></p>
+</section>
+<section><h2 id="question"></h2><small id="scope"></small>
+<div id="scores"></div><p id="caution"></p></section>
+<footer><a id="methods"></a></footer>
+</main>
+<script src="coverage.js"></script>
+</html>

@@ -16,7 +16,7 @@ import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 
 public final class Audit {
-    private static final String USAGE = "java -jar filing-audit.jar REGISTRY.csv PDF_ROOT";
+    private static final String USAGE = "java -jar filing-audit.jar [--panel] REGISTRY.csv PDF_ROOT";
 
     public static void main(String[] args) {
         System.exit(run(args, System.out, System.err));
@@ -27,22 +27,27 @@ public final class Audit {
             out.println(USAGE);
             return 0;
         }
-        if (args.length != 2) {
+        boolean panel = args.length == 3 && args[0].equals("--panel");
+        if (!panel && args.length != 2) {
             err.println(USAGE);
             return 2;
         }
         try {
-            Path root = Path.of(args[1]).toRealPath();
+            Path root = Path.of(args[panel ? 2 : 1]).toRealPath();
             if (!Files.isDirectory(root)) throw new IllegalArgumentException("Expected PDF directory");
-            var rows = Registry.read(Path.of(args[0]));
+            var rows = Registry.read(Path.of(args[panel ? 1 : 0]));
             var hashes = new HashSet<String>();
             var years = new HashSet<String>();
             int ok = 0;
             var csv = new CSVPrinter(out, CSVFormat.RFC4180);
-            csv.printRecord("code", "year", "id", "status", "actual_sha256");
+            if (panel) csv.printRecord("code", "year", "id", "status", "actual_sha256", "expected_sha256", "bytes");
+            else csv.printRecord("code", "year", "id", "status", "actual_sha256");
             for (var row : rows) {
                 var result = check(root, row);
-                csv.printRecord(row.code(), row.year(), row.id(), result.status(), result.hash());
+                if (panel) {
+                    csv.printRecord(row.code(), row.year(), row.id(), result.status(), result.hash(),
+                        row.expected(), result.bytes());
+                } else csv.printRecord(row.code(), row.year(), row.id(), result.status(), result.hash());
                 if (result.status().equals("ok")) {
                     ok++;
                     hashes.add(result.hash());
@@ -60,7 +65,9 @@ public final class Audit {
         }
     }
 
-    record Result(String status, String hash) {}
+    record Result(String status, String hash, Long bytes) {
+        Result(String status, String hash) { this(status, hash, null); }
+    }
 
     static Result check(Path root, Registry row) {
         Path file = root;
@@ -73,13 +80,17 @@ public final class Audit {
                 if (!valid) return new Result("unsafe", "");
             }
             var digest = MessageDigest.getInstance("SHA-256");
+            long bytes = 0;
             try (var stream = Files.newInputStream(file, LinkOption.NOFOLLOW_LINKS)) {
                 byte[] buffer = new byte[65536];
                 int length;
-                while ((length = stream.read(buffer)) != -1) digest.update(buffer, 0, length);
+                while ((length = stream.read(buffer)) != -1) {
+                    digest.update(buffer, 0, length);
+                    bytes += length;
+                }
             }
             String actual = HexFormat.of().formatHex(digest.digest());
-            return new Result(actual.equals(row.expected()) ? "ok" : "mismatch", actual);
+            return new Result(actual.equals(row.expected()) ? "ok" : "mismatch", actual, bytes);
         } catch (NoSuchFileException e) {
             return new Result("missing", "");
         } catch (IOException e) {
