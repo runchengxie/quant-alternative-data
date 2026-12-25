@@ -8,8 +8,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from src.quant_alternative_data import us_universe
-from src.quant_alternative_data.us_universe import NEW_YORK
+from src.quant_alternative_data.universe import us_universe
+from src.quant_alternative_data.universe.us_universe import NEW_YORK
 
 
 def at(day, hour, minute=0):

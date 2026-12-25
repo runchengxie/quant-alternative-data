@@ -4,8 +4,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock
 
-from src.quant_alternative_data.coverage import month_ends, positive, rank
-from src.quant_alternative_data.us1.local_html import inspect
+from src.quant_alternative_data.universe.coverage import month_ends, positive, rank
+from src.quant_alternative_data.research.us_earnings.local_html import inspect
 
 
 class CoverageTests(unittest.TestCase):

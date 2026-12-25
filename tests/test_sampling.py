@@ -4,7 +4,7 @@ import json
 import random
 import unittest
 
-from src.quant_alternative_data.sampling import FIELDS, MARKETS, draw_plan
+from src.quant_alternative_data.universe.sampling import FIELDS, MARKETS, draw_plan
 
 CODES = {"CN": "{:06d}", "HK": "{:05d}", "JP": "{:04d}", "KR": "{:06d}", "TW": "{:04d}"}
 

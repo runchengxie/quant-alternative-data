@@ -2,8 +2,8 @@ import unittest
 from dataclasses import replace
 from datetime import date
 
-from cn1 import Project, Report, inovance_reports
-from commercial import CLAIMS, Evidence, ProjectRow, commercial_snapshot, inovance_evidence
+from src.quant_alternative_data.research.cn_rd.cn1 import Project, Report, inovance_reports
+from src.quant_alternative_data.research.cn_rd.commercial import CLAIMS, Evidence, ProjectRow, commercial_snapshot, inovance_evidence
 
 
 def statuses(result, index=0):

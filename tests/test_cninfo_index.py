@@ -3,7 +3,7 @@ import copy
 import json
 import unittest
 
-from src.quant_alternative_data.cninfo_index import parse
+from src.quant_alternative_data.processing.cninfo_index import parse
 
 TIME = 1_700_000_000_000
 

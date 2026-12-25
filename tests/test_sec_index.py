@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from src.quant_alternative_data.sec_index import parse
+from src.quant_alternative_data.processing.sec_index import parse
 
 CIK = "0000000042"
 

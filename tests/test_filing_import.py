@@ -4,7 +4,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from src.quant_alternative_data.filings import ingest
+from src.quant_alternative_data.processing.filings import ingest
 from tests import test_cninfo_index as cn, test_sec_index as sec
 
 

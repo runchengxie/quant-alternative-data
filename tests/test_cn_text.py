@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from src.quant_alternative_data.cn_text import PATTERNS, features
+from src.quant_alternative_data.processing.cn_text import PATTERNS, features
 
 
 def padded(text, size=10_000):

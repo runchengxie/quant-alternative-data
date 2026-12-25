@@ -2,7 +2,7 @@ import unittest
 from dataclasses import replace
 from datetime import date
 
-from cn1 import Project, Report, compare, inovance_reports, pair_projects
+from src.quant_alternative_data.research.cn_rd.cn1 import Project, Report, compare, inovance_reports, pair_projects
 
 
 class PilotTests(unittest.TestCase):

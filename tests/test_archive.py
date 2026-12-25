@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from src.quant_alternative_data.archive import (
+from src.quant_alternative_data.collection.archive import (
     Source, check, fetch, inventory, load_paths, manifest_sources,
 )
 
@@ -39,7 +39,7 @@ class ArchiveTests(unittest.TestCase):
         reply = Response(self.body[5:])
         reply.status = 206
         reply.headers = {"Content-Range": f"bytes 5-{len(self.body)-1}/{len(self.body)}"}
-        with patch("src.quant_alternative_data.archive.request", return_value=reply) as get:
+        with patch("src.quant_alternative_data.collection.archive.request", return_value=reply) as get:
             fetch(self.source)
             fetch(self.source)
             get.assert_called_once_with(self.source.url, 5)
@@ -47,11 +47,11 @@ class ArchiveTests(unittest.TestCase):
 
     def test_ignored_range_and_corrupt_response(self):
         self.file.with_suffix(".pdf.part").write_bytes(b"partial")
-        with patch("src.quant_alternative_data.archive.request", return_value=Response(b"bad")):
+        with patch("src.quant_alternative_data.collection.archive.request", return_value=Response(b"bad")):
             with self.assertRaises(ValueError):
                 fetch(self.source)
         self.assertFalse(self.file.exists())
-        with patch("src.quant_alternative_data.archive.request", return_value=Response(self.body)):
+        with patch("src.quant_alternative_data.collection.archive.request", return_value=Response(self.body)):
             fetch(self.source)
         self.assertEqual(check(self.source), "ok")
 
@@ -61,7 +61,7 @@ class ArchiveTests(unittest.TestCase):
         reply = Response(b"def")
         reply.status = 206
         reply.headers = {"Content-Range": "bytes 0-2/8"}
-        with patch("src.quant_alternative_data.archive.request", return_value=reply):
+        with patch("src.quant_alternative_data.collection.archive.request", return_value=reply):
             with self.assertRaises(ValueError):
                 fetch(self.source)
         self.assertEqual(partial.read_bytes(), b"abc")

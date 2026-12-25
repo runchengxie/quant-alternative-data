@@ -6,13 +6,13 @@
 
 ## A-share expansion
 
-The [original holdout](../cn1_holdout/README.md) contains three reports each for ten issuers. Keep years together. Even if all ten passed, the lower bound of a two-sided exact 95% interval for issuer success would be about 69% under independent identically distributed trials (0.025 to the power 1/10). This illustrates precision only. Reviews are pending.
+The [original holdout](cn1.md) contains three reports each for ten issuers. Keep years together. Even if all ten passed, the lower bound of a two-sided exact 95% interval for issuer success would be about 69% under independent identically distributed trials (0.025 to the power 1/10). This illustrates precision only. Reviews are pending.
 
-The [additional list](../studies/cn-expansion-v1.json) uses the same industry register, Shenzhen scope and FY2023–25. After excluding ten development and ten holdout issuers from 139, 30 of 119 candidates were selected. [Source records](../studies/cn-expansion-sources.csv) cover 90 issuer-years and three additional files, 93 in total. Keep the FY2023 corrections for 002808 and 300152 and another FY2024 report from 300152 separate. Differences in the latter remain unchecked. Never replace missing issuers. Report extraction, matching and delivery errors by issuer. This general equipment sample cannot represent the entire market.
+The [additional list](../artifacts/studies/cn-expansion-v1.json) uses the same industry register, Shenzhen scope and FY2023–25. After excluding ten development and ten holdout issuers from 139, 30 of 119 candidates were selected. [Source records](../artifacts/studies/cn-expansion-sources.csv) cover 90 issuer-years and three additional files, 93 in total. Keep the FY2023 corrections for 002808 and 300152 and another FY2024 report from 300152 separate. Differences in the latter remain unchecked. Never replace missing issuers. Report extraction, matching and delivery errors by issuer. This general equipment sample cannot represent the entire market.
 
 ## US and four further markets
 
-The [IR index](../us1/announcements.csv) covers two releases for each of ten semiconductor firms in April–September 2026. Ten releases have stated times. For releases without times, midnight US Eastern is only a date consistency check and never a replay timestamp. Ten have local hashes and receipt times. Six have both. Other entries are source leads. Keep press release times separate from SEC exhibit timestamps. The archive is retrospective. Nothing was visible at the October 1 cutoff.
+The [IR index](../artifacts/us1/announcements.csv) covers two releases for each of ten semiconductor firms in April–September 2026. Ten releases have stated times. For releases without times, midnight US Eastern is only a date consistency check and never a replay timestamp. Ten have local hashes and receipt times. Six have both. Other entries are source leads. Keep press release times separate from SEC exhibit timestamps. The archive is retrospective. Nothing was visible at the October 1 cutoff.
 
 Each market below has one source check. Document dates are local and do not establish first availability. The first three amounts are R&D expenses, the fourth is capex. Units are millions (m) or billions (bn).
 
@@ -25,7 +25,7 @@ Each market below has one source check. Document dates are local and do not esta
 
 SK hynix capitalized a further KRW 266,890m for a total of KRW 6,732,527m. Tokyo Electron closed its year nine months earlier. The sampler links SMIC 00981 with 688981 and [Goldwind](https://www.goldwind.com/data/uploads/bdc_content2026/41231606187666075648.pdf#page=28) 002202 with 02208. Only these pairs are mapped. Supply canonical IDs for other issuers. Check historical listings, delistings, depositary receipts and industries before drawing samples.
 
-The [sampler](../src/quant_alternative_data/sampling.py) takes market, security ID, canonical issuer ID, sector and role. Development and holdout issuers are excluded globally. Cross-listed issuers can be allocated to any eligible market at most once and may have higher inclusion probabilities. Shortfalls are reported by market and sector. Code format checks cannot validate security identities. Build historical HK and US frames next, then validate local rules for Japan, Korea and Taiwan. Treat all examined examples as development cases.
+The [sampler](../src/quant_alternative_data/universe/sampling.py) takes market, security ID, canonical issuer ID, sector and role. Development and holdout issuers are excluded globally. Cross-listed issuers can be allocated to any eligible market at most once and may have higher inclusion probabilities. Shortfalls are reported by market and sector. Code format checks cannot validate security identities. Build historical HK and US frames next, then validate local rules for Japan, Korea and Taiwan. Treat all examined examples as development cases.
 
 ## Supply chain controls
 
@@ -42,7 +42,7 @@ For archive checks, point a separate private configuration at the batch containi
 ## Reproduce
 
 ```sh
-python3 -B -m src.quant_alternative_data.expansion
-python3 -B -m src.quant_alternative_data.announcements --as-of 2026-10-01T00:00:00Z
+python3 -B -m src.quant_alternative_data expansion
+python3 -B -m src.quant_alternative_data announcements --as-of 2026-10-01T00:00:00Z
 python3 -B -m unittest
 ```

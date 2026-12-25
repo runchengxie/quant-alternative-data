@@ -15,10 +15,10 @@ from urllib.parse import parse_qs
 import urllib.request
 from urllib.response import addinfourl
 
-from src.quant_alternative_data import cn_collect
-from src.quant_alternative_data.archive import NoRedirect
-from src.quant_alternative_data.cn_collect import CHINA, URL, build_form, collect
-from src.quant_alternative_data.filings import ingest
+from src.quant_alternative_data.collection import cn_collect
+from src.quant_alternative_data.collection.archive import NoRedirect
+from src.quant_alternative_data.collection.cn_collect import CHINA, URL, build_form, collect
+from src.quant_alternative_data.processing.filings import ingest
 
 DATES = date(2020, 1, 1), date(2020, 12, 31)
 FORM = build_form("000001", "synthetic1", *DATES)

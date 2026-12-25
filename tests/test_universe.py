@@ -4,7 +4,7 @@ from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 import unittest
 
-from src.quant_alternative_data.universe import Row, Session, Snapshot, build_universe
+from src.quant_alternative_data.universe.selection import Row, Session, Snapshot, build_universe
 
 TZ = timezone(timedelta(hours=8))
 JAN, NEXT, FEB, LAST = date(2016, 1, 29), date(2016, 2, 1), date(2016, 2, 29), date(2016, 3, 1)

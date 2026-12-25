@@ -5,8 +5,8 @@
 From the repository root, set RAW to the input directory and OUT to a new task directory outside Git. Supply only archived query pages. The example assumes six-digit CNINFO filenames and one SEC issuer per folder.
 
 ```sh
-python -m src.quant_alternative_data.filings "$OUT/index.sqlite" "$RAW"/cn/[0-9][0-9][0-9][0-9][0-9][0-9].json
-python -m src.quant_alternative_data.filings "$OUT/index.sqlite" --cik 2488 "$RAW"/sec/2488/*.json
+python -m src.quant_alternative_data filings "$OUT/index.sqlite" "$RAW"/cn/[0-9][0-9][0-9][0-9][0-9][0-9].json
+python -m src.quant_alternative_data filings "$OUT/index.sqlite" --cik 2488 "$RAW"/sec/2488/*.json
 ```
 
 CNINFO accepts announcements or our query/items wrapper. SEC accepts submissions JSON (recent and historical) for 10-K, 10-Q, 8-K and their /A amendments. Verify historical file ownership against the issuer's file list before import. Such files may lack an embedded CIK.
@@ -17,17 +17,17 @@ This does not download documents or check pagination completeness. Title hints d
 
 ## Collect a bounded sample
 
-Use `python -m src.quant_alternative_data.cn_queue DIAGNOSTIC STOCKS OUTPUT` with a saved CNINFO stockList. The optional `--pilot DIRECTORY` checks completed 2016–2025 pages before excluding their exact code/orgId pairs. Review coverage.csv before passing issuers.txt to cn_collect. The directory is a lookup aid, not historical ownership evidence. Use `cn_versions.classify` on parsed rows to flag uncertain versions. For one reviewed row, `cn_pdf.fetch(row, absolute_path)` saves or verifies a PDF and receipt. Space requests apart, stop on refusal and retain the originals.
+Use `python -m src.quant_alternative_data cn-queue DIAGNOSTIC STOCKS OUTPUT` with a saved CNINFO stockList. The optional `--pilot DIRECTORY` checks completed 2016–2025 pages before excluding their exact code/orgId pairs. Review coverage.csv before passing issuers.txt to cn_collect. The directory is a lookup aid, not historical ownership evidence. Use `cn_versions.classify` on parsed rows to flag uncertain versions. For one reviewed row, `cn_pdf.fetch(row, absolute_path)` saves or verifies a PDF and receipt. Space requests apart, stop on refusal and retain the originals.
 
-For market data, [US universe](../src/quant_alternative_data/us_universe.py) takes a separate sessions CSV and point-in-time JSONL snapshots. Run `python -m src.quant_alternative_data.us_universe --help` for formats. SEC filings alone cannot supply this panel. [Factor probe](../src/quant_alternative_data/factor_probe.py) checks one high-minus-low period using complete signals dated before cutoff and supplied total returns. It charges both baskets and splits ties. It cannot establish execution feasibility.
+For market data, [US universe](../src/quant_alternative_data/universe/us_universe.py) takes a separate sessions CSV and point-in-time JSONL snapshots. Run `python -m src.quant_alternative_data us-universe --help` for formats. SEC filings alone cannot supply this panel. [Factor probe](../src/quant_alternative_data/evaluation/factor_probe.py) checks one high-minus-low period using complete signals dated before cutoff and supplied total returns. It charges both baskets and splits ties. It cannot establish execution feasibility.
 
 Use an empty task directory OUT outside Git. ISSUERS is a UTF-8 file with one verified stock code and CNINFO orgId per line, separated by a space, no header. DIAGNOSTIC is the [monthly coverage CSV](universe.md). Only run the last command with an authorized contact name and email supplied privately in SEC_IDENTITY.
 
 ```sh
-python -m src.quant_alternative_data.cn_collect --issuers "$ISSUERS" --start 2016-01-01 --end 2025-12-31 --output "$OUT/cn"
-python -m src.quant_alternative_data.filings "$OUT/cn.sqlite" "$OUT"/cn/*/page-*.json
-python -m src.quant_alternative_data.match_cn "$OUT/cn.sqlite" "$DIAGNOSTIC" "$OUT/matches.csv"
-python -m src.quant_alternative_data.sec_collect --cik 2488 --from-year 2016 --to-year 2025 --archive "$OUT/sec"
+python -m src.quant_alternative_data cn-collect --issuers "$ISSUERS" --start 2016-01-01 --end 2025-12-31 --output "$OUT/cn"
+python -m src.quant_alternative_data filings "$OUT/cn.sqlite" "$OUT"/cn/*/page-*.json
+python -m src.quant_alternative_data match-cn "$OUT/cn.sqlite" "$DIAGNOSTIC" "$OUT/matches.csv"
+python -m src.quant_alternative_data sec-collect --cik 2488 --from-year 2016 --to-year 2025 --archive "$OUT/sec"
 ```
 
 Use one writer. Stop on access restrictions. Resume the same request with the same paths, or choose a fresh directory to refresh. Only import completed runs. SEC keeps entire overlapping index files, including out-of-range dates. Filter filing dates before analysis. No documents or prices are downloaded.

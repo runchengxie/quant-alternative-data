@@ -10,11 +10,11 @@ Development points to the 100 PDFs in [the registry](../studies/filings.csv), na
 
 ```sh
 python3 -B -m unittest
-python3 -B -m src.quant_alternative_data.archive path
-python3 -B -m src.quant_alternative_data.archive plan --set development
-python3 -B -m src.quant_alternative_data.archive verify --set batch
-python3 -B -m src.quant_alternative_data.archive verify --set all
-python3 -B -m src.quant_alternative_data.archive fetch --set development
+python3 -B -m src.quant_alternative_data archive path
+python3 -B -m src.quant_alternative_data archive plan --set development
+python3 -B -m src.quant_alternative_data archive verify --set batch
+python3 -B -m src.quant_alternative_data archive verify --set all
+python3 -B -m src.quant_alternative_data archive fetch --set development
 ```
 
 Only the last command accesses the network. Run it explicitly, with one writer per directory. It skips verified PDFs, refuses changed originals and resumes partial downloads when supported. It requires hard links and keeps rejected downloads separate. Plan lists gaps. Verify fails on missing or changed files. Neither downloads intake files.

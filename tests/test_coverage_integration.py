@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from src.quant_alternative_data.coverage import run
+from src.quant_alternative_data.universe.coverage import run
 
 
 @unittest.skipUnless(find_spec("duckdb"), "requires optional DuckDB")

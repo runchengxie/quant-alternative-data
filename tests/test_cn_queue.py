@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from src.quant_alternative_data.cn_queue import plan
+from src.quant_alternative_data.collection.cn_queue import plan
 from src.quant_alternative_data.storage import git_marker
 
 

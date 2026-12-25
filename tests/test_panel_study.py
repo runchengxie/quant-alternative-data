@@ -1,6 +1,6 @@
 import unittest
 
-from src.quant_alternative_data.panel_study import summarize
+from src.quant_alternative_data.research.cn_rd.panel_study import summarize
 
 
 class SummaryTests(unittest.TestCase):

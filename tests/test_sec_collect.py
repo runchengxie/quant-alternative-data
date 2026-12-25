@@ -11,7 +11,7 @@ from unittest.mock import patch
 import urllib.request
 from urllib.response import addinfourl
 
-from src.quant_alternative_data import sec_collect
+from src.quant_alternative_data.collection import sec_collect
 from tests.test_sec_index import CIK, main as main_file, page, row
 
 IDENTITY = "Synthetic Research test@example.invalid"
