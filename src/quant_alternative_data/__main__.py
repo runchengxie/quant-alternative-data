@@ -26,6 +26,7 @@ COMMANDS = {
     "filings": "processing.filings",
     "archive": "collection.archive",
     "cn-queue": "collection.cn_queue",
+    "cn-intake-plan": "collection.intake_plan",
     "cn-collect": "collection.cn_collect",
     "sec-collect": "collection.sec_collect",
     "sec-window": "collection.sec_window",
