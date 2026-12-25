@@ -1,0 +1,45 @@
+# Which annual report parser should we reuse?
+
+[简体中文](parser-benchmark.zh-CN.md) · [Research panel](research-panel.md) · [Backlog](todo.md)
+
+25 December 2026. Keep the fast local summary check. Test two independent statement readers on the unresolved files and review their agreements against the consolidated statement. Keep the original document, version and observation time. No external result replaces a reported value automatically.
+
+## Forty checked reports
+
+We compared current-year revenue, in CNY, to the printed annual figures at their displayed precision. This is an exploratory check after seeing outputs, not a blinded evaluation. The fixed sample contains four FY2021–22 examples from 002249 and 300503 and the first 18 remaining SHA-256 values in each of two groups (local candidate and unresolved). Six multiple-file records were excluded before sampling from 1,900. The 40 intentionally overrepresent failure cases.
+
+| Reader | Returned | Matched | Cited a page | Median seconds per file | Peak MiB |
+|---|---:|---:|---:|---:|---:|
+| Local summary | 22 | 22 | 22 | 0.060 | 42 |
+| Docling Parse with local rules | 22 | 22 | 22 | 1.176 | 464 |
+| A-Share Financials | 40 | 39 | 0 | 0.600 | 185 |
+| Moqian Fin Lens | 33 | 31 | 33 | 2.839 | 329 |
+
+A page number is not proof that an amount or a unit is correct. We found revenue rows on all 33 cited Moqian pages, which differ from summary pages. Three other filings failed statement location and four returned no value. A-Share Financials supplies no page through this API. Its 40 results cannot be accepted unattended.
+
+For misses only, require both external values to agree exactly, a positive amount, a Moqian page and the revenue field rather than a total-revenue fallback. This produces 11 leads on the 40, all matching the displayed amounts, with seven unresolved. The rule was chosen on these same examples. Report later batches separately. A match between engines alone cannot establish accuracy.
+
+In the next 50, the local rule returned 30 and the combination added 16 leads. All 16 reconciled to the printed current-year amounts and units. Four remain unresolved. Review was not blinded.
+
+## What broke
+
+- [002673 FY2024 p. 20](https://static.cninfo.com.cn/finalpage/2025-04-24/1223244113.PDF#page=20) gives both consolidated and parent figures. A-Share Financials selected the parent value.
+- [300503 FY2022 p. 138](https://static.cninfo.com.cn/finalpage/2023-04-28/1216659965.PDF#page=138) states yuan. The tested Moqian adapter returned 10,000 times the displayed value. [002958 FY2024 p. 129](https://static.cninfo.com.cn/finalpage/2025-04-25/1223278983.PDF#page=129) states thousands of yuan. Its result was 1,000 times too small.
+- [688538 FY2024 p. 7](https://static.cninfo.com.cn/finalpage/2025-03-29/1222950423.PDF#page=7) uses ten-thousand yuan with two decimals. Compare at CNY 100 precision. Avoid treating rounding as a revision.
+- [AKShare](https://github.com/akfamily/akshare) 1.20.95 was a separate, rate-limited research check of Eastmoney annual profit statements, two public codes and five fiscal years each. All five 002249 revenues reconciled. For 300503, later figures differ from original reports. [FY2023 pp. 9–10](https://static.cninfo.com.cn/finalpage/2024-04-29/1219872804.PDF#page=9) shows the revised comparisons. Keep retrieval times and check source terms before any further use.
+
+## Boundaries and reproduction
+
+Use [the adapters](../src/quant_alternative_data/evaluation/benchmarks) on Linux. Tested with Python 3.14.10 and Poppler 26.12.0. The [A-share checkout](https://github.com/alicexl/a-share-financials/tree/d4b8e083957d1d4c0ee27ed0fdae650f9bb60784) describes MIT in its README. Verify terms including PyMuPDF 2.3 before integration. [Moqian](https://github.com/zhaoxuejie/moqian-fin-lens/tree/fb65c0ca2934401c9ba45205c18f21da43646d2b) is MIT, tested with pypdfium2 5.16.0 and pdfplumber 0.11.11. [Docling Parse](https://github.com/docling-project/docling-parse) 7.29.1 groups fragments within two coordinate units before applying the project rules. Feeding raw fragments returned only one candidate. Neither the full neural table model nor OCR was tested.
+
+Different work is timed. Local and Docling read the first 20 pages. A-Share Financials parses the full filing. Moqian builds the dashboard filing. Three fresh-worker runs of the first four PDFs took 0.26/0.23/0.25, 10.14/7.44/7.12, 5.46/3.49/3.56 and 19.99/17.57/18.31 seconds in table order. Times include lazy imports but exclude staging and archive reads. Peak is the larger worker or child high-water RSS. Four low-priority jobs shared four CPUs with collection. These measurements are workload-specific.
+
+Use a new private experiment folder R on the archive disk. Set H to the archive, Q to the frozen registry and extended scan folder, and PYTHONPATH to the source checkout. Export all four. Copy the benchmark scripts into R. Put the pinned checkouts there under their repository names, with dependencies in env (system Python venv) and the local revenue function and its standard imports in local_rules.py. The sandbox needs bubblewrap and the tested Linux /usr layout. It sees only the runtime, adapter and candidate source, with network isolated and one verified PDF streamed at a time. Do not run a third-party server. Run bash batch.sh separately for local, ashare, moqian and docling from R. STOP in R stops at a batch boundary.
+
+Record the manually checked pilot in R/checked.txt in sample order, one line per file with space-separated code, year, PDF page, CNY amount and optional CNY precision (default 0.01). Run from the checkout:
+
+```sh
+python -m src.quant_alternative_data parser-benchmark "$Q" "$R"
+```
+
+Only completed chunks count. The common prefix must match file hashes in order. The remaining 1,854 have no manual reference. Their exact-cent differences against the local scan include rounding. The private status file can be refreshed by the bounded finish.sh helper. No automatic publication.

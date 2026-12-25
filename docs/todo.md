@@ -2,6 +2,8 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
+[Parser comparison](parser-benchmark.md) checked 40 reports and 16 further leads. Review units, consolidation scope, source pages and revisions on the full intersection before any automatic use.
+
 Inventory A-share annual reports first. Continue earnings Q&A and R&D milestones as auditable pilots. Pick one market, source and target per experiment. Follow the CN1 checklist below for independent validation of A-share R&D extraction. The original 100 filings remain development data.
 
 [Six-market coverage and expansion](markets.md) · [Ten-year universe and filing intake](universe.md)
