@@ -6,6 +6,18 @@ Inventory A-share annual reports first. Continue earnings Q&A and R&D milestones
 
 [Six-market coverage and expansion](markets.md) · [Ten-year universe and filing intake](universe.md)
 
+## Status and GitHub tasks on 2026-12-25
+
+Reconcile the filing universe and missing versions first. The archive check covered 1,000 distinct PDF hashes across 468 security codes and 997 issuer-years. Of 388 new pairs, 387 yielded text in both years. See the [screening notes](x1.md). The historical pool cannot serve as a market denominator. P0 still needs measured coverage and costs for a complete fiscal year.
+
+| Tracker | Scope | Next check |
+|---|---|---|
+| P0–P6 below | Data, coverage and daily operations | Complete the 2026 publication window for FY2025 and reconcile missing filings and revisions |
+| [#4](https://github.com/runchengxie/quant-alternative-data/issues/4) · 9 items | Independent CN1 validation and follow-up studies | Check sampling and blinded forms against the [frozen protocol](cn1.md), keeping development separate |
+| [#6](https://github.com/runchengxie/quant-alternative-data/issues/6) · 22 items | US1, CN1, X1, acceptance, R1–R8, incremental testing and M1–M9 | Review X1 supply direction, dates and counterexamples before measuring incremental value |
+
+The 25 unchecked items here overlap with both issues at different levels of detail. Some have working prototypes. Do not sum these counts or derive a completion rate from them.
+
 ## Market-wide A-share research and daily updates
 
 These are targets. Measure coverage by fiscal year and test signals by availability date. Use the P0 gap report to budget collection and compute.
@@ -24,7 +36,7 @@ These are targets. Measure coverage by fiscal year and test signals by availabil
 |---|---|---|
 | [US1](us1.md) | 20 releases across ten issuers, ten with stated times. Intel and AMD have two quarters of filing comparisons. | Collect remaining originals and filings. Verify Q&A and price permissions. |
 | [CN1](cn1.md) | Ten unseen issuers, three fiscal years and blinded forms are fixed. None of seven Inovance leads confirms delivery for a specific project. | All 30 PDFs passed file checks. Two independent reviews are pending. |
-| [X1](x1.md) | [Semiconductor map](https://runchengxie.github.io/quant-alternative-data/industry.html#en) shows one materials disclosure, one historical link and one unresolved case. Both event windows expired. | Review validity dates and identify unlinked controls. |
+| [X1](x1.md) | [Semiconductor map](https://runchengxie.github.io/quant-alternative-data/industry.html#en) shows five unreviewed cases spanning materials, vaporizers, past customers and an unknown relationship. Both event windows expired. | Review validity dates and identify unlinked controls. |
 | [M1 and M2](market-baselines.md) | Synthetic prices test time zones, night sessions and contract rolls. | Verify trading calendars and price data permissions before aligning events. |
 
 ## First deliverables

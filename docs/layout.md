@@ -46,3 +46,19 @@ The [blind review protocol](../cn1_holdout/protocol.json) pins paths and hashes.
 For a local report reader, use [cn_pdf.locate and verify](../src/quant_alternative_data/collection/cn_pdf.py) on an existing CNINFO archive. Given a parsed announcement and an absolute archive root, `number, url, folder = locate(record, root)` and `receipt = verify(number, url, folder)` check the saved file offline. Join on announcement ID and SHA-256. Preserve issuer, fiscal year and revision separately. The receipt's retrieved_at records acquisition only. Keep publication and processing times separate. A later download cannot establish historical availability.
 
 A reader returning an amount should retain page, currency, original unit, metric and comparison period. Flag restatements separately. This is an integration boundary for a future reader. No agent is invoked by the commands above.
+
+## Industry galaxy
+
+The [galaxy demo](galaxy.html#en) uses its own fictional sample. Three.js handles rotation and SVG redraws on interaction or language changes. Run `node tests/galaxy.test.mjs` for timing and supply direction checks. From the repository root, rebuild the math module in a temporary folder as follows. Retain the [MIT license](vendor/three-LICENSE.txt).
+
+```sh
+out="$PWD/docs/vendor"
+build=$(mktemp -d)
+(
+  cd "$build" || exit 1
+  npm install --ignore-scripts --no-audit --no-fund three@0.188.0
+  cp node_modules/three/LICENSE "$out/three-LICENSE.txt"
+  printf '%s\n' 'export { Vector3 } from "three/src/math/Vector3.js";' 'export { Euler } from "three/src/math/Euler.js";' > math.js
+  npm exec --yes --package=esbuild@0.28.2 -- esbuild math.js --bundle --minify --format=esm --outfile="$out/three-math.js"
+)
+```

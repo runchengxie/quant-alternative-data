@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Industry galaxy · 产业星系</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="galaxy.css">
+<main>
+<header>ALTERNATIVE DATA　/　04 <div class="controls">
+  <select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button>
+</div></header>
+<nav class="pages"><a id="back" href="industry.html"></a><a id="home" href="index.html"></a></nav>
+<div class="line"><h1 id="title"></h1><strong id="badge"></strong></div>
+<p id="lead"></p>
+<div class="workspace">
+  <div class="sky">
+    <div class="tools">
+      <button id="flat" aria-pressed="false">2D</button><button id="space" aria-pressed="true">3D</button>
+      <button id="minus">−</button><button id="plus">+</button><button id="reset"></button>
+    </div>
+    <svg id="plot" tabindex="0" role="img" aria-describedby="help" viewBox="-370 -285 740 570">
+      <defs>
+        <radialGradient id="glow">
+          <stop stop-color="white" stop-opacity=".7"/>
+          <stop offset=".22" stop-color="white" stop-opacity=".15"/>
+          <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g id="stars"></g><g id="world"></g>
+    </svg>
+    <div class="time"><label for="step" id="period"></label>
+      <input id="step" type="range" value="1" min="0" max="2" step="1"><output id="epoch" for="step"></output>
+    </div>
+  </div>
+  <aside>
+    <label for="company" id="select"></label><select id="company"></select>
+    <div aria-live="polite"><h2 id="name"></h2><p id="description"></p>
+    <strong id="count"></strong></div>
+    <div id="neighbors"></div>
+  </aside>
+</div>
+<small id="help"></small>
+<p id="scope"></p>
+</main>
+<script type="module" src="galaxy.js"></script>
+</html>

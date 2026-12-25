@@ -1,4 +1,4 @@
-"""Keep the published snapshot aligned with the two public X1 cases."""
+"""Keep the published snapshot aligned with the public X1 records."""
 import json
 import re
 import unittest
@@ -9,7 +9,7 @@ from src.quant_alternative_data.paths import ARTIFACTS, ROOT
 class IndustryMapTests(unittest.TestCase):
     def test_source_links(self):
         sources = {}
-        for name in ["public", "hynix-unreviewed"]:
+        for name in ["public", "hynix-unreviewed", "annual-unreviewed"]:
             case = json.loads((ARTIFACTS / "x1" / f"{name}.json").read_text(encoding="utf-8"))
             self.assertFalse(case["synthetic"])
             for row in case["events"] + case["links"]:

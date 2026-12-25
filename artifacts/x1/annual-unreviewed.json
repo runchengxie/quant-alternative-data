@@ -1,0 +1,196 @@
+{
+  "synthetic": false,
+  "note": "Unreviewed annual report statements. Publication dates use CNINFO date paths. Receipt time is the local archive observation, not historical availability. No investment events or returns.",
+  "entities": [
+    {
+      "id": "TWSE:2330",
+      "name": "TSMC",
+      "side": "overseas"
+    },
+    {
+      "id": "SZSE:300666",
+      "name": "Jiangfeng Electronics (KFMI)",
+      "side": "a_share"
+    },
+    {
+      "id": "KRX:000660",
+      "name": "SK hynix Inc.",
+      "side": "overseas"
+    },
+    {
+      "id": "SSE:600481",
+      "name": "Shuangliang Eco-Energy",
+      "side": "a_share"
+    },
+    {
+      "id": "SSE:688082",
+      "name": "ACM Research (Shanghai)",
+      "side": "a_share"
+    }
+  ],
+  "links": [
+    {
+      "id": "shuangliang-tsmc-fy2024",
+      "revision": 1,
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223420153.PDF",
+      "first_seen": "2026-12-25T08:46:56+00:00",
+      "source_version": "sha256:4977850b1f6867e0856e24f5786e1fb8ca0c849a322c92073822fba2f2a75b33",
+      "location": "2024 annual report, PDF page 14",
+      "published": "2025-04-30+08:00",
+      "reviewer": null,
+      "unknowns": [
+        "contract dates",
+        "customer-specific amounts",
+        "connection to any new project",
+        "exact publication time"
+      ],
+      "a_share": "SSE:600481",
+      "overseas": "TWSE:2330",
+      "relation": "supplier",
+      "summary": "Shuangliang reports supplying vaporizers to TSMC.",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2024-12-31"
+    },
+    {
+      "id": "kfmi-tsmc-fy2023",
+      "revision": 1,
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-25/1219801041.PDF",
+      "first_seen": "2026-12-25T08:55:34+00:00",
+      "source_version": "sha256:d43bc998b7f3f5e18af3f968f2a9254104a559ddb5c56ae6541ccdf4fa93680c",
+      "location": "2023 annual report, PDF page 22",
+      "published": "2024-04-25+08:00",
+      "reviewer": null,
+      "unknowns": [
+        "contract dates",
+        "customer-specific amounts",
+        "connection to any new project",
+        "exact publication time"
+      ],
+      "a_share": "SZSE:300666",
+      "overseas": "TWSE:2330",
+      "relation": "supplier",
+      "summary": "KFMI identifies itself as a supplier of sputtering targets to TSMC.",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2023-12-31"
+    },
+    {
+      "id": "kfmi-hynix-fy2023",
+      "revision": 1,
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-25/1219801041.PDF",
+      "first_seen": "2026-12-25T08:55:34+00:00",
+      "source_version": "sha256:d43bc998b7f3f5e18af3f968f2a9254104a559ddb5c56ae6541ccdf4fa93680c",
+      "location": "2023 annual report, PDF page 22",
+      "published": "2024-04-25+08:00",
+      "reviewer": null,
+      "unknowns": [
+        "contract dates",
+        "customer-specific amounts",
+        "connection to any new project",
+        "exact publication time"
+      ],
+      "a_share": "SZSE:300666",
+      "overseas": "KRX:000660",
+      "relation": "supplier",
+      "summary": "KFMI identifies itself as a supplier of sputtering targets to SK hynix.",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2023-12-31"
+    },
+    {
+      "id": "kfmi-tsmc-fy2024",
+      "revision": 1,
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-16/1223102295.PDF",
+      "first_seen": "2026-12-25T08:55:36+00:00",
+      "source_version": "sha256:36c140d6c1a0402569d7c7b17bca8dd600c4abf6bef8247fa474391f09cc21ad",
+      "location": "2024 annual report, PDF page 21",
+      "published": "2025-04-16+08:00",
+      "reviewer": null,
+      "unknowns": [
+        "contract dates",
+        "customer-specific amounts",
+        "connection to any new project",
+        "exact publication time"
+      ],
+      "a_share": "SZSE:300666",
+      "overseas": "TWSE:2330",
+      "relation": "supplier",
+      "summary": "KFMI identifies itself as a supplier of sputtering targets to TSMC.",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2024-12-31"
+    },
+    {
+      "id": "kfmi-hynix-fy2024",
+      "revision": 1,
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-16/1223102295.PDF",
+      "first_seen": "2026-12-25T08:55:36+00:00",
+      "source_version": "sha256:36c140d6c1a0402569d7c7b17bca8dd600c4abf6bef8247fa474391f09cc21ad",
+      "location": "2024 annual report, PDF page 21",
+      "published": "2025-04-16+08:00",
+      "reviewer": null,
+      "unknowns": [
+        "contract dates",
+        "customer-specific amounts",
+        "connection to any new project",
+        "exact publication time"
+      ],
+      "a_share": "SZSE:300666",
+      "overseas": "KRX:000660",
+      "relation": "supplier",
+      "summary": "KFMI identifies itself as a supplier of sputtering targets to SK hynix.",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2024-12-31"
+    },
+    {
+      "id": "acm-hynix-fy2023",
+      "revision": 1,
+      "source": "https://static.cninfo.com.cn/finalpage/2024-02-29/1219209620.PDF",
+      "first_seen": "2026-12-25T09:00:48+00:00",
+      "source_version": "sha256:eb608e74d874b4f73a3f5b365a9b9582961bb9c04bf7db7c73b971c988876887",
+      "location": "2023 annual report, PDF page 5",
+      "published": "2024-02-29+08:00",
+      "reviewer": null,
+      "unknowns": [
+        "contract dates",
+        "customer-specific amounts",
+        "connection to any new project",
+        "exact publication time"
+      ],
+      "a_share": "SSE:688082",
+      "overseas": "KRX:000660",
+      "relation": "supplier",
+      "summary": "ACM Shanghai identifies SK hynix Inc. as its customer in the glossary.",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2023-12-31"
+    },
+    {
+      "id": "acm-hynix-fy2024",
+      "revision": 1,
+      "source": "https://static.cninfo.com.cn/finalpage/2025-02-27/1222651596.PDF",
+      "first_seen": "2026-12-25T09:00:50+00:00",
+      "source_version": "sha256:6db89e438ac1c4affd979133df492e66262a74c6034c2b24be8355793823b2c4",
+      "location": "2024 annual report, PDF page 5",
+      "published": "2025-02-27+08:00",
+      "reviewer": null,
+      "unknowns": [
+        "contract dates",
+        "customer-specific amounts",
+        "connection to any new project",
+        "exact publication time"
+      ],
+      "a_share": "SSE:688082",
+      "overseas": "KRX:000660",
+      "relation": "supplier",
+      "summary": "ACM Shanghai identifies SK hynix Inc. as its customer in the glossary.",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2024-12-31"
+    }
+  ],
+  "events": [],
+  "panel": []
+}
