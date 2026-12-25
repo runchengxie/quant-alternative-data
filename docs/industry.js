@@ -7,6 +7,8 @@ const routes = [
   {id:'vapor', code:'600481', target:'2330', sources:[['shuangliang-tsmc-fy2024',14]]},
   {id:'targets', code:'300666', target:'000660', sources:[
     ['kfmi-hynix-fy2023',22], ['kfmi-hynix-fy2024',21]]},
+  {id:'buyer', code:'688213', target:'2330', sources:[
+    ['smartsens-tsmc-fy2023',27], ['smartsens-tsmc-fy2024',28]]},
   {id:'historical', code:'688082', target:'000660', sources:[
     ['acm-skhynix-prospectus-2021',433], ['acm-hynix-fy2023',5], ['acm-hynix-fy2024',5],
     ['acm-skhynix-annual-2025',38], ['skhynix-pt7-2026-07-22']]},
@@ -18,7 +20,7 @@ const copy = {
     home:'← 01　R&D disclosures', annual:'02　Annual changes',
     title:'Semiconductor industry map',
     lead:'Which suppliers can we identify in company filings? Select a row to inspect the evidence.',
-    limit:'Snapshot · 25 Dec 2026, 17:30 China time. All five cases await independent review. Both investment events were first observed after the seven-day window. No case is scored.',
+    limit:'Snapshot · 25 Dec 2026, 17:30 China time. All six cases await independent review. Both investment events were first observed after the seven-day window. No case is scored.',
     rules:'How we check relationships and dates ↗',
     materials:{
       from:'KFMI', to:'TSMC', label:'Materials disclosed',
@@ -41,6 +43,13 @@ const copy = {
       gap:'The two disclosures do not establish order growth or a contract for the P&T7 plant.',
       links:['2023 annual report · p. 22','2024 annual report · p. 21']
     },
+    buyer:{
+      from:'SmartSens', to:'TSMC', label:'← TSMC supplies SmartSens',
+      question:'Who buys from whom?',
+      finding:'SmartSens lists TSMC among its main suppliers in both annual reports when discussing outsourced manufacturing risks.',
+      gap:'This makes SmartSens the customer. The disclosures give no basis for counting equipment orders from TSMC or assuming a benefit from its capital spending.',
+      links:['2023 annual report · p. 27','2024 annual report · p. 28']
+    },
     historical:{
       from:'ACM Shanghai', to:'SK hynix', label:'Prior customer',
       question:'Does a 2021 contract still apply?',
@@ -60,7 +69,7 @@ const copy = {
     home:'← 01　研发披露', annual:'02　年报变化',
     title:'半导体产业图谱',
     lead:'哪些供货关系能从公告里查到？选一行，查看原文和还没弄清的问题。',
-    limit:'截至北京时间 2026 年 12 月 25 日 17:30，五组关系均待独立复核。两起投资事件首次入库时都已超过七天窗口，本页没有案例参与评分。',
+    limit:'截至北京时间 2026 年 12 月 25 日 17:30，六组关系均待独立复核。两起投资事件首次入库时都已超过七天窗口，本页没有案例参与评分。',
     rules:'查看关系和时间的判定规则 ↗',
     materials:{
       from:'江丰电子', to:'台积电', label:'已披露材料供应',
@@ -82,6 +91,13 @@ const copy = {
       finding:'江丰电子在 2023 年和 2024 年年报中都提到向海力士供应溅射靶材。',
       gap:'连续披露不能证明订单增长，也无法确认是否参与 P&T7 项目。',
       links:['2023 年年报 · 第 22 页','2024 年年报 · 第 21 页']
+    },
+    buyer:{
+      from:'思特威', to:'台积电', label:'← 台积电向思特威供货',
+      question:'谁向谁采购？',
+      finding:'思特威连续两年在讨论委外生产风险时，把台积电列为主要供应商之一。',
+      gap:'思特威在这段关系中是采购方。不能把它列为台积电的设备供应商，也不能从这两段披露判断扩产对它的影响。',
+      links:['2023 年年报 · 第 27 页','2024 年年报 · 第 28 页']
     },
     historical:{
       from:'盛美上海', to:'海力士', label:'曾列为客户',

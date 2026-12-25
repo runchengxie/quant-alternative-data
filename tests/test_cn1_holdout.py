@@ -8,7 +8,7 @@ from src.quant_alternative_data.research.cn_rd.cn1 import inovance_reports
 from src.quant_alternative_data.research.cn_rd.evidence import inovance_leads
 from src.quant_alternative_data.research.cn_rd.holdout import (
     MANIFEST_FIELDS, PROTOCOL, REVIEW_FIELDS, blank_form, development_filings, digest, draw,
-    form_errors, frozen_sample, load_protocol, manifest_errors, read_csv, review_status,
+    form_errors, frozen_sample, load_protocol, manifest_errors, read_csv, review_differences, review_status,
     review_targets, write_csv)
 from src.quant_alternative_data.research.cn_rd.commercial import CLAIMS, commercial_snapshot
 
@@ -205,6 +205,52 @@ class SyntheticReviewTests(SyntheticCase):
                          ("complete_not_adjudicated", "not_verified", []))
         same = review_status(first, self.completed("B", "reviewer x "), self.targets, self.now)
         self.assertEqual(same["state"], "invalid")
+
+    def test_comparison_requires_two_completed_distinct_forms(self):
+        a = self.completed("A", "A")
+        for b in (blank_form(self.targets, "B"), self.completed("B", "a")):
+            self.assertIsNone(review_differences(a, b, self.targets, self.now)["comparison"])
+
+    def test_comparison_by_project_not_order(self):
+        a, b = [self.completed(slot, slot) for slot in "AB"]
+        b.reverse()
+        result = review_differences(a, b, self.targets, self.now)
+        self.assertEqual(result["state"], "complete_not_adjudicated")
+        self.assertEqual(result["comparison"], {"matched_projects": 6, "both_report_no_table": 0, "queue": []})
+        b[0].update(stage="award", delivery_evidence="yes", delivery_page="3")
+        b[1].update(project_name="Renamed")
+        report = review_differences(a, b, self.targets, self.now)["comparison"]
+        self.assertEqual(report["matched_projects"], 5)
+        queue = report["queue"]
+        self.assertEqual(len(queue), 3)
+        labels, = [q for q in queue if q["reason"] == "labels"]
+        self.assertEqual(labels["row_b"], 2)
+        self.assertEqual(labels["fields"], ["stage", "delivery_evidence", "delivery_page"])
+        self.assertCountEqual([q["row_b"] for q in queue if q["reason"] == "unmatched_project"],
+                              [None, 3])
+        self.assertNotIn("Renamed", json.dumps(report))
+
+    def test_no_table_is_not_a_project_match(self):
+        a, b = [self.completed(slot, slot) for slot in "AB"]
+        for row in a + b:
+            row.update(table_found="no", project_name="", item="", page="", stage="",
+                       delivery_evidence="", continuity="", note="No table")
+        result = review_differences(a, b, self.targets, self.now)["comparison"]
+        self.assertEqual(result, {"matched_projects": 0, "both_report_no_table": 6, "queue": []})
+        b[0]["note"] = "Unclear layout"
+        queue = review_differences(a, b, self.targets, self.now)["comparison"]["queue"]
+        self.assertEqual(queue, [{"sample_id": b[0]["sample_id"], "reason": "absence_notes"}])
+
+    def test_table_uncertainty_precedes_row_matching(self):
+        a, b = [self.completed(slot, slot) for slot in "AB"]
+        missing = dict(table_found="unknown", project_name="", item="", page="", stage="",
+                       delivery_evidence="", continuity="", note="Unreadable")
+        a[0].update(missing)
+        result = review_differences(a, b, self.targets, self.now)["comparison"]
+        self.assertEqual(result["queue"], [{"sample_id": a[0]["sample_id"], "reason": "table_found"}])
+        next(row for row in b if row["sample_id"] == a[0]["sample_id"]).update(missing)
+        result = review_differences(a, b, self.targets, self.now)["comparison"]
+        self.assertEqual(result["queue"][0]["reason"], "table_unknown")
 
     def test_duplicate_with_padding_and_conflicting_stage(self):
         form = self.completed("A", "X")

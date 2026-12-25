@@ -1,6 +1,6 @@
 # CN1 holdout: unseen companies and blinded review
 
-[简体中文](cn1.zh-CN.md) · [Study protocol](rd.md) · [Development pilot](pilot.md) · [Issue #4](https://github.com/runchengxie/quant-alternative-data/issues/4)
+[简体中文](cn1.zh-CN.md) · [Study protocol](rd.md) · [Development pilot](pilot.md) · [Research backlog](todo.md)
 
 The ten issuers and three fiscal years were fixed before collection. On 2026-12-24 the coordinator retrieved 30 annual reports for 2023–2025 from CNINFO. The local manifest, file hashes and two blank review forms passed validation. Neither reviewer has supplied labels. Retrieval in 2026 does not establish earlier availability.
 
@@ -29,6 +29,7 @@ python3 -m src.quant_alternative_data holdout draw
 python3 -m src.quant_alternative_data holdout manifest /path/to/manifest.csv
 python3 -m src.quant_alternative_data holdout forms /path/to/manifest.csv /path/to/forms
 python3 -m src.quant_alternative_data holdout reviews /path/to/manifest.csv /path/to/forms/review_A.csv /path/to/forms/review_B.csv
+python3 -m src.quant_alternative_data holdout differences /path/to/manifest.csv /path/to/forms/review_A.csv /path/to/forms/review_B.csv
 ```
 
 ## Sample manifest
@@ -87,8 +88,15 @@ The October record expects orders and revenue at the ten-million level (千万�
 
 The search covered 22 Inovance investor records from April 7, 2025 to November 30, 2026, the FY2024 and FY2025 annual reports and both first-half reports. Text extraction misses names split across lines, so a missing match does not prove that no statement exists.
 
+## Coordinator comparison
+
+After both submissions, the coordinator runs `holdout differences`. Incomplete or invalid forms yield a null `comparison`. Keep this output away from reviewers.
+
+Check table location first. The count `both_report_no_table` separates shared absences. Different reasons for absence enter the queue. Revisit the source when table labels differ or both are unknown. Pair rows only by sample ID, trimmed project name, item and page. Renames, page differences and one-sided rows require manual resolution. The queue gives CSV record numbers (header is record 1) and flags differences in stage, delivery evidence, delivery page, continuity and notes.
+
+`matched_projects` counts pairs only. Shared unknowns remain unknown. An empty queue establishes neither correctness nor independence. Check the source and record the adjudicator, timestamp, evidence and unresolved questions separately. Preserve both original forms.
+
 ## Still open
 
-- Retrieve the 30 reports and complete the manifest with actual observation times.
 - Have two people review independently, then compare and resolve their labels.
 - Measure table recall, stage accuracy and false delivery claims. Nothing here measures them.
