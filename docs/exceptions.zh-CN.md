@@ -1,6 +1,6 @@
 # 复核固定表头漏掉的 27 份年报
 
-[English](exceptions.md) · [首轮结果](pilot.zh-CN.md) · [逐页复核记录](../studies/exceptions.csv)
+[English](exceptions.md) · [首轮结果](pilot.zh-CN.md) · [逐页复核记录](../artifacts/studies/exceptions.csv)
 
 复核后，100 份报告中有 95 份能定位到候选表格。这个数字只反映文本定位能力。表格中的每一行是否分列正确、项目能否跨年匹配，仍需分别检验。
 
@@ -19,10 +19,10 @@
 
 ## 复算和模型评估边界
 
-按公司代码、财年关联[公告索引](../studies/filings.csv)和复核表。review_page 是检查页，table_page 留空表示没有定位到候选表头。对获准保留的 PDF 运行以下命令。
+按公司代码、财年关联[公告索引](../artifacts/studies/filings.csv)和复核表。review_page 是检查页，table_page 留空表示没有定位到候选表头。对获准保留的 PDF 运行以下命令。
 
 ```sh
-python3 review_headers.py /path/to/pdfs
+python3 -m src.quant_alternative_data review-headers /path/to/pdfs
 ```
 
 本轮使用语言模型辅助阅读 Poppler 输出的版面文本，再设计规则。复核标签和规则共享相同证据，不能估算独立模型增量。程序复算文件指纹、基准标记和命中页，不验证标签语义。沿用首轮的文件解析警告。

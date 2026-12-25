@@ -13,10 +13,10 @@ mvn -B -ntp -f src/java/pom.xml clean verify
 java -jar src/java/target/filing-audit.jar --help
 ```
 
-For the [100 development reports](../studies/filings.csv), set `PDF_ROOT` to the directory containing files such as `1212667588.pdf`. Set `RESULTS` to a separate, empty directory outside Git.
+For the [100 development reports](../artifacts/studies/filings.csv), set `PDF_ROOT` to the directory containing files such as `1212667588.pdf`. Set `RESULTS` to a separate, empty directory outside Git.
 
 ```sh
-java -jar src/java/target/filing-audit.jar studies/filings.csv "$PDF_ROOT" > "$RESULTS/audit.csv"
+java -jar src/java/target/filing-audit.jar artifacts/studies/filings.csv "$PDF_ROOT" > "$RESULTS/audit.csv"
 ```
 
 Use a trusted, static directory on a case-sensitive Linux filesystem. Concurrent directory replacement is outside the safety model. The checker rejects symlinks below the root and only reads listed files. It never downloads, repairs or deletes files. Keep blind review data separate.

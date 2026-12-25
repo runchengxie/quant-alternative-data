@@ -2,11 +2,11 @@
 
 [English](local-archive.md) · [首页](../README.zh-CN.md)
 
-在仓库根目录使用 Python 3.11 及以上版本，行情测试需要 IANA 时区数据。实现放在 `src/quant_alternative_data`，测试放在 `tests`。保留原有命令，以及已冻结的审计脚本和登记表。
+在仓库根目录使用 Python 3.11 及以上版本，行情测试需要 IANA 时区数据。实现放在 `src/quant_alternative_data`，测试放在 `tests`。审计入口见[命令对照表](layout.zh-CN.md)。
 
 在当前进程设置 CONFIG_ROOT，或为归档命令附加 `--workspace`，指定 `CONFIG_ROOT/shared/workspace.toml` 的绝对路径。环境变量优先于 [roots] 中的 DATA_ROOT 和 CONFIG_ROOT。把[示例](../config/archive.example.toml)复制到 `CONFIG_ROOT/projects/quant-alternative-data/archive.toml`，按本机情况修改。project 填仓库相对 CODE_ROOT 的路径，可选 `quant-alternative-data` 或 `quant/quant-alternative-data`。归档程序在 DATA_ROOT 下使用相同的相对路径。原件、复核表和任务输出保存在仓库外。其他项目可以直接读取公开摘要。
 
-development 指向[登记表](../studies/filings.csv)中 100 份开发年报，文件名取网址末段并转为小写。batch 指向独立采集批次。使用可信的 UTF-8 JSON 清单，files 数组不能为空，每条包含批次内唯一的相对路径 path 和小写 sha256。只核验清单列出的文件。来源记录与原件放在一起，另记实际取得时间。指纹相符无法证明历史时点可得。
+development 指向[登记表](../artifacts/studies/filings.csv)中 100 份开发年报，文件名取网址末段并转为小写。batch 指向独立采集批次。使用可信的 UTF-8 JSON 清单，files 数组不能为空，每条包含批次内唯一的相对路径 path 和小写 sha256。只核验清单列出的文件。来源记录与原件放在一起，另记实际取得时间。指纹相符无法证明历史时点可得。
 
 ```sh
 python3 -B -m unittest

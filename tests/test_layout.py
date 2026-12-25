@@ -16,6 +16,12 @@ def output(*args):
 
 
 class LayoutTests(unittest.TestCase):
+    def test_no_root_launchers_or_study_inputs(self):
+        self.assertEqual(list(ROOT.glob("*.py")), [])
+        for name in ("studies", "cn1_holdout"):
+            self.assertFalse((ROOT / name).exists())
+            self.assertTrue((ARTIFACTS / name).is_dir())
+
     def test_each_command_has_help(self):
         for name in COMMANDS:
             with self.subTest(command=name):

@@ -24,6 +24,8 @@ Python 新功能放在 [src/quant_alternative_data](../src/quant_alternative_dat
 
 | 已移除的入口 | 新命令 |
 |---|---|
+| `python3 audit_filings.py` | `python3 -m src.quant_alternative_data audit-filings` |
+| `python3 review_headers.py` | `python3 -m src.quant_alternative_data review-headers` |
 | `python3 cn1.py` | `python3 -m src.quant_alternative_data cn1` |
 | `python3 commercial.py` | `python3 -m src.quant_alternative_data commercial` |
 | `python3 milestones.py` | `python3 -m src.quant_alternative_data milestones` |
@@ -39,7 +41,7 @@ Python 新功能放在 [src/quant_alternative_data](../src/quant_alternative_dat
 
 [artifacts](../artifacts/) 存放随代码一起管理的小型研究材料。examples 是虚构披露，cn1 是研发案例线索，us1 是美股公告和附件记录，x1 分开存放公开案例和合成样本，studies 保存扩样计划及来源表。PDF 原件、盲审表和运行结果放在[仓库外的数据目录](local-archive.zh-CN.md)。
 
-[盲审协议](../cn1_holdout/protocol.json)固定了文件路径和指纹。根目录两个审计脚本、studies 下的[开发集登记表](../studies/filings.csv)与[漏检记录](../studies/exceptions.csv)、协议旁的[候选名单](../cn1_holdout/universe.csv)均保留原址。抽样前会核验这些文件。开发解析器时不要使用独立盲审样本。
+盲审协议中的旧路径是固定标识。程序按[协议](../artifacts/cn1_holdout/protocol.json)核对原始脚本快照、[登记表](../artifacts/studies/filings.csv)、[漏检记录](../artifacts/studies/exceptions.csv)和候选名单。当前脚本只允许更换两处导入。开发时不使用盲审样本。
 
 ## 财报解读如何引用原件？
 

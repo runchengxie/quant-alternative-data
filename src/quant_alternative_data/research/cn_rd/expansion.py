@@ -3,8 +3,7 @@ import argparse
 import csv
 import json
 
-from ...paths import ROOT
-from .holdout import frozen_sample, load_protocol
+from .holdout import UNIVERSE, frozen_sample, load_protocol
 from ...universe.sampling import draw_plan
 
 
@@ -14,7 +13,7 @@ def plan():
     holdout = set(frozen_sample(protocol))
     sector = protocol["universe"]["industry_code"]
     frame = []
-    with (ROOT / protocol["universe"]["file"]).open(encoding="utf-8", newline="") as f:
+    with UNIVERSE.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             code = row["code"]
             if row["industry_code"] != sector or not code.startswith(tuple(protocol["code_prefixes"])):

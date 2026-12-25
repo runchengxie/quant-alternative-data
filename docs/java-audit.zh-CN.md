@@ -13,10 +13,10 @@ mvn -B -ntp -f src/java/pom.xml clean verify
 java -jar src/java/target/filing-audit.jar --help
 ```
 
-核对[开发集的 100 份年报](../studies/filings.csv)时，把 `PDF_ROOT` 设为存放 `1212667588.pdf` 等原件的目录，把 `RESULTS` 设为 Git 仓库外单独的空目录。
+核对[开发集的 100 份年报](../artifacts/studies/filings.csv)时，把 `PDF_ROOT` 设为存放 `1212667588.pdf` 等原件的目录，把 `RESULTS` 设为 Git 仓库外单独的空目录。
 
 ```sh
-java -jar src/java/target/filing-audit.jar studies/filings.csv "$PDF_ROOT" > "$RESULTS/audit.csv"
+java -jar src/java/target/filing-audit.jar artifacts/studies/filings.csv "$PDF_ROOT" > "$RESULTS/audit.csv"
 ```
 
 只在 Linux 区分大小写的可信目录运行，核对期间不要改动文件或替换目录。工具拒绝根目录下的符号链接，只读清单列出的文件，不会下载、修复或删除文件。盲审集继续单独存放。

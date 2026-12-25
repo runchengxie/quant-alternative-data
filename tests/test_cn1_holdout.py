@@ -3,11 +3,12 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from src.quant_alternative_data.research.cn_rd.cn1 import inovance_reports
 from src.quant_alternative_data.research.cn_rd.evidence import inovance_leads
 from src.quant_alternative_data.research.cn_rd.holdout import (
-    MANIFEST_FIELDS, PROTOCOL, REVIEW_FIELDS, blank_form, development_filings, digest, draw,
+    FROZEN_PATHS, MANIFEST_FIELDS, PROTOCOL, REVIEW_FIELDS, blank_form, development_filings, digest, draw,
     form_errors, frozen_sample, load_protocol, manifest_errors, read_csv, review_differences, review_status,
     review_targets, write_csv)
 from src.quant_alternative_data.research.cn_rd.commercial import CLAIMS, commercial_snapshot
@@ -59,6 +60,20 @@ class FrozenProtocolTests(unittest.TestCase):
                 path.write_text(json.dumps(protocol | change), encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, message):
                     load_protocol(path)
+
+    def test_frozen_inputs_cannot_be_changed_or_omitted(self):
+        with tempfile.TemporaryDirectory() as folder:
+            changed = Path(folder) / "modified"
+            changed.write_text("modified", encoding="utf-8")
+            for name in FROZEN_PATHS.copy():
+                with self.subTest(name=name), patch.dict(FROZEN_PATHS, {name: changed}):
+                    with self.assertRaisesRegex(ValueError, "Changed"):
+                        load_protocol()
+            data = json.loads(PROTOCOL.read_text(encoding="utf-8"))
+            del data["frozen_files"]["review_headers.py"]
+            changed.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Changed"):
+                load_protocol(changed)
 
     def test_published_template_has_no_rows(self):
         self.assertEqual(read_csv(PROTOCOL.with_name("manifest_template.csv"), MANIFEST_FIELDS), [])

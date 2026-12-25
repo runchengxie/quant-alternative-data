@@ -1,6 +1,6 @@
 # Can R&D milestones be tracked across 100 filings?
 
-[简体中文](pilot.zh-CN.md) · [Research directions](directions.md) · [Source index](../studies/filings.csv)
+[简体中文](pilot.zh-CN.md) · [Research directions](directions.md) · [Source index](../artifacts/studies/filings.csv)
 
 [Review of 27 missed filings](exceptions.md)
 
@@ -26,7 +26,7 @@ Two selected projects reached validation. This cannot estimate a company-wide tr
 
 ## Replay the CN1 development example
 
-Run `python3 -m src.quant_alternative_data cn1` from the repository root. The JSON retains the [indexed](../studies/filings.csv) URLs and hashes, publication dates and each project's raw name, page and item number. G1–G3 encode the manual judgment that the purpose and target columns match, without reproducing that text. They need independent review.
+Run `python3 -m src.quant_alternative_data cn1` from the repository root. The JSON retains the [indexed](../artifacts/studies/filings.csv) URLs and hashes, publication dates and each project's raw name, page and item number. G1–G3 encode the manual judgment that the purpose and target columns match, without reproducing that text. They need independent review.
 
 Each pair points to zero-based positions in the two project lists. A shared name or objective identifies candidates. Only a unique match in both directions with both fields equal counts. `REVIEWED_ALIASES` treats the names in the three pairs above as equal, and only for those pages, items and file hashes. The output shows both raw names and a `normalization_reason`. There is no general suffix rule, so any other name change is still flagged. Review `ambiguous` for competing candidates or conflicting or incomplete fields, `possible_rename` for a changed name with the same objective, `possible_split` for multiple distinct successors and `missing_before` or `missing_after` for unmatched rows. These flags describe the selected rows only.
 
@@ -68,10 +68,10 @@ Poppler 26.12.0 pdftotext in layout mode, whitespace removed. Full-text markers 
 
 ## Reproduction
 
-Obtain authorized copies from the [index](../studies/filings.csv) outside Git using the numeric filing ID and lowercase .pdf. Run from the repository root to verify SHA-256 and all flags offline.
+Obtain authorized copies from the [index](../artifacts/studies/filings.csv) outside Git using the numeric filing ID and lowercase .pdf. Run from the repository root to verify SHA-256 and all flags offline.
 
 ```sh
-python3 audit_filings.py /path/to/pdfs
+python3 -m src.quant_alternative_data audit-filings /path/to/pdfs
 ```
 
 Review missing projects and renames before applying the [study protocol](rd.md) to control for disclosure volume. Independent second review is pending. The FY2025 reports lack full 12-month forward returns.
