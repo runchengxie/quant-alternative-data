@@ -26,6 +26,18 @@ class AuditTest {
             new PrintStream(out), new PrintStream(err));
     }
 
+    @Test void panelKeepsVersionsAndStatusButNoPrivatePath() throws IOException {
+        Files.writeString(root.resolve("123.pdf"), "abc");
+        var file = Files.writeString(root.resolve("r.csv"), HEADER + "\n" + ROW + "\n" + OTHER);
+        int rc = Audit.run(new String[]{"--panel", file.toString(), root.toString()},
+            new PrintStream(out), new PrintStream(err));
+        assertEquals(1, rc);
+        assertTrue(out.toString().contains("code,year,id,status,actual_sha256,expected_sha256,bytes"));
+        assertTrue(out.toString().contains("000001,2023,123,ok," + SHA + "," + SHA + ",3"));
+        assertTrue(out.toString().contains("000001,2023,456,missing,," + SHA + ","));
+        assertFalse(out.toString().contains(root.toString()));
+    }
+
     @Test void frozenLayoutAndQuotedFields() throws IOException {
         Files.writeString(root.resolve("123.pdf"), "abc");
         assertEquals(0, audit(HEADER + ",notes\r\n" + ROW + ",\"a,b\nc\"\r\n"));
