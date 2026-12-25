@@ -12,6 +12,10 @@ const copy = {
     chart:'Coverage by fiscal year', options:['Single year','Two consecutive years','Five consecutive years'],
     unit:'Codes ending the selected period in each year. Each chart scales to its own maximum.',
     simulation:'If the first 9,000 index candidates all succeed, the initial 1,000 files plus those candidates would cover 1,263 codes for 2020–24 and just 24 for 2021–25. The 2025 index remains incomplete.',
+    swap:'A separate simulation used the first 320 completed index queries. Swapping 864 candidates within the same budget could raise 2021–25 coverage to 198 without losing any 2020–24 sets. No queue was changed.',
+    restrictedScope:'Development only · 10–11 training rows per prediction, 16 test rows · Mean absolute error in percentage points, lower is better',
+    experiments:['Original split','Exclude the predicted code from training'],
+    sensitivity:'With the predicted code excluded, all three errors exceed the baseline. The small original improvement disappears.',
     question:'Did wording changes help estimate next year’s revenue growth?',
     scope:'Development only · 11 training rows, 16 test rows · Mean absolute error in percentage points, lower is better',
     labels:['Baseline','R&D','Inventory','Supplier concentration'],
@@ -26,6 +30,10 @@ const copy = {
     chart:'各财年覆盖情况', options:['单年','连续两年','连续五年'],
     unit:'数字表示截至该财年满足条件的证券代码数。每张图按各自的最大值缩放。',
     simulation:'假设初始 1,000 份之外，索引中前 9,000 个候选全部取得，预计有 1,263 个代码集齐 2020 至 2024 年年报，只有 24 个集齐 2021 至 2025 年。2025 财年索引仍在补查。',
+    swap:'另用前 320 份索引回执模拟，在相同预算下替换 864 个候选，预计能集齐 2021 至 2025 年的代码可增至 198 个，同时保留全部 2020 至 2024 年组合。下载顺序尚未调整。',
+    restrictedScope:'仅用开发集，每次训练 10 至 11 条，测试 16 条。平均绝对误差以百分点计，越低越好。',
+    experiments:['原始划分','从训练中排除被预测的代码'],
+    sensitivity:'排除被预测代码后，三个指标的误差都高于基准，原先的微弱改善消失了。',
     question:'年报措辞变化能帮我们估算次年营收增速吗？',
     scope:'仅用开发集，训练 11 条，测试 16 条。平均绝对误差以百分点计，越低越好。',
     labels:['基准','研发','存货','供应商集中度'],
@@ -50,7 +58,7 @@ function render() {
   renderAppearance(lang);
   el('switch').textContent = zh ? 'English' : '中文';
   el('switch').onclick = () => { location.hash = zh ? 'en' : 'zh'; };
-  for (const [id,value] of Object.entries(t)) if (typeof value === 'string') el(id).textContent = value;
+  for (const [id,value] of Object.entries(t)) if (typeof value === 'string' && !['sensitivity','restrictedScope'].includes(id)) el(id).textContent = value;
   el('home').href = 'index.html#' + lang;
   el('industry').href = 'industry.html#' + lang;
   el('methods').href = 'https://github.com/runchengxie/quant-alternative-data/blob/main/docs/research-panel' +
@@ -69,8 +77,17 @@ function render() {
     el('bars').replaceChildren(...years.map(r => bar(r[0],r[col],max,0)));
   };
   menu.onchange();
-  const scores = [15.3663,18.6171,16.3495,15.2708];
-  el('scores').replaceChildren(...scores.map((n,i) => bar(t.labels[i],n,Math.max(...scores),2)));
+  const experiment = el('experiment'), choice = experiment.value || 'exclude';
+  experiment.replaceChildren(...t.experiments.map((v,i)=>new Option(v,i?'exclude':'original')));
+  experiment.value = choice;
+  experiment.onchange = () => {
+    const exclude = experiment.value === 'exclude';
+    el('scope').textContent = exclude ? t.restrictedScope : t.scope;
+    el('caution').textContent = exclude ? t.sensitivity : t.caution;
+    const scores = exclude ? [15.568,19.348,16.532,15.694] : [15.3663,18.6171,16.3495,15.2708];
+    el('scores').replaceChildren(...scores.map((n,i) => bar(t.labels[i],n,Math.max(...scores),3)));
+  };
+  experiment.onchange();
 }
 window.onhashchange = render;
 render();

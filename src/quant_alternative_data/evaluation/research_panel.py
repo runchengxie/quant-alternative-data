@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import statistics
+import re
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -223,15 +224,34 @@ def development(db, registry, root, finance):
         FROM filings f JOIN filings p ON f.code=p.code AND f.year=p.year+1
         JOIN wording a ON p.sha256=a.sha256 JOIN wording b ON f.sha256=b.sha256
         WHERE a.quality='ok' AND b.quality='ok'""")
-    pairs = db.execute("""SELECT c.year, n.growth_pct-e.growth_pct, c.rd, c.inventory, c.supplier_concentration
+    samples = model_samples(db)
+    return dict(profiles=len(facts), text_status=dict(Counter(r["status"] for r in text)),
+                change_pairs=db.execute("SELECT count(*) FROM changes").fetchone()[0],
+                model_rows=len(samples), diagnostics=diagnostic(samples))
+
+
+def model_samples(db):
+    pairs = db.execute("""SELECT c.code, c.year, n.growth_pct-e.growth_pct, c.rd, c.inventory, c.supplier_concentration
         FROM changes c JOIN evidence e ON c.id=e.id
         JOIN evidence n ON n.code=e.code AND n.year=e.year+1
         WHERE e.growth_pct IS NOT NULL AND n.growth_pct IS NOT NULL AND n.prior=e.revenue
         ORDER BY c.year,c.code""").fetchall()
-    samples = [dict(zip(("year", "error", *MEASURES), values, strict=True)) for values in pairs]
-    return dict(profiles=len(facts), text_status=dict(Counter(r["status"] for r in text)),
-                change_pairs=db.execute("SELECT count(*) FROM changes").fetchone()[0],
-                model_rows=len(samples), diagnostics=diagnostic(samples))
+    return [dict(zip(("code", "year", "error", *MEASURES), values, strict=True)) for values in pairs]
+
+
+def exclude_self(samples):
+    """For each prediction drop the test code from earlier training years."""
+    buckets = defaultdict(list)
+    for item in samples:
+        year = item["year"]
+        train = [r for r in samples if r["code"] != item["code"] and r["year"] + 1 < year]
+        for result in diagnostic(train + [item]):
+            if result["year"] == year:
+                buckets[year, result["name"]].append(result)
+    return [dict(year=y, name=name, test=len(group), min_train=min(r["train"] for r in group),
+                 baseline_mae_pp=round(statistics.mean(r["baseline_mae_pp"] for r in group), 3),
+                 mae_pp=round(statistics.mean(r["mae_pp"] for r in group), 3))
+            for (y, name), group in sorted(buckets.items())]
 
 
 def lookup(database, code, year):
@@ -250,6 +270,38 @@ def lookup(database, code, year):
                     source=item["url"] + "#page=" + str(item["page"]))
 
 
+def ask(database, question):
+    """A narrow, deterministic question grammar. Return explicit gaps and source pages."""
+    match = re.fullmatch(
+        r"([0-9]{6})\s*(20[0-9]{2})年?(?:\s*[-至到]\s*(20[0-9]{2})年?)?\s*"
+        r"(营收增速|营收|净利润|扣非净利润|营业收入|财务数据)(?:是多少|如何变化|变化)?[？?]?",
+        question.strip())
+    if not match:
+        return {"status": "unsupported_question"}
+    code, first, last, label = match.groups()
+    start, end = int(first), int(last or first)
+    if not 0 <= end - start < 5:
+        return {"status": "unsupported_window"}
+    key = {"营收增速": "growth_pct", "营收": "revenue", "营业收入": "revenue",
+           "净利润": "profit", "扣非净利润": "adjusted"}.get(label)
+    if code in set(frozen_sample(load_protocol())):
+        return {"status": "insufficient_evidence"}
+    rows = []
+    for year in range(start, end + 1):
+        item = lookup(database, code, year)
+        if ("source" not in item or (key and item.get(key) is None)
+                or (not key and any(item.get(k) is None for k in ("revenue", "profit", "adjusted")))):
+            rows.append(dict(year=year, status="insufficient_evidence"))
+        elif key:
+            rows.append(dict(year=year, value=item[key], unit="%" if key == "growth_pct" else "CNY",
+                             source=item["source"], sha256=item["sha256"], id=item["id"]))
+        else:
+            rows.append(item)
+    count = sum("source" in row for row in rows)
+    return dict(code=code, metric=key or "financials", years=rows, available=count, retrospective=True,
+                status="development_only" if count else "insufficient_evidence")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -261,6 +313,11 @@ if __name__ == "__main__":
     delta = commands.add_parser("diff")
     delta.add_argument("previous", type=Path)
     delta.add_argument("current", type=Path)
+    check = commands.add_parser("exclude-self")
+    check.add_argument("database", type=Path)
+    question = commands.add_parser("ask")
+    question.add_argument("database", type=Path)
+    question.add_argument("question")
     query = commands.add_parser("lookup")
     query.add_argument("database", type=Path)
     query.add_argument("code")
@@ -270,6 +327,12 @@ if __name__ == "__main__":
         parser.error("Pass --finance and --root together")
     if args.command == "build":
         result = build(args)
+    elif args.command == "exclude-self":
+        import duckdb
+        with duckdb.connect(str(args.database), read_only=True) as db:
+            result = exclude_self(model_samples(db))
+    elif args.command == "ask":
+        result = ask(args.database, args.question)
     elif args.command == "diff":
         result = diff(read(args.previous), read(args.current))
     else:

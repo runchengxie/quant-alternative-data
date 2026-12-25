@@ -15,6 +15,10 @@ const routes = [
   {id:'unknown', code:'688120', target:'000660', sources:[
     ['hwatsing-skhynix-annual-2025',40], ['skhynix-pt7-2026-07-22']]}
 ];
+// Annual reports use the fiscal year. Other documents use the event year.
+function sourceYear(id) {
+  return id.match(/20[12][0-9]/)[0];
+}
 const copy = {
   en:{
     home:'← 01　R&D disclosures', annual:'02　Annual changes',
@@ -124,7 +128,9 @@ function show(route, text) {
   const item = text[route.id];
   el('status').textContent = item.label;
   for (const key of ['question','finding','gap']) el(key).textContent = item[key];
-  el('sources').replaceChildren(...route.sources.map(([id,page], i) => {
+  el('sources').replaceChildren(...route.sources.flatMap(([id,page], i) => {
+    const year = el('sourceYear').value;
+    if (year && sourceYear(id) !== year) return [];
     const link = document.createElement('a');
     link.href = records[id] + (page ? '#page=' + page : '');
     link.textContent = item.links[i] + ' ↗';
@@ -166,11 +172,21 @@ function render() {
   search.placeholder = zh ? '搜公司名或证券代码' : 'Search company or ticker';
   search.setAttribute('aria-label', search.placeholder);
   el('empty').textContent = zh ? '没有匹配的关系，试试 2330。' : 'No matching relationship. Try 2330.';
-  search.oninput = () => {
+  const year = el('sourceYear'), current = year.value;
+  const all = zh ? '所有资料年份' : 'All source years';
+  year.setAttribute('aria-label', all);
+  const years = [...new Set(Object.keys(records).map(sourceYear))].sort();
+  year.replaceChildren(new Option(all,''), ...years.map(y => new Option(y,y)));
+  year.value = current;
+  el('yearNote').textContent = zh
+    ? '按年报财年或事件年筛选原文。解读仍采用全部资料，不能用来回放当年的判断。'
+    : 'Filter sources by fiscal or event year. Commentary uses all years and cannot replay historical decisions.';
+  year.onchange = search.oninput = () => {
     const term = search.value.trim().toLowerCase();
     const matches = routes.filter(route => {
       const names = [copy.en,copy.zh].flatMap(t => [t[route.id].from,t[route.id].to]);
-      const match = [route.code,route.target,...names].some(v => v.toLowerCase().includes(term));
+      const match = [route.code,route.target,...names].some(v => v.toLowerCase().includes(term))
+        && (!year.value || route.sources.some(([id]) => sourceYear(id) === year.value));
       el(route.id).hidden = !match;
       return match;
     });

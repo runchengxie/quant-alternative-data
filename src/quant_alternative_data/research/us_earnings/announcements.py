@@ -4,6 +4,7 @@ from collections import Counter
 from datetime import date, datetime, time
 from zoneinfo import ZoneInfo
 import re
+from statistics import median
 from urllib.parse import urlsplit
 
 from ...paths import ARTIFACTS
@@ -44,10 +45,25 @@ def audit(rows, as_of):
     return dict(counts)
 
 
+def delays(rows, as_of):
+    """Calendar time from a stated release to a verified receipt, before cutoff."""
+    rows = list(rows)
+    result = audit(rows, as_of)
+    cutoff = timestamp(as_of)
+    hours = sorted((seen - public).total_seconds() / 3600 for r in rows
+                   if (public := timestamp(r["published_at"] or None))
+                   and (seen := timestamp(r["first_seen_at"] or None)) and seen < cutoff)
+    result["receipt_hours"] = (dict(min=round(hours[0], 2), median=round(median(hours), 2),
+                                    max=round(hours[-1], 2)) if hours else None)
+    return result
+
+
 if __name__ == "__main__":
     import argparse
     import json
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--as-of", required=True)
+    parser.add_argument("--delays", action="store_true")
+    args = parser.parse_args()
     with INDEX.open(encoding="utf-8", newline="") as source:
-        print(json.dumps(audit(csv.DictReader(source), parser.parse_args().as_of)))
+        print(json.dumps((delays if args.delays else audit)(csv.DictReader(source), args.as_of)))

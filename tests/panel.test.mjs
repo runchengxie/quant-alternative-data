@@ -38,6 +38,9 @@ for (const lang of ['en','zh']) {
     assert.equal(page('index',lang).panel.href,'coverage.html#'+lang);
     const n = page('coverage',lang);
     assert.equal(n.industry.href,'industry.html#'+lang);
+    assert.equal(n.scores.children[0].children[2].textContent,"15.568");
+    n.experiment.value="original"; n.experiment.onchange();
+    assert.equal(n.scores.children[0].children[2].textContent,"15.366");
     assert.equal(n.bars.children.at(-1).children[2].textContent,'20');
     for (const [metric,total] of [['1',1297],['2',528],['3',20]]) {
       n.metric.value=metric;
@@ -47,6 +50,12 @@ for (const lang of ['en','zh']) {
   });
   test('relationship filter '+lang,()=>{
     const n=page('industry',lang);
+    n.sourceYear.value='2021';
+    n.sourceYear.onchange();
+    assert.equal(n.routes.children.filter(b=>!b.hidden).length,1);
+    assert.equal(n.sources.children.length,1);
+    n.sourceYear.value='';
+    n.sourceYear.onchange();
     for (const [value,count] of [['2330',3],['KFMI',2],['688082',1],['xxx',0],['',6]]) {
       n.search.value=value;
       n.search.oninput();
