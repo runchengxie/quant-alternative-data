@@ -49,3 +49,19 @@ Use [processed_snapshot](../src/quant_alternative_data/evaluation/pit_panel.py) 
 Start with aggregate workforce disclosures in authorized A-share annual reports. Test whether A6 improves next-year revenue growth forecasts on the fixed exploration cohort. FY2023–25 provides at most one change and subsequent outcome per issuer. Comparable workforce fields and contemporaneous availability have yet to be verified. No job-board data, individual records or restricted text are authorized by this plan.
 
 Use the same baseline and timing rules as P3. Stop at descriptive coverage if permissions or timestamps are missing, if fewer than 24 of 30 firms have comparable paired ratios and an outcome, or if there are fewer than two independent forecast years. The current window therefore cannot support a rolling forecast claim. Do not substitute issuers to pass the threshold.
+
+## Follow-up on the 38 exceptions
+
+The [case register](../artifacts/studies/cn-fy2024-review.csv) records public links separately from the automated counts above. Public document checks found at least one full report for 27 cases. No links were added to the local PDF count. A cover check does not establish the first available version.
+
+- Thirteen full reports and two mapped full reports have a matching issuer and year. Six summary pairs contain both a report and a summary despite similar titles. Compare [Shanghai Electric Power's report](https://static.cninfo.com.cn/finalpage/2025-04-01/1222972839.PDF) with its [summary](https://static.cninfo.com.cn/finalpage/2025-04-01/1222972845.PDF).
+- Six cases need version work despite a full report match. Two have before/after update labels. One has two full texts, one has a same-day correction and one has an unchecked second document. The mixed-issuer case links [BBMG](https://static.cninfo.com.cn/finalpage/2025-03-29/1222952393.PDF) and [Jidong Cement](https://static.cninfo.com.cn/finalpage/2025-03-29/1222952374.PDF). Keep the latter out of BBMG's revisions.
+- Eleven lack a confirmed full text in this review. Six need an obligation check, two have only statement leads, one has a summary, one has inaccessible links and one has an index match only. Related URLs are comparison evidence, never a fallback version.
+
+The [BSE mapping](https://www.bse.cn/code_mapping/200025792.html) and [effective date](https://www.bse.cn/important_news/200026735.html) support the three recorded code pairs. Use the old code for these FY2024 announcements before October 9, 2025. Preserve the actual code on the document. Do not generalize from the last three digits.
+
+## Offline intake plan
+
+Run `python -B -m src.quant_alternative_data cn-intake-plan "$GAPS" "$STOCKS"` with a CSV containing year, code and status and the saved CNINFO stockList JSON. Keep stdout outside Git. The command makes no requests. It expects the original review status per code for FY2024 and window_incomplete for FY2025. It rejects duplicate years and withholds blind codes and associated organizations, shared IDs, ambiguous records and other categories.
+
+Of 3,456 unqueried FY2024 codes, 3,455 have a unique A-share lookup. The directory lists 689009 as a depositary receipt. Keep it separate pending a scope decision. Of 5,460 FY2025 codes, 5,459 have a lookup. The overlap of 3,440 plus nine additional exception follow-ups leaves 5,483 distinct queries. Use the 2016 start for missing history and 2026 for follow-up. Supply a closed end date at collection time and retain partial-window status until later filings and revisions are checked.

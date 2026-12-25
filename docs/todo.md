@@ -11,8 +11,8 @@ Inventory A-share annual reports first. Continue earnings Q&A and R&D milestones
 Track research here. The nine tasks from [issue #4](https://github.com/runchengxie/quant-alternative-data/issues/4) follow in order. The 22 tasks from [issue #6](https://github.com/runchengxie/quant-alternative-data/issues/6) appear under first deliverables (four), follow-up studies (R1–R8 and incremental testing) and cross-asset tests (M1–M9). Issue closure records migration only. Choose one independent deliverable at a time. When checking it off, include the commit, verification results, remaining gaps, data permissions and coverage, timing, reproduction steps and result links. Publish only authorized indexes, methods, examples and aggregates.
 
 Reconcile the filing universe and missing versions first. The archive contains 1,000 distinct hashes across 468 security codes and 997 issuer-years. Of 388 new pairs, 387 yielded text directly in both years. One report received a separate OCR pass for search and still needs error checking. See [screening notes](x1.md). Complete the 2026 publication window for FY2025 and reconcile missing filings, revisions and costs. The historical pool cannot serve as a market denominator.
-[This review](annual-review.md) added 376 FY2024 candidates on the same index. Reconcile 20 version cases, three code cases and 15 unmatched reports before extending the 3,456 missing queries and the 2026 publication window. Full-year costs and filing obligations remain open.
 
+[Review of 38 cases](annual-review.md) found full texts for 27, including six with unresolved versions. Eleven lack verified full texts. Three code changes have exchange evidence. The combined plan contains 5,483 queries, excluding a depositary receipt. Receipts, filing obligations and full-year costs remain open.
 
 ## Independent CN1 validation and fundamental tests
 
