@@ -1,6 +1,6 @@
 # What can company disclosures tell us about a business?
 
-[简体中文](README.zh-CN.md) · [Explore the charts](https://runchengxie.github.io/quant-alternative-data/)
+[简体中文](README.zh-CN.md) · [Explore the charts](https://runchengxie.github.io/quant-alternative-data/) · [Semiconductor map](https://runchengxie.github.io/quant-alternative-data/industry.html#en)
 
 A company says a new product has entered testing. Has a customer actually received it?
 

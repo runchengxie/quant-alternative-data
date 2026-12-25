@@ -1,6 +1,6 @@
 # 从公司公告里，能看出哪些经营变化？
 
-[English](README.md) · [打开互动图表](https://runchengxie.github.io/quant-alternative-data/#zh)
+[English](README.md) · [打开互动图表](https://runchengxie.github.io/quant-alternative-data/#zh) · [半导体产业图谱](https://runchengxie.github.io/quant-alternative-data/industry.html#zh)
 
 一家公司说新产品已经进入验证阶段，客户拿到货了吗？
 
