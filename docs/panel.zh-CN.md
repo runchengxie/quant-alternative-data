@@ -6,6 +6,8 @@
 
 比较 2023 至 2024、2024 至 2025 两段期间每万汉字的提及次数，参见[词组规则](../src/quant_alternative_data/processing/cn_text.py)和[相似度算法](../src/quant_alternative_data/processing/annual_change.py)。相似度不反映纯数字变动。样本用于探索，未作为独立验证集。
 
+正式回放使用带处理完成时间的 [processed_snapshot](annual-review.zh-CN.md)。下方两个时间的检查仅用于诊断。
+
 另做时点检验时，向 [snapshot](../src/quant_alternative_data/evaluation/pit_panel.py) 传入经核实的发布时间和接收时间，两者必须都早于截止时点，不能用财年代替。[仓位接口](../src/quant_alternative_data/evaluation/engine_bridge.py) 输出 sizing_request.v1，用于只做多的合成示例，不提交订单。[测试用例](../tests/test_engine_bridge.py) 在 quant-backtest-engine v0.2.0-alpha.1 得到 99 股和预计剩余 9.01 元，未生成真实持仓。
 
 ## 其他市场

@@ -7,7 +7,7 @@ import unittest
 
 from src.quant_alternative_data.processing.cn_text import features
 from src.quant_alternative_data.evaluation.factor_probe import Signal, probe
-from src.quant_alternative_data.evaluation.pit_panel import snapshot
+from src.quant_alternative_data.evaluation.pit_panel import processed_snapshot, snapshot
 from tests.test_factor_probe import CUTOFF, ENTRY, EXIT, MONTH, RETURNS, TZ
 
 TICK = timedelta(microseconds=1)
@@ -22,6 +22,29 @@ def row(security="A", year=2014, number="1", published=when(2015), received=None
     return dict(security=security, fiscal_year=year, announcement_id=number,
                 published_at=published, received_at=received or published + timedelta(hours=1),
                 values=dict(rd=rd, inventory=2.0, supplier_concentration=3.0)) | changes
+
+
+class ProcessedTests(unittest.TestCase):
+    def test_wait_for_processing_before_revision(self):
+        original = row(processed_at=when(2015, 5))
+        revised = row(number="2", published=when(2015, 6), rd=9, processed_at=CUTOFF)
+        for order in permutations([original, revised]):
+            self.assertEqual(processed_snapshot(order, CUTOFF, "rd"), {"A": Signal(1, when(2015, 5))})
+            self.assertEqual(processed_snapshot(order, CUTOFF + TICK, "rd"), {"A": Signal(9, CUTOFF)})
+        self.assertEqual(revised["received_at"], when(2015, 6) + timedelta(hours=1))
+
+    def test_no_invented_completion_time(self):
+        for item in (row(), row(processed_at=None), row(processed_at=when(2015)),
+                     row(processed_at=datetime(2015, 5, 1))):
+            with self.assertRaisesRegex(ValueError, "processed_at"):
+                processed_snapshot([item], CUTOFF, "rd")
+
+    def test_first_completed_copy_and_late_publication(self):
+        late = row(processed_at=when(2015, 7))
+        early = row(received=when(2015, 5), processed_at=when(2015, 6))
+        self.assertEqual(processed_snapshot([late, early], CUTOFF, "rd")["A"].known_at, when(2015, 6))
+        future = row(received=when(2015), processed_at=when(2015, 6), published=CUTOFF)
+        self.assertEqual(processed_snapshot([future], CUTOFF, "rd"), {})
 
 
 class SnapshotTests(unittest.TestCase):

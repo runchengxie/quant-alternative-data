@@ -30,12 +30,12 @@ from datetime import datetime, timedelta, timezone
 import re
 import unicodedata
 
-from .cninfo_index import CODE, ID
+from .cninfo_index import CODE, ID, parse
 
 CHINA = timezone(timedelta(hours=8))
 FIELDS = {"security_code", "announcement_id", "title", "announcement_time_ms", "adjunct_path",
           "revision_hint"}
-OTHER = re.compile(r"摘要|英文|english|H股|港股|关于|公告|说明|提示|意见|致歉", re.IGNORECASE)
+OTHER = re.compile(r"摘要|英文|english|H股|港股(?!份有限公司)|关于|公告|说明|提示|意见|致歉", re.IGNORECASE)
 MARK = r"(?:已?取消|(?:修订|修正|更正|更新|补充)(?:前|后|版|稿|本)?)"
 DIGITS = str.maketrans("〇○零一二三四五六七八九", "000123456789")
 TIDY = str.maketrans("[]【】〔〕", "()()()", "《》")
@@ -46,9 +46,13 @@ COMPANY = re.compile(r"(?:[^():]+:|[^:]*(?:有限|股份|集团)公司:?)?")
 MARKED = re.compile(rf"(?:全文|\(全文\)|{MARK}|\({MARK}\))*")
 
 
+def _normalize(title):
+    return "".join(unicodedata.normalize("NFKC", title).translate(TIDY).split())
+
+
 def read_title(title):
     """Return (fiscal year, kind) for a full annual report title, or None."""
-    text = "".join(unicodedata.normalize("NFKC", title).translate(TIDY).split())
+    text = _normalize(title)
     found = TITLE.fullmatch(text)
     if found is None or OTHER.search(text):
         return None
@@ -86,6 +90,70 @@ def _candidate(versions):
 
 def classify(rows):
     """Return sorted groups as described above, or raise ValueError."""
+    return _classify(rows, {})
+
+
+def _page_rows(pages):
+    rows, metadata = [], {}
+    for page in pages:
+        rows.extend(parse(page))
+        for item in page["announcements"] or []:
+            number = str(item["announcementId"])
+            name, org = item.get("secName"), item.get("orgId")
+            # A single short name cannot identify members of a multi-security record.
+            if "," in item["secCode"] or not isinstance(name, str):
+                name = None
+            if not isinstance(org, str) or not org.strip():
+                org = None
+            for code in item["secCode"].split(","):
+                key = code, number
+                previous = metadata.setdefault(key, (name, org))
+                metadata[key] = (name if name == previous[0] else None,
+                                 org if org == previous[1] else None)
+    return rows, metadata
+
+
+def _page_title(title, code, name):
+    """Accept only literal source prefixes and a narrow filename-style report suffix."""
+    found = read_title(title)
+    text = _normalize(title)
+    name = _normalize(name) if name else ""
+    if found and found[1] == "clean" and ":" in text:
+        prefix = text.split(":", 1)[0]
+        if prefix != name and not prefix.endswith(("有限公司", "股份公司", "集团公司")):
+            return found[0], "unclear"
+    if len(name) < 2 or OTHER.search(text) or re.search(MARK, name):
+        return found
+    for prefix in (code + "_" + name + "_", code + "_", name + "_", name + "-", name):
+        if text.startswith(prefix):
+            tail = text[len(prefix):]
+            tail = re.sub(r"^([0-9]{4}年)_年度报告", r"\1年度报告", tail)
+            if re.match(r"^[0-9]{4}(?:年年度报告|年度报告|年年报|年报)", tail):
+                return read_title(tail) or found
+    return found
+
+
+def classify_pages(pages):
+    """Classify saved pages with same-record security names. Preserve all source titles."""
+    return _classify(*_page_rows(pages))
+
+
+def review_codes(pages, code, org_id, year):
+    """Compare a single query to its full reports for one year. Never reassign IDs."""
+    rows, metadata = _page_rows(pages)
+    groups = [g for g in _classify(rows, metadata) if g["fiscal_year"] == year]
+    codes = [g["security_code"] for g in groups]
+    if not codes:
+        return "no_match", codes
+    if not org_id or any(metadata[g["security_code"], v["announcement_id"]][1] != org_id
+                         for g in groups for v in g["versions"]):
+        return "check_org", codes
+    if len(codes) > 1:
+        return "multiple_codes", codes
+    return ("exact" if codes == [code] else "other_code"), codes
+
+
+def _classify(rows, metadata):
     known, groups = {}, {}
     for row in rows:
         _check(row)
@@ -93,7 +161,10 @@ def classify(rows):
         number, code = row["announcement_id"], row["security_code"]
         if known.setdefault(number, fields) != fields:
             raise ValueError(f"Conflicting content for announcement {number}")
-        found = read_title(row["title"])
+        if metadata:
+            found = _page_title(row["title"], code, metadata[code, number][0])
+        else:
+            found = read_title(row["title"])
         if found is None:
             continue
         year, kind = found

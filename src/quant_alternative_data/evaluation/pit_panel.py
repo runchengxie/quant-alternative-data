@@ -86,3 +86,22 @@ def snapshot(rows, cutoff, factor):
             signals[security] = Signal(row["values"][factor],
                                        max(row["published_at"], row["received_at"]))
     return signals
+
+
+def processed_snapshot(rows, cutoff, factor):
+    """Replay completed features. Require a timezone-aware processed_at for every copy.
+
+    Completion cannot precede receipt. Once validated it gives the later bound, so the
+    existing publication and tie rules apply without changing the input records.
+    """
+    def completed():
+        for number, row in enumerate(rows):
+            if not isinstance(row, dict) or not _aware(row.get("processed_at")):
+                raise ValueError(f"row {number}: processed_at must be timezone-aware")
+            if not _aware(row.get("received_at")) or row["processed_at"] < row["received_at"]:
+                raise ValueError(f"row {number}: processed_at requires an earlier or equal receipt")
+            copy = row.copy()
+            copy["received_at"] = copy.pop("processed_at")
+            yield copy
+
+    return snapshot(completed(), cutoff, factor)

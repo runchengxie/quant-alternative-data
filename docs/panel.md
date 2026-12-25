@@ -6,6 +6,8 @@ Run `python -m src.quant_alternative_data panel-study "$PDF_DIRECTORY"` with the
 
 The 2023–24 and 2024–25 comparisons count mentions per 10,000 Chinese characters. See [patterns](../src/quant_alternative_data/processing/cn_text.py) and [similarity](../src/quant_alternative_data/processing/annual_change.py). Digit-only changes are lost in the similarity measure. The study is exploratory, not a holdout.
 
+Use [processed_snapshot](annual-review.md) with processing completion for replay. The two-time check below is diagnostic only.
+
 For a separate timing test, pass verified publication and receipt times to [snapshot](../src/quant_alternative_data/evaluation/pit_panel.py). Both must precede the cutoff. Never infer either one from the fiscal year. The [sizing bridge](../src/quant_alternative_data/evaluation/engine_bridge.py) emits sizing_request.v1 for a synthetic long-only example, without order execution. The [test fixture](../tests/test_engine_bridge.py) produced 99 shares and CNY 9.01 remaining using quant-backtest-engine v0.2.0-alpha.1. No real positions were generated.
 
 ## Additional markets

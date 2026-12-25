@@ -20,6 +20,19 @@ class ExpansionTests(unittest.TestCase):
         self.assertEqual(len(codes), 30)
         self.assertFalse(codes & prior)
 
+    def test_cohort_separation(self):
+        with (ARTIFACTS / "studies/filings.csv").open(encoding="utf8") as f:
+            development = list(csv.DictReader(f))
+        with (ARTIFACTS / "studies/cn-expansion-sources.csv").open(encoding="utf8") as f:
+            exploration = list(csv.DictReader(f))
+        self.assertEqual(len(development), 100)
+        cohorts = [{r["code"] for r in rows} for rows in (development, exploration)]
+        cohorts.append(set(frozen_sample(load_protocol())))
+        self.assertEqual(list(map(len, cohorts)), [20, 30, 10])
+        self.assertEqual(len(set.union(*cohorts)), 60)
+        for field in ("url", "sha256"):
+            self.assertEqual(len({r[field] for r in development + exploration}), 193)
+
     def test_source_versions_do_not_add_issuers(self):
         with (ARTIFACTS / "studies/cn-expansion-sources.csv").open(encoding="utf8") as f:
             rows = list(csv.DictReader(f))
