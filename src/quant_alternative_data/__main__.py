@@ -14,6 +14,7 @@ COMMANDS = {
     "expansion": "research.cn_rd.expansion",
     "panel-study": "research.cn_rd.panel_study",
     "research-panel": "evaluation.research_panel",
+    "annual-windows": "evaluation.windows",
     "us1": "research.us_earnings.pilot",
     "us-html": "research.us_earnings.local_html",
     "announcements": "research.us_earnings.announcements",

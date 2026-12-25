@@ -9,6 +9,8 @@ Inventory A-share annual reports first. Continue earnings Q&A and R&D milestones
 ## Task tracking and status on 2026-12-25
 [Coverage and evidence](research-panel.md) · The 1,300-file checkpoint adds a replayable registry comparison and a development-only forecast diagnostic. Keep timing and independent validation open.
 
+Reproduced the fixed-budget simulation, fiscal-year queries, code exclusion and US receipt gaps. Review five version cases and two misses before considering a queue change. Map source-year filtering is available. Independent review remains open.
+
 
 Track research here. The nine tasks from [issue #4](https://github.com/runchengxie/quant-alternative-data/issues/4) follow in order. The 22 tasks from [issue #6](https://github.com/runchengxie/quant-alternative-data/issues/6) appear under first deliverables (four), follow-up studies (R1–R8 and incremental testing) and cross-asset tests (M1–M9). Issue closure records migration only. Choose one independent deliverable at a time. When checking it off, include the commit, verification results, remaining gaps, data permissions and coverage, timing, reproduction steps and result links. Publish only authorized indexes, methods, examples and aggregates.
 

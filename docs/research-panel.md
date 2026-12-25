@@ -35,4 +35,25 @@ All 100 development originals passed text checks, yielding 80 consecutive wordin
 
 For 38 eligible rows, next year's comparative revenue equalled current revenue and both growth rates had positive denominators. Predict next growth using current growth plus the training mean change. Add one linear term at a time for the annual change in mentions per 10,000 Chinese characters. Train only when the outcome fiscal year precedes the test fiscal year. Only FY2024 had a usable split (11 FY2022 training rows, 16 test rows). Mean absolute errors in percentage points were 15.3663 baseline, 18.6171 R&D, 16.3495 inventory and 15.2708 supplier concentration. This is retrospective with possible issuer overlap and multiple comparisons. It cannot establish historical availability or investment value.
 
-The [US index](../artifacts/us1/announcements.csv) has six of 20 rows with stated publication time, receipt time and hash (AMD, INTC and MCHP twice each). Four have only publication time, four only receipt plus hash, six neither. Next check receipt delays. Keep the [other four markets](markets.md) separate by fiscal end, units and spending definition. The [map](industry.html#en) searches six reviewed relationships by either party or ticker. No relationship is inferred from word counts.
+The [US index](../artifacts/us1/announcements.csv) has six of 20 rows with stated publication time, receipt time and hash (AMD, INTC and MCHP twice each). Four have only publication time, four only receipt plus hash, six neither. Keep the [other four markets](markets.md) separate by fiscal end, units and spending definition. The [map](industry.html#en) searches six cases pending independent review by either party or ticker. No relationship is inferred from word counts.
+
+## Follow-up checks on 25 December 2026
+
+Set INDEX to the CNINFO index directory and INITIAL to the initial verified 1,000-row registry. Sort by receipt completion time and code, checking page hashes and identities. The simulation uses the first 9,000 pool entries with the first 2,000 locked. It never writes to the queue.
+
+```sh
+python -m src.quant_alternative_data annual-windows "$INDEX" "$INITIAL" "$WORK/pool.json" --limit 320 --locked 2000
+python -m src.quant_alternative_data research-panel ask "$WORK/run/panel.duckdb" '002249 2021至2025年营收是多少？'
+python -m src.quant_alternative_data research-panel exclude-self "$WORK/run/panel.duckdb"
+python -m src.quant_alternative_data announcements --as-of 2026-12-25T00:00:00Z --delays
+```
+
+Of 320 receipts, 313 had a single FY2025 candidate, five needed review and two had no match. All 309 new keys lacked the preceding four years in the plan. The same receipts yielded 978 additional prior-year candidates. Fill the shortest gaps first, dropping tail entries only when all codes and existing complete windows survive. Replacing 864 entries increased codes from 1,989 to 2,161, retained 1,263 FY2020–24 sets and raised FY2021–25 sets from 24 to 198. This assumes successful retrieval and distinct hashes. Sector bias remains unchecked.
+
+The five review cases involved an update, a revision, a correction, an upload label and two identical titles. Both unmatched queries contained titles ending in 合并报告 (combined report). This does not establish absence or eligibility. All seven remain excluded.
+
+The Chinese query accepts a six-digit code, one to five consecutive explicit fiscal years, and revenue, revenue growth, net profit, adjusted net profit or financials. The example returned five page citations. Gaps stay explicit. Only retrospective development queries are supported. The map filters documents by fiscal or event year while keeping all-year commentary.
+
+Removing the predicted code from each training fold left 10–11 training rows per prediction. Across 16 test rows, mean absolute errors in percentage points were 15.568 baseline, 19.348 R&D, 16.532 inventory and 15.694 supplier concentration. The small supplier improvement disappeared. Both sets still come from development data.
+
+The six US records with both timestamps and hashes had release-to-receipt gaps of 3,356.35 to 5,876.69 hours, median 4,616.52. These retrospective gaps cannot measure live collection latency. Processing completion times remain missing.

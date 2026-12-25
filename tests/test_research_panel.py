@@ -66,6 +66,12 @@ class PanelTests(unittest.TestCase):
                 with patch.object(panel,"read",side_effect=[[src],list(csv.DictReader(facts.read_text(encoding="utf-8").splitlines()))]), \
                         patch.object(panel,"extract",return_value=[text]):
                     panel.development(db,[],p,facts)
+            answer = panel.ask(p/"db", "000001 2023至2024年营收是多少？")
+            self.assertEqual(answer["available"], 1)
+            self.assertEqual(str(answer["years"][0]["value"]), "110.23")
+            self.assertEqual(answer["years"][1]["status"], "insufficient_evidence")
+            self.assertEqual(panel.ask(p/"db", "000001 2019至2024年营收")["status"], "unsupported_window")
+            self.assertEqual(panel.ask(p/"db", "预测股价")["status"], "unsupported_question")
             result=panel.lookup(p/"db","000001",2023)
             self.assertEqual(str(result["revenue"]),"110.23")
             self.assertTrue(result["source"].endswith("#page=7"))
@@ -79,3 +85,17 @@ class PanelTests(unittest.TestCase):
                          dict(added=["2"], removed=["3"], changed=["1"], possible_revisions=["2"]))
         with self.assertRaises(ValueError):
             panel.diff([], [a, a])
+
+    def test_no_same_code_history_in_self_exclusion(self):
+        rows = [dict(code=c, year=y, error=z, rd=x, inventory=0, supplier_concentration=0)
+                for c,y,x,z in [("a",2021,1,2), ("b",2021,2,4), ("c",2021,3,500), ("c",2024,3,6)]]
+        result = panel.exclude_self(rows)
+        self.assertEqual(result[0]["min_train"], 2)
+        self.assertEqual(result[0]["mae_pp"], 0)
+
+    def test_model_column_order(self):
+        from unittest.mock import Mock
+        db = Mock()
+        db.execute.return_value.fetchall.return_value = [("a", 2024, -5, 2, 3, 4)]
+        row, = panel.model_samples(db)
+        self.assertEqual((row["code"], row["error"], row["rd"]), ("a", -5, 2))
