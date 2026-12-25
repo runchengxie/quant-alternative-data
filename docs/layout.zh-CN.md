@@ -46,3 +46,19 @@ Python 新功能放在 [src/quant_alternative_data](../src/quant_alternative_dat
 已有巨潮归档时，调用 [cn_pdf.locate 和 verify](../src/quant_alternative_data/collection/cn_pdf.py) 离线核验。传入解析后的公告记录和归档绝对路径，先运行 `number, url, folder = locate(record, root)`，再运行 `receipt = verify(number, url, folder)`。按公告编号和 SHA-256 关联两边的记录，另存发行人、财年和版本。回执的 retrieved_at 只表示取得时间。公开时间和处理完成时间须单独记录，不能用后来补档的时间倒推历史可用性。
 
 财报解读工具返回金额时，应保留页码、币种、原始单位、指标口径和比较期间，单独标记追溯调整。这里约定了后续对接方式，现有命令不会调用财报 Agent。
+
+## 产业星系
+
+[星系演示](galaxy.html#zh)使用独立的虚构样本。Three.js 负责三维旋转，SVG 只在交互或切换语言时重绘。运行 `node tests/galaxy.test.mjs` 检查时间边界和供货方向。下列命令从仓库根目录在临时目录重建数学模块。保留 [MIT 许可证](vendor/three-LICENSE.txt)。
+
+```sh
+out="$PWD/docs/vendor"
+build=$(mktemp -d)
+(
+  cd "$build" || exit 1
+  npm install --ignore-scripts --no-audit --no-fund three@0.188.0
+  cp node_modules/three/LICENSE "$out/three-LICENSE.txt"
+  printf '%s\n' 'export { Vector3 } from "three/src/math/Vector3.js";' 'export { Euler } from "three/src/math/Euler.js";' > math.js
+  npm exec --yes --package=esbuild@0.28.2 -- esbuild math.js --bundle --minify --format=esm --outfile="$out/three-math.js"
+)
+```

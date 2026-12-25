@@ -2,9 +2,14 @@ const el = id => document.getElementById(id);
 const records = JSON.parse(el('records').textContent);
 const routes = [
   {id:'materials', code:'300666', target:'2330', sources:[
+    ['kfmi-tsmc-fy2023',22], ['kfmi-tsmc-fy2024',21],
     ['kfmi-tsmc-targets-fy2025',22], ['tsmc-2026-initial-budget',4]]},
+  {id:'vapor', code:'600481', target:'2330', sources:[['shuangliang-tsmc-fy2024',14]]},
+  {id:'targets', code:'300666', target:'000660', sources:[
+    ['kfmi-hynix-fy2023',22], ['kfmi-hynix-fy2024',21]]},
   {id:'historical', code:'688082', target:'000660', sources:[
-    ['acm-skhynix-prospectus-2021',433], ['acm-skhynix-annual-2025',38], ['skhynix-pt7-2026-07-22']]},
+    ['acm-skhynix-prospectus-2021',433], ['acm-hynix-fy2023',5], ['acm-hynix-fy2024',5],
+    ['acm-skhynix-annual-2025',38], ['skhynix-pt7-2026-07-22']]},
   {id:'unknown', code:'688120', target:'000660', sources:[
     ['hwatsing-skhynix-annual-2025',40], ['skhynix-pt7-2026-07-22']]}
 ];
@@ -13,21 +18,35 @@ const copy = {
     home:'← 01　R&D disclosures', annual:'02　Annual changes',
     title:'Semiconductor industry map',
     lead:'Which suppliers can we identify in company filings? Select a row to inspect the evidence.',
-    limit:'Snapshot · 25 Dec 2026, 09:00 China time. All three cases await independent review. Both investment events were first observed after the seven-day window. No case is scored.',
+    limit:'Snapshot · 25 Dec 2026, 17:30 China time. All five cases await independent review. Both investment events were first observed after the seven-day window. No case is scored.',
     rules:'How we check relationships and dates ↗',
     materials:{
       from:'KFMI', to:'TSMC', label:'Materials disclosed',
       question:'What does KFMI supply to TSMC?',
       finding:'KFMI names TSMC as a customer for ultra-high-purity sputtering targets in its 2025 annual report.',
       gap:'TSMC’s initial capital budget does not tell us whether KFMI won a new order or supplied equipment.',
-      links:['2025 annual report · p. 22','Budget guidance · p. 4']
+      links:['2023 · p. 22','2024 · p. 21','2025 annual report · p. 22','Budget guidance · p. 4']
+    },
+    vapor:{
+      from:'Shuangliang', to:'TSMC', label:'Vaporizers disclosed',
+      question:'Does the division total tell us what TSMC spent?',
+      finding:'Shuangliang reports continued sales of vaporizers to TSMC in its 2024 annual report.',
+      gap:'The order total covers the entire heat exchanger division. The report does not assign that amount to TSMC or a new project.',
+      links:['2024 annual report · p. 14']
+    },
+    targets:{
+      from:'KFMI', to:'SK hynix', label:'Materials disclosed',
+      question:'Which relationship appears in both years?',
+      finding:'KFMI names SK hynix as a customer for sputtering targets in its 2023 and 2024 reports.',
+      gap:'The two disclosures do not establish order growth or a contract for the P&T7 plant.',
+      links:['2023 annual report · p. 22','2024 annual report · p. 21']
     },
     historical:{
-      from:'ACM Shanghai', to:'SK hynix', label:'Historical only',
+      from:'ACM Shanghai', to:'SK hynix', label:'Prior customer',
       question:'Does a 2021 contract still apply?',
-      finding:'The prospectus lists a cleaning equipment contract with an SK hynix subsidiary in China. The 2025 annual report withholds the names of the five largest customers.',
-      gap:'The historical evidence has expired under the study rules. The P&T7 investment filing names no equipment supplier.',
-      links:['Prospectus · pp. 433–434','2025 annual report · p. 38','P&T7 filing · 6-K']
+      finding:'ACM Shanghai disclosed a contract in 2021 and named SK hynix as a customer in its 2023 and 2024 reports. The 2025 report withholds the top five customer names.',
+      gap:'The 2021 contract evidence has expired. Later customer references do not establish new orders. The P&T7 investment filing names no equipment supplier.',
+      links:['Prospectus · pp. 433–434','2023 · p. 5','2024 · p. 5','2025 annual report · p. 38','P&T7 filing · 6-K']
     },
     unknown:{
       from:'Hwatsing', to:'SK hynix', label:'Unknown',
@@ -41,21 +60,35 @@ const copy = {
     home:'← 01　研发披露', annual:'02　年报变化',
     title:'半导体产业图谱',
     lead:'哪些供货关系能从公告里查到？选一行，查看原文和还没弄清的问题。',
-    limit:'截至北京时间 2026 年 12 月 25 日 09:00，三组关系均待独立复核。两起投资事件首次入库时都已超过七天窗口，本页没有案例参与评分。',
+    limit:'截至北京时间 2026 年 12 月 25 日 17:30，五组关系均待独立复核。两起投资事件首次入库时都已超过七天窗口，本页没有案例参与评分。',
     rules:'查看关系和时间的判定规则 ↗',
     materials:{
       from:'江丰电子', to:'台积电', label:'已披露材料供应',
       question:'江丰电子给台积电供应什么？',
       finding:'江丰电子在 2025 年年报里披露，台积电是其超高纯溅射靶材的客户。',
       gap:'仅凭台积电公布的初始资本预算，无法判断江丰电子是否拿到了新订单，也无法确认它参与了设备供应。',
-      links:['2025 年年报 · 第 22 页','资本预算指引 · 第 4 页']
+      links:['2023 年 · 第 22 页','2024 年 · 第 21 页','2025 年年报 · 第 22 页','资本预算指引 · 第 4 页']
+    },
+    vapor:{
+      from:'双良节能', to:'台积电', label:'已披露汽化器供应',
+      question:'能把事业部订单总额算给台积电吗？',
+      finding:'双良节能在 2024 年年报里披露，公司持续向台积电供应汽化器。',
+      gap:'同段披露的订单总额属于整个换热器事业部，不能据此推算台积电的采购金额，也不能认定来自新项目。',
+      links:['2024 年年报 · 第 14 页']
+    },
+    targets:{
+      from:'江丰电子', to:'海力士', label:'已披露材料供应',
+      question:'哪项供货关系连续两年出现在年报里？',
+      finding:'江丰电子在 2023 年和 2024 年年报中都提到向海力士供应溅射靶材。',
+      gap:'连续披露不能证明订单增长，也无法确认是否参与 P&T7 项目。',
+      links:['2023 年年报 · 第 22 页','2024 年年报 · 第 21 页']
     },
     historical:{
-      from:'盛美上海', to:'海力士', label:'仅有历史记录',
+      from:'盛美上海', to:'海力士', label:'曾列为客户',
       question:'2021 年的合同还能说明今天的关系吗？',
-      finding:'盛美上海招股书列过与海力士在华子公司的清洗设备合同。2025 年年报没有公开前五大客户名称。',
-      gap:'按本研究的规则，这份历史证据已经过期。海力士 P&T7 项目投资公告也没有列出设备供应商。',
-      links:['招股书 · 第 433 至 434 页','2025 年年报 · 第 38 页','P&T7 投资公告 · 6-K']
+      finding:'盛美上海在 2021 年披露过清洗设备合同，2023 和 2024 年年报又把海力士列为客户。2025 年年报没有公开前五大客户名称。',
+      gap:'按本研究的规则，2021 年合同证据已过期。后续客户名单不能证明有新订单。海力士 P&T7 项目投资公告也没有列出设备供应商。',
+      links:['招股书 · 第 433 至 434 页','2023 年 · 第 5 页','2024 年 · 第 5 页','2025 年年报 · 第 38 页','P&T7 投资公告 · 6-K']
     },
     unknown:{
       from:'华海清科', to:'海力士', label:'关系不明',
@@ -86,6 +119,8 @@ function render() {
   const zh = location.hash === '#zh', lang = zh ? 'zh' : 'en', text = copy[lang];
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
   renderAppearance(lang);
+  el('galaxy').href='galaxy.html#'+lang;
+  el('galaxy').textContent=lang==='zh'?'04　产业星系演示 →':'04　Galaxy demo →';
   el('switch').textContent = zh ? 'English' : '中文';
   el('switch').onclick = () => { location.hash = zh ? 'en' : 'zh'; };
   for (const key of ['title','lead','limit','home','annual','rules']) el(key).textContent = text[key];
