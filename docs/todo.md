@@ -2,9 +2,21 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
-Start with earnings Q&A and R&D milestones because both can be checked against the original disclosure. Pick one market, source and target per experiment. Follow [#4](https://github.com/runchengxie/quant-alternative-data/issues/4) for independent validation of A-share R&D extraction. The original 100 filings remain development data.
+Inventory A-share annual reports first. Continue earnings Q&A and R&D milestones as auditable pilots. Pick one market, source and target per experiment. Follow [#4](https://github.com/runchengxie/quant-alternative-data/issues/4) for independent validation of A-share R&D extraction. The original 100 filings remain development data.
 
 [Six-market coverage and expansion](markets.md) · [Ten-year universe and filing intake](universe.md)
+
+## Market-wide A-share research and daily updates
+
+These are targets. Measure coverage by fiscal year and test signals by availability date. Use the P0 gap report to budget collection and compute.
+
+- [ ] P0 Inventory existing storage, market data and filing archives. Check security histories, calendars, prices, adjustments, filing indexes and originals. List rights, owners, gaps, duplicates, free space and incremental costs by source and year. Estimate total costs from one measured fiscal year.
+- [ ] P1 Reconstruct issuers required to file each year. Start with FY2016–2025, add FY2011–2015 for fifteen years and assess FY2010 separately. Use historical listing status and reporting duties, including delisted firms, renamings, code changes and multiple listings. Report expected, acquired, parseable and missing issuer counts and rates by year, exchange and industry. Flag unknown denominators. Use the [two top-800 pools](universe.md) only as comparisons.
+- [ ] P2 Archive and parse reports. Keep checksums, pages, corrections and withdrawals by issuer, fiscal year, filing and version. Record publication, first observation and processing completion with time zones. Replay only versions meeting all three conditions before cutoff. Use backfills descriptively or from actual availability onward. Sample across years and layouts, reporting table location, field extraction and year-to-year matching errors separately.
+- [ ] P3 Register 10–20 candidate indicators. Extend the [annual panel](panel.md), starting with whether R&D progress improves next-period revenue growth forecasts. Then test delays and delivery, changes in management discussion and risk language, and customer and supplier concentration. Specify formulas, lags, missingness, baselines and counterexamples. Tag the 100 development reports, 90 exploratory reports and #4 blind sample separately. Check overlap and isolate holdouts.
+- [ ] P4 Measure incremental value. Test operating forecasts first. Require point-in-time evidence for returns. Freeze horizons and rolling out-of-sample windows. On identical dates and securities compare size, valuation, profitability, growth, momentum and available expectations with and without candidate indicators. Report forecast errors, Rank IC before and after industry and size controls, ICIR, decay, turnover and net results. Document multiple testing, delistings, suspensions and null findings. Where timing fails, report coverage gaps only.
+- [ ] P5 Validate daily operation. Agree on versions, fields, owners and acceptance commands with market data, factor evaluation, backtest and daily report projects. Trial incremental runs each trading day and log delays, missing records and parsing failures. Test duplicate imports, corrections, recovery and alerts. Reconcile incremental runs with full rebuilds and prevent stale output from appearing current.
+- [ ] P6 Expand sources and markets. Add interim and quarterly reports, event filings, earnings calls, investor Q&A and site visits. Follow R1–R7 for patents, hiring, tenders and social media. Verify historical subsidiary links. Under the six-market plan assess 15–20 years for the US and ten each for Hong Kong, Japan and Korea. Continue Taiwan intake. Report actual start dates, rights and gaps per market.
 
 ## Pilot status on 2026-12-24
 
