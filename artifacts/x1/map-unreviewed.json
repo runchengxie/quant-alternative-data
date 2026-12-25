@@ -1,0 +1,60 @@
+{
+  "synthetic": false,
+  "note": "Map only. Domestic and cross-market disclosures, no evidence of order sizes or precise validity dates. Excluded from scoring.",
+  "events": [],
+  "links": [
+    {
+      "id": "nsig-tsmc-fy2024",
+      "supplier": "SSE:688126",
+      "buyer": "TWSE:2330",
+      "summary": "NSIG names TSMC as a customer and reports supplier qualification.",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-24/1223237698.PDF",
+      "pages": [
+        14,
+        20
+      ],
+      "first_seen": "2026-12-25T16:31:06+00:00",
+      "source_version": "sha256:c46e7ae3fb2596943c090f91c2fcd31e128ddfd53b6934ea4a0ace1933160ee9",
+      "reviewer": null
+    },
+    {
+      "id": "kfmi-smic-fy2023",
+      "supplier": "SZSE:300666",
+      "buyer": "SSE:688981",
+      "summary": "KFMI supplies high-purity sputtering targets to SMIC.",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-25/1219801041.PDF",
+      "pages": [
+        22
+      ],
+      "first_seen": "2026-12-25T08:55:34+00:00",
+      "source_version": "sha256:d43bc998b7f3f5e18af3f968f2a9254104a559ddb5c56ae6541ccdf4fa93680c",
+      "reviewer": null
+    },
+    {
+      "id": "kfmi-smic-fy2024",
+      "supplier": "SZSE:300666",
+      "buyer": "SSE:688981",
+      "summary": "KFMI supplies high-purity sputtering targets to SMIC.",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-16/1223102295.PDF",
+      "pages": [
+        21
+      ],
+      "first_seen": "2026-12-25T08:55:36+00:00",
+      "source_version": "sha256:36c140d6c1a0402569d7c7b17bca8dd600c4abf6bef8247fa474391f09cc21ad",
+      "reviewer": null
+    },
+    {
+      "id": "smartsens-samsung-fy2024",
+      "supplier": "KRX:005930",
+      "buyer": "SSE:688213",
+      "summary": "SmartSens names Samsung Electronics as a major supplier.",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-19/1223155210.PDF",
+      "pages": [
+        28
+      ],
+      "first_seen": "2026-12-25T08:59:23+00:00",
+      "source_version": "sha256:b7b35cba18f0e0253f5558c777a72e2aa3f85fdb6fd039e204584d0ba2aa937e",
+      "reviewer": null
+    }
+  ]
+}

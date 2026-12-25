@@ -9,7 +9,7 @@ from src.quant_alternative_data.paths import ARTIFACTS, ROOT
 class IndustryMapTests(unittest.TestCase):
     def test_source_links(self):
         sources = {}
-        for name in ["public", "hynix-unreviewed", "annual-unreviewed"]:
+        for name in ["public", "hynix-unreviewed", "annual-unreviewed", "map-unreviewed"]:
             case = json.loads((ARTIFACTS / "x1" / f"{name}.json").read_text(encoding="utf-8"))
             self.assertFalse(case["synthetic"])
             for row in case["events"] + case["links"]:
@@ -21,3 +21,14 @@ class IndustryMapTests(unittest.TestCase):
         script = (ROOT / "docs/industry.js").read_text(encoding="utf-8")
         ids = re.findall(r"\['([a-z0-9-]+)'(?:,\d+)?\]", script)
         self.assertEqual(set(ids), set(sources))
+
+    def test_extra_pages_and_direction(self):
+        data = json.loads((ARTIFACTS / "x1/map-unreviewed.json").read_text())
+        self.assertFalse(data["events"])
+        script = (ROOT / "docs/industry.js").read_text()
+        for row in data["links"]:
+            self.assertNotEqual(row["supplier"], row["buyer"])
+            self.assertRegex(row["source_version"], r"^sha256:[0-9a-f]{64}$")
+            for page in row["pages"]:
+                self.assertIn(f"['{row['id']}',{page}]", script)
+        self.assertEqual(data["links"][-1]["buyer"], "SSE:688213")

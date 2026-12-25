@@ -37,6 +37,14 @@ for (const lang of ['en','zh']) {
   test('coverage '+lang,()=>{
     assert.equal(page('index',lang).panel.href,'coverage.html#'+lang);
     const n = page('coverage',lang);
+    assert.equal(n.filings.children.length,5);
+    assert.match(n.answer.textContent,/22.00%/);
+    n.example.value='1'; n.example.onchange();
+    assert.equal(n.filings.children.length,2);
+    assert.equal(n.correction.hidden,false);
+    assert.match(n.correction.href,/#page=178$/);
+    assert.match(n.answer.textContent,/306,058.75/);
+    assert.match(n.filings.children[1].href,/1216659965.PDF#page=9/);
     assert.equal(n.industry.href,'industry.html#'+lang);
     assert.equal(n.scores.children[0].children[2].textContent,"15.568");
     n.experiment.value="original"; n.experiment.onchange();
@@ -56,7 +64,7 @@ for (const lang of ['en','zh']) {
     assert.equal(n.sources.children.length,1);
     n.sourceYear.value='';
     n.sourceYear.onchange();
-    for (const [value,count] of [['2330',3],['KFMI',2],['688082',1],['xxx',0],['',6]]) {
+    for (const [value,count] of [['2330',4],['KFMI',3],['688126',1],['三星电子',1],['688981',1],['688082',1],['xxx',0],['',9]]) {
       n.search.value=value;
       n.search.oninput();
       assert.equal(n.routes.children.filter(b=>!b.hidden).length,count);

@@ -35,7 +35,7 @@ All 100 development originals passed text checks, yielding 80 consecutive wordin
 
 For 38 eligible rows, next year's comparative revenue equalled current revenue and both growth rates had positive denominators. Predict next growth using current growth plus the training mean change. Add one linear term at a time for the annual change in mentions per 10,000 Chinese characters. Train only when the outcome fiscal year precedes the test fiscal year. Only FY2024 had a usable split (11 FY2022 training rows, 16 test rows). Mean absolute errors in percentage points were 15.3663 baseline, 18.6171 R&D, 16.3495 inventory and 15.2708 supplier concentration. This is retrospective with possible issuer overlap and multiple comparisons. It cannot establish historical availability or investment value.
 
-The [US index](../artifacts/us1/announcements.csv) has six of 20 rows with stated publication time, receipt time and hash (AMD, INTC and MCHP twice each). Four have only publication time, four only receipt plus hash, six neither. Keep the [other four markets](markets.md) separate by fiscal end, units and spending definition. The [map](industry.html#en) searches six cases pending independent review by either party or ticker. No relationship is inferred from word counts.
+The [US index](../artifacts/us1/announcements.csv) has six of 20 rows with stated publication time, receipt time and hash (AMD, INTC and MCHP twice each). Four have only publication time, four only receipt plus hash, six neither. Keep the [other four markets](markets.md) separate by fiscal end, units and spending definition. The [map](industry.html#en) searches nine cases pending independent review by either party or ticker. No relationship is inferred from word counts.
 
 ## Follow-up checks on 25 December 2026
 
@@ -57,3 +57,25 @@ The Chinese query accepts a six-digit code, one to five consecutive explicit fis
 Removing the predicted code from each training fold left 10–11 training rows per prediction. Across 16 test rows, mean absolute errors in percentage points were 15.568 baseline, 19.348 R&D, 16.532 inventory and 15.694 supplier concentration. The small supplier improvement disappeared. Both sets still come from development data.
 
 The six US records with both timestamps and hashes had release-to-receipt gaps of 3,356.35 to 5,876.69 hours, median 4,616.52. These retrospective gaps cannot measure live collection latency. Processing completion times remain missing.
+
+## Larger scan and queue transition · 25 December 2026
+
+The active plan uses 450 completed receipts, locks the first 2,000 candidates after the initial 1,000 and replaces 1,189 entries, retaining displaced entries in reserve. If all first 9,000 downloads succeed with distinct hashes, expect 2,226 codes, 1,263 FY2020–24 sets and 263 FY2021–25 sets. The earlier 320-receipt simulation is for comparison.
+
+Export only writes to stdout. The plan requires exact downloader paths and skips multi-code receipts. The operator separately verified exclusion lists, input hashes, downloaded prefix and single-process lock. Collection stopped gracefully at 1,992 files. After replay the 2,000-file checkpoint retained every existing row unchanged. The cap and rate limit remain unchanged. Never overwrite a running queue.
+
+Set SNAPSHOT to the frozen 1,900-row registry and use a fresh WORK directory. Install pdftotext first. Keep PDFs and outputs private.
+
+```sh
+python -m src.quant_alternative_data annual-windows "$INDEX" "$INITIAL" "$WORK/pool.json" --limit 450 --locked 2000 --proposal > "$WORK/proposal.json"
+python -m src.quant_alternative_data revenue-scan "$SNAPSHOT" "$ROOT" > "$WORK/scan.tmp" && mv "$WORK/scan.tmp" "$WORK/scan.jsonl"
+python -m src.quant_alternative_data revenue-query "$WORK/scan.jsonl" --summary --finance "$WORK/finance.csv"
+python -m src.quant_alternative_data revenue-query "$WORK/scan.jsonl" '002249 2021至2025年营收如何变化？'
+python -m src.quant_alternative_data revenue-query "$WORK/scan.jsonl" '300503 2021至2022年营收是多少？'
+```
+
+Scan only the first 20 PDF pages for annual accounting summary tables. Require adjacent year headers, two decimal places, known units, a positive prior amount and a matching growth rate. A percent sign may occur in the header. Missing matches do not imply missing disclosures. Queries support Chinese revenue questions for one code over one to five consecutive fiscal years, retrospectively only.
+
+All 790 first-pass candidates survived. The expanded parser returned 879 candidates across 681 codes, left 1,015 for review and skipped six files sharing code-years. All 83 common parsed yuan profiles matched on both amounts and page. This is parser agreement only. Of 179 adjacent pairs, 178 reconciled. For 300503, [FY2021 page 10](https://static.cninfo.com.cn/finalpage/2022-04-22/1213019939.PDF#page=10) and [FY2022 page 9](https://static.cninfo.com.cn/finalpage/2023-04-28/1216659965.PDF#page=9) differ by CNY 306,058.75 on FY2021 revenue. The [correction table on page 178](https://static.cninfo.com.cn/finalpage/2023-04-28/1216659965.PDF#page=178) reconciles both values as a prior-period error correction. Queries retain both citations and suppress the comparison.
+
+[Additional map records](../artifacts/x1/map-unreviewed.json) distinguish buyers and suppliers for NSIG–TSMC, KFMI–SMIC and SmartSens–Samsung Electronics. These include a domestic relationship and remain outside scoring pending independent review.
