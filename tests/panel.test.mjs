@@ -28,6 +28,10 @@ function page(name,lang) {
     readFileSync('docs/'+name+'.js','utf8');
   runInNewContext(script,{document,location:{hash:'#'+lang},window:{},Option:Element,renderAppearance(){}});
   for (const node of Object.values(nodes)) if (node.href) {
+    if (node === nodes.correction) {
+      assert.equal(node.href,"https://static.cninfo.com.cn/finalpage/2023-04-28/1216659965.PDF#page=178");
+      continue;
+    }
     const path = node.href.split('#')[0].replace('https://github.com/runchengxie/quant-alternative-data/blob/main/','');
     assert.ok(existsSync(path.startsWith('docs/') ? path : 'docs/'+path),path);
   }
