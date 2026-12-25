@@ -35,6 +35,21 @@ class PublicLinkTests(unittest.TestCase):
         self.assertEqual(assess(data, after), [])
         self.assertEqual(compare(data, after)["rows"], [])
 
+    def test_hynix_late_observation_cannot_create_a_trade_or_control(self):
+        data = validate(load("hynix-unreviewed.json"))
+        self.assertFalse(data["synthetic"])
+        event, = data["events"]
+        self.assertEqual(assess(data, moment(event["first_seen"])), [])
+        cutoff = moment("2026-12-25T09:00:00+08:00")
+        results = assess(data, cutoff)
+        self.assertEqual({r["a_share"]: r["state"] for r in results},
+                         {"SSE:688082": "stale", "SSE:688120": "unknown"})
+        for result in results:
+            self.assertCountEqual(result["event_issues"], ["expired", "unreviewed"])
+            self.assertTrue(all(link["contribution"] == 0 for link in result["links"]))
+        self.assertEqual(data["panel"], [])
+        self.assertEqual(compare(data, cutoff)["rows"], [])
+
 
 class SyntheticTests(unittest.TestCase):
     def setUp(self):

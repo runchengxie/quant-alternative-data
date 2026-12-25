@@ -1,0 +1,112 @@
+{
+  "synthetic": false,
+  "note": "Real public disclosures. Unreviewed. First seen on 2026-12-24, so earlier replays are empty. No returns are included.",
+  "entities": [
+    {
+      "id": "KRX:000660",
+      "name": "SK hynix Inc.",
+      "side": "overseas"
+    },
+    {
+      "id": "SSE:688082",
+      "name": "ACM Research (Shanghai) / 盛美上海",
+      "side": "a_share"
+    },
+    {
+      "id": "SSE:688120",
+      "name": "Hwatsing / 华海清科",
+      "side": "a_share"
+    }
+  ],
+  "events": [
+    {
+      "id": "skhynix-pt7-2026-07-22",
+      "revision": 1,
+      "issuer": "KRX:000660",
+      "kind": "capex",
+      "change": "increase",
+      "summary": "The board approved an increase in the investment amount for building the P&T7 advanced packaging plant in Cheongju. The stated amount is KRW 7,093,100,000,000.",
+      "valid_from": "2025-11-26",
+      "valid_to": "2032-12-31",
+      "source": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526311230/d121520d6k.htm",
+      "source_version": "SEC accession 0001193125-26-311230",
+      "location": "Form 6-K, items 1 to 6",
+      "published": "2026-07-22T06:04:23-04:00",
+      "first_seen": "2026-12-24T14:31:44+00:00",
+      "reviewer": null,
+      "unknowns": [
+        "The filing does not state the size of the increase or the previous amount.",
+        "It covers plant construction and names no equipment supplier or cleaning tool order.",
+        "The end date is a projection and the amount may change.",
+        "Publication is the EDGAR acceptance time. The Korean exchange filing of the same day may have been earlier; its time was not established."
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "acm-skhynix-prospectus-2021",
+      "revision": 1,
+      "a_share": "SSE:688082",
+      "overseas": "KRX:000660",
+      "relation": "supplier",
+      "summary": "The prospectus defines 海力士 as SK hynix Inc., a customer, and lists it among main wafer manufacturing customers. A cleaning equipment contract of USD 4.24 million with SK海力士半导体（中国）有限公司 appears among orders fulfilled or in progress from 2021-07-01 to 2021-09-30.",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2021-09-30",
+      "source": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2021-11-12/688082_20211112_1_j3KglZRC.pdf",
+      "source_version": "sha256:02adc989d182ee2f9417920b9f521396149bf626ce8e9e9166b93c0be6bc6a16",
+      "location": "PDF pages 15, 24, 433 and 434 (item 15)",
+      "published": "2021-11-12+08:00",
+      "first_seen": "2026-12-24T14:30:25+00:00",
+      "reviewer": null,
+      "unknowns": [
+        "The start and end of the relationship are not stated.",
+        "The contract is with the China subsidiary. A link to the Cheongju plant is not disclosed.",
+        "The publication date is the one in the exchange URL and matches the signing date on PDF page 3. The time is not stated."
+      ]
+    },
+    {
+      "id": "acm-skhynix-annual-2025",
+      "revision": 1,
+      "a_share": "SSE:688082",
+      "overseas": "KRX:000660",
+      "relation": "unknown",
+      "summary": "The 2025 annual report withholds the names of its top five customers as trade secrets. It does not confirm or deny a current SK hynix relationship.",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2025-12-31",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-02-27/1224986438.PDF",
+      "source_version": "sha256:3c6dd85a1f165794a4f41407cfd4f8bda6a1008ee90b39c66f371d0e0ef8a736",
+      "location": "PDF pages 13 and 38",
+      "published": "2026-02-27+08:00",
+      "first_seen": "2026-12-24T14:29:55+00:00",
+      "reviewer": null,
+      "unknowns": [
+        "Current customer identities are withheld.",
+        "The publication date is the one in the CNINFO URL. The time is not stated."
+      ]
+    },
+    {
+      "id": "hwatsing-skhynix-annual-2025",
+      "revision": 1,
+      "a_share": "SSE:688120",
+      "overseas": "KRX:000660",
+      "relation": "unknown",
+      "summary": "A text search of the 2025 annual report found no mention of 海力士 or hynix, but the report withholds some customer and supplier names as trade secrets. It cannot serve as an unlinked control.",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence_as_of": "2025-12-31",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225156951.PDF",
+      "source_version": "sha256:4491f5b0e14d8f88e569c0fc060232beaf142f69cf869c1386d2a1460fbd788c",
+      "location": "PDF pages 11 and 40; whole-document text search",
+      "published": "2026-04-23+08:00",
+      "first_seen": "2026-12-24T14:31:45+00:00",
+      "reviewer": null,
+      "unknowns": [
+        "Current customer identities are withheld.",
+        "The publication date is the one in the CNINFO URL. The time is not stated."
+      ]
+    }
+  ],
+  "panel": []
+}

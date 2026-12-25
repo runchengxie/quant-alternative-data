@@ -10,6 +10,7 @@
 
 ```sh
 python3 x1/compare.py x1/public.json --as-of 2026-12-25T09:00:00+08:00
+python3 x1/compare.py x1/hynix-unreviewed.json --as-of 2026-12-25T09:00:00+08:00
 python3 x1/compare.py x1/synthetic.json --as-of 2030-12-31T00:00:00+08:00
 python3 -B -m unittest
 ```
@@ -17,6 +18,10 @@ python3 -B -m unittest
 ## 公开供应关系
 
 [江丰电子 2025 年年报第 22 页](https://static.cninfo.com.cn/finalpage/2026-04-16/1225108970.PDF#page=22)披露，公司向台积电供应超高纯溅射靶材。报告期末为 2025 年 12 月 31 日。材料供应关系不能证明合同起止日期、订单金额或参与扩产设备项目。[初始预算及对照筛选](../docs/markets.zh-CN.md)仍待复核。预算记录取得时已过事件窗口，公开样例不产生评分。
+
+## 事件过期与关系不明
+
+[海力士待复核案例](hynix-unreviewed.json)保留了提交 `80fc196` 记录的来源和观察时间，尚未独立核验。7 月的事件到 12 月才首次观察到，已过七天窗口。按上面的截止时间，盛美上海的历史关系证据已过期。华海清科年报未列明相关客户，无法据此排除供应关系，因此不能作为无关联对照。两家公司均不计分，文件不含收益数据。
 
 ## 规则
 
