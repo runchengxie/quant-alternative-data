@@ -32,6 +32,7 @@ from http.client import HTTPException
 import json
 import os
 from pathlib import Path
+from .storage import git_marker
 import re
 import sqlite3
 import tempfile
@@ -160,7 +161,7 @@ class Archive:
             raise ValueError("Archive must be an absolute path")
         self.folder = (root / f"CIK{cik}").resolve()
         if self.folder.is_relative_to(REPO) or any(
-                (parent / ".git").exists() for parent in (self.folder, *self.folder.parents)):
+                git_marker(parent) for parent in (self.folder, *self.folder.parents)):
             raise ValueError("Archive must be outside any Git checkout")
         self.folder.mkdir(parents=True, exist_ok=True)
         self.manifest, self.files = self.folder / MANIFEST, {}

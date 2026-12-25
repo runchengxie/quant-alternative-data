@@ -24,6 +24,7 @@ from http.client import HTTPException
 import json
 import os
 from pathlib import Path
+from .storage import git_marker
 import re
 import tempfile
 import time
@@ -143,7 +144,7 @@ def prepare(output, form):
     output = output.resolve()
     root = Path(__file__).resolve().parents[2]
     for folder in (output, *output.parents):
-        if folder == root or (folder / ".git").exists():
+        if folder == root or git_marker(folder):
             raise ValueError("Output must be outside any Git checkout")
     output.mkdir(parents=True, exist_ok=True)
     identity = encode(dict(url=URL, form=form))
