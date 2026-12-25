@@ -21,19 +21,17 @@ class LayoutTests(unittest.TestCase):
             with self.subTest(command=name):
                 self.assertIn(b"--help", output("-m", "src.quant_alternative_data", name, "--help"))
 
-    def test_existing_commands_produce_the_same_results(self):
-        cutoff = ["--as-of", "2026-12-25T09:00:00+08:00"]
-        for old, new in [
-            (["cn1.py"], ["cn1"]),
-            (["-m", "cn1_holdout.holdout", "draw"], ["holdout", "draw"]),
-            (["-m", "us1.pilot", "--ticker", "AMD"], ["us1", "--ticker", "AMD"]),
-            (["x1/compare.py", "x1/public.json", *cutoff],
-             ["x1", "artifacts/x1/public.json", *cutoff]),
-            (["milestones.py", "examples/disclosures.csv", "--as-of", "2024-07-09"],
-             ["milestones", "artifacts/examples/disclosures.csv", "--as-of", "2024-07-09"]),
-        ]:
-            with self.subTest(command=new[0]):
-                self.assertEqual(output(*old), output("-m", "src.quant_alternative_data", *new))
+    def test_checkout_commands(self):
+        def run(*args):
+            return output("-m", "src.quant_alternative_data", *args)
+
+        self.assertEqual(json.loads(run("cn1"))["before"]["issuer"], "300124")
+        self.assertTrue(json.loads(run("commercial"))["projects"])
+        self.assertEqual(json.loads(run("us1", "--ticker", "AMD"))["ticker"], "AMD")
+        public = run("x1", "artifacts/x1/public.json", "--as-of", "2026-12-25T09:00:00+08:00")
+        self.assertFalse(json.loads(public)["synthetic"])
+        csv = run("milestones", "artifacts/examples/disclosures.csv", "--as-of", "2024-07-09")
+        self.assertIn(b"batch_delivery", csv)
 
     def test_legacy_modules_share_state(self):
         for old, new in [

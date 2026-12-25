@@ -18,7 +18,22 @@ The [Java checker](java-audit.md) is an independent Maven module in [src/java](.
 | [market_baselines](../src/quant_alternative_data/market_baselines/) | M1 and M2 market comparisons |
 | [evaluation](../src/quant_alternative_data/evaluation/) | Time filters, factor checks and backtest inputs |
 
-The checkout still accepts earlier commands such as `python3 cn1.py` and `python3 -m market_baselines`. Root launchers and `_compat` forward to the same implementations. Update direct file readers to the paths below. The milestones and X1 commands also recognize their original bundled example arguments from the checkout root when those files are absent.
+## Migrate old commands
+
+Run the right-hand command from the repository root and append the same arguments. Use `python3 -m src.quant_alternative_data --help` for the full list.
+
+| Removed launcher | Replacement |
+|---|---|
+| `python3 cn1.py` | `python3 -m src.quant_alternative_data cn1` |
+| `python3 commercial.py` | `python3 -m src.quant_alternative_data commercial` |
+| `python3 milestones.py` | `python3 -m src.quant_alternative_data milestones` |
+| `python3 -m cn1_holdout.holdout` | `python3 -m src.quant_alternative_data holdout` |
+| `python3 -m us1.pilot` | `python3 -m src.quant_alternative_data us1` |
+| `python3 x1/compare.py` | `python3 -m src.quant_alternative_data x1` |
+| `python3 -m market_baselines` | `python3 -m src.quant_alternative_data baselines` |
+| `python3 -m market_baselines.synthetic` | `python3 -m src.quant_alternative_data synthetic` |
+
+Update imports from the removed launchers too. Under `src.quant_alternative_data`, use `research.cn_rd` for R&D, holdout and evidence tools, `research.us_earnings` for US earnings and `research.cross_market` for cross-market comparisons. Import market baselines from `src.quant_alternative_data.market_baselines`. Use the artifacts paths below for examples.
 
 ## Inputs
 

@@ -39,7 +39,7 @@ python3 -B -m src.quant_alternative_data x1 artifacts/x1/public.json --as-of 202
 | X1 | How might overseas events affect A-share companies? | [Cross-market supply links](x1.md) |
 | M1, M2 | How much can market prices alone predict? | [Overseas stocks and copper futures](market-baselines.md) |
 
-These codes identify studies. The [repository guide](layout.md) covers file locations, legacy commands and the financial report interface.
+These codes identify studies. The [repository guide](layout.md) covers file locations, command migration and the financial report interface.
 
 ## Data and tests
 
