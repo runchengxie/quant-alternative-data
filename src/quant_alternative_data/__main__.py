@@ -15,6 +15,8 @@ COMMANDS = {
     "panel-study": "research.cn_rd.panel_study",
     "research-panel": "evaluation.research_panel",
     "annual-windows": "evaluation.windows",
+    "revenue-scan": "evaluation.receipts",
+    "revenue-query": "evaluation.revenue_query",
     "us1": "research.us_earnings.pilot",
     "us-html": "research.us_earnings.local_html",
     "announcements": "research.us_earnings.announcements",

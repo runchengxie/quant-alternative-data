@@ -12,6 +12,11 @@ const routes = [
   {id:'historical', code:'688082', target:'000660', sources:[
     ['acm-skhynix-prospectus-2021',433], ['acm-hynix-fy2023',5], ['acm-hynix-fy2024',5],
     ['acm-skhynix-annual-2025',38], ['skhynix-pt7-2026-07-22']]},
+  {id:'wafer', code:'688126', target:'2330', sources:[
+    ['nsig-tsmc-fy2024',14], ['nsig-tsmc-fy2024',20]]},
+  {id:'foundry', code:'300666', target:'688981', sources:[
+    ['kfmi-smic-fy2023',22], ['kfmi-smic-fy2024',21]]},
+  {id:'partner', code:'688213', target:'005930', sources:[['smartsens-samsung-fy2024',28]]},
   {id:'unknown', code:'688120', target:'000660', sources:[
     ['hwatsing-skhynix-annual-2025',40], ['skhynix-pt7-2026-07-22']]}
 ];
@@ -24,7 +29,7 @@ const copy = {
     home:'← 01　R&D disclosures', annual:'02　Annual changes',
     title:'Semiconductor industry map',
     lead:'Which suppliers can we identify in company filings? Select a row to inspect the evidence.',
-    limit:'Snapshot · 25 Dec 2026, 17:30 China time. All six cases await independent review. Both investment events were first observed after the seven-day window. No case is scored.',
+    limit:'Snapshot · 25 Dec 2026 UTC. All nine cases await independent review. Both investment events were first observed after the seven-day window. No case is scored.',
     rules:'How we check relationships and dates ↗',
     materials:{
       from:'KFMI', to:'TSMC', label:'Materials disclosed',
@@ -61,6 +66,27 @@ const copy = {
       gap:'The 2021 contract evidence has expired. Later customer references do not establish new orders. The P&T7 investment filing names no equipment supplier.',
       links:['Prospectus · pp. 433–434','2023 · p. 5','2024 · p. 5','2025 annual report · p. 38','P&T7 filing · 6-K']
     },
+    wafer:{
+      from:'NSIG', to:'TSMC', label:'Customer named',
+      question:'Does qualification establish an order?',
+      finding:'NSIG names TSMC as a customer on page 14 and describes its supplier qualification on page 20.',
+      gap:'Neither passage specifies an order size, wafer specification or factory.',
+      links:['2024 · Customer list · p. 14','2024 · Qualification · p. 20']
+    },
+    foundry:{
+      from:'KFMI', to:'SMIC', label:'Materials disclosed',
+      question:'Does KFMI name SMIC in both years?',
+      finding:'Both reports identify SMIC among customers for high-purity sputtering targets.',
+      gap:'The reports do not establish how SMIC’s share of purchases changed.',
+      links:['2023 · p. 22','2024 · p. 21']
+    },
+    partner:{
+      from:'SmartSens', to:'Samsung Electronics', label:'← Samsung supplies SmartSens',
+      question:'Which company is the supplier?',
+      finding:'SmartSens lists Samsung Electronics as a major supplier in its outsourced production risk discussion.',
+      gap:'The passage does not separate procurement amounts by supplier.',
+      links:['2024 · p. 28']
+    },
     unknown:{
       from:'Hwatsing', to:'SK hynix', label:'Unknown',
       question:'Can we rule out a relationship?',
@@ -73,7 +99,7 @@ const copy = {
     home:'← 01　研发披露', annual:'02　年报变化',
     title:'半导体产业图谱',
     lead:'哪些供货关系能从公告里查到？选一行，查看原文和还没弄清的问题。',
-    limit:'截至北京时间 2026 年 12 月 25 日 17:30，六组关系均待独立复核。两起投资事件首次入库时都已超过七天窗口，本页没有案例参与评分。',
+    limit:'截至 2026 年 12 月 25 日（UTC），九组关系均待独立复核。两起投资事件首次入库时都已超过七天窗口，本页没有案例参与评分。',
     rules:'查看关系和时间的判定规则 ↗',
     materials:{
       from:'江丰电子', to:'台积电', label:'已披露材料供应',
@@ -109,6 +135,27 @@ const copy = {
       finding:'盛美上海在 2021 年披露过清洗设备合同，2023 和 2024 年年报又把海力士列为客户。2025 年年报没有公开前五大客户名称。',
       gap:'按本研究的规则，2021 年合同证据已过期。后续客户名单不能证明有新订单。海力士 P&T7 项目投资公告也没有列出设备供应商。',
       links:['招股书 · 第 433 至 434 页','2023 年 · 第 5 页','2024 年 · 第 5 页','2025 年年报 · 第 38 页','P&T7 投资公告 · 6-K']
+    },
+    wafer:{
+      from:'沪硅产业', to:'台积电', label:'披露客户名称',
+      question:'取得供应商资格就能确认订单吗？',
+      finding:'沪硅产业在第 14 页将台积电列为客户，又在第 20 页披露已成为其合格供应商。',
+      gap:'两处都未列明订单金额、具体硅片规格或工厂。',
+      links:['2024 年客户名单 · 第 14 页','2024 年供应商资格 · 第 20 页']
+    },
+    foundry:{
+      from:'江丰电子', to:'中芯国际', label:'已披露材料供应',
+      question:'江丰电子连续两年都提到了中芯国际吗？',
+      finding:'两份年报均披露，公司向中芯国际等厂商供应高纯溅射靶材。',
+      gap:'无法据此判断中芯国际的采购占比变化。',
+      links:['2023 年 · 第 22 页','2024 年 · 第 21 页']
+    },
+    partner:{
+      from:'思特威', to:'三星电子', label:'← 三星电子向思特威供货',
+      question:'谁是供应商？',
+      finding:'思特威在介绍委外生产风险时把三星电子列为主要供应商。',
+      gap:'该段未单列各供应商的采购金额。',
+      links:['2024 年 · 第 28 页']
     },
     unknown:{
       from:'华海清科', to:'海力士', label:'关系不明',

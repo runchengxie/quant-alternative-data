@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 
 from ..collection.cn_collect import check_page, PAGE_SIZE, URL
+from ..processing.cninfo_index import parse
+from ..collection.cn_pdf import PATH
 from ..processing.cn_versions import classify_pages, review_codes
 from ..research.cn_rd.holdout import frozen_sample, load_protocol
 from .research_panel import read
@@ -64,7 +66,7 @@ def completed(path):
     return moment, path.parent.name
 
 
-def swap(have, candidates, combined, locked):
+def swap(have, candidates, combined, locked, edits=None):
     """Simulate replacing only unlocked entries outside both complete windows."""
     if not 0 <= locked <= len(candidates):
         raise ValueError("Invalid locked queue prefix")
@@ -95,22 +97,76 @@ def swap(have, candidates, combined, locked):
         if len(added) + len(bundle) > len(removable):
             break
         added.extend(bundle)
+    if edits is not None:
+        edits.extend(zip(removable[:len(added)], added, strict=True))
     result = (planned - set(removable[:len(added)])) | set(added)
     return dict(locked=locked, replacements=len(added), coverage=windows(result),
                 codes_before=len({c for c, _ in planned}), codes_after=len({c for c, _ in result}))
 
 
-def audit(index, registry, pool, limit, locked):
+def reorder(candidates, edits, records, locked, baseline_ids, excluded):
+    """Return a proposal, keeping displaced records as reserves after the budget."""
+    replaced = dict(edits)
+    if len(replaced) != len(edits) or len(set(replaced.values())) != len(edits):
+        raise ValueError("Repeated edit")
+    used = set(baseline_ids)
+    keys = set()
+    head, displaced = [], []
+    for pos, row in enumerate(candidates):
+        key = row["code"], int(row["year"])
+        if key in replaced:
+            if pos < locked:
+                raise ValueError("Locked record")
+            displaced.append(row)
+            row = records[replaced.pop(key)]
+        head.append(row)
+    if replaced:
+        raise ValueError("Unmatched edit")
+    # A candidate already present in the reserve may move into the budget.
+    output = []
+    for r in head + displaced:
+        key = r["code"], int(r["year"])
+        number = r["announcement_id"]
+        if r["code"] in excluded or not re.fullmatch(r"[0-9]{6}", r["code"]):
+            raise ValueError("Invalid or excluded code")
+        match = PATH.fullmatch(r["adjunct_path"])
+        if not match or match[2] != number:
+            raise ValueError("Invalid document identity")
+        datetime.fromisoformat(match[1])
+        if key in keys or number in used:
+            if len(output) >= 9000 and key in records and records[key] == r and r in output:
+                continue
+            raise ValueError("Ambiguous proposal")
+        keys.add(key)
+        used.add(number)
+        output.append(r)
+    return output
+
+
+def audit(index, registry, pool, limit, locked, proposal=False):
     excluded = set(frozen_sample(load_protocol()))
     paths = sorted(index.glob("*/complete.json"), key=completed)
     if limit < 1 or len(paths) < limit:
         raise ValueError("Need the requested number of complete receipts")
-    have = {(r["code"], int(r["year"])) for r in read(registry)}
+    baseline = read(registry)
+    have = {(r["code"], int(r["year"])) for r in baseline}
+    documents = {}
+    proofs = {}
     if any(c in excluded for c, _ in have):
         raise ValueError("Excluded registry code")
     states, additions, history = Counter(), {}, {}
     for path in paths[:limit]:
         source = receipt(path.parent, excluded)
+        if proposal:
+            proof = path.read_bytes()
+            proofs[path.parent.name] = sha256(proof).hexdigest()
+            if json.loads(proof)["security_codes"] != [path.parent.name]:
+                continue
+            for page in source[0]:
+                for doc in parse(page):
+                    key = path.parent.name, doc["announcement_id"]
+                    if documents.setdefault(key, doc["adjunct_path"]) != doc["adjunct_path"]:
+                        raise ValueError("Conflicting PDF path")
         status, number = candidate(*source, 2025)
         states[status] += 1
         if number:
@@ -122,6 +178,9 @@ def audit(index, registry, pool, limit, locked):
     combined = additions | history
     if len(set(combined.values())) != len(combined):
         raise ValueError("Shared announcement needs identity review")
+    if proposal:
+        combined = {key: n for key, n in combined.items()
+                    if (match := PATH.fullmatch(documents[key[0], n])) and match[2] == n}
     candidates = json.loads(pool.read_bytes())
     queue = {(r["code"], int(r["year"])) for r in candidates[:9000]}
     if any(c in excluded for c, _ in queue):
@@ -130,7 +189,24 @@ def audit(index, registry, pool, limit, locked):
     gaps = Counter(sum((code, y) not in planned for y in range(2021, 2025))
                    for code, _ in additions.keys() - planned)
     full = planned | combined.keys()
-    return dict(simulation=swap(have, candidates[:9000], combined, locked),
+    edits = []
+    simulation = swap(have, candidates[:9000], combined, locked, edits)
+    if proposal:
+        if locked < 2000 or len(candidates) < 9000:
+            raise ValueError("Require locked prefix and full budget")
+        records = {(c, y): dict(code=c, year=y, announcement_id=n, adjunct_path=documents[c, n])
+                   for (c, y), n in combined.items()}
+        updated = reorder(candidates, edits, records, locked,
+                          {Path(r["url"]).stem for r in baseline}, excluded)
+        after = have | {(r["code"], int(r["year"])) for r in updated[:9000]}
+        if any((r["code"], int(r["year"])) in have for r in updated):
+            raise ValueError("Queue overlaps registry")
+        if (windows(after) != simulation["coverage"] or updated[:locked] != candidates[:locked]
+                or not {c for c, _ in planned} <= {c for c, _ in after}):
+            raise ValueError("Coverage or prefix mismatch")
+        return dict(simulation=simulation, receipts=proofs, registry_sha256=sha256(registry.read_bytes()).hexdigest(),
+                    pool_sha256=sha256(pool.read_bytes()).hexdigest(), candidates=updated)
+    return dict(simulation=simulation,
                 with_prior_candidates=windows(full), prior_candidates=len(history.keys()-planned),
                 missing_prior_years=dict(sorted(gaps.items())), receipts=limit, statuses=dict(states), new_keys=len(additions.keys()-planned),
                 original=windows(have), planned=windows(planned),
@@ -143,4 +219,5 @@ if __name__ == "__main__":
         parser.add_argument(key, type=Path)
     parser.add_argument("--limit", required=True, type=int)
     parser.add_argument("--locked", type=int, required=True)
+    parser.add_argument("--proposal", action="store_true", help="Print private queue proposal as JSON")
     print(json.dumps(audit(**vars(parser.parse_args()))))
