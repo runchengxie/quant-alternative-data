@@ -39,7 +39,7 @@ python3 -B -m src.quant_alternative_data x1 artifacts/x1/public.json --as-of 202
 | X1 | 海外事件如何影响 A 股公司 | [跨市场供应关系](x1.zh-CN.md) |
 | M1、M2 | 只用行情时能预测到什么程度 | [海外股票和铜期货基准](market-baselines.zh-CN.md) |
 
-这些编号用于标记研究课题。[代码与数据目录](layout.zh-CN.md)说明了文件位置、旧命令和财报接口。
+这些编号用于标记研究课题。[代码与数据目录](layout.zh-CN.md)说明了文件位置、旧命令迁移方法和财报接口。
 
 ## 数据与测试
 

@@ -18,7 +18,22 @@ Python 新功能放在 [src/quant_alternative_data](../src/quant_alternative_dat
 | [market_baselines](../src/quant_alternative_data/market_baselines/) | 计算只使用行情的基准（M1 和 M2） |
 | [evaluation](../src/quant_alternative_data/evaluation/) | 按时点筛选，检验因子，准备回测输入 |
 
-旧命令仍可运行，例如 `python3 cn1.py` 和 `python3 -m market_baselines`。根目录的启动脚本和 `_compat` 都调用新目录里的实现。直接读取文件的外部脚本应改用下列路径。从仓库根目录运行 milestones 和 X1 时，如果原位置没有同名文件，程序仍能识别原有的示例路径。
+## 旧命令怎么改
+
+在仓库根目录运行右列命令，把原参数接在后面。运行 `python3 -m src.quant_alternative_data --help` 查看全部命令。
+
+| 已移除的入口 | 新命令 |
+|---|---|
+| `python3 cn1.py` | `python3 -m src.quant_alternative_data cn1` |
+| `python3 commercial.py` | `python3 -m src.quant_alternative_data commercial` |
+| `python3 milestones.py` | `python3 -m src.quant_alternative_data milestones` |
+| `python3 -m cn1_holdout.holdout` | `python3 -m src.quant_alternative_data holdout` |
+| `python3 -m us1.pilot` | `python3 -m src.quant_alternative_data us1` |
+| `python3 x1/compare.py` | `python3 -m src.quant_alternative_data x1` |
+| `python3 -m market_baselines` | `python3 -m src.quant_alternative_data baselines` |
+| `python3 -m market_baselines.synthetic` | `python3 -m src.quant_alternative_data synthetic` |
+
+直接导入旧入口的脚本也需要更新。在 `src.quant_alternative_data` 下，研发、盲审和证据工具放在 `research.cn_rd`，美股业绩放在 `research.us_earnings`，跨市场比较放在 `research.cross_market`。行情基准使用 `src.quant_alternative_data.market_baselines`。示例文件请使用下方的 artifacts 路径。
 
 ## 数据
 
