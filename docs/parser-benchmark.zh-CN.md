@@ -59,3 +59,15 @@ python -m src.quant_alternative_data income-check "$Q" "$R" "$R/income.csv" --pr
 本地 879 份中，863 份金额及实际公告日吻合，另 15 份按摘要精度吻合。[丽珠集团第 13 页](https://static.cninfo.com.cn/finalpage/2022-03-29/1212709566.PDF#page=13)按千元列报。余下 1 份[爱施德第 8 页](https://static.cninfo.com.cn/finalpage/2025-04-22/1223187822.PDF#page=8)明确采用[第 84 页营业总收入](https://static.cninfo.com.cn/finalpage/2025-04-22/1223187822.PDF#page=84)。保留摘要口径，禁止自动替换。这些数字只说明来源间的一致程度。
 
 前 290 份中，两套工具一致的 117 条新增线索有 116 条与快照金额及实际公告日吻合。另一条来自[国联股份第 94 页](https://static.cninfo.com.cn/finalpage/2024-04-29/1219891507.PDF#page=94)，合并金额跨行。两套工具都返回了[第 96 页母公司金额](https://static.cninfo.com.cn/finalpage/2024-04-29/1219891507.PDF#page=96)，可用[第 11 页摘要](https://static.cninfo.com.cn/finalpage/2024-04-29/1219891507.PDF#page=11)复核。review_leads 列出实际公告日或金额不符、合并表冲突、命中调整前版本的线索。页码来自解析器，仍需核对。输出仅供私下复核，未列出的线索也不自动入库。
+
+## 全部 1,894 份和三张报表的核对
+
+2026 年 12 月 25 日，用 `5c26d74` 的核对程序复查所有批次，两份校验清单均通过。879 份本地候选之外，新增 772 条线索，另 243 份仍待解析或复核。772 条中，770 条金额和实际公告日同时吻合。国联股份金额有误。[创世纪 2021 年报](https://static.cninfo.com.cn/finalpage/2022-03-07/1212522867.PDF#page=110)金额相符，但网址日期 2022-03-07 与原披露记录的 2022-02-19 不同。需核查公告版本链，不能据此推断首次可用时间。匹配记录中也可能有多个版本。
+
+复用同一组原件和 Moqian 环境，在新私有目录 S 内运行 `bash batch.sh statements`。保持 Q、H、PYTHONPATH 不变。按上文导出三份 CSV，均保留前六列标识及版本字段。income.csv 加 n_income（含少数股东损益）、rd_exp（研发费用），balancesheet.csv 加 total_assets、total_liab，cashflow.csv 加 n_cashflow_act。缺值和零分开，研发费用不能替代研发投入总额。
+
+```sh
+python -m src.quant_alternative_data statement-check "$Q" "$S"
+```
+
+首批 40 份中，净利润、研发费用、资产、负债、经营现金流净额分别有 31、31、34、34、35 份金额和实际公告日吻合。200 个字段中有 8 个金额差异、12 个缺值，3 份报表定位失败影响 15 个字段。review 还包括无页码、合并表冲突和调整前命中项。仅计入完整批次，结果和清单留在私有目录。

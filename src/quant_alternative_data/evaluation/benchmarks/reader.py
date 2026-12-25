@@ -21,11 +21,19 @@ def lines(cells):
 
 
 def parse(tool, path, year):
-    if tool == "moqian":
+    if tool in {"moqian", "statements"}:
         from dashboard.session import build_filing
         from metrics import pages_from_rows
         doc = build_filing(path, str(year))
         pages = pages_from_rows(doc.rows)
+        if tool == "statements":
+            values = {}
+            for statement, field in (("income", "net_profit"), ("income", "rd_expenses"),
+                                     ("balance", "total_assets"), ("balance", "total_liabilities"),
+                                     ("cashflow", "ocf_net")):
+                value = doc.values.get(statement, {}).get(field, {}).get("current")
+                values[field] = dict(value=value, page=pages.get((statement, field)))
+            return values, None, None, "statements"
         income = doc.values.get("income", {})
         field = "revenue" if "revenue" in income else "revenue_total"
         values = income.get(field, {})

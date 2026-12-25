@@ -2,9 +2,12 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
-[Parser comparison](parser-benchmark.md) checked 40 reports and 16 further leads. Review units, consolidation scope, source pages and revisions on the full intersection before any automatic use.
+### Progress on 2026-12-25
 
-Offline income check completed on 879 candidates. Check new leads against the same snapshot and inspect differing definitions before promotion.
+- [x] P2 subtask. Verified [all four readers and revenue checks](parser-benchmark.md) on 1,894 reports with `5c26d74`. Of 772 leads, 770 matched on amount and actual date. Research only.
+- [x] P2 subtask. Checked the first 200 fields across three statements in 40 reports. Continue the remaining 1,854 and review units, pages and consolidation scope. Resolve 243 outstanding revenue cases, Guolian parent substitution and Create Century revisions.
+- P0 collection continues. Verify 10,000 originals and 5,483 index queries separately. Disclosure obligations and full fiscal year costs remain open.
+  Of 3,801 verified receipts, FY2025 had 3,747 original candidates, 40 title or version ambiguities and 14 without full report titles. Only 26 of those security-years had PDFs in the contemporaneous registry. Review the 54 exceptions first. Keep index hits separate from downloads.
 
 Inventory A-share annual reports first. Continue earnings Q&A and R&D milestones as auditable pilots. Pick one market, source and target per experiment. Follow the CN1 checklist below for independent validation of A-share R&D extraction. The original 100 filings remain development data.
 
