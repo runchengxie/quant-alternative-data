@@ -4,10 +4,12 @@
 
 ### Progress on 2026-12-25
 
+- [x] P0 subtask. At `6da5090`, all 8,500 PDFs in the frozen registry passed hash and archive volume checks. The files span 1,974 security codes and 8,497 security-years, totaling 41,138,107,085 bytes.
+- P1 [FY2025 preview](universe.md) reviewed the first 54 exceptions. Retain unresolved versions and unmatched cases and recompute against the final registry.
 - [x] P2 subtask. Verified [all four readers and revenue checks](parser-benchmark.md) on 1,894 reports with `5c26d74`. Of 772 leads, 770 matched on amount and actual date. Research only.
 - [x] P2 subtask. Checked the first 200 fields across three statements in 40 reports. Continue the remaining 1,854 and review units, pages and consolidation scope. Resolve 243 outstanding revenue cases, Guolian parent substitution and Create Century revisions.
 - P0 collection continues. Verify 10,000 originals and 5,483 index queries separately. Disclosure obligations and full fiscal year costs remain open.
-  Of 3,801 verified receipts, FY2025 had 3,747 original candidates, 40 title or version ambiguities and 14 without full report titles. Only 26 of those security-years had PDFs in the contemporaneous registry. Review the 54 exceptions first. Keep index hits separate from downloads.
+  Of 3,801 verified receipts, FY2025 had 3,747 original candidates, 40 title or version ambiguities and 14 without full report titles. Only 26 of those security-years had PDFs in the contemporaneous registry. Adjudication remains open for 54 exceptions. Keep index hits separate from downloads.
 
 Inventory A-share annual reports first. Continue earnings Q&A and R&D milestones as auditable pilots. Pick one market, source and target per experiment. Follow the CN1 checklist below for independent validation of A-share R&D extraction. The original 100 filings remain development data.
 

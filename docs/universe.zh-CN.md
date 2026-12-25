@@ -25,3 +25,17 @@ CONTRACT 指向可信的本地 JSON 数据契约。assets 中 trade_cal、instru
 
 - 美股。US1_ARCHIVE 指向[试点](../artifacts/us1/pilot.json)中英特尔和 AMD 的七份 HTML 文件所在目录。程序先核验指纹，再用 EdgarTools 解析。七份都能读到表格和库存相关文字。本次只验证离线解析。扩大范围时可结合 [SEC 历史索引](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)和 [EdgarTools 本地存储](https://edgartools.readthedocs.io/en/stable/guides/local-storage/)，保留 CIK、申报编号、表单类型、修订及附件原件。区分接收、公开发布和实际取得时间。[SEC 时间说明](https://www.sec.gov/about/webmaster-frequently-asked-questions)
 - A 股。实测社区版[巨潮 MCP](https://github.com/youhaozhao/cninfo-mcp) 3.0.0。调用 list_reports，指定 report_type=annual 和 include_variants=true，在 002808 和 300152 两家公司均找到 2023 年两个版本，与[归档编号](../artifacts/studies/cn-expansion-sources.csv)吻合。扩量时保留原始 PDF、查询日期、指纹和更正链。单次检索无法证明完整性。原文及使用条件以[巨潮资讯](https://www.cninfo.com.cn/)为准。仓库不会自行启用 MCP 服务。
+
+## 2025 财年原版缺口
+
+用 `cn-intake-plan` 的计划、已保存的巨潮索引目录和已下载登记表离线复核。命令输出含公告详情，只在私有任务目录保存。
+
+```sh
+python -B -m src.quant_alternative_data fy25-gaps "$PLAN" "$INDEX" "$REGISTRY" --partial
+```
+
+预演时未完成的查询记为 pending。正式复核去掉该选项。5,483 个计划查询中有 5,459 个涉及 2025 财年，24 个仅补查往年。逐页核验请求范围、摘要值、机构、证券与公告编号。只取同一主体唯一可识别的原版，保留更正版本的时间顺序。遇到取消、多份原版、存档版本不同或编号冲突就转入复核。无匹配只表示没找到可识别的标题。保留附件网址中的 .pdf 或 .PDF，磁盘文件统一用 .PDF。
+
+2026-12-25 预演使用 8,700 份登记表。3,893 个已核对的查询中，26 项已有原版，3,812 项缺少原版（其中 54 个小写扩展名），29 项标题不明，11 项多份原版，1 项只有带标记版本，14 项无匹配。索引仍在更新。下载前必须重新核对最终清单，不能把预演结果直接当作下载列表。
+
+本次补采限于原任务成功取得 10,000 份并完成全部查询之后，最多增加 5,483 份。由独立任务调用 `fy25_batch.collect`，每次请求前等待 2.2 秒。任何错误均停止，保留已验证回执，不自动重试。仅用作研究，公开时间和可交易时间仍待另行证明。

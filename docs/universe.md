@@ -25,3 +25,17 @@ Set CONTRACT to a trusted local JSON contract with assets keyed by trade_cal, in
 
 - US1_ARCHIVE is the directory containing the seven Intel and AMD HTML sources in the [pilot](../artifacts/us1/pilot.json). The optional EdgarTools check verifies file hashes before parsing. All seven yielded tables and inventory mentions. This tests local parsing only. For broader coverage use [SEC indexes](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) and [EdgarTools local data](https://edgartools.readthedocs.io/en/stable/guides/local-storage/). Retain CIK, accession, form, amendments and original exhibits. Keep acceptance, public release and observed times distinct. [SEC explains the timestamp limitation](https://www.sec.gov/about/webmaster-frequently-asked-questions).
 - A shares. The community [CNINFO MCP](https://github.com/youhaozhao/cninfo-mcp) version 3.0.0 returned both archived 2023 variants for each of 002808 and 300152 with list_reports, report_type=annual and include_variants=true. Compare identifiers with the [source registry](../artifacts/studies/cn-expansion-sources.csv). For broader collection preserve original PDFs, query dates, hashes and corrections. Search results alone cannot establish completeness. Check [CNINFO](https://www.cninfo.com.cn/) for primary filings and data terms. No MCP server is enabled by this repository.
+
+## Missing FY2025 originals
+
+Audit a `cn-intake-plan` plan, saved CNINFO index and downloaded registry offline. Keep announcement details in private task storage.
+
+```sh
+python -B -m src.quant_alternative_data fy25-gaps "$PLAN" "$INDEX" "$REGISTRY" --partial
+```
+
+Use partial mode to mark unfinished requests pending. Omit it for the final audit. Of 5,483 planned queries, 5,459 cover FY2025 and 24 cover prior years only. Verify request scope, page hashes, issuer, security and announcement IDs. Keep a unique identifiable original for the same issuer and retain later corrections in order. Review cancellations, multiple originals, different archived versions and ID conflicts. No match means no recognized title. Preserve .pdf or .PDF in the source URL and use .PDF on disk.
+
+The 2026-12-25 preview used an 8,700-file registry. Of 3,893 checked queries, 26 already had originals, 3,812 lacked originals (including 54 lowercase extensions), 29 had unclear titles, 11 had multiple originals, one had marked versions only and 14 had no match. Indexing continues. Recompute against the final registry before fetching anything.
+
+This follow-up allows at most 5,483 additional documents after the initial task successfully collects 10,000 and completes all queries. An isolated job calls `fy25_batch.collect` with a 2.2-second pause before each request. Any error stops the job. Preserve verified receipts without automatic retries. Research only. Public and tradable timestamps require separate evidence.

@@ -80,8 +80,16 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(len(self.requests), 1)
         self.assertEqual(self.files(), ["1001.PDF", "receipt.json"])
 
+    def test_lowercase_extension_preserves_source_url(self):
+        self.reply()
+        record = self.fetch(adjunct_path=PATH.lower())
+        self.assertEqual(self.requests, [("GET", URL.lower(), cn_pdf.TIMEOUT)])
+        self.assertEqual(record["url"], URL.lower())
+        self.assertEqual((self.folder/"1001.PDF").read_bytes(), PDF)
+        self.assertStops("receipt", 0)
+
     def test_rejects_other_paths_without_a_request(self):
-        for path in ("finalpage/2000-01-01/1001.pdf", "finalpage/2000-02-30/1001.PDF",
+        for path in ("finalpage/2000-01-01/1001.Pdf", "finalpage/2000-02-30/1001.PDF",
                      "finalpage/2000-1-1/1001.PDF", "finalpage/2000-01-01/1002.PDF",
                      "/" + PATH, "x/" + PATH, PATH + "\n", PATH + "?a=1", URL, None,
                      "finalpage/2000-01-01/../1001.PDF", "finalpage/２000-01-01/1001.PDF"):
