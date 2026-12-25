@@ -26,7 +26,7 @@ Two selected projects reached validation. This cannot estimate a company-wide tr
 
 ## Replay the CN1 development example
 
-Run `python3 cn1.py` from the repository root. The JSON retains the [indexed](../studies/filings.csv) URLs and hashes, publication dates and each project's raw name, page and item number. G1–G3 encode the manual judgment that the purpose and target columns match, without reproducing that text. They need independent review.
+Run `python3 -m src.quant_alternative_data cn1` from the repository root. The JSON retains the [indexed](../studies/filings.csv) URLs and hashes, publication dates and each project's raw name, page and item number. G1–G3 encode the manual judgment that the purpose and target columns match, without reproducing that text. They need independent review.
 
 Each pair points to zero-based positions in the two project lists. A shared name or objective identifies candidates. Only a unique match in both directions with both fields equal counts. `REVIEWED_ALIASES` treats the names in the three pairs above as equal, and only for those pages, items and file hashes. The output shows both raw names and a `normalization_reason`. There is no general suffix rule, so any other name change is still flagged. Review `ambiguous` for competing candidates or conflicting or incomplete fields, `possible_rename` for a changed name with the same objective, `possible_split` for multiple distinct successors and `missing_before` or `missing_after` for unmatched rows. These flags describe the selected rows only.
 
@@ -34,7 +34,7 @@ Reviewer and first observation are unrecorded. Revision 1 identifies the indexed
 
 ## Check commercial evidence separately
 
-Run `python3 commercial.py`, optionally with `--as-of YYYY-MM-DD`. Orders, shipment, customer acceptance and recognized revenue are assessed one by one. The R&D stage is never an input, and support for one claim does not carry over to another. All four are `unknown` for the three Inovance projects, meaning no qualifying evidence is recorded here.
+Run `python3 -m src.quant_alternative_data commercial`, optionally with `--as-of YYYY-MM-DD`. Orders, shipment, customer acceptance and recognized revenue are assessed one by one. The R&D stage is never an input, and support for one claim does not carry over to another. All four are `unknown` for the three Inovance projects, meaning no qualifying evidence is recorded here.
 
 Each `Evidence` record covers one claim and keeps the source link and file hash, location, publication and first observation dates, reviewer and counterevidence. It counts only when it names a project, points to a row in the visible version of a report and has a reviewer. Other records are listed under `held`:
 

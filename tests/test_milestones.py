@@ -4,9 +4,9 @@ from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from milestones import load, snapshot
+from src.quant_alternative_data.research.cn_rd.milestones import load, snapshot
 
-SAMPLE = Path(__file__).resolve().parents[1] / "examples" / "disclosures.csv"
+SAMPLE = Path(__file__).resolve().parents[1] / "artifacts/examples" / "disclosures.csv"
 
 
 class EvidenceTests(unittest.TestCase):

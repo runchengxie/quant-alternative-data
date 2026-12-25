@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from src.quant_alternative_data.tw_daily import normalize, store
+from src.quant_alternative_data.collection.tw_daily import normalize, store
 
 
 def page(clock="5500", title="sample", issued="1151225"):

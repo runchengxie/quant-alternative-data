@@ -9,8 +9,8 @@ import unittest
 from unittest.mock import patch
 import urllib.request
 
-from src.quant_alternative_data import sec_window
-from src.quant_alternative_data.sec_collect import BASE, MANIFEST
+from src.quant_alternative_data.collection import sec_window
+from src.quant_alternative_data.collection.sec_collect import BASE, MANIFEST
 from tests.test_sec_collect import entry, old
 from tests.test_sec_index import main as main_file, page, row
 

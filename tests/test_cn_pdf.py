@@ -13,8 +13,8 @@ from urllib.error import URLError
 import urllib.request
 from urllib.response import addinfourl
 
-from src.quant_alternative_data import cn_pdf
-from src.quant_alternative_data.cninfo_index import parse
+from src.quant_alternative_data.collection import cn_pdf
+from src.quant_alternative_data.processing.cninfo_index import parse
 from tests.test_cninfo_index import page, record
 
 PDF = b"%PDF-1.4\nSYNTHETIC\n%%EOF\r\n"

@@ -2,8 +2,8 @@
 import json
 import unittest
 
-from src.quant_alternative_data.annual_change import compare
-from src.quant_alternative_data.cn_text import features
+from src.quant_alternative_data.processing.annual_change import compare
+from src.quant_alternative_data.processing.cn_text import features
 
 RESULTS = ("change_per_10000", "similarity", "shared_shingles", "added_shingles",
            "removed_shingles")

@@ -8,9 +8,9 @@ import tempfile
 import unittest
 from unittest import mock
 
-from market_baselines import __main__ as cli
-from market_baselines import synthetic
-from market_baselines.engine import Dataset, Withheld, forecast, read_tables
+from src.quant_alternative_data.market_baselines import __main__ as cli
+from src.quant_alternative_data.market_baselines import synthetic
+from src.quant_alternative_data.market_baselines.engine import Dataset, Withheld, forecast, read_tables
 
 TABLES, CONFIG = synthetic.build()
 M1, M2 = CONFIG["tasks"]

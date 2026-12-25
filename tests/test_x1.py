@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 import unittest
 
-from x1.compare import assess, available, compare, moment, validate
+from src.quant_alternative_data.research.cross_market.compare import assess, available, compare, moment, validate
 
-FOLDER = Path(__file__).resolve().parents[1] / "x1"
+FOLDER = Path(__file__).resolve().parents[1] / "artifacts/x1"
 CAPEX = "2030-02-05T09:00:00+08:00"
 ORDERS = "2030-03-05T09:00:00+08:00"
 END = "2030-12-31T00:00:00+08:00"
@@ -22,7 +22,7 @@ def find(records, name):
 
 class PublicLinkTests(unittest.TestCase):
     def test_materials_disclosure_alone_does_not_create_a_signal(self):
-        from x1.compare import visible, link_issues
+        from src.quant_alternative_data.research.cross_market.compare import visible, link_issues
         data = validate(load("public.json"))
         self.assertFalse(data["synthetic"])
         link, = data["links"]

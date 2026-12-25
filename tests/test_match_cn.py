@@ -1,7 +1,7 @@
 from datetime import datetime
 import unittest
 
-from src.quant_alternative_data.match_cn import CHINA, match
+from src.quant_alternative_data.universe.match_cn import CHINA, match
 
 
 def event(month, day, title="2023年年度报告"):

@@ -1,0 +1,32 @@
+# 代码和数据放在哪里？
+
+[English](layout.md) · [运行示例](getting-started.zh-CN.md) · [首页](../README.zh-CN.md)
+
+在仓库根目录运行 `python3 -m src.quant_alternative_data --help` 查看命令。查看单个命令的选项时，可以运行 `python3 -m src.quant_alternative_data x1 --help`。
+
+## 代码
+
+新功能放在 [src/quant_alternative_data](../src/quant_alternative_data/)，测试放在 [tests](../tests/)。
+
+| 目录 | 职责 |
+|---|---|
+| [collection](../src/quant_alternative_data/collection/) | 检查归档，采集巨潮、SEC 和台股公告 |
+| [processing](../src/quant_alternative_data/processing/) | 解析公告索引、识别版本、对比年报文本 |
+| [universe](../src/quant_alternative_data/universe/) | 建立股票池、抽取样本、核查月末覆盖情况 |
+| [research](../src/quant_alternative_data/research/) | cn_rd 研究 A 股研发（CN1），us_earnings 研究美股业绩（US1），cross_market 研究跨市场传导（X1） |
+| [market_baselines](../src/quant_alternative_data/market_baselines/) | 计算只使用行情的基准（M1 和 M2） |
+| [evaluation](../src/quant_alternative_data/evaluation/) | 按时点筛选，检验因子，准备回测输入 |
+
+旧命令仍可运行，例如 `python3 cn1.py` 和 `python3 -m market_baselines`。根目录的启动脚本和 `_compat` 都调用新目录里的实现。直接读取文件的外部脚本应改用下列路径。从仓库根目录运行 milestones 和 X1 时，如果原位置没有同名文件，程序仍能识别原有的示例路径。
+
+## 数据
+
+[artifacts](../artifacts/) 存放随代码一起管理的小型研究材料。examples 是虚构披露，cn1 是研发案例线索，us1 是美股公告和附件记录，x1 分开存放公开案例和合成样本，studies 保存扩样计划及来源表。PDF 原件、盲审表和运行结果放在[仓库外的数据目录](local-archive.zh-CN.md)。
+
+[盲审协议](../cn1_holdout/protocol.json)固定了文件路径和指纹。根目录两个审计脚本、studies 下的[开发集登记表](../studies/filings.csv)与[漏检记录](../studies/exceptions.csv)、协议旁的[候选名单](../cn1_holdout/universe.csv)均保留原址。抽样前会核验这些文件。开发解析器时不要使用独立盲审样本。
+
+## 财报解读如何引用原件？
+
+已有巨潮归档时，调用 [cn_pdf.locate 和 verify](../src/quant_alternative_data/collection/cn_pdf.py) 离线核验。传入解析后的公告记录和归档绝对路径，先运行 `number, url, folder = locate(record, root)`，再运行 `receipt = verify(number, url, folder)`。按公告编号和 SHA-256 关联两边的记录，另存发行人、财年和版本。回执的 retrieved_at 只表示取得时间。公开时间和处理完成时间须单独记录，不能用后来补档的时间倒推历史可用性。
+
+财报解读工具返回金额时，应保留页码、币种、原始单位、指标口径和比较期间，单独标记追溯调整。这里约定了后续对接方式，现有命令不会调用财报 Agent。

@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from us1.pilot import (TOPICS, compare, join, load, next_quarter, relative_return,
+from src.quant_alternative_data.research.us_earnings.pilot import (TOPICS, compare, join, load, next_quarter, relative_return,
                        revenue_growth, validate, verify)
 
 Q1, Q2, Q3 = (2026, 1), (2026, 2), (2026, 3)

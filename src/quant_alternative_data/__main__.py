@@ -1,0 +1,52 @@
+"""Run a study or data tool from the source checkout."""
+import argparse
+import runpy
+import sys
+
+# Only these modules are command-line programs. Each owns its own argument parser.
+COMMANDS = {
+    "milestones": "research.cn_rd.milestones",
+    "cn1": "research.cn_rd.cn1",
+    "commercial": "research.cn_rd.commercial",
+    "holdout": "research.cn_rd.holdout",
+    "expansion": "research.cn_rd.expansion",
+    "panel-study": "research.cn_rd.panel_study",
+    "us1": "research.us_earnings.pilot",
+    "us-html": "research.us_earnings.local_html",
+    "announcements": "research.us_earnings.announcements",
+    "x1": "research.cross_market.compare",
+    "baselines": "market_baselines",
+    "synthetic": "market_baselines.synthetic",
+    "coverage": "universe.coverage",
+    "match-cn": "universe.match_cn",
+    "us-universe": "universe.us_universe",
+    "cn-text": "processing.cn_text",
+    "filings": "processing.filings",
+    "archive": "collection.archive",
+    "cn-queue": "collection.cn_queue",
+    "cn-collect": "collection.cn_collect",
+    "sec-collect": "collection.sec_collect",
+    "sec-window": "collection.sec_window",
+    "tw-daily": "collection.tw_daily",
+}
+
+
+def main():
+    groups = {}
+    for name, module in COMMANDS.items():
+        group = module.split(".")[0]
+        groups.setdefault(group, []).append(name)
+    listing = "\n".join(f"  {group:18} {', '.join(names)}" for group, names in groups.items())
+    parser = argparse.ArgumentParser(
+        prog=f"python -m {__package__}", description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=f"Commands by package\n{listing}\n\nTry: python -m {__package__} holdout draw")
+    parser.add_argument("command", metavar="COMMAND", choices=COMMANDS, help="use COMMAND --help for options")
+    parser.add_argument("args", nargs=argparse.REMAINDER, help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    sys.argv = [f"{parser.prog} {args.command}", *args.args]
+    runpy.run_module(f"{__package__}.{COMMANDS[args.command]}", run_name="__main__")
+
+
+if __name__ == "__main__":
+    main()

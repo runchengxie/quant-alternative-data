@@ -1,2 +1,2 @@
-"""Compatibility entry point. Implementation: src.quant_alternative_data.cn1_holdout.development.evidence."""
-from src.quant_alternative_data.cn1_holdout.development.evidence import *  # noqa: F403
+"""Compatibility entry point. Implementation: src.quant_alternative_data.research.cn_rd.evidence."""
+from src.quant_alternative_data.research.cn_rd.evidence import *  # noqa: F403

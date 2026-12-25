@@ -10,11 +10,11 @@ development 指向[登记表](../studies/filings.csv)中 100 份开发年报，�
 
 ```sh
 python3 -B -m unittest
-python3 -B -m src.quant_alternative_data.archive path
-python3 -B -m src.quant_alternative_data.archive plan --set development
-python3 -B -m src.quant_alternative_data.archive verify --set batch
-python3 -B -m src.quant_alternative_data.archive verify --set all
-python3 -B -m src.quant_alternative_data.archive fetch --set development
+python3 -B -m src.quant_alternative_data archive path
+python3 -B -m src.quant_alternative_data archive plan --set development
+python3 -B -m src.quant_alternative_data archive verify --set batch
+python3 -B -m src.quant_alternative_data archive verify --set all
+python3 -B -m src.quant_alternative_data archive fetch --set development
 ```
 
 只有最后一条命令会联网。手动执行，同一目录同时只允许一个下载进程。程序跳过已核实的年报，遇到已有原件不符时停止。服务器支持时可断点续传，文件系统需支持硬链接。下载后校验失败的内容单独保留。plan 列出缺口，verify 遇到缺失或不符返回失败，两者都不会下载采集批次。

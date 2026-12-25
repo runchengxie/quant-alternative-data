@@ -5,8 +5,7 @@ from .engine import Dataset, read_tables
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="python3 -m market_baselines",
-                                     description="Run the market-only baselines offline.")
+    parser = argparse.ArgumentParser(description="Run the market-only baselines offline.")
     parser.add_argument("folder", help="folder with the four CSV tables and config.json")
     parser.add_argument("--json", action="store_true", help="print signals and all evidence")
     args = parser.parse_args()

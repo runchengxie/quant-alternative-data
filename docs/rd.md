@@ -6,7 +6,7 @@
 
 Each row describes the last disclosed milestone for one issuer and project. A contract award alone does not establish delivery. Delivery alone does not establish revenue recognition. A silent project retains its last disclosure date and stage. Keep it in the study and measure staleness separately.
 
-Use UTF-8 CSV with the exact [example header](../examples/disclosures.csv). All fields are required.
+Use UTF-8 CSV with the exact [example header](../artifacts/examples/disclosures.csv). All fields are required.
 
 | Fields | Meaning |
 |---|---|

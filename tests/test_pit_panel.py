@@ -5,9 +5,9 @@ from decimal import Decimal
 from itertools import permutations
 import unittest
 
-from src.quant_alternative_data.cn_text import features
-from src.quant_alternative_data.factor_probe import Signal, probe
-from src.quant_alternative_data.pit_panel import snapshot
+from src.quant_alternative_data.processing.cn_text import features
+from src.quant_alternative_data.evaluation.factor_probe import Signal, probe
+from src.quant_alternative_data.evaluation.pit_panel import snapshot
 from tests.test_factor_probe import CUTOFF, ENTRY, EXIT, MONTH, RETURNS, TZ
 
 TICK = timedelta(microseconds=1)

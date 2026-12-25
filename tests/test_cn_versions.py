@@ -3,8 +3,8 @@ from datetime import datetime
 import json
 import unittest
 
-from src.quant_alternative_data.cn_versions import CHINA, classify, read_title
-from src.quant_alternative_data.cninfo_index import parse
+from src.quant_alternative_data.processing.cn_versions import CHINA, classify, read_title
+from src.quant_alternative_data.processing.cninfo_index import parse
 
 NAME = "2023年年度报告"
 

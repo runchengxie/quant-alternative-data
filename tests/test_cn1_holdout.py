@@ -4,13 +4,13 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from cn1 import inovance_reports
-from cn1_holdout.development.evidence import inovance_leads
-from cn1_holdout.holdout import (
+from src.quant_alternative_data.research.cn_rd.cn1 import inovance_reports
+from src.quant_alternative_data.research.cn_rd.evidence import inovance_leads
+from src.quant_alternative_data.research.cn_rd.holdout import (
     MANIFEST_FIELDS, PROTOCOL, REVIEW_FIELDS, blank_form, development_filings, digest, draw,
     form_errors, frozen_sample, load_protocol, manifest_errors, read_csv, review_status,
     review_targets, write_csv)
-from commercial import CLAIMS, commercial_snapshot
+from src.quant_alternative_data.research.cn_rd.commercial import CLAIMS, commercial_snapshot
 
 
 class FrozenProtocolTests(unittest.TestCase):

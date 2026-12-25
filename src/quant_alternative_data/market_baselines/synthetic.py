@@ -1,10 +1,10 @@
 """Write a SYNTHETIC fixture. Instruments, prices, sessions, holidays and defects are fictional."""
+import argparse
 import csv
 from datetime import date, datetime, time, timedelta
 import json
 from pathlib import Path
 from random import Random
-import sys
 from zoneinfo import ZoneInfo
 
 from .engine import COLUMNS
@@ -165,9 +165,9 @@ def write(folder):
 
 
 def main():
-    if len(sys.argv) != 2:
-        sys.exit("usage: python3 -m market_baselines.synthetic FOLDER")
-    write(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path, help="output directory for synthetic data")
+    write(parser.parse_args().folder)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,20 @@
+"""Resolve repository inputs independently of module depth or working directory."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+ARTIFACTS = ROOT / "artifacts"
+DEVELOPMENT_INDEX = ROOT / "studies/filings.csv"
+
+_LEGACY_EXAMPLES = {
+    Path("examples/disclosures.csv"),
+    Path("x1/public.json"),
+    Path("x1/synthetic.json"),
+    Path("x1/hynix-unreviewed.json"),
+}
+
+
+def example_path(path):
+    """Accept old sample arguments at the checkout root without shadowing user files."""
+    if path in _LEGACY_EXAMPLES and Path.cwd() == ROOT and not path.exists():
+        return ARTIFACTS / path
+    return path

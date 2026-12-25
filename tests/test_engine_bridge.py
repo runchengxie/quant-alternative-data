@@ -2,8 +2,8 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import unittest
 
-from src.quant_alternative_data.engine_bridge import sizing
-from src.quant_alternative_data.pit_panel import snapshot
+from src.quant_alternative_data.evaluation.engine_bridge import sizing
+from src.quant_alternative_data.evaluation.pit_panel import snapshot
 
 
 def fixture():

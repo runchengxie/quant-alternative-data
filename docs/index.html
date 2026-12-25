@@ -101,9 +101,9 @@ el('coverage').textContent=copy.coverage;
 el('coverage').href=root+'docs/markets'+suffix+'.md';
 el('backlog').textContent=copy.more;
 el('backlog').href=root+'docs/todo'+suffix+'.md';
-el('studies').replaceChildren(...Object.entries({cn:'cn1_holdout',us:'us1',asia:null,cross:'x1',market:'market_baselines'}).map(([key,folder])=>{
+el('studies').replaceChildren(...Object.entries({cn:'cn1',us:'us1',asia:null,cross:'x1',market:'market-baselines'}).map(([key,guide])=>{
   const p=document.createElement('p'),a=document.createElement('a');
-  a.href=folder ? root+folder+'/README'+suffix+'.md' : el('coverage').href;
+  a.href=guide ? root+'docs/'+guide+suffix+'.md' : el('coverage').href;
   a.textContent=copy[key][0];p.append(a,' · ',copy[key][1]);return p;
 }));
 el('links').replaceChildren(...t[9].split('|').map((x,i)=>{const a=document.createElement('a');a.textContent=x;a.href=root+['docs/pilot'+suffix+'.md','docs/exceptions'+suffix+'.md','docs/directions'+suffix+'.md','studies/filings.csv'][i];return a}));
