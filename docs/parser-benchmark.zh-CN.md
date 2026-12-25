@@ -1,0 +1,45 @@
+# 哪些财报解析工具值得复用？
+
+[English](parser-benchmark.md) · [研究记录](research-panel.zh-CN.md) · [待办](todo.zh-CN.md)
+
+2026 年 12 月 25 日。保留本地摘要检查。对于剩余文件，用两套合并报表解析器交叉核对，再查看原文。保留公告原件、版本和观察时间。外部结果不自动覆盖已披露金额。
+
+## 逐页核对的 40 份
+
+核对当年营收，统一换算为人民币元，按年报显示的精度比较。看过工具输出后才核对，属于探索性测试。先从 1,900 份中排除同一证券年度有多个文件的 6 份。固定 002249、300503 在 2021 和 2022 财年的 4 份，再将剩余的本地候选和待复核记录按 SHA-256 排序，各取前 18 份。难例占比刻意提高，不能推算全市场正确率。
+
+| 解析方式 | 返回金额 | 金额相符 | 有页码 | 单份耗时中位数（秒） | 峰值内存（MiB） |
+|---|---:|---:|---:|---:|---:|
+| 本地摘要 | 22 | 22 | 22 | 0.060 | 42 |
+| Docling Parse 加本地规则 | 22 | 22 | 22 | 1.176 | 464 |
+| A-Share Financials | 40 | 39 | 0 | 0.600 | 185 |
+| Moqian Fin Lens | 33 | 31 | 33 | 2.839 | 329 |
+
+Moqian 返回的 33 个页码都能定位到营收行，均与摘要页不同。另有 3 份定位报表失败，4 份没返回金额。找到行还可能读错单位。A-Share Financials 的接口没返回页码，不能把 40 个金额直接入库。
+
+只补本地未识别项。两套外部工具返回的正数必须完全一致，Moqian 必须有页码且字段为营业收入，不接受营业总收入替代。40 份中补出 11 份，对照原文均相符，还剩 7 份。规则用这批样本制定，后续批次单列。工具间一致不能证明读数正确。
+
+下一批 50 份中，本地命中 30 份，新增 16 条线索。这 16 条均已对照当年金额和单位，另 4 份未解。复核者看过解析结果，未做独立盲审。
+
+## 发现的错读
+
+- [西部证券 2024 年报第 20 页](https://static.cninfo.com.cn/finalpage/2025-04-24/1223244113.PDF#page=20)同时列出合并和母公司数据。A-Share Financials 取到了母公司金额。
+- [昊志机电 2022 年报第 138 页](https://static.cninfo.com.cn/finalpage/2023-04-28/1216659965.PDF#page=138)单位为元，本次 Moqian 接口返回值放大了 10,000 倍。[青农商行 2024 年报第 129 页](https://static.cninfo.com.cn/finalpage/2025-04-25/1223278983.PDF#page=129)单位为千元，返回值仅为正确金额的千分之一。
+- [和辉光电 2024 年报第 7 页](https://static.cninfo.com.cn/finalpage/2025-03-29/1222950423.PDF#page=7)单位为万元，保留两位小数。应按百元精度比较，避免把舍入差异当作更正。
+- [AKShare](https://github.com/akfamily/akshare) 1.20.95 单独限速核对东方财富年度利润表，仅用于研究，取两家公开案例各五个财年。002249 五年均相符。300503 的后续口径与最初年报不同，[2023 年报第 9 至 10 页](https://static.cninfo.com.cn/finalpage/2024-04-29/1219872804.PDF#page=9)可查到更新后的比较数。需要保留取得时间，扩大使用前核查来源条款。
+
+## 条件与复现
+
+[对照程序](../src/quant_alternative_data/evaluation/benchmarks)在 Linux、Python 3.14.10 和 Poppler 26.12.0 上运行。[A-Share Financials](https://github.com/alicexl/a-share-financials/tree/d4b8e083957d1d4c0ee27ed0fdae650f9bb60784) 的 README 写明 MIT，集成前再核查包括 PyMuPDF 2.3 在内的依赖条款。[Moqian](https://github.com/zhaoxuejie/moqian-fin-lens/tree/fb65c0ca2934401c9ba45205c18f21da43646d2b) 采用 MIT，本次用 pypdfium2 5.16.0 与 pdfplumber 0.11.11。[Docling Parse](https://github.com/docling-project/docling-parse) 7.29.1 先按相差不超过两个坐标单位的基线拼行，再用本地规则。直接输入原始片段只命中 1 份。未测试完整神经网络表格模型或 OCR。
+
+各工具做的工作量不同。本地和 Docling 读前 20 页，A-Share Financials 解析全文，Moqian 构建完整看板数据。取前四份，每次新建进程，按表格顺序，三次合计耗时分别为 0.26/0.23/0.25、10.14/7.44/7.12、5.46/3.49/3.56、19.99/17.57/18.31 秒。包含首次导入，不计归档读取和准备时间。内存取工作进程与子进程两者中较大的驻留峰值。四个低优先级任务和采集程序共用四核，不能直接外推。
+
+在归档盘新建私有实验目录 R，H 指向原件归档，Q 指向含 registry.csv 和 extended.jsonl 的固定快照，PYTHONPATH 指向项目根目录。导出四个变量，将对照脚本复制到 R。两套固定版本源码按仓库名放入 R，依赖装入系统 Python 创建的 env 虚拟环境，local_rules.py 只保留本地 revenue 函数、常量和标准库导入。沙箱依赖 bubblewrap 和本次 Linux 的 /usr 布局。仅挂载运行环境、对照程序与候选源码，断网后逐份传入核验指纹的原件。无需启动第三方服务。在 R 内分别运行 bash batch.sh，参数依次为 local、ashare、moqian、docling。R 内的 STOP 文件会在批次间暂停处理。
+
+在 R/checked.txt 按样本顺序逐行记录复核值。用空格分隔代码、财年、PDF 页码、人民币元金额及可选精度（默认为 0.01 元）。在项目根目录执行：
+
+```sh
+python -m src.quant_alternative_data parser-benchmark "$Q" "$R"
+```
+
+只统计已完成批次，交集按指纹顺序逐行核对。其余 1,854 份没有全量人工参照，按分和本地结果比较时可能包含舍入差异。finish.sh 可在限时内更新私有状态文件，不自动发布。
