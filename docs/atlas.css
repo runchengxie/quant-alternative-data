@@ -1,0 +1,12 @@
+
+:root{color-scheme:light;--ink:#143637;--paper:#f7f7f2;--rule:#abc0b6;--link:#086659;--border:#829d95;--track:#e2e6df;--bar:#127766;--muted:#48625d;--accent:#07685c;}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#e0eeeb;--paper:#101c1c;--rule:#35504c;--link:#79d9c3;--border:#668882;--track:#293e3c;--bar:#5dcab1;--muted:#afc8c2;--accent:#91e2ce;}
+.controls{display:flex;gap:8px;align-items:center;letter-spacing:0;font-size:14px}
+.controls>*{min-height:38px}
+button:hover,select:hover{border-color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+option{background:var(--paper);color:var(--ink)}
+@media(max-width:520px){header{row-gap:14px}.controls{margin-left:auto}select{max-width:100%}}
+
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:28px 5% 60px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-size:13px;letter-spacing:1.5px;border-bottom:1px solid var(--rule);padding-bottom:19px}h1{font:normal clamp(34px,5vw,64px)/1.22 Georgia,serif;max-width:850px;margin:40px 0 20px}p{max-width:730px}a{color:var(--link);text-underline-offset:4px}button,select{font:inherit;background:transparent;padding:5px 12px;border:1px solid var(--border);border-radius:6px;color:inherit;cursor:pointer}section{padding:22px 0;border-top:1px solid var(--rule);margin-top:32px}h2{font-size:21px;margin:6px 0 16px}.bar{display:grid;grid-template-columns:50px 1fr 65px;gap:14px;align-items:center;margin:13px 0;font-variant-numeric:tabular-nums}.bar i{background:var(--track);display:block}.bar b{display:block;height:16px;background:var(--bar)}.bar span{text-align:right}small{display:block;color:var(--muted);margin:16px 0}nav{justify-content:flex-start;gap:20px}strong{color:var(--accent)}footer{font-size:14px}#detail{min-height:60px}
+.pages{margin:20px 0;font-size:14px}.pages a{text-decoration:none;font-weight:600}.pages a:hover{text-decoration:underline}#similarity .bar,body:has(#factor) .bar{grid-template-columns:76px minmax(0,1fr) 64px;gap:10px}

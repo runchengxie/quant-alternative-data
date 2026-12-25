@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Annual changes · 年报变化</title>
+<meta name="color-scheme" content="light dark">
+<script>
+const themeKey='quant-alternative-data.theme';
+const systemDark=matchMedia('(prefers-color-scheme: dark)');
+let appearance='system';
+try {
+  const saved=localStorage.getItem(themeKey);
+  if (saved==='light' || saved==='dark') appearance=saved;
+} catch {}
+function applyTheme(){
+  document.documentElement.dataset.theme=appearance==='system'
+    ? (systemDark.matches?'dark':'light') : appearance;
+}
+applyTheme();
+systemDark.addEventListener('change',applyTheme);
+</script>
+<link rel="stylesheet" href="atlas.css">
+<main>
+<header>ALTERNATIVE DATA　/　02 <div class="controls">
+<select id="appearance" aria-label="Appearance"></select>
+<button id="switch" type="button">中文</button>
+</div></header>
+<nav class="pages"><a id="back" href="index.html">← 01</a></nav>
+<h1 id="title"></h1>
+<p id="lead"></p>
+<section>
+<div class="line"><h2 id="question"></h2><select id="factor" aria-labelledby="question"></select></div>
+<div aria-live="polite"><p id="definition"></p><div id="bars"></div><small id="median"></small></div>
+</section>
+<section><h2 id="similar"></h2><p id="method"></p><div id="similarity"></div></section>
+<section><h2 id="scope"></h2><p id="limits"></p>
+<nav><a id="sources" href="https://github.com/runchengxie/quant-alternative-data/blob/main/studies/cn-expansion-sources.csv"></a>
+<a id="code" href="https://github.com/runchengxie/quant-alternative-data/blob/main/src/quant_alternative_data/panel_study.py"></a>
+<a id="more"></a></nav></section>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const themes={
+  en:{label:'Appearance',system:'System',light:'Light',dark:'Dark'},
+  zh:{label:'外观',system:'跟随系统',light:'浅色',dark:'深色'}
+};
+function renderAppearance(){
+  const menu=el('appearance'),copy=themes[lang];
+  menu.setAttribute('aria-label',copy.label);
+  menu.replaceChildren(...['system','light','dark'].map(key=>new Option(copy[key],key)));
+  menu.value=appearance;
+}
+el('appearance').onchange=event=>{
+  appearance=event.target.value;
+  applyTheme();
+  try {localStorage.setItem(themeKey,appearance)} catch {}
+};
+let lang=location.hash==='#zh'?'zh':'en';
+
+const copy={
+ zh:{back:'← 01　研发披露图谱',title:'哪些词在年报里出现得更频繁？',
+ lead:'在同一批 30 家通用设备公司中，2025 财年有 18 家更频繁地提到供应商集中度，上一年有 8 家。两年的词频变化中位数都很小。',
+ question:'每万汉字提及次数上升的公司', names:['供应商集中度','研发','存货'],
+ definitions:['统计“前五名供应商”“单一供应商”等表述。“不依赖单一供应商”也会计入，因此不能据此判断采购风险上升。','统计“研发”“研究开发”“开发支出”等表述。提及次数无法说明投入金额。','统计“存货”“库存”等表述，排除“库存股”和“库存现金”。词频变化不能直接说明库存积压。'],
+ median:'每万汉字提及次数的变化中位数',similar:'相邻两年的年报有多相似？',
+ method:'只保留汉字，每连续五个字组成一个片段。用两年共有的不同片段数除以两年合并去重后的片段数。下图为 30 家公司的中位数。这个方法看不到金额变动，也不区分段落顺序。',
+ scope:'样本和使用限制',limits:'比较 2023 至 2025 财年的 90 份原始年报，共 60 组相邻年度。另存的 3 份修订或附加版本未计入。这组样本集中于一个行业，不能代表全市场。文件均为事后取得，未用于历史收益检验。',sources:'逐份来源',code:'复现代码',more:'复现与数据来源'},
+ en:{back:'← 01　R&D disclosure atlas',title:'Which terms appeared more often in annual reports?',
+ lead:'Among the same 30 general equipment companies, 18 mentioned supplier concentration more often in FY2025, up from 8 in the prior year. The median change was small in both years.',
+ question:'Issuers with a higher mention rate',names:['Supplier concentration','R&D','Inventory'],
+ definitions:['Includes references to the five largest suppliers or a single supplier. A denial of dependence also counts. This cannot measure purchasing risk.','Counts references to R&D and development expenditure. The rate does not measure spending.','Counts inventory wording, excluding treasury shares and cash on hand. It cannot establish excess stock.'],
+ median:'Median change in mentions per 10,000 Chinese characters',similar:'How similar were consecutive reports?',
+ method:'After keeping only Chinese characters, we split each report into overlapping five-character sequences. Similarity is the number of distinct shared sequences divided by the number in either report. The chart shows the median across 30 issuers. Changes in figures or paragraph order can go unnoticed.',
+ scope:'Sample and limits',limits:'90 original annual reports for FY2023–25 give 60 adjacent-year pairs. Three additional or corrected versions are excluded. This single-industry sample cannot represent the market. All documents arrived after the fact. We have not tested returns.',sources:'Source register',code:'Reproduction code',more:'Reproduction and sources'}
+};
+const series=[[[8,18],[-0.0065,0.0146]],[[17,16],[0.2745,0.0797]],[[17,17],[0.1007,0.1123]]];
+function bars(data,scale){
+ return data.map((n,i)=>'<div class="bar">'+(2023+i)+'–'+(24+i)+'<i><b style="width:'+100*n/scale+'%"></b></i><span>'+(scale===30?n+' / 30':n.toFixed(1)+'%')+'</span></div>').join('');
+}
+function draw(){
+ const idx=el('factor').selectedIndex, [data,medians]=series[idx];
+ el('definition').textContent=copy[lang].definitions[idx];
+ el('bars').innerHTML=bars(data,30);
+ el('median').textContent=copy[lang].median+' · '+medians.map((n,i)=>(2023+i)+'–'+(24+i)+'  '+(n>0?'+':'')+n.toFixed(4)).join('  /  ');
+}
+function render(){
+ const t=copy[lang], zh=lang==='zh';
+ document.documentElement.lang=zh?'zh-CN':'en';
+ document.title=t.title;
+ renderAppearance();
+ el('switch').textContent=zh?'English':'中文';
+ for(const key of ['title','lead','question','similar','method','scope','limits','sources','code','more','back']) el(key).textContent=t[key];
+ el('back').href='index.html#'+lang;
+ el('more').href='https://github.com/runchengxie/quant-alternative-data/blob/main/docs/panel'+(zh?'.zh-CN':'')+'.md';
+ const menu=el('factor'),idx=Math.max(0,menu.selectedIndex);
+ menu.replaceChildren(...t.names.map(n=>new Option(n)));menu.selectedIndex=idx;
+ el('similarity').innerHTML=bars([63.8,61.0],100);
+ draw();
+}
+el('factor').onchange=draw;
+el('switch').onclick=()=>{location.hash=lang==='en'?'zh':'en'};
+window.onhashchange=()=>{lang=location.hash==='#zh'?'zh':'en';render()};
+render();
+</script></html>
