@@ -1,12 +1,13 @@
 # Where to put code and data
 
-[简体中文](layout.zh-CN.md) · [Run an example](getting-started.md) · [Home](../README.md)
+[简体中文](layout.zh-CN.md) · [Run an example](getting-started.md) · [Home](../README.md) · [Java audit](java-audit.md)
 
 Run `python3 -m src.quant_alternative_data --help` from the checkout root. For a specific command, use e.g. `python3 -m src.quant_alternative_data x1 --help`.
 
 ## Code
 
-Add implementations under [src/quant_alternative_data](../src/quant_alternative_data/) and tests under [tests](../tests/).
+Add Python implementations under [src/quant_alternative_data](../src/quant_alternative_data/) and tests under [tests](../tests/).
+The [Java checker](java-audit.md) is an independent Maven module in [src/java](../src/java/).
 
 | Package | Responsibility |
 |---|---|
