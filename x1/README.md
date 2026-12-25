@@ -10,6 +10,7 @@ Python 3.11+ standard library, from the repository root:
 
 ```sh
 python3 x1/compare.py x1/public.json --as-of 2026-12-25T09:00:00+08:00
+python3 x1/compare.py x1/hynix-unreviewed.json --as-of 2026-12-25T09:00:00+08:00
 python3 x1/compare.py x1/synthetic.json --as-of 2030-12-31T00:00:00+08:00
 python3 -B -m unittest
 ```
@@ -17,6 +18,10 @@ python3 -B -m unittest
 ## Public supplier evidence
 
 [The 2025 annual report](https://static.cninfo.com.cn/finalpage/2026-04-16/1225108970.PDF#page=22) identifies KFMI as a supplier of sputtering targets to TSMC. The reporting period ends on 2025-12-31. The disclosure does not establish contract dates, order amounts or participation in equipment expansion. The record awaits review. The [initial budget and controls](../docs/markets.md) await review. The budget was recorded after the event window and produces no score.
+
+## An expired event and an unknown relationship
+
+[The unreviewed SK hynix case](hynix-unreviewed.json) preserves the source references and observation times recorded in commit `80fc196`. They have not been independently verified. The July event was first observed in December, after the seven-day window. At the cutoff above, the historical ACM Shanghai evidence is stale. The absence of a named customer in the Hwatsing report leaves the relationship unknown, so Hwatsing cannot serve as an unlinked control. Neither company contributes a score. The file contains no returns.
 
 ## Rules
 
