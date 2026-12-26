@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.DuplicateHeaderMode;
 
-record Registry(String code, String year, String id, String expected, Path relative) {
+record Registry(String code, String year, String id, String url, String expected, Path relative) {
     private static final Pattern SOURCE = Pattern.compile(
         "https://static\\.cninfo\\.com\\.cn/finalpage/\\d{4}-\\d{2}-\\d{2}/(\\d+)\\.(?:PDF|pdf)");
     private static final CSVFormat FORMAT = CSVFormat.RFC4180.builder()
@@ -59,7 +59,7 @@ record Registry(String code, String year, String id, String expected, Path relat
                 if (!ids.add(id) || !paths.add(relative)) {
                     throw new IllegalArgumentException(error + " (duplicate ID or path)");
                 }
-                rows.add(new Registry(code, year, id, hash, relative));
+                rows.add(new Registry(code, year, id, row.get("url"), hash, relative));
             }
         }
         if (rows.isEmpty()) throw new IllegalArgumentException("Empty registry");

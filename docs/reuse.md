@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 26 December 2026
 
+### Checking the supply map
+
+Rechecked [NetworkX](https://github.com/networkx/networkx) on 26 December 2026. The project was active, last pushed 22 December UTC, and its [license file](https://github.com/networkx/networkx/blob/main/LICENSE.txt) specifies BSD-3-Clause. Keep [MultiDiGraph](https://networkx.org/documentation/stable/reference/classes/multidigraph.html) 3.7 as an independent reconstruction of the same 75 linked reports. The 458 annual observations and 115 pairs agree with the JavaScript projection. The [Java verifier](java-audit.md) uses the existing CSV registry and local Poppler 26.12.0 to check names on 78 cited pages, including three used only for context.
+
+[ChainKnowledgeGraph](https://github.com/liuhuanyong/ChainKnowledgeGraph) (last push 22 December 2025 UTC, no license detected) catalogs companies, products and industries. A product category alone cannot establish an actual customer. [edgar-supply-chain](https://github.com/GerritPro/edgar-supply-chain) (MIT, last push 8 December 2026 UTC) offers a US 10-K comparison. It does not supply the wording in mainland annual reports. Use both for reference only. [Datawrapper tables](https://www.datawrapper.de/tables) informed the design of bars within cells. The page uses native HTML links, numeric text and local CSS. No hosted chart, external graph, report text or data license was imported.
+
 ### Counting consecutive reports
 
 Checked [DuckDB](https://github.com/duckdb/duckdb) (MIT, last push 24 December 2026 UTC) and [Apache Commons CSV](https://github.com/apache/commons-csv) (Apache-2.0, last push 25 December 2026 UTC). Retain the existing Java 21 panel audit and its Commons CSV reader for the verified manifest format. Apply [DuckDB window functions](https://duckdb.org/docs/stable/sql/functions/window_functions) after grouping versions by code and year. Consecutive years share the same year minus row number. Recompute all four lengths with Python sets over the same rows.

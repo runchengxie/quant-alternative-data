@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Supply networks · 产业供应关系</title>
+<title>Supply networks · Filing Atlas</title>
 <meta name="darkreader-lock">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="atlas.css">
@@ -10,27 +10,30 @@
 <script type="module" src="navigation.mjs"></script>
 <link rel="stylesheet" href="galaxy.css">
 <main>
-<header>ALTERNATIVE DATA　/　04 <div class="controls">
+<header>Filing Atlas<div class="controls">
   <select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button>
 </div></header>
 <nav class="pages"><a id="back" href="industry.html"></a><a id="home" href="index.html"></a></nav>
-<div class="line"><h1 id="title"></h1><strong id="badge"></strong></div>
-<div class="filters"><label for="sector" id="topic"></label><select id="sector"></select><span id="context"></span></div><p id="lead"></p>
+<div class="folio"><span id="rubric"></span><span id="context"></span></div>
+<div class="line"><h1 id="title"></h1>
+  <div class="filters"><label for="sector" id="topic"></label><select id="sector"></select></div>
+</div>
+<div class="line byline"><p id="lead"></p><button id="jump"></button></div>
 <div class="transport">
   <button id="play" type="button"></button>
-  <input type="range" id="scrub" min="0" step="1">
+  <div class="strip">
+    <input type="range" id="scrub" min="0" step="1">
+    <div id="timeline" role="group"></div>
+  </div>
   <output id="frame" for="scrub"></output>
 </div>
-<div id="timeline" role="group"></div>
-<p id="sample" aria-live="polite"></p>
-<div id="delta" hidden>
-  <div id="changes"></div>
-  <details id="prior"><summary id="priorTitle"></summary><div id="past"></div></details>
-</div>
+<div class="line keys"><span id="sample" aria-live="polite"></span><span id="badge"></span></div>
+<div id="blank" hidden><p id="noYear"></p><button id="showYears"></button></div>
 <div class="workspace">
-  <div class="sky">
+  <div class="sky" id="sky">
     <div class="tools">
       <button id="flat" aria-pressed="false">2D</button><button id="space" aria-pressed="true">3D</button>
+      <button id="night" aria-pressed="false"></button>
       <button id="minus">−</button><button id="plus">+</button><button id="reset"></button>
     </div>
     <svg id="plot" tabindex="0" role="img" aria-describedby="help" viewBox="-370 -285 740 570">
@@ -41,7 +44,7 @@
           <stop offset="1" stop-color="white" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <g id="stars"></g><g id="world"></g>
+      <g id="rings" aria-hidden="true"></g><g id="stars" aria-hidden="true"></g><g id="world"></g>
     </svg>
     <div id="legend"></div>
   </div>
@@ -49,12 +52,28 @@
     <label for="company" id="select"></label><select id="company"></select>
     <div aria-live="polite"><h2 id="name"></h2><p id="description"></p>
     <a id="revenue" hidden></a><strong id="count"></strong></div>
+    <div id="unavailable" hidden><p id="unavailableText"></p><button id="seeCompany"></button></div>
     <div id="neighbors"></div>
   </aside>
 </div>
+<div id="delta" hidden>
+  <div id="changes"></div>
+  <details id="prior"><summary id="priorTitle"></summary><div id="past"></div></details>
+</div>
 <small id="help"></small>
-<p id="scope"></p>
-<details><summary id="provenance"></summary><div id="receipts"></div></details>
+<section id="ledger" aria-labelledby="ledgerTitle" tabindex="-1">
+  <div class="line"><h2 id="ledgerTitle"></h2><label class="show"><input id="allIndustries" type="checkbox"><span id="allLabel"></span></label></div>
+  <p id="ledgerNote"></p>
+  <div id="sheet">
+    <table aria-describedby="ledgerNote"><thead id="headings"></thead><tbody id="grid"></tbody></table>
+  </div>
+</section>
+<section id="caseStudy" aria-labelledby="caseTitle">
+  <div><div id="caseRubric"></div><h2 id="caseTitle"></h2><p id="caseText"></p></div>
+  <div id="caseLinks"></div>
+</section>
+<div id="scope"></div>
+<details id="sources"><summary id="provenance"></summary><div id="receipts"></div></details>
 </main>
 <script type="module" src="galaxy.js"></script>
 </html>

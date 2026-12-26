@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 26 日
 
+### 核对产业图谱
+
+2026 年 12 月 26 日复查 [NetworkX](https://github.com/networkx/networkx)，项目仍在维护，最近推送于 12 月 22 日 UTC，[许可证文件](https://github.com/networkx/networkx/blob/main/LICENSE.txt)写明 BSD-3-Clause。保留 3.7 版 [MultiDiGraph](https://networkx.org/documentation/stable/reference/classes/multidigraph.html)，从同一批 75 份用于画线的年报记录另行建图。458 条年度记录和 115 对关系与 JavaScript 计算一致。[Java 核验程序](java-audit.zh-CN.md)复用 CSV 清单和本机 Poppler 26.12.0，核对 78 个所引原页上的名称，其中三页只作背景。
+
+[ChainKnowledgeGraph](https://github.com/liuhuanyong/ChainKnowledgeGraph)（最近推送于 2025 年 12 月 22 日 UTC，未检出许可证）整理了公司、产品和行业分类。单凭产品分类无法确认真实客户。[edgar-supply-chain](https://github.com/GerritPro/edgar-supply-chain)（MIT，最近推送于 2026 年 12 月 8 日 UTC）可供美股 10-K 提取对照，无法核对 A 股年报的具体措辞。两者均仅作参考。单元格里的条形图借鉴 [Datawrapper 表格](https://www.datawrapper.de/tables)，用原生 HTML 链接、数字和本地 CSS 实现。未接入托管图表、导入外部图谱或复制报告全文。数据授权另行核对。
+
 ### 计算连续年报
 
 核对了 [DuckDB](https://github.com/duckdb/duckdb)（MIT，最近推送于 2026 年 12 月 24 日 UTC）和 [Apache Commons CSV](https://github.com/apache/commons-csv)（Apache-2.0，最近推送于 12 月 25 日 UTC）。用已有的 Java 21 核验程序和 Commons CSV 读取核准清单。按代码和财年合并版本后用 [DuckDB 窗口函数](https://duckdb.org/docs/stable/sql/functions/window_functions)分组，连续区间内财年减行号得到相同的值。再用同一批记录和 Python 集合复算四种年限。

@@ -16,7 +16,7 @@ mvn -B -ntp -f src/java/pom.xml -Dtest=FilingTest,SecPanelTest,SnapshotTest test
 
 ## 在仓库根目录运行
 
-准备 JDK 21 和 Maven 3.9。第一次构建会下载依赖。打包后只需 Java 21 就能运行。
+准备 JDK 21 和 Maven 3.9。第一次构建会下载依赖。打包后核对文件指纹只需要 Java 21。可选的年报页码检查还需要 Poppler。
 
 ```sh
 mvn -B -ntp -f src/java/pom.xml clean verify
@@ -57,3 +57,16 @@ java -jar src/java/target/filing-audit.jar artifacts/studies/filings.csv "$PDF_R
 mvn -B -ntp -f src/java/pom.xml -Dtest=LayoutTest,StatementAuditTest test
 java -jar src/java/target/filing-audit.jar cn-statements --help
 ```
+
+## 对照原页检查供货关系
+
+先运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=LinkAuditTest test`。读 [LinkAudit.java](../src/java/src/main/java/filings/LinkAudit.java) 如何匹配两份清单，再看 [LinkAuditTest.java](../src/java/src/test/java/filings/LinkAuditTest.java) 怎样模拟读取一页。试着把全角字母换成另一个字母。程序会统一全半角和空格，但找不到名称时仍会报错。
+
+复算[行业表格](x1.zh-CN.md)需要在原件所在机器准备 Node.js 和 Poppler 的 `pdftotext`。将 `VERIFIED` 指向[已核对的开发样本清单](research-panel.zh-CN.md)所在目录，将 `ROOT` 指向该清单对应的 PDF 根目录，`NEW` 指向新建的私有输出目录。打包后执行，不下载原件。
+
+```sh
+node tests/network-citations.mjs > "$NEW/links.csv"
+java -jar src/java/target/filing-audit.jar cn-links "$VERIFIED/registry.csv" "$ROOT" "$NEW/links.csv"
+```
+
+[出处清单](../tests/network-citations.mjs)每份年报一行。程序核对代码、财年、原始网址、SHA-256 和实际文件后，读取指定 PDF 页，页码从 1 开始。代码和财年的组合、文件指纹都不能重复。只打开被引用的文件。本次结果为 `files=78 links=458 context=6 missing=0`，其中六个背景词来自三页。字符串匹配不能确认语义、供货方向或签约主体。退出码 1 表示有名称未命中，按序号列出。退出码 2 表示输入、提取或输出出错。不要使用不完整结果。原页文本留在本地。

@@ -13,7 +13,7 @@ const inputs=[{id:'chips',rows:chips.reports},...sectors];
 console.log(JSON.stringify(inputs.map(({id,rows},i)=>{
   const view=i?network(sectors[i-1]):chips;
   const raw=rows.concat(historyRows.filter(r=>rows.some(s=>s.code===r.code)));
-  const years=[0,2022,2023,2024,2025].map(y=>[y,view.active(y)]);
+  const years=[0,2020,2021,2022,2023,2024,2025].map(y=>[y,view.active(y)]);
   return {id,raw,years};
 })));
 """
@@ -25,9 +25,13 @@ def check():
         cwd=Path(__file__).resolve().parents[1],
     ))
     totals = {}
+    originals = set()
     for theme in data:
         graph = nx.MultiDiGraph()
         for row in theme['raw']:
+            if row['sha'] in originals:
+                raise ValueError("Repeated annual report")
+            originals.add(row['sha'])
             issuer = row['code']
             customers = row.get('names', row.get('customers', []))
             for name in customers:
@@ -46,7 +50,11 @@ def check():
             counts = totals.setdefault(year, [0, 0])
             counts[0] += len(pairs)
             counts[1] += len(expected)
-    print('Year: [directed pairs, citations]', totals)
+    annual = [totals.get(yr) for yr in range(2020, 2026)]
+    if (len(originals) != 75 or totals.get(0) != [115, 458]
+            or annual != [[n, n] for n in [58, 69, 96, 95, 106, 34]]):
+        raise ValueError(('Annual sample changed', len(originals), totals))
+    print('Reports with links:', len(originals), 'Year: [directed pairs, citations]', totals)
 
 
 if __name__ == '__main__':

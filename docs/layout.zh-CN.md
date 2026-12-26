@@ -67,7 +67,9 @@ Python 新功能放在 [src/quant_alternative_data](../src/quant_alternative_dat
 
 ## 产业星系
 
-[供货网络](galaxy.html#zh)使用[年报来源与关系](galaxy-model.mjs)，财年筛选只表示披露年份。Three.js 负责三维旋转，SVG 只在交互或切换语言时重绘。运行 `node tests/galaxy.test.mjs` 检查时间边界和供货方向。下列命令从仓库根目录在临时目录重建数学模块。保留 [MIT 许可证](vendor/three-LICENSE.txt)。
+[供货网络](galaxy.html#zh)和[年度表](network-ledger.mjs)共用[行业目录](library.mjs)。[半导体](galaxy-model.mjs)、[其他行业](sector-reports.mjs)、[历年补充](sector-history.mjs)和[背景页](network-notes.mjs)逐份记录原件网址、指纹、观察时间和页码。增补记录前运行 [Java 核对](java-audit.zh-CN.md)。财年无法确定实际披露时间。
+
+播放跳过缺样年，拖动、方向键和[直达链接](galaxy.html?sector=medicine&company=688202&year=2021#zh)会保留空年。标签放不下时，可通过下拉菜单选择公司。Three.js 计算旋转，SVG 绘图，星空模式可手动开启。运行 `node tests/galaxy.test.mjs` 核对年度表、时间边界、播放、标签和供货方向。下列命令从仓库根目录在临时目录重建数学模块。保留 [MIT 许可证](vendor/three-LICENSE.txt)。
 
 ```sh
 out="$PWD/docs/vendor"
