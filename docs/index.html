@@ -10,6 +10,7 @@
 <button id="switch" type="button">中文</button>
 </div></header>
 <nav class="pages"><a id="changes" href="changes.html">Annual changes →</a><a id="map" href="industry.html">03　Industry map →</a><a id="galaxy" href="galaxy.html">04　Supply network →</a><a id="panel" href="coverage.html">05　Coverage →</a></nav>
+<div class="research-entry"><strong id="ten"></strong><p id="intro"></p><a id="desk" href="decade.html"></a></div>
 <h1 id="title">Can we follow R&amp;D projects across annual reports?</h1>
 <p id="lead"></p>
 <section><div class="line"><h2 id="chart"></h2><select id="metric" aria-labelledby="chart"></select></div>
@@ -51,6 +52,10 @@ const research = {
 let lang=location.hash==='#zh'?'zh':'en';
 function render(){
 renderAppearance(lang);
+el('desk').href='decade.html#'+lang;
+el('ten').textContent=lang==='zh'?'十年基本面研究　/　2016–2025':'Fundamental research　/　FY2016–25';
+el('intro').textContent=lang==='zh'?'现金流对次年盈利的预测有小幅帮助。三年研发投入的结果更弱，且只有五年可以检验。':'Cash flow modestly improves next-year profitability forecasts. R&D history adds less and has only five testable years.';
+el('desk').textContent=lang==='zh'?'查看逐年样本和检验结果 →':'Explore annual samples and tests →';
 el('panel').href='coverage.html#'+lang;
 el('panel').textContent=lang==='zh'?'05　年报覆盖 →':'05　Coverage →';
 el('galaxy').href='galaxy.html#'+lang;

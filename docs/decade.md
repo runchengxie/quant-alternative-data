@@ -15,3 +15,27 @@ Secondary diagnostics use adjusted closes from the first June session to the fir
 ## Separate cash quality benchmark
 
 Specified after seeing the R&D results and before calculating cash results. Inspired by [Sloan (1996)](https://www.cuhk.edu.hk/acy2/workshop/June2009Wasley/1996TAR%29.pdf#page=2), test whether operating cash flow minus net income, scaled by closing assets, predicts next year’s net income over closing assets. Use the same calendar, availability screens, market controls, industry comparison and price windows as above. Substitute current net income over assets for current R&D intensity. Require positive assets, not positive profit. Evaluate this benchmark separately, without filtering on R&D. These two hypotheses and secondary horizons remain exploratory.
+
+## Findings and challenge checks
+
+[Interactive results](decade.html#en) · [US and HK](international.md) · [Reuse decisions](reuse.md)
+
+The R&D protocol was fixed at 083f537. Only six formation years survived (20,598 firm-years), with five complete operating windows (16,108 comparable pairs). Average raw rank correlations with next-year growth were +0.095 for single-year intensity and +0.069 for the three-year measure. After controls the latter was −0.034, negative every year. The early missing expense history rules out a ten-year comparison.
+
+Cash quality was specified separately at c93a476. Ten formation years produced 34,267 firm-years, with 28,958 comparable outcomes in nine windows. Raw correlation averaged −0.143. Conditional correlation averaged +0.148 and was positive in all nine. The sign depends on controls, especially since profit enters both the baseline and the signal. This cannot support an unconditional screen.
+
+Two checks were added after viewing the initial results. For each new cohort after three completed years, fit pooled ridge models on earlier cohorts only. Use fractional ranks less industry means with a fixed penalty of 0.001 on mean squared loss. Score both forecasts on identical observed outcomes. Cash quality reduced mean absolute rank error by 0.105 rank percentage points over six years. R&D improved it by 0.004 over only two. Neither was a sealed test. Assigning −100% to missing high-leg exits and +100% to missing low-leg exits reverses both positive 12-month average spreads after the assumed costs. This scenario is not a loss bound. Do not promote either signal.
+
+The extra checks condition on observed next-year ranks, use later vendor vintages and reconstructed classifications, and lack historical transaction eligibility. The formation cohort requires a positive-volume June entry price, so it is not an ex-ante tradable list. Calendar years are few, securities recur and secondary windows overlap. No statistical significance or independence claim is made.
+
+## Reproduce offline
+
+Use a trusted A-share contract for normalized annual statements, historical industry intervals, daily prices, adjustments, market data and the SSE calendar. Use the two disjoint verified archive registries only for separate PDF coverage. A missing PDF is not a missing structured report. The two sources cannot serve as each other’s denominators. Raw and symbol-level results stay in a new private directory outside Git. The research output includes hashes of the source files. Preserve immutable input versions before repeating the analysis.
+
+```sh
+uv run --no-project --with duckdb==1.4.3 python -B -m src.quant_alternative_data decade "$CONTRACT" "$NEW_OUTPUT" "$BASE_CSV" "$ADDITIONAL_CSV"
+uv run --no-project --with numpy==2.2.6 --with scipy==1.18.0 --with statsmodels==0.15.0 python -B tests/check_decade.py "$NEW_OUTPUT"
+python -B -m src.quant_alternative_data decade-report "$NEW_OUTPUT/summary.json" "$NEW_OUTPUT/research.html"
+```
+
+The reference recomputed 44 pairs of raw and partial correlations and eight forecast comparisons within 1e-10. This checks numerical implementation, not the input source. The offline report includes private price diagnostics and requires this reviewed snapshot. Revise commentary before rendering different numbers.

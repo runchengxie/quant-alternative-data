@@ -47,3 +47,27 @@ class Decade(TestCase):
     def test_duplicate_market_key_stops(self):
         with self.assertRaises(ValueError):
             d.unique([('x', 1), ('x', 1)])
+
+    def test_quality_is_independent_of_rd(self):
+        names = list("abcde")
+        book = {(y, k): (100, None, -2) for k in names for y in (2020, 2021, 2022)}
+        assets = {key: (50,) for key in book}
+        flows = {key: (3,) for key in book}
+        prices = {d: dict.fromkeys(names, 10) for d in ("lag", "j", "s")}
+        _, rows = d.build(2021, book, dict.fromkeys(names, (1, 1, 9)), dict.fromkeys(names, "i"),
+                          prices, ("j", "s", None), (flows, assets))
+        self.assertAlmostEqual(rows[0]["quality"], .1)
+        self.assertAlmostEqual(rows[0]["roa_next"], -.04)
+        self.assertEqual(len(rows), 5)
+
+    def test_forward_only_uses_previous_labels(self):
+        rows = [dict.fromkeys(d.CONTROLS, 1) | dict(industry="i", stock=i, sales_next=i)
+                for i in range(50)]
+        history = []
+        for _ in range(3):
+            self.assertIsNone(d.forward(history, rows, "sales_next", "stock", "intensity"))
+        for row in rows:
+            row["sales_next"] *= -1
+        result = d.forward(history, rows, "sales_next", "stock", "intensity")
+        self.assertEqual(result["years_trained"], 3)
+        self.assertLess(result["improvement"], 0)

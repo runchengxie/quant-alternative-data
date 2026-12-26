@@ -6,6 +6,7 @@ import {runInNewContext} from 'node:vm';
 class Element {
   children = [];
   style = {};
+  dataset = {};
   value = '';
   selectedIndex = 0;
   append(...items) { this.children.push(...items); }
@@ -26,7 +27,8 @@ function page(name,lang,search="") {
   };
   const script = name==='index' ? html.split('<script>')[1].split('</script>')[0] :
     readFileSync('docs/'+name+'.js','utf8');
-  runInNewContext(script,{document,URLSearchParams,location:{search,hash:'#'+lang},window:{},Option:Element,renderAppearance(){}});
+  const data = name==='decade' ? readFileSync('docs/decade-data.js','utf8') : '';
+  runInNewContext(data+script,{document,URLSearchParams,location:{search,hash:'#'+lang},window:{},Option:Element,renderAppearance(){}});
   for (const node of Object.values(nodes)) if (node.href) {
     if (node === nodes.correction) {
       assert.equal(node.href,"https://static.cninfo.com.cn/finalpage/2023-04-28/1216659965.PDF#page=178");
@@ -90,3 +92,20 @@ test('Network issuer links open the corresponding annual figures',()=>{
     }
   }
 });
+
+for (const lang of ['en','zh']) {
+  test('Decade, operating results only · '+lang,()=>{
+    for(const [study,total] of [['cash','34,267'],['rd','20,598']]) {
+      const n=page('decade',lang,'?study='+study);
+      assert.equal(n.chart.children.length,10);
+      assert.equal(n.metrics.children[0].children[0].textContent,total);
+      assert.equal(n.diagnostics.children.length,0);
+      assert.equal(n.markets.children.length,3);
+      n.chart.children.at(-1).onclick();
+      assert.equal(n.focusYear.textContent,'FY 2025');
+      assert.equal(n.chart.children.at(-1).children.at(-1).textContent,'—');
+    }
+    const snapshot=readFileSync('docs/decade-data.js','utf8');
+    assert.doesNotMatch(snapshot,/prices|spread|stress|symbol|adverse|sha256|ts_code/);
+  });
+}

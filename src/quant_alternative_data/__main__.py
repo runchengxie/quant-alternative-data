@@ -19,6 +19,8 @@ COMMANDS = {
     "parser-benchmark": "evaluation.benchmarks.cli",
     "income-check": "evaluation.income_check",
     "decade": "evaluation.decade",
+    "decade-report": "evaluation.decade_report",
+    "international": "evaluation.international",
     "statement-check": "evaluation.statement_check",
     "revenue-query": "evaluation.revenue_query",
     "us1": "research.us_earnings.pilot",
