@@ -4,7 +4,8 @@
 
 ### 26 Dec 2026 UTC
 
-- [x] Completed 10,000 distinct originals, 5,483 index queries and [coverage counts](research-panel.md). Of 5,459 FY2025 queries, 287 were held, 5,096 eligible and 76 unresolved. Follow-up is running.
+- [x] Completed 10,000 distinct originals, 5,483 index queries and [coverage counts](research-panel.md). Of 5,459 FY2025 queries, 287 were held, 5,096 eligible and 76 unresolved. Follow-up paused at 1,456 of 5,096 after three incomplete HTTP 200 transfers.
+- [ ] Review access terms and incomplete files before any restart. Reuse verified originals, keep a single throttled worker and stop on refusal. 3,640 eligible files remain.
 - [x] Finished 1,894 [statement checks](parser-benchmark.md) at `6da5090`. Investigate 70 reader failures, 243 unresolved revenue cases and seven prior-year conflicts in the 10,000-file scan.
 - [x] Replaced the fictional network with [annual disclosures](x1.md). Independent review and broader FY2025 evidence remain open.
 
