@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 26 December 2026
 
+### Counting consecutive reports
+
+Checked [DuckDB](https://github.com/duckdb/duckdb) (MIT, last push 24 December 2026 UTC) and [Apache Commons CSV](https://github.com/apache/commons-csv) (Apache-2.0, last push 25 December 2026 UTC). Retain the existing Java 21 panel audit and its Commons CSV reader for the verified manifest format. Apply [DuckDB window functions](https://duckdb.org/docs/stable/sql/functions/window_functions) after grouping versions by code and year. Consecutive years share the same year minus row number. Recompute all four lengths with Python sets over the same rows.
+
+Read [listing dates](https://tushare.pro/document/2?doc_id=25) only from the platform’s pinned local file for the [five-year cohort](research-panel.md). A current reference file cannot recover every historic code or determine an issuer’s filing obligations. Keep the instrument file and receipts private. The code licenses are separate from permission to use the reports or market data.
+
 ### Following a delisted security
 
 Checked [AKShare](https://github.com/akfamily/akshare/tree/6772b8db175e81a6f9071624bb85eecf1ad7d4a4) on December 26, 2026. The repository was active, MIT licensed and pushed that day. Its [exchange lists](https://github.com/akfamily/akshare/blob/6772b8db175e81a6f9071624bb85eecf1ad7d4a4/akshare/stock/issue/stock_info.py) can check membership. The [special quotes module](https://github.com/akfamily/akshare/blob/6772b8db175e81a6f9071624bb85eecf1ad7d4a4/akshare/stock/quote/stock_zh_a_special.py) covers the current board. Neither provides a shareholder’s settlement nor a dated chain of entitlements. The code license does not grant data rights.

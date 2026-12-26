@@ -9,6 +9,7 @@ class Element {
   dataset = {};
   value = '';
   selectedIndex = 0;
+  scrollIntoView() {this.scrolled=true;}
   append(...items) { this.children.push(...items); }
   replaceChildren(...items) { this.children = items; }
   setAttribute(name, value) { this[name] = value; }
@@ -27,18 +28,44 @@ function page(name,lang,search="") {
   };
   const script = name==='projects' ? html.split('<script>')[1].split('</script>')[0] :
     readFileSync('docs/'+name+'.js','utf8');
-  const data = name==='decade' ? readFileSync('docs/decade-data.js','utf8') : '';
-  runInNewContext(data+script,{document,URLSearchParams,location:{search,hash:'#'+lang},window:{},Option:Element,renderAppearance(){}});
+  const data = ['decade','coverage'].includes(name) ? readFileSync('docs/'+name+'-data.js','utf8') : '';
+  const history={replaceState(_state,_title,url){nodes.url=url;}};
+  runInNewContext(data+script,{document,URLSearchParams,location:{search,hash:'#'+lang},window:{
+    addEventListener(name,handler) { if(name==='pageshow') nodes.show=handler; },
+    requestAnimationFrame(fn){fn();}
+  },history,Option:Element,renderAppearance(){}});
   for (const node of Object.values(nodes)) if (node.href) {
     if (node === nodes.correction) {
       assert.equal(node.href,"https://static.cninfo.com.cn/finalpage/2023-04-28/1216659965.PDF#page=178");
       continue;
     }
-    const path = node.href.split('#')[0].replace('https://github.com/runchengxie/quant-alternative-data/blob/main/','');
+    const path = node.href.split(/[?#]/)[0].replace('https://github.com/runchengxie/quant-alternative-data/blob/main/','');
     assert.ok(existsSync(path.startsWith('docs/') ? path : 'docs/'+path),path);
   }
   return nodes;
 }
+test('published PDF coverage reconciles unique files, repeats and the listing screen',()=>{
+  const text=readFileSync('docs/coverage-data.js','utf8');
+  const match=text.match(/^const archiveGrowth = (.+);\n$/);
+  assert.ok(match);
+  assert.doesNotMatch(text,/https?:|sha256|\bpath\b|\.pdf|private/i);
+  const {base,updated,added,cohort}=JSON.parse(match[1]);
+  for(const set of [base,updated]){
+    for(const [total,field] of [['files','files'],['bytes','bytes'],['code_years','codes']]){
+      assert.equal(set.years.reduce((n,y)=>n+y[field],0),set[total]);
+    }
+    assert.equal(set.multi,3);
+    assert.equal(set.files-set.code_years,set.multi);
+    assert.deepEqual(set.years.map(y=>y.year),Array.from({length:11},(_,i)=>2015+i));
+  }
+  assert.deepEqual(updated.years.slice(0,-1),base.years.slice(0,-1));
+  assert.equal(Object.values(added).reduce((n,a)=>n+a,0),updated.files-base.files);
+  assert.equal(updated.years.at(-1).five-base.years.at(-1).five,added.long);
+  assert.equal(cohort.early+cohort.later+cohort.unknown,updated.years.at(-1).five);
+  assert.equal(cohort.unknown,0);
+  assert.equal(cohort.distribution.reduce((s,n)=>s+n,0),cohort.early);
+  assert.equal(cohort.distribution.reduce((s,n,i)=>s+n*i,0),cohort.missing.reduce((s,n)=>s+n,0));
+});
 for (const lang of ['en','zh']) {
   test('R&D project links select the intended report pair · '+lang,()=>{
     for(const [id,index] of [['motor',0],['actuator',1],['reducer',2],['unknown',0]]) {
@@ -56,7 +83,11 @@ for (const lang of ['en','zh']) {
     assert.equal(n.filings.children.length,5);
     assert.equal(n.reading.href,'reading.html#'+lang);
     for(const count of [179,13,47]) assert.ok(n.secondNote.textContent.includes(count));
-    assert.equal(n.totals.children[0].children[0].textContent,'10,000');
+    assert.deepEqual(n.totals.children.slice(0,3).map(b=>b.children[0].textContent),['11,457','2,987','11,454']);
+    assert.match(n.totals.children[3].children[0].textContent,/GiB$/);
+    assert.equal(n.decade.href,'decade.html#'+lang);
+    assert.equal(n.drill.href,'coverage.html?span=10#'+lang);
+    assert.deepEqual(n.partition.children.map(r=>r.children[1].textContent),['761','34','114','548']);
     assert.deepEqual(n.checks.children.map(r=>r.children[2].textContent),['1660','1563','1721','1721','1720']);
     assert.match(n.answer.textContent,/22.00%/);
     n.example.value='1'; n.example.onchange();
@@ -69,12 +100,40 @@ for (const lang of ['en','zh']) {
     assert.equal(n.scores.children[0].children[2].textContent,"15.568");
     n.experiment.value="original"; n.experiment.onchange();
     assert.equal(n.scores.children[0].children[2].textContent,"15.366");
-    assert.equal(n.bars.children.at(-1).children[2].textContent,'263');
-    for (const [metric,total] of [['1',9997],['2',7459],['3',1549],['4',4677]]) {
+    assert.equal(n.url,'?code=300503#'+lang);
+    assert.equal(n.bars.children[0].children[2].textContent,'811');
+    assert.equal(n.bars.children[0].children[3].textContent,'+548');
+    assert.equal(n.bars.children[7].children[2].textContent,'—');
+    assert.equal(n.bars.children[6].children[2].textContent,'0');
+    assert.equal(n.bars.children[0].children[4].textContent,'1,744');
+    assert.equal(n.bars.children[1].children[4].textContent,'2,054');
+    assert.equal(n.restKey.hidden,false);
+    for(const [metric,old,total] of [['1',9997,11454],['2',7459,8121],['5',1549,2097],['revenue',4677,4677]]) {
       n.metric.value=metric;
       n.metric.onchange();
-      assert.equal(n.bars.children.reduce((s,r)=>s+Number(r.children[2].textContent),0),total);
+      const sum=col=>n.bars.children.reduce((s,r)=>s+Number(r.children[col].textContent.replace(/[—,]/g,'')),0);
+      assert.equal(sum(2),total);
+      assert.equal(sum(2)-sum(3),old);
+      assert.equal(n.extraKey.hidden,metric==='revenue');
+      assert.equal(n.url,'?span='+metric+'#'+lang);
     }
+  });
+  test('ten-year coverage separates short histories, zero and unfilled years · '+lang,()=>{
+    const n=page('coverage',lang,'?span=10');
+    assert.equal(n.earlier.hidden,false);
+    assert.equal(n.drill.href,'coverage.html?span=5#'+lang);
+    assert.deepEqual(n.bars.children.map(r=>r.children[0]),['2025','2024']);
+    assert.deepEqual(n.bars.children.map(r=>r.children[2].textContent),['0','0']);
+    assert.ok(n.bars.children.every(r=>r.children[1].children.every(b=>b.style.width==='0%')));
+    assert.deepEqual(n.gapBars.children.map(r=>r.children[2].textContent),['488','12','3','3','1']);
+    assert.deepEqual(n.partition.children.map(r=>r.children[1].textContent),['18','471','169']);
+    assert.equal(n.gapBars.children.reduce((s,r)=>s+Number(r.children[3].textContent),0),2783);
+    assert.ok(n.sampleNote.textContent.includes('153'));
+    assert.ok(n.sampleNote.textContent.includes('658'));
+    n.metric.value='2';n.metric.onchange();
+    assert.equal(n.earlier.hidden,true);
+    assert.equal(n.bars.children[0].children[2].textContent,'949');
+    assert.equal(page('coverage',lang,'?span=bad').metric.value,'5');
   });
   test('relationship filter '+lang,()=>{
     const n=page('industry',lang);
@@ -98,6 +157,10 @@ test('Network issuer links open the corresponding annual figures',()=>{
   for (const [id,growth] of [['300666','38.57'],['688213','108.87'],['688082','44.48'],['688126','6.18'],['600481','-43.68']]) {
     for (const lang of ['en','zh']) {
       const n=page('coverage',lang,'?code='+id);
+      n.show({persisted:true});
+      assert.ok(!n.exampleTable.scrolled);
+      n.show({persisted:false});
+      assert.ok(n.exampleTable.scrolled);
       assert.ok(n.answer.textContent.endsWith(growth+'%'),id);
       assert.equal(n.filings.children.length,2);
       assert.ok(n.correction.hidden);

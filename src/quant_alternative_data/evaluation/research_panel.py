@@ -10,6 +10,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from .filing_counts import coverage, join_audit
 from ..paths import DEVELOPMENT_INDEX
 from ..processing.cn_text import features
 from ..research.cn_rd.holdout import frozen_sample, load_protocol
@@ -22,6 +23,12 @@ MEASURES = ("rd", "inventory", "supplier_concentration")
 def read(path):
     with path.open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
+
+
+def reconcile(registry, audit, excluded):
+    if any(row["code"] in excluded for row in registry):
+        raise ValueError("Excluded code in registry")
+    return join_audit(registry, audit)
 
 
 def extract(root, registry):
@@ -53,28 +60,6 @@ def extract(root, registry):
     return output
 
 
-def reconcile(registry, audit, excluded):
-    actual = {r["id"]: r for r in audit}
-    if not registry or len(registry) != len(actual) or len(actual) != len(audit):
-        raise ValueError("Incomplete or duplicate audit")
-    rows = []
-    for item in registry:
-        number = Path(item["url"]).stem
-        if item["code"] in excluded:
-            raise ValueError("Excluded code in registry")
-        result = actual.pop(number, None)
-        if not result or (item["code"], item["year"], item["sha256"]) != (
-                result["code"], result["year"], result["expected_sha256"]):
-            raise ValueError("Conflicting audit identity")
-        if result["status"] == "ok" and (result["actual_sha256"] != item["sha256"]
-                                         or int(result["bytes"]) <= 0):
-            raise ValueError("Inconsistent audit result")
-        rows.append(dict(code=item["code"], year=int(item["year"]), id=number, url=item["url"],
-                         sha256=item["sha256"], status=result["status"],
-                         size=int(result["bytes"]) if result["bytes"] else None))
-    return rows
-
-
 def diff(previous, current):
     """Compare registry metadata only. Never advance a checkpoint."""
     def index(items):
@@ -92,20 +77,6 @@ def diff(previous, current):
     return dict(added=sorted(added), removed=sorted(old.keys() - new.keys()),
                 changed=sorted(k for k in old.keys() & new.keys() if old[k] != new[k]),
                 possible_revisions=sorted(k for k in added if new[k][:2] in seen))
-
-
-def coverage(rows):
-    verified = [r for r in rows if r["status"] == "ok"]
-    keys = Counter((r["code"], r["year"]) for r in verified)
-    by_year = Counter(year for _, year in keys)
-    return dict(records=len(rows), statuses=dict(Counter(r["status"] for r in rows)),
-                hashes=len({r["sha256"] for r in verified}), codes=len({c for c, _ in keys}),
-                code_years=len(keys), multiple_versions=sum(n > 1 for n in keys.values()),
-                years=[dict(year=y, codes=by_year[y],
-                            pairs=sum((c, y-1) in keys for c, year in keys if year == y),
-                            five=sum(all((c, y-i) in keys for i in range(5))
-                                     for c, year in keys if year == y))
-                       for y in sorted(by_year)])
 
 
 def completion_plan(rows, pool, excluded, end=2024):

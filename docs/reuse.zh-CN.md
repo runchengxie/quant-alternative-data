@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 26 日
 
+### 计算连续年报
+
+核对了 [DuckDB](https://github.com/duckdb/duckdb)（MIT，最近推送于 2026 年 12 月 24 日 UTC）和 [Apache Commons CSV](https://github.com/apache/commons-csv)（Apache-2.0，最近推送于 12 月 25 日 UTC）。用已有的 Java 21 核验程序和 Commons CSV 读取核准清单。按代码和财年合并版本后用 [DuckDB 窗口函数](https://duckdb.org/docs/stable/sql/functions/window_functions)分组，连续区间内财年减行号得到相同的值。再用同一批记录和 Python 集合复算四种年限。
+
+仅对[五年样本](research-panel.zh-CN.md)读取平台已固定的本地[上市日期](https://tushare.pro/document/2?doc_id=25)。当前证券清单无法还原所有历史代码，也无法确定每家公司的披露义务。证券明细和回执保留在本地。代码许可与报告、行情使用权分开核对。
+
 ### 退市后怎样核对股票代码
 
 2026 年 12 月 26 日查阅 [AKShare](https://github.com/akfamily/akshare/tree/6772b8db175e81a6f9071624bb85eecf1ad7d4a4)。仓库仍在维护，采用 MIT 许可，当天有推送。[沪深退市名单](https://github.com/akfamily/akshare/blob/6772b8db175e81a6f9071624bb85eecf1ad7d4a4/akshare/stock/issue/stock_info.py)可用于核对公司范围。[特殊股票行情](https://github.com/akfamily/akshare/blob/6772b8db175e81a6f9071624bb85eecf1ad7d4a4/akshare/stock/quote/stock_zh_a_special.py)能查当日板块。两者都无法逐日还原股东权利和个人实际交割。代码许可不包含数据授权。
