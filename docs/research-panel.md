@@ -2,9 +2,54 @@
 
 [简体中文](research-panel.zh-CN.md) · [Coverage chart](coverage.html#en) · [Backlog](todo.md)
 
+## What did 1,457 more reports add?
+
+On 26 December 2026 UTC we checked the [expanded archive](coverage.html?span=5#en) against the initial 10,000. It includes 1,456 FY2025 downloads and KFMI’s existing report from the [industry study](x1.md). Every PDF matched its recorded hash. This verifies file identity only. Three code-years have two different files each. A code change can break a run.
+
+| Measure | Initial | Expanded | Increase |
+|---|---:|---:|---:|
+| Distinct PDFs | 10,000 | 11,457 | 1,457 |
+| File contents (GiB) | 43.89 | 48.10 | 4.21 |
+| Stock codes | 2,226 | 2,987 | 761 |
+| Code-years | 9,997 | 11,454 | 1,457 |
+| FY2025 codes | 287 | 1,744 | 1,457 |
+| FY2024–25 pairs | 287 | 949 | 662 |
+| FY2021–25 runs | 263 | 811 | 548 |
+| FY2016–25 runs | 0 | 0 | 0 |
+
+Of the additions, 761 were new stock codes in this archive, 34 had earlier records but no FY2024, 114 now run for two to four years, and 548 now cover at least five. The first 10,000 remain the denominator for the revenue scan. [FY2025 intake](universe.md) is still paused. File sizes count PDF bytes only. Task outputs and storage overhead are excluded.
+
+### Why is there no ten-year run?
+
+Keep the same 811 codes. In the 2 December 2026 [Tushare](https://tushare.pro/document/2?doc_id=25) local snapshot, all matched once. Of these, 153 listed after 2016. The other 658 were already listed by 31 December 2016, with no delisting recorded through 31 December 2025. Together they lack 2,783 earlier code-years. Of the 658, 18 lack three, 471 lack four, and 169 lack all five. [Inspect the gaps](coverage.html?span=10#en).
+
+| Fiscal year | 2016 | 2017 | 2018 | 2019 | 2020 |
+|---|---:|---:|---:|---:|---:|
+| On file | 1 | 3 | 3 | 12 | 488 |
+| Missing | 657 | 655 | 655 | 646 | 170 |
+
+The screen starts with recent files, so it can miss former listings. A missing code-year is a gap in this inventory. Verify identifiers, coverage obligations, corrections and access terms separately. Missing or ambiguous instrument matches, unusable dates and exits through FY2025 stay unknown. The [ten-year study](decade.md) uses structured statements. It does not require a full set of scanned reports.
+
+### Reproduce the comparison offline
+
+Use the checked-out code, Java 21 and the built [audit JAR](java-audit.md). Choose a **new** private directory NEW outside Git, with an existing parent. Set ROOT to the canonical archive root. Use only two approved, pre-screened manifests BASE (relative paths) and SUPPLEMENT (absolute paths named by announcement ID), and a canonical local Parquet file MASTER with listing dates. Pin their SHA-256 digests from the approved records before use. Never substitute a directory scan. The command does not independently select or exclude issuers.
+
+```sh
+umask 077
+set -eC
+python -B -m src.quant_alternative_data archive-growth prepare "$ROOT" "$BASE" "$SUPPLEMENT" "$NEW" \
+  --base-sha256 "$BASE_SUM" --supplement-sha256 "$SUPPLEMENT_SUM"
+java -Xmx240m -jar "$JAR" --panel "$NEW/registry.csv" "$ROOT" > "$NEW/audit.csv"
+uv --offline run --no-project --with duckdb==1.4.3 python -B -m src.quant_alternative_data archive-growth \
+  compare "$NEW" --instruments "$MASTER" --instrument-sha256 "$MASTER_SUM" > "$NEW/counts.js"
+cmp "$NEW/counts.js" docs/coverage-data.js
+```
+
+The first step writes only the normalized registry and input receipt. Java checks the files. The comparison requires a complete matching audit, groups versions by stock code and year, and checks DuckDB consecutive counts against Python sets. The chart shows a dash before enough calendar years have elapsed. Counts begin at zero once a full window fits. No dates of first availability, prices or issuer rows are published here. See the [tool choices](reuse.md).
+
 ## First 10,000 PDFs (26 Dec 2026 UTC)
 
-Coverage uses 10,000 distinct originals before the follow-up, spanning 2,226 security codes and 9,997 distinct code-years. For each code require the ending year and the preceding four years. 1,263 codes qualify through FY2024 and 263 through FY2025. Different samples prevent inference about delistings.
+The initial sample uses 10,000 distinct originals before the follow-up, spanning 2,226 security codes and 9,997 distinct code-years. For each code require the ending year and the preceding four years. 1,263 codes qualify through FY2024 and 263 through FY2025. Different samples prevent inference about delistings.
 
 At `6da5090`, `revenue-scan` and `revenue-query --summary` produced 4,677 candidates and 2,434 consecutive pairs. Seven pairs disagree on prior revenue. 5,317 need review and six files have multiple versions. Two years of figures for each of the five network issuers were separately checked against PDF pages. NSIG was converted from ten thousands of yuan. The 1,300-file study below is historical.
 

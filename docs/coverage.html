@@ -6,31 +6,45 @@
 <script src="theme.js"></script>
 <link rel="stylesheet" href="atlas.css">
 <link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="coverage.css">
 <script type="module" src="navigation.mjs"></script>
-<style>
-#totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px}
-#totals strong{display:block;font:normal clamp(29px,4vw,44px) Georgia,serif}
-#bars .bar{margin:7px 0}#bars b{height:12px}
-#checks .bar,#scores .bar{grid-template-columns:minmax(100px,30%) 1fr 66px}
-#scores .bar:first-child b{background:var(--muted)}
-#filings a{display:grid;grid-template-columns:4em 1fr 5em;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;text-decoration:none}
-#filings span:last-child{text-align:right;text-decoration:underline}
-#filings a:hover{background:var(--track)}
-@media(max-width:500px){#filings a{font-size:13px;grid-template-columns:3em 1fr 4em}}
-</style>
 <main>
 <header>ALTERNATIVE DATA　/　05 <div class="controls">
 <select id="appearance" aria-label="Appearance"></select>
 <button id="switch" type="button">中文</button></div></header>
 <nav class="pages"><a id="home" href="index.html"></a><a id="industry" href="industry.html"></a></nav>
-<small id="date"></small><h1 id="title"></h1>
-<div id="totals"></div><p id="note"></p>
-<section>
+<div class="dateline"><span id="desk"></span><time id="date" datetime="2026-12-26"></time></div>
+<h1 id="title"></h1>
+<p id="lead"></p>
+<section id="compare" aria-labelledby="chart">
+<div class="spread">
+<figure>
 <div class="line"><h2 id="chart"></h2><select id="metric" aria-labelledby="chart"></select></div>
-<small id="unit"></small><div id="bars" aria-live="polite"></div>
-<p id="sampleNote"></p><p id="audit"></p>
+<div class="legend"><span id="baseKey"></span><span id="extraKey"></span><span id="restKey"></span></div>
+<div aria-live="polite" aria-atomic="true">
+<div id="barHeader" class="caption"></div>
+<div id="bars"></div>
+<div id="earlier" hidden>
+<h3 id="gapTitle"></h3>
+<div id="gapHeader" class="caption"></div>
+<div id="gapBars"></div>
+</div>
+<figcaption id="unit"></figcaption>
+</div>
+</figure>
+<aside>
+<h2 id="side"></h2>
+<p id="sampleNote"></p>
+<div id="partition"></div>
+<p id="scopeNote"></p>
+<a id="drill"></a>
+</aside>
+</div>
+<div id="totals"></div>
+<p id="note"></p>
+<a id="decade"></a>
 </section>
-<section>
+<section id="exampleTable">
 <div class="line"><h2 id="reader"></h2><select id="example" aria-labelledby="reader"></select></div>
 <p id="answer" aria-live="polite"></p>
 <div id="filings"></div><a id="correction" hidden></a>
@@ -42,5 +56,6 @@
 <select id="experiment" aria-labelledby="question"></select><div id="scores"></div><p id="caution"></p></section>
 <footer><a id="methods"></a></footer>
 </main>
+<script src="coverage-data.js"></script>
 <script src="coverage.js"></script>
 </html>

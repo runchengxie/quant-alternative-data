@@ -13,6 +13,7 @@ COMMANDS = {
     "holdout": "research.cn_rd.holdout",
     "expansion": "research.cn_rd.expansion",
     "panel-study": "research.cn_rd.panel_study",
+    "archive-growth": "evaluation.archive_growth",
     "research-panel": "evaluation.research_panel",
     "annual-windows": "evaluation.windows",
     "revenue-scan": "evaluation.receipts",

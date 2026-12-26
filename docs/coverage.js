@@ -1,26 +1,37 @@
-// Reviewed aggregates only. Columns count codes ending a 1, 2 or 5 year run.
-// FY, distinct codes ending runs of 1/2/5 years, revenue candidates, multiple-version files.
-const years = [
-  [2015,3,0,0,0,0],[2016,3,0,0,2,0],[2017,3,0,0,1,0],[2018,3,0,0,1,0],
-  [2019,44,0,0,15,0],[2020,1627,26,0,865,0],[2021,1925,1485,0,1007,0],
-  [2022,1984,1801,0,983,0],[2023,2064,1889,23,565,4],
-  [2024,2054,1971,1263,1027,2],[2025,287,287,263,211,0]
-];
 const copy = {
   en: {
-    home:'Research', industry:'Industry map', date:'26 DEC 2026 UTC　/　FIRST 10,000 PDFs',
-    title:'How many companies can we follow for five years?',
-    totals:['Distinct PDFs','Codes','Code-years','Five years to 2025'],
-    note:'Three code-years have multiple files. We count each once. Coverage follows security codes and can split companies that changed codes.',
-    chart:'Coverage by fiscal year', options:['Single year','Two consecutive years','Five consecutive years','Revenue candidates'],
-    unit:'Count by final fiscal year. Revenue candidates exclude multiple versions. Each view has its own scale.',
-    sampleNote:'1,263 codes span FY2020–24 and 263 span FY2021–25. The later FY2025 collection is excluded.',
+    home:'Research', industry:'Chip industry cases', desk:'A SHARES　/　ANNUAL REPORTS', date:'26 DEC 2026 UTC',
+    title:'Five years of reports for 548 more stocks',
+    lead:'We added 1,457 annual reports for FY2025. We now have five consecutive reports for 811 stock codes, up from 263. No code has a complete set for FY2016–25.',
+    totals:['distinct PDFs','stock codes','code-years','in PDFs'],
+    note:'Three code-years have two files each. Each counts once in the chart. A change of stock code can break a run. We have no estimate of total market coverage.',
+    decade:'How we used structured financial data for a ten-year study →',
+    chart:'Coverage by fiscal year', options:['One year','Two years','Five years','Revenue scan','Ten years'],
+    gapTitle:'Reports held and missing for the 658 earlier listings',
+    legend:['First 10,000 PDFs','Added in FY2025','First 10,000 PDFs only','On file','Missing','Shorter history','Already complete','Newly complete'],
+    columns:['FY','Total','Added','On file','Missing','Found','All','In run'],
+    notes:[
+      'The first count includes new and previous complete runs. The last counts all stocks with a report that year. A dash means too few years have elapsed. Zero means none qualified.',
+      'The archive starts in FY2015. FY2024 is the first possible ten-year endpoint. Each year in the second chart covers the same 658 stocks.',
+      'The scan covered only the first 10,000 PDFs. It excluded the six reports with multiple versions. The supplement has no comparable scan.'
+    ],
+    sides:['What did we add?','Why no full decade?','Reading revenue'],
+    samples:['The supplement includes 1,456 downloads and a report we already had in the industry files. Each stock appears in just one group.',
+      'Of the 811 stocks with FY2021–25 reports, 153 listed after 2016. The other 658 lack 2,783 earlier code-years in this archive.',
+      'The first scan returned 4,677 candidates. A match here still needs a check against the original statement.'],
+    labelsAdded:['New to the archive','Earlier reports, no FY2024','Now two to four years','Now five years or more'],
+    labelsGaps:['Missing three years','Missing four years','Missing all five'],
+    labelsScan:['Revenue candidates','Need review','Multiple versions'],
+    limits:['The groups describe the archive. A stock new to this file set may have listed years ago.',
+      'Listing dates use the 2 Dec 2026 Tushare snapshot. This screen cannot establish a filing obligation or track a change of code.',
+      'Seven of 2,434 adjacent pairs disagree on the prior year. The 300503 example below shows a correction.'],
+    single:['Each stock code with a report counts once per fiscal year. The total includes the supplement.'],
+    jumps:['Where are the ten-year gaps? →','Back to five years →'],
     secondTitle:'What happened to the 243 revenue gaps?',
     secondNote:'We matched 179 amounts and dates by reading consolidated tables in Java and 13 more by checking the original pages. Another 47 matched only total operating revenue. Four remain open.',
     reading:'Compare the two lines in Dongfang Electric’s report →',
     reader:'How did reported revenue change?',
     basis:'Seven retrospective examples in CNY. NSIG reports in ten thousands of yuan, rounded to 100 yuan. Each row links to the original PDF page. Company revenue cannot be assigned to a named customer.',
-    audit:'Of 10,000 PDFs, 4,677 yielded revenue candidates, 5,317 need review and six were withheld as multiple versions. Seven of 2,434 consecutive pairs disagreed on the prior year.',
     restrictedScope:'Development only · 10–11 training rows per prediction, 16 test rows · Mean absolute error in percentage points, lower is better',
     experiments:['Original split','Exclude the predicted code from training'],
     sensitivity:'With the predicted code excluded, all three errors exceed the baseline. The small original improvement disappears.',
@@ -31,19 +42,36 @@ const copy = {
     methods:'Methods, limitations and reproduction ↗'
   },
   zh: {
-    home:'研究首页', industry:'半导体案例', date:'2026 年 12 月 26 日 UTC　/　首批 10,000 份原件',
-    title:'有多少家公司能连续追踪五年？',
-    totals:['去重原件','证券代码','证券年度','截至 2025 连续五年'],
-    note:'有 3 个证券年度各有多份文件，统计时各算一次。这里按证券代码追踪，公司换码会导致记录中断。',
-    chart:'各财年覆盖情况', options:['单年','连续两年','连续五年','营收候选'],
-    unit:'按结束财年计数。营收候选排除多版本。各视图按自身最大值缩放。',
-    sampleNote:'1,263 个代码集齐 2020 至 2024 财年的年报，263 个集齐 2021 至 2025 财年。后续补采不计入本快照。',
+    home:'研究首页', industry:'半导体案例', desk:'A 股　/　年报档案', date:'2026 年 12 月 26 日 UTC',
+    title:'又有 548 只股票集齐了五年年报',
+    lead:'补入 1,457 份 2025 财年年报后，能连续查阅 2021 至 2025 财年原件的股票从 263 只增加到 811 只。按同一代码往前查到 2016 年，还没有一只集齐十年。',
+    totals:['去重原件','证券代码','代码与财年组合','原件大小'],
+    note:'有 3 个代码在同一财年各有两份文件，图中各算一次。公司换码可能使记录中断。这批样本无法估算全市场覆盖率。',
+    decade:'十年研究用的是结构化财务数据，查看研究方法 →',
+    chart:'各财年覆盖情况', options:['单年','连续两年','连续五年','营收初筛','连续十年'],
+    gapTitle:'2016 年底前已上市的 658 只股票，早期年报缺在哪年？',
+    legend:['首批 10,000 份','2025 财年补录','仅首批 10,000 份','已有','缺少','未集齐','首批已集齐','补录后集齐'],
+    columns:['财年','合计','新增','已有','缺少','候选','当年','集齐'],
+    notes:['当年指有该财年原件的代码数。集齐指其中连续年数达标的代码数，新增已包含在内。横杠表示档案年份不足，0 表示查过但没有配齐。',
+      '档案始于 2015 财年，到 2023 财年还不足十年。第二张图逐年核对同一批 658 只股票。',
+      '本次初筛只覆盖首批 10,000 份，单列 6 份多版本文件。补录的原件还没有做同口径检查。'],
+    sides:['补录后能追踪几年？','十年还缺多少？','哪些营收可核对？'],
+    samples:['新下载了 1,456 份，另有 1 份已收录在产业关系研究中。按补录后的情况，每个代码只算一次。',
+      '有五年原件的 811 只股票中，153 只在 2016 年后上市。其余 658 只在 2016 至 2020 财年合计缺 2,783 份年报。',
+      '首轮提取找到 4,677 份营收候选。读出数字后，还要回到年报原文核对。'],
+    labelsAdded:['首次进入这批档案','有早年原件，缺 2024 年','连续两至四年','连续五年或更久'],
+    labelsGaps:['缺三年','缺四年','五年都缺'],
+    labelsScan:['提取到营收候选','待复核','多版本单列'],
+    limits:['首次进入档案的股票也可能已上市多年。',
+      '上市日期取自 2026 年 12 月 2 日的 Tushare 快照。仅凭上市日期无法判断披露义务，也无法衔接换码记录。',
+      '2,434 对相邻年报中，有 7 对的上年金额不一致。下方的 300503 是前期差错更正案例。'],
+    single:['各财年按有年报原件的证券代码计数，同一代码同一财年只算一次。新增已包含在合计中。'],
+    jumps:['十年原件缺在哪些年份？ →','回看五年覆盖 →'],
     secondTitle:'原先缺营业收入的 243 份，查到了多少？',
     secondNote:'Java 读取合并报表后，179 份金额和公告日吻合。查看原页又找到 13 份。另有 47 份只对上营业总收入，4 份仍待核对。',
     reading:'看东方电气同一张表上的两种收入 →',
     reader:'年报披露的营收有何变化？',
     basis:'七个案例均以人民币元展示。沪硅产业原表使用万元，精确到百元。点击各行打开原文页。公司整体营收不能归到某个客户名下。',
-    audit:'10,000 份原件中，4,677 份提取到营收候选，5,317 份待复核，6 份因多版本单列。2,434 对相邻年报中，7 对的上年金额不一致。',
     restrictedScope:'仅用开发集，每次训练 10 至 11 条，测试 16 条。平均绝对误差以百分点计，越低越好。',
     experiments:['原始划分','从训练中排除被预测的代码'],
     sensitivity:'排除被预测代码后，三个指标的误差都高于基准，原先的微弱改善消失了。',
@@ -91,7 +119,7 @@ function renderExamples(lang) {
   const amount = new Intl.NumberFormat(lang,{minimumFractionDigits:2,maximumFractionDigits:2});
   menu.replaceChildren(...t.cases.map((name,i)=>new Option(name,String(i))));
   menu.value = selected;
-  menu.onchange = () => {
+  const show = () => {
     const rows = examples[Number(menu.value)], delta = rows.at(-1)[1]-rows[0][1];
     el('answer').textContent = menu.value !== '1'
       ? (menu.value==='0'?t.change:t.annual)+' '+amount.format(delta*100/rows[0][1])+'%'
@@ -110,8 +138,135 @@ function renderExamples(lang) {
       return link;
     }));
   };
-  menu.onchange();
+  menu.onchange = () => {
+    history.replaceState(null,'','?code='+t.cases[Number(menu.value)].slice(0,6)+'#'+lang);
+    show();
+  };
+  show();
 }
+
+const windows = ['1','2','5','revenue','10'];
+const revenueCandidates = [0,2,1,1,15,865,1007,983,565,1027,211];
+
+function compareRow(year, value, extra, maximum, lang, gap=false, annual=null) {
+  const row=document.createElement('div'), track=document.createElement('i');
+  const total=document.createElement('span'), delta=document.createElement('span');
+  const held=document.createElement('b'), plus=document.createElement('b');
+  const start=value===null?0:gap?value:value-(extra??0);
+  row.className='bar'+(value===null?' blank':'');
+  held.style.width=(100*start/maximum)+'%';
+  plus.className='plus';
+  plus.style.width=(100*(extra??0)/maximum)+'%';
+  track.setAttribute('aria-hidden','true');
+  track.append(held,plus);
+  total.textContent=value===null?'—':value.toLocaleString(lang);
+  delta.className='delta';
+  delta.textContent=extra===null?'':(extra>0 && !gap?'+':'')+extra.toLocaleString(lang);
+  row.append(String(year),track,total,delta);
+  if(annual!==null) {
+    const rest=document.createElement('b'), all=document.createElement('span');
+    rest.className='rest';
+    rest.style.width=(100*(annual-(value??0))/maximum)+'%';
+    all.className='annual';
+    all.textContent=annual.toLocaleString(lang);
+    row.className+=' with-year';
+    track.append(rest);
+    row.append(all);
+  } else if(extra===null) row.className+=' scan';
+  if(value!==null && extra!==null) {
+    const t=copy[lang];
+    const labels=gap?[t.legend[3],t.legend[4]]:annual!==null?[t.legend[6],t.legend[7]]:[t.legend[0],t.legend[1]];
+    row.title=labels[0]+' '+start.toLocaleString(lang)+' · '+labels[1]+' '+extra.toLocaleString(lang);
+  }
+  return row;
+}
+
+function caption(id, names) {
+  const parent=el(id);
+  parent.replaceChildren(...names.map(name=>{
+    const item=document.createElement('span');
+    item.textContent=name;
+    return item;
+  }));
+}
+
+function drawCoverage(lang,t) {
+  const {base,updated,added,cohort}=archiveGrowth;
+  const menu=el('metric'), query=new URLSearchParams(location.search);
+  const selected=menu.value || query.get('span');
+  menu.replaceChildren(...[0,1,2,4,3].map(i=>new Option(t.options[i],windows[i])));
+  menu.value=windows.includes(selected)?selected:'5';
+  const stats=[updated.files,updated.codes,updated.code_years].map(n=>n.toLocaleString(lang));
+  stats.push((updated.bytes/2**30).toLocaleString(lang,{minimumFractionDigits:1,maximumFractionDigits:1})+' GiB');
+  el('totals').replaceChildren(...stats.map((n,i)=>{
+    const box=document.createElement('div'), number=document.createElement('strong');
+    number.textContent=n;
+    box.append(number,t.totals[i]);
+    return box;
+  }));
+  el('decade').href='decade.html#'+lang;
+
+  function update() {
+    const index=windows.indexOf(menu.value), key=['codes','pairs','five',null,'ten'][index];
+    const scan=key===null, ten=key==='ten', mode=scan?2:ten?1:0;
+    const series=updated.years.map((row,i)=>{
+      if(scan) return [row.year,revenueCandidates[i],null];
+      const value=row[key];
+      return [row.year,value,value===null?null:value-base.years[i][key]];
+    });
+    const context=key==='pairs'||key==='five';
+    const max=Math.max(1,...series.map((r,i)=>context?updated.years[i].codes:r[1]));
+    el('baseKey').textContent=t.legend[ten?3:scan?2:context?6:0];
+    el('extraKey').textContent=t.legend[ten?4:context?7:1];
+    el('extraKey').hidden=scan;
+    el('restKey').textContent=t.legend[5];
+    el('restKey').hidden=!context;
+    const [fy,total,change,held,missing,candidates,annual,run]=t.columns;
+    el('barHeader').className='caption'+(context?' with-year':scan?' scan':'');
+    caption('barHeader',context?[fy,'',run,change,annual]:[fy,'',scan?candidates:total,scan?'':change]);
+    const rows=series.flatMap(([y,val,delta],i)=>{
+      if(ten && val===null) return [];
+      return [compareRow(y,val,delta,max,lang,false,context?updated.years[i].codes:null)];
+    });
+    el('bars').replaceChildren(...rows.reverse());
+    el('earlier').hidden=!ten;
+    if(ten) {
+      caption('gapHeader',[fy,'',held,missing]);
+      el('gapBars').replaceChildren(...cohort.missing.map((n,i)=>
+        compareRow(2016+i,cohort.early-n,n,cohort.early,lang,true)).reverse());
+    }
+    el('unit').textContent=key==='codes'?t.single[0]:t.notes[mode];
+    el('side').textContent=t.sides[mode];
+    el('sampleNote').textContent=t.samples[mode];
+    el('scopeNote').textContent=t.limits[mode];
+    const labels=[t.labelsAdded,t.labelsGaps,t.labelsScan][mode];
+    const values=[[added.first,added.interrupted,added.short,added.long],cohort.distribution.slice(3),
+      [revenueCandidates.reduce((a,n)=>a+n),5317,6]][mode];
+    el('partition').replaceChildren(...labels.map((label,i)=>{
+      const line=document.createElement('div'), count=document.createElement('b');
+      count.textContent=values[i].toLocaleString(lang);
+      line.append(label,count);
+      return line;
+    }));
+    const drill=el('drill');
+    drill.href='coverage.html?span='+(ten?'5':'10')+'#'+lang;
+    drill.textContent=t.jumps[ten?1:0];
+    drill.onclick=event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+      event.preventDefault();
+      menu.value=ten?'5':'10';
+      menu.onchange();
+      menu.focus({preventScroll:true});
+      el('compare').scrollIntoView();
+    };
+  }
+  menu.onchange=()=>{
+    history.replaceState(null,'','?span='+menu.value+'#'+lang);
+    update();
+  };
+  update();
+}
+
 function render() {
   const zh = location.hash === '#zh', lang = zh ? 'zh' : 'en', t = copy[lang];
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
@@ -125,20 +280,7 @@ function render() {
   el('industry').href = 'industry.html#' + lang;
   el('methods').href = 'https://github.com/runchengxie/quant-alternative-data/blob/main/docs/research-panel' +
     (zh ? '.zh-CN' : '') + '.md';
-  el('totals').replaceChildren(...[10000,2226,9997,263].map((n,i) => {
-    const box = document.createElement('div'), number = document.createElement('strong');
-    number.textContent = n.toLocaleString(lang);
-    box.append(number,t.totals[i]);
-    return box;
-  }));
-  const menu = el('metric'), previous = menu.value || '3';
-  menu.replaceChildren(...t.options.map((label,i) => new Option(label,String(i+1))));
-  menu.value = previous;
-  menu.onchange = () => {
-    const col = Number(menu.value), max = Math.max(...years.map(r => r[col]));
-    el('bars').replaceChildren(...years.map(r => bar(r[0],r[col],max,0)));
-  };
-  menu.onchange();
+  drawCoverage(lang,t);
   el('verification').textContent=zh?'五项财务数据与外部记录相符吗？':'How often did five fields agree with the reference?';
   el('verificationNote').textContent=zh?'单独抽取 1,894 份单版本年报，与 2026 年 11 月 21 日的 Tushare 快照比较。下图统计金额及实际公告日都相符的份数，分母包括解析失败和缺失。数据源一致不能证明读数正确。':'Separate sample of 1,894 single-version reports against the 21 Nov 2026 Tushare snapshot. Counts require both amount and actual announcement date to agree. Missing and failed reads stay in the denominator. Agreement does not establish accuracy.';
   const names=zh?['合并净利润','研发费用','总资产','总负债','经营现金流净额']:['Net profit','R&D expense','Assets','Liabilities','Operating cash flow'];
@@ -159,3 +301,10 @@ function render() {
 }
 window.onhashchange = render;
 render();
+const code=new URLSearchParams(location.search).get('code');
+if (readerText.en.cases.some(item=>item.startsWith(code+' '))) {
+  // Restore the selected report after the browser restores the previous scroll offset.
+  window.addEventListener('pageshow',event=>{
+    if(!event.persisted) window.requestAnimationFrame(()=>el('exampleTable').scrollIntoView());
+  },{once:true});
+}

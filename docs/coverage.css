@@ -1,0 +1,70 @@
+main{width:min(1000px,100% - 2 * var(--gutter));padding:clamp(30px,5vw,58px) 0 56px}
+.dateline{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--link);font:600 14px/1.5 var(--sans);letter-spacing:.04em}
+#date{font:14px/1.5 var(--mono);letter-spacing:0}
+h1{font-size:clamp(34px,4.5vw,58px);max-width:none;margin:13px 0}
+#lead{font-size:clamp(17px,1.5vw,20px);max-width:47em;text-wrap:pretty;margin:0 0 26px}
+section{border-top:1px solid var(--ink);padding:28px 0 34px;margin:0}
+h2{margin:0 0 12px}
+.line h2{margin:0}
+select{max-width:100%;min-height:42px;font-size:15px}
+.spread{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(244px,1fr);gap:clamp(25px,4.6vw,68px);align-items:start}
+figure{margin:0}
+.legend,figcaption,#scopeNote,#note{font:14px/1.55 var(--sans);color:var(--muted)}
+.legend{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;margin:16px 0 8px}
+.legend span::before{content:"";background:var(--bar);display:inline-block;width:15px;height:9px;margin-right:7px}
+#extraKey::before{background:var(--print)}
+.caption,#bars .bar,#gapBars .bar{grid-template-columns:40px minmax(0,1fr) 58px 56px;margin:0;line-height:1.2;min-height:29px;font-size:15px;gap:12px}
+#bars .bar:first-child{font-weight:600;border-bottom:1px solid var(--rule);margin-bottom:4px;padding-bottom:5px}
+#restKey::before,.bar .rest{background:color-mix(in srgb,var(--paper) 70%,var(--border))}
+#bars .with-year,#barHeader.with-year{grid-template-columns:40px minmax(0,1fr) 55px 55px 55px}
+#bars .with-year .annual{color:var(--muted);font-weight:400}
+#bars .scan,#barHeader.scan{grid-template-columns:40px minmax(0,1fr) 58px}
+#bars .scan .delta,#barHeader.scan span:last-child{display:none}
+#bars .bar i,#gapBars .bar i{display:flex;background:none}
+#bars .bar b,#gapBars .bar b{height:12px}
+.bar .plus{background:var(--print)}
+.bar .delta{color:var(--link)}
+.bar.blank{color:var(--muted)}
+.caption{display:grid;align-items:center;color:var(--muted);font-size:13px;border-bottom:1px solid var(--rule);margin-bottom:4px}
+.caption span:nth-child(n+3){text-align:right}
+#gapHeader span:nth-child(3){color:var(--bar)}
+#gapHeader span:nth-child(4){color:var(--link)}
+#earlier h3{font:600 16px/1.4 var(--sans);margin:24px 0 4px}
+figcaption{margin:14px 0 0}
+aside{border-left:1px solid var(--rule);padding:4px 0 6px clamp(18px,2.6vw,34px)}
+aside p{line-height:1.6;margin:12px 0 16px}
+#partition div{padding:7px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;font-size:15px;border-bottom:1px solid var(--rule)}
+#partition b{font:normal 19px/1.25 var(--mono)}
+#partition div:last-child{border-bottom:3px double var(--border)}
+#totals{display:flex;align-items:baseline;gap:4px 28px;flex-wrap:wrap;margin:24px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);font-size:14px}
+#totals strong{font:normal 18px/1.5 var(--mono);margin-right:7px;color:var(--ink)}
+#note{max-width:62em;margin:8px 0}
+#decade,aside a{font-size:15px}
+#checks .bar,#scores .bar{grid-template-columns:minmax(100px,30%) minmax(0,1fr) 60px}
+#scores .bar:first-child b{background:var(--muted)}
+#filings a{display:grid;grid-template-columns:4em 1fr 5em;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;text-decoration:none}
+#filings span:last-child{text-align:right;text-decoration:underline}
+#filings span:first-child{font-family:var(--mono)}
+#filings a:hover{background:var(--track)}
+#answer{margin:20px 0 8px}
+footer{border-top:1px solid var(--ink);padding-top:24px}
+@media(max-width:800px){
+  .spread{grid-template-columns:100%;gap:26px}
+  aside{border:none;padding:0}
+}
+@media(max-width:500px){
+  main{width:calc(100% - 36px)}
+  .dateline,.legend{font-size:13px}
+  .legend{gap:6px 14px}
+  #date{font-size:12px}
+  .line{gap:10px}
+  h1:lang(zh-CN){font-size:clamp(30px,8.5vw,38px)}
+  #filings a{font-size:13px;grid-template-columns:3em 1fr 4em}
+  .caption,#bars .bar,#gapBars .bar{font-size:14px;grid-template-columns:34px minmax(0,1fr) 44px 48px;gap:7px}
+  .caption{font-size:12px}
+  #bars .with-year,#barHeader.with-year{grid-template-columns:34px minmax(0,1fr) 40px 41px 42px;gap:6px}
+  #bars .scan,#barHeader.scan{grid-template-columns:34px minmax(0,1fr) 58px}
+  #totals{display:grid;grid-template-columns:auto auto;gap:6px 12px;font-size:13px}
+  #totals strong{display:block}
+  #scores .bar,#checks .bar{font-size:14px;gap:8px}
+}
