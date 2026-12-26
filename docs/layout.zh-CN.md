@@ -8,6 +8,10 @@
 
 [首页](index.html#zh)展示研究和行业入口。[研发跟踪](projects.html#zh)保留原来的 100 份开发样本。按 `/` 或 `Ctrl/⌘ + K` 查中英文名称或股票代码，图谱链接会保留行业、选中的主体和财年。用方向键旋转三维预览。图谱的下拉菜单列出所有节点。搜索范围限于已收录主题和主体，不查年报全文。
 
+在[首页](index.html#zh)点选财年，或用方向键、Home 和 End 切换。图表下方的链接会打开[美股逐年对照](vintages.html?year=2020#zh)的相应年份。图中固定的 185 家公司取自 186 家 SEC 样本，快照可能含后续修订，横杠表示缺数据。进入[全部主题](index.html?view=library#zh)可先看目录。搜索[直线执行器](projects.html?project=actuator#zh)等项目名可直达对应项目。
+
+首页使用已公开的[美股配对数量](vintage-data.mjs)、[预测汇总](decade-data.js)和[缺价统计](exit-counts.mjs)。更换主文时核对 [edition.mjs](edition.mjs) 的表述、样本范围和刊期。执行器插图只作示意，不对应公司的实际产品设计。本站支持跟随系统、浅色和深色模式。为避免图表文字被二次改色遮住，页面[请求 Dark Reader 跳过改色](https://github.com/darkreader/darkreader/blob/main/CONTRIBUTING.md#disabling-dark-reader-on-your-site)。
+
 页面和研究目录由 [library.mjs](library.mjs) 维护。新增入口时补齐两种语言、检查链接，并运行 `node --test tests/*.test.mjs`。生成本地研究报告时继续使用独立页面，不加载站点搜索。
 
 ## 代码

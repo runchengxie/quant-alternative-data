@@ -6,6 +6,21 @@
 
 ## 2026 年 12 月 26 日
 
+### 网页排版
+
+[Gazeta 演示页](https://gazeta.xocoweb.workers.dev/)用主文搭配窄栏短文。核查时可访问[付费主题页](https://astro.build/themes/details/gazeta/)，未购买或引入其主题、字体和代码。[Tufte CSS 示例](https://edwardtufte.github.io/tufte-css/)把说明放在对应正文旁边。[FT 图表目录](https://ft-interactive.github.io/visual-vocabulary/)展示如何用同一刻度比较数量。本站自行绘图，沿用现有汇总数据和浏览器原生控件。
+
+| 仓库 | 许可证及最近推送（UTC） | 采用范围 |
+|---|---|---|
+| [Tufte CSS](https://github.com/edwardtufte/tufte-css) | MIT · 2026-06-24 | 注释紧跟图表，窄屏顺次排列。中英文继续用系统字体。 |
+| [The Pudding 启动模板](https://github.com/the-pudding/svelte-starter) | MIT · 2026-12-16 | 可供数据长文参考。现有九个静态页面暂不增加 Svelte 构建步骤。 |
+| [FT 图表目录](https://github.com/ft-interactive/visual-vocabulary) | GitHub 未识别许可 · 2021-08-18 | 仅参考图表选择，自行取数、绘图和编写交互。 |
+| [OWID Grapher](https://github.com/owid/owid-grapher) | GitHub 返回 NOASSERTION · 2026-12-25 | 指标种类明显增加后再评估，届时逐项核对许可。 |
+
+四个仓库均未归档。日期只反映仓库推送，不代表发布新版本。
+
+### 研究工具
+
 GitHub 仓库元数据显示下列项目均未归档。最近推送时间按 UTC 记录，只反映仓库活动。
 
 | 项目 | 许可证及最近推送 | 决定与下一次核验 |

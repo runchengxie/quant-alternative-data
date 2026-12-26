@@ -40,6 +40,16 @@ function page(name,lang,search="") {
   return nodes;
 }
 for (const lang of ['en','zh']) {
+  test('R&D project links select the intended report pair · '+lang,()=>{
+    for(const [id,index] of [['motor',0],['actuator',1],['reducer',2],['unknown',0]]) {
+      const n=page('projects',lang,'?project='+id);
+      assert.equal(n.project.selectedIndex,index);
+      n.metric.selectedIndex=2;
+      n.metric.onchange();
+      assert.equal(n.project.selectedIndex,index);
+      if(id==='actuator') assert.match(n.detail.textContent,/Development → Validation|开发 → 验证/);
+    }
+  });
   test('coverage '+lang,()=>{
     assert.equal(page('projects',lang).panel.href,'coverage.html#'+lang);
     const n = page('coverage',lang);

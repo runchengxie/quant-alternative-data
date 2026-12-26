@@ -5,6 +5,7 @@
 ### 2026 年 12 月 26 日 UTC
 
 - [x] [研究首页](index.html#zh)可按公司、代码、行业和研究主题搜索。三维预览与[完整图谱](galaxy.html#zh)共用 51 份年报，原[研发项目样本](projects.html#zh)单独保留。
+- [x] [研究头版](index.html#zh)可按财年对照相同的 185 家公司。[全部主题](index.html?view=library#zh)优先显示目录，搜索可直达[具体研发项目](projects.html?project=actuator#zh)。见[页面说明](layout.zh-CN.md)和[版式来源](reuse.zh-CN.md)。
 - [x] [十年基本面研究](decade.zh-CN.md)已完成沪深 2016–2025 财年结构化数据检验。研发与现金方案分别固定在 083f537、c93a476。独立复算 44 组相关性和 8 组向前预测。价格诊断保留在本地。
 - [x] [港美股对照](international.zh-CN.md)已核对 SimFin 两种版本口径、两家港股原报和 global-market-research 的两套日线回执。已更新[复用记录](reuse.zh-CN.md)。
 - [x] [美股年报版本](us-vintages.zh-CN.md)已用 Java 和 EdgarTools 核对 191 家公司。主样本 186 家，同公司对照 185 家，复算 54 组相关性。可[拖动选年](vintages.html#zh)。

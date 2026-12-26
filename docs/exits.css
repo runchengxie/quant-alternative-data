@@ -1,6 +1,6 @@
 section {padding-bottom:0}
 #answer {max-width:940px}
-#mix {display:flex;gap:0;border-radius:5px;overflow:hidden;margin:18px 0 22px}
+#mix {display:flex;gap:0;overflow:hidden;margin:18px 0 22px}
 #mix i {height:32px}
 .c0 {background:var(--bar)}
 .c1 {background:#9894d7}
@@ -16,7 +16,7 @@ section {padding-bottom:0}
 #timeline button:is([aria-pressed=true],:hover) i {background:var(--paper)}
 .readout {border-top:2px solid var(--bar);padding:18px 8px}
 #duration {color:var(--link);font-weight:600}
-#fraction {font:normal clamp(36px,5vw,55px) Georgia,serif;margin:15px 0;font-variant-numeric:tabular-nums}
+#fraction {font:normal clamp(36px,5vw,55px) var(--serif);margin:15px 0;font-variant-numeric:tabular-nums}
 #detail {min-height:0}
 #boundary {margin-top:3px}
 @media(max-width:760px){
@@ -24,7 +24,7 @@ section {padding-bottom:0}
   #when {max-width:200px}
   #mix {margin:22px 0 12px}
   #reasons {font-size:15px}
-  #card {padding:16px}
+  #card {padding:16px 0}
   #timeline button {gap:10px;padding-inline:7px}
   .readout {padding-inline:0}
 }
