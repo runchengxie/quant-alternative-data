@@ -2,15 +2,13 @@
 
 [简体中文](README.zh-CN.md) · [Explore the charts](https://runchengxie.github.io/quant-alternative-data/) · [Semiconductor map](https://runchengxie.github.io/quant-alternative-data/industry.html#en)
 
-[Ten years of fundamentals](https://runchengxie.github.io/quant-alternative-data/decade.html#en) show a small improvement in profitability rank forecasts. Missing exits change the spread conclusion. No trading use. [US and Hong Kong comparisons](docs/international.md) · [Explore US filings](https://runchengxie.github.io/quant-alternative-data/vintages.html#en)
+Inovance listed its linear actuator as under development in its FY2024 annual report and under validation in the next one. Did a customer place an order? [Compare the two filings](docs/pilot.md). We found no confirmation of orders or customer acceptance. The predictive value of these project milestones for business performance or stock returns remains open.
 
-A company says a new product has entered testing. Has a customer actually received it?
+[Ten years of fundamentals](https://runchengxie.github.io/quant-alternative-data/decade.html#en) tests a separate measure of cash quality. We subtract net income from operating cash flow and divide by year-end assets. Adding this measure reduced the mean absolute error in next year's profitability rank by 0.105 percentage points across six forecast years.
 
-Inovance listed its linear actuator as under development in its 2024 annual report. In 2025, the company described it as undergoing validation. That tells us the project advanced. The evidence we found so far leaves customer acceptance and orders unconfirmed.
+We added this forecast check after seeing preliminary results. The price comparison also depends on missing exit prices. Under an adverse scenario for those exits, the average 12-month spread between the high and low groups turned negative after costs. [Check the sample and assumptions](docs/decade.md).
 
-[Compare three projects and check the original report pages](docs/pilot.md)
-
-This project asks whether changes in company disclosures help forecast business performance. We trace each claim to its source and check when a reader could have known it. We have yet to establish a gain in forecast accuracy or stock returns.
+[US and Hong Kong comparisons](docs/international.md) · [Explore US filings](https://runchengxie.github.io/quant-alternative-data/vintages.html#en)
 
 ## Where to start
 

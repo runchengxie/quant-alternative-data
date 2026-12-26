@@ -48,6 +48,7 @@ python3 -B -m src.quant_alternative_data x1 artifacts/x1/public.json --as-of 202
 ```sh
 python3 -B -m unittest
 uv run --no-project --with duckdb==1.4.3 python -B -m unittest
+node --test tests/*.test.mjs
 ```
 
 [股票池与交易日历](universe.zh-CN.md) · [六个市场的样本](markets.zh-CN.md) · [年报跨年对比](panel.zh-CN.md) · [研究方向](directions.zh-CN.md)
