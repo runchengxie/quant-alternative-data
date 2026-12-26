@@ -43,7 +43,9 @@ export const evidence = reports.flatMap(report=>[
   ...(report.suppliers||[]).map(from=>({from,to:report.code,report})),
   ...(report.customers||[]).map(to=>({from:report.code,to,report}))
 ]);
-export function active(year) {
+export function active(year) { return groupEvidence(evidence,year); }
+
+export function groupEvidence(evidence,year) {
   const pairs=new Map();
   for (const {from,to,report} of evidence) {
     if (year && report.year!==year) continue;

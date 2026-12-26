@@ -50,7 +50,8 @@ test('FY2024 customer lists retain each supplier and its source page', () => {
   for (const key of ['url','sha']) assert.equal(new Set([...reports,...rows].map(r=>r[key])).size,25);
   let count=0;
   for (const sector of sectors) {
-    const {nodes,links}=network(sector);
+    const {nodes,active}=network(sector);
+    const links=active(2024);
     const ids=new Map(nodes.map(n=>[n.id,n]));
     assert.equal(ids.size,nodes.length);
     for (const n of nodes) assert.ok(n.en && n.zh && [n.x,n.y,n.z].every(Number.isFinite));
@@ -70,6 +71,37 @@ test('FY2024 customer lists retain each supplier and its source page', () => {
   }
   assert.equal(count,82);
   const battery=network(sectors.find(s=>s.id==='battery'));
-  assert.deepEqual(battery.links.filter(([,b])=>b==='battery-宁德时代')
+  assert.deepEqual(battery.active(2024).filter(([,b])=>b==='battery-宁德时代')
     .map(([a,,[r]])=>[a,r.page]),[['300568',36],['002850',13]]);
+});
+
+test('Keep annual citations separate, including gaps in issuer coverage',()=>{
+  const views=sectors.map(network);
+  const rows=views.flatMap(v=>v.reports);
+  assert.equal(rows.length,37);
+  assert.equal(new Set(rows.map(r=>r.code+'-'+r.year)).size,37);
+  assert.equal(new Set([...rows,...reports].map(r=>r.sha)).size,51);
+  assert.equal(new Set([...rows,...reports].map(r=>r.url)).size,51);
+  for (const r of rows) {
+    assert.ok(r.page>0 && Number.isInteger(r.page));
+    assert.match(r.sha,/^[a-f0-9]{64}$/);
+    assert.match(r.url,/^https:\/\/static\.cninfo\.com\.cn\/finalpage\/\d{4}-\d\d-\d\d\/\d+\.PDF$/);
+    assert.equal(Number(r.url.split('/')[4].slice(0,4)),r.year+1);
+    assert.ok(Number.isFinite(Date.parse(r.received)));
+    assert.ok(r.customers.every(([zh,en])=>zh && en));
+  }
+  for (const v of views) {
+    for (const [a,b,refs] of v.active(0)) {
+      assert.equal(new Set(refs.map(r=>r.year)).size,refs.length);
+      for (const year of [2022,2023,2024,2025]) {
+        const match=v.active(year).find(([x,y])=>x===a && y===b);
+        assert.deepEqual(match?.[2]||[],refs.filter(r=>r.year===year));
+      }
+    }
+  }
+  const battery=network(sectors.find(s=>s.id==='battery'));
+  assert.deepEqual([...new Set(battery.active(2025).map(([a])=>a))],['002850']);
+  assert.equal(network(sectors.find(s=>s.id==='medical')).active(2025).length,0);
+  assert.equal(views.flatMap(v=>v.active(0)).length,86);
+  assert.equal(views.flatMap(v=>v.active(0)).flatMap(e=>e[2]).length,259);
 });

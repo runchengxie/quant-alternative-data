@@ -4,7 +4,7 @@ import {sectors, network} from './sector-reports.mjs';
 
 const copy = {
   en:{
-    title:'Supply networks',topic:'Industry',chip:'Semiconductors',categories:['Disclosing supplier','Named customer'],single:'FY2024 only · selected disclosures',multi:'FY2022–25 · selected disclosures',note:'Selected FY2024 customer lists. Names may refer to brands, groups or institutions. A link does not establish order size, current supply or a specific legal entity. Independent review pending.', back:'← 03　Case notes',home:'01　Research',reset:'Reset',
+    title:'Supply networks',topic:'Industry',chip:'Semiconductors',categories:['Disclosing supplier','Named customer'],missing:'No sample',coverage:'Issuers covered',gap:'No sample for',multi:'FY2022–{end} · selected disclosures',note:'Selected customer lists. A missing name does not establish a lost customer. Names may refer to brands, groups or institutions. A link does not establish order size, current supply or a specific legal entity. Independent review pending.', back:'← 03　Case notes',home:'01　Research',reset:'Reset',
     lead:'Follow arrows from supplier to customer. Select a name to open the annual report pages behind each link.',
     documents:'reports selected', received:'Retrieved', provenance:'Source details', period:'Fiscal year', all:'All years', select:'Organization', minus:'Zoom out',plus:'Zoom in',
     groups:['Materials','Equipment','Chipmakers','Design & packaging'],
@@ -14,7 +14,7 @@ const copy = {
     scope:'14 annual reports from five issuers. The FY2025 selection includes only KFMI’s disclosure about TSMC. Missing links do not imply a lost customer. Names follow the reports and may refer to groups. Dates refer to reporting years, not contract terms. Independent review pending.'
   },
   zh:{
-    title:'产业供应关系',topic:'行业',chip:'半导体',categories:['披露方','年报列名客户'],single:'仅收录 2024 财年披露',multi:'2022 至 2025 财年选例',note:'选取 2024 年报中的客户名单。名称可能指品牌、集团或机构。连线不能证明订单金额、当前供货状态或签约主体。尚待独立复核。',back:'← 03　案例解读',home:'01　研究首页',reset:'重置',
+    title:'产业供应关系',topic:'行业',chip:'半导体',categories:['披露方','年报列名客户'],missing:'暂无样本',coverage:'已覆盖披露方',gap:'暂缺样本',multi:'2022 至 20{end} 财年选例',note:'按财年选取部分客户。名单变化不能证明客户新增或流失。名称可能指品牌、集团或机构。连线不能证明订单金额、当前供货状态或签约主体。尚待独立复核。',back:'← 03　案例解读',home:'01　研究首页',reset:'重置',
     lead:'箭头从供应商指向客户。点击名称，查看每条关系对应的年报和原文页码。',
     documents:'份年报入选',received:'取得时间',provenance:'原件记录',period:'财年',all:'全部年份',select:'选择主体',minus:'缩小',plus:'放大',
     groups:['材料','设备','芯片制造','设计与封测'],
@@ -29,14 +29,42 @@ const colors = ['#69e2cb','#ffbf7b','#98bdff','#df9cec'];
 const catalog=[{id:'chips',view:chips},...sectors.map(s=>({...s,view:network(s)}))];
 let sector=catalog.find(s=>s.id===new URLSearchParams(location.search).get('sector'))||catalog[0];
 let nodes, reports, byId;
-const active=year=>sector.view.links||chips.active(year);
+const active=year=>sector.view.active(year);
 const adjacent=(id,year)=>active(year).filter(([a,b])=>a===id||b===id)
   .map(([a,b,sources])=>({id:a===id?b:a,upstream:b===id,sources}));
 let lang;
 const label=id=>byId.get(id)[lang];
 let selected='tsmc', space=true, yaw=0, pitch=0, zoom=1, drag=null;
 let t;
-const step = () => sector.view.links?2024:[0,2022,2023,2024,2025][Number($('step').value)];
+const years=[0,2022,2023,2024,2025];
+let year=Number(new URLSearchParams(location.search).get('year'));
+function syncFilters() {
+  const url=new URL(location.href);
+  url.searchParams.set('sector',sector.id);
+  if (year) url.searchParams.set('year',year);
+  else url.searchParams.delete('year');
+  history.replaceState(null,'',url);
+}
+function timeline() {
+  const bar=$('timeline');
+  bar.setAttribute('aria-label',t.period);
+  bar.replaceChildren(...years.map(y=>{
+    const button=document.createElement('button'), summary=document.createElement('small');
+    const count=active(y).length;
+    button.textContent=y||t.all;
+    button.disabled=!count;
+    button.setAttribute('aria-pressed',String(y===year));
+    summary.textContent=count?count+' '+t.edges:t.missing;
+    button.append(summary);
+    button.onclick=()=>{
+      year=y;
+      syncFilters();
+      for (const item of bar.children) item.setAttribute('aria-pressed',String(item===button));
+      details();
+    };
+    return button;
+  }));
+}
 const clamp = (n,limit) => Math.max(-limit,Math.min(limit,n));
 function element(parent,tag,attributes) {
   const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -67,17 +95,17 @@ function position(node,rotation) {
 }
 function draw() {
   const rotation=new Euler(pitch,yaw,0,'YXZ');
-  const shown=new Set(active(step()).flatMap(([a,b])=>[a,b]));
+  const shown=new Set(active(year).flatMap(([a,b])=>[a,b]));
   const points=nodes.filter(n=>shown.has(n.id)).map(node=>position(node,rotation)).sort((a,b)=>a.z-b.z);
   const lookup=new Map(points.map(p=>[p.id,p]));
   const world=$('world');
   world.replaceChildren();
-  const connected=new Set(adjacent(selected,step()).map(n=>n.id));
+  const connected=new Set(adjacent(selected,year).map(n=>n.id));
   for (const p of points.filter(p=>p.id===selected || connected.has(p.id))) {
     element(world,'ellipse',{cx:p.x,cy:p.y,rx:91*zoom,ry:76*zoom,
       fill:'url(#halo'+p.group+')'});
   }
-  for (const [from,to] of active(step())) {
+  for (const [from,to] of active(year)) {
     const a=lookup.get(from), b=lookup.get(to);
     const lit=from===selected || to===selected;
     const dx=b.x-a.x, dy=b.y-a.y, length=Math.hypot(dx,dy);
@@ -104,12 +132,15 @@ function draw() {
   }
 }
 function details() {
-  const edges=active(step()), shown=new Set(edges.flatMap(([a,b])=>[a,b]));
+  const edges=active(year), shown=new Set(edges.flatMap(([a,b])=>[a,b]));
   if (!shown.has(selected)) selected=shown.has('tsmc')?'tsmc':edges[0][0];
-  const firm=byId.get(selected), links=adjacent(selected,step());
+  const firm=byId.get(selected), links=adjacent(selected,year);
   $('badge').textContent=shown.size+' '+t.firms+' · '+edges.length+' '+t.edges;
-  const sample=reports.filter(r=>!step()||r.year===step());
-  $('sample').textContent=sample.length+' '+(lang==='en'&&sample.length===1?'report selected':t.documents);
+  const sample=reports.filter(r=>!year||r.year===year);
+  const issuers=[...new Set(reports.map(r=>r.code))];
+  const covered=new Set(sample.map(r=>r.code));
+  const missing=issuers.filter(id=>!covered.has(id));
+  $('sample').textContent=(year||t.all)+' · '+t.coverage+' '+covered.size+'/'+issuers.length+' · '+sample.length+' '+(lang==='en'&&sample.length===1?'report selected':t.documents)+(missing.length?' · '+t.gap+' '+missing.map(label).join(lang==='zh'?'、':', '):'');
   $('provenance').textContent=t.provenance;
   const date=new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeStyle:'medium',timeZone:'UTC'});
   $('receipts').replaceChildren(...sample.map(r=>{
@@ -123,12 +154,10 @@ function details() {
   $('company').replaceChildren(...nodes.filter(n=>shown.has(n.id)).map(n=>
     new Option(label(n.id)+(/^\d/.test(n.id)?' · '+n.id:''),n.id)));
   $('company').value=selected;
-  $('epoch').value=step()||t.all;
-  $('step').setAttribute('aria-valuetext',step()||t.all);
   $('name').textContent=label(selected);
   $('description').textContent=t.groups[firm.group];
   const revenue=$('revenue');
-  revenue.hidden=Boolean(sector.view.links)||!/^\d{6}$/.test(selected);
+  revenue.hidden=sector.id!=='chips'||!/^\d{6}$/.test(selected);
   revenue.href='coverage.html?code='+selected+'#'+lang;
   revenue.textContent=t.revenue;
   $('count').textContent=t.count+' · '+links.length;
@@ -170,16 +199,17 @@ function render() {
   t={...copy[lang]};
   ({nodes,reports}=sector.view);
   byId=new Map(nodes.map(n=>[n.id,n]));
-  const single=Boolean(sector.view.links);
-  if (single) { t.groups=t.categories; t.scope=t.note; }
+  const customerList=sector.id!=='chips';
+  if (customerList) { t.groups=t.categories; t.scope=t.note; }
   $('sector').replaceChildren(...catalog.map(s=>new Option(s[lang]||t.chip,s.id)));
   $('sector').value=sector.id;
-  $('step').disabled=single;
+  if (!years.includes(year)||!active(year).length) { year=0; syncFilters(); }
+  timeline();
   $('topic').textContent=t.topic;
-  $('context').textContent=single?t.single:t.multi;
+  $('context').textContent=t.multi.replace('{end}',String(Math.max(...reports.map(r=>r.year))).slice(-2));
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
   renderAppearance(lang);
-  for (const key of ['back','home','title','badge','lead','reset','select','period','help','scope']) {
+  for (const key of ['back','home','title','badge','lead','reset','select','help','scope']) {
     $(key).textContent=t[key];
   }
   for (const key of ['minus','plus','plot']) $(key).setAttribute('aria-label',t[key]);
@@ -192,15 +222,13 @@ function render() {
 }
 $('sector').onchange=()=>{
   sector=catalog.find(s=>s.id===$('sector').value);
-  const url=new URL(location.href);
-  url.searchParams.set('sector',sector.id);
-  history.replaceState(null,'',url);
-  selected=sector.view.links?sector.view.reports[0].code:'tsmc';
+  if (!active(year).length) year=0;
+  syncFilters();
+  selected=sector.id==='chips'?'tsmc':active(year)[0][0];
   yaw=pitch=0; zoom=1;
   render();
 };
 $('company').onchange=e=>choose(e.target.value);
-$('step').oninput=details;
 $('space').onclick=()=>mode(true);
 $('flat').onclick=()=>mode(false);
 $('reset').onclick=()=>{yaw=pitch=0;zoom=1;draw()};

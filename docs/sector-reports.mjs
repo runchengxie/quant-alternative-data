@@ -1,3 +1,6 @@
+import {groupEvidence} from './galaxy-model.mjs';
+import {historyRows} from './sector-history.mjs';
+
 // Public citations only. Names identify the groups or brands used in the filings.
 export const sectors = [
   {id:'battery',zh:'动力电池',en:'EV batteries',rows:[
@@ -31,28 +34,40 @@ export const sectors = [
   ]}
 ];
 
+const hospitals=new Map([
+  ['凯恩斯医院','Cairns Hospital'],['赫尔辛基城市医院','Helsinki City'],
+  ['新加坡中央医院','Singapore General'],['韩国首尔国立大学医院','Seoul National']
+]);
+
 // Place shared customers between the two issuers. Layout carries no financial meaning.
 export function network(sector) {
-  const reports=sector.rows;
+  const issuers=sector.rows;
+  const reports=issuers.flatMap(issuer=>{
+    const labels=new Map([...issuer.customers,...hospitals]);
+    return [issuer,...historyRows.filter(r=>r.code===issuer.code).map(r=>({
+      ...r,customers:r.names.map(name=>[name,labels.get(name)])
+    }))];
+  }).sort((a,b)=>a.year-b.year);
   const buyers=new Map();
-  const nodes=reports.map(({code:id,zh,en},i)=>({
-    id,zh,en,group:0,x:reports.length===1?0:(i?132:-132),y:0,z:0
+  const nodes=issuers.map(({code:id,zh,en},i)=>({
+    id,zh,en,group:0,x:issuers.length===1?0:(i?132:-132),y:0,z:0
   }));
-  const links=[];
+  const evidence=[];
   for (const report of reports) {
     for (const [zh,en] of report.customers) {
       const id=sector.id+'-'+zh;
       if (!buyers.has(id)) buyers.set(id,{id,zh,en,group:1,owners:[]});
-      buyers.get(id).owners.push(report.code);
-      links.push([report.code,id,[report]]);
+      const owners=buyers.get(id).owners;
+      if (!owners.includes(report.code)) owners.push(report.code);
+      evidence.push({from:report.code,to:id,report});
     }
   }
   const count=buyers.size;
   const ordered=[...buyers.values()].sort((a,b)=>b.owners.length-a.owners.length);
-  const sides=reports.map(r=>ordered.filter(n=>n.owners.length===1 && n.owners[0]===r.code));
+  const sides=issuers.map(r=>ordered.filter(n=>n.owners.length===1 && n.owners[0]===r.code));
   const shared=ordered.filter(n=>n.owners.length>1);
   for (const node of ordered) {
-    if (reports.length===1) {
+    if (issuers.length===1) {
       const angle=2*Math.PI*ordered.indexOf(node)/count;
       Object.assign(node,{x:246*Math.cos(angle),y:205*Math.sin(angle),z:46*Math.cos(2*angle)});
     } else if (node.owners.length>1) {
@@ -64,5 +79,5 @@ export function network(sector) {
     }
     nodes.push(node);
   }
-  return {nodes,reports,links};
+  return {nodes,reports,active:year=>groupEvidence(evidence,year)};
 }

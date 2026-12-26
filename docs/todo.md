@@ -7,7 +7,8 @@
 - [x] Completed 10,000 distinct originals, 5,483 index queries and [coverage counts](research-panel.md). Of 5,459 FY2025 queries, 287 were held, 5,096 eligible and 76 unresolved. Follow-up paused at 1,456 of 5,096 after three incomplete HTTP 200 transfers.
 - [ ] Review access terms and incomplete files before any restart. Reuse verified originals, keep a single throttled worker and stop on refusal. 3,640 eligible files remain.
 - [x] Finished 1,894 [statement checks](parser-benchmark.md) at `6da5090`. Investigate 70 reader failures, 243 unresolved revenue cases and seven prior-year conflicts in the 10,000-file scan.
-- [x] Replaced the fictional network with [annual disclosures](x1.md). Independent review and broader FY2025 evidence remain open.
+- [x] [Annual graph](x1.md) covers 51 filings. NetworkX reproduced 330 annual observations.
+- [ ] Independently review passages and aliases. FY2025 covers five of 16 issuers. Check sources and access terms before filling the other 11 gaps.
 
 Inventory A-share annual reports first. Continue earnings Q&A and R&D milestones as auditable pilots. Pick one market, source and target per experiment. Follow the CN1 checklist below for independent validation of A-share R&D extraction. The original 100 filings remain development data.
 

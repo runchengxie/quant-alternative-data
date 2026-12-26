@@ -6,7 +6,7 @@ h1 {margin:8px 0;font-size:clamp(32px,5vw,54px)}
 .sky {color:#ebf5ff;background:radial-gradient(ellipse at 30% 30%,#17345288,transparent 55%),
   radial-gradient(ellipse at 72% 70%,#36254799,transparent 50%),#070f21;
   border-radius:16px;overflow:hidden;align-self:start}
-.tools,.time {display:flex;align-items:center;gap:7px;padding:14px}
+.tools {display:flex;align-items:center;gap:7px;padding:14px}
 .tools button {border-color:#546680;min-width:38px;min-height:38px;padding:4px 10px;font-size:14px}
 .tools button[aria-pressed=true],.tools button:hover {background:#d0f7ed;color:#102039}
 #minus {margin-left:auto}
@@ -16,9 +16,6 @@ h1 {margin:8px 0;font-size:clamp(32px,5vw,54px)}
 #world text {fill:#f3f8ff;font:600 16px system-ui;stroke:#0c1526;stroke-width:4px;paint-order:stroke}
 #world [data-id] {cursor:pointer}
 #world [data-id]:hover circle:last-of-type {stroke:white;stroke-width:3}
-.time {border-top:1px solid #435069;font-size:14px}
-input {min-width:48px;flex:1;accent-color:#70e4d0}
-output {min-width:3ch}
 aside {border-top:2px solid var(--ink);padding-top:14px}
 aside label {display:block;font-size:14px;color:var(--muted)}
 aside select {width:100%;margin:8px 0 16px;padding:9px}
@@ -44,12 +41,14 @@ aside select {width:100%;margin:8px 0 16px;padding:9px}
 @media(max-width:560px){#world text {font-size:19px}#neighbors {grid-template-columns:1fr}}
 #neighbors small {font-size:12px;margin:2px 0}
 #revenue:not([hidden]) {display:block;font-size:14px;margin-bottom:10px}
-#sample {color:#b2c7db;font-size:12px}
 #receipts code {display:block;overflow-wrap:anywhere;font-size:12px;color:var(--muted)}
 summary {cursor:pointer;color:var(--link)}
-.time {flex-wrap:wrap}
 .filters {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:16px 0}
 #sector {color:var(--ink);border-color:var(--link);font-weight:600;padding:8px}
 #context {font-size:14px;color:var(--muted)}
-.time:has(input:disabled) input {display:none}
-.time:has(input:disabled) output {margin-left:auto}
+#timeline {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#timeline button {padding:10px 2px;font-size:clamp(13px,2vw,17px)}
+#timeline small {display:block;font-size:12px;color:inherit}
+#timeline [aria-pressed=true] {background:var(--ink);color:var(--paper)}
+#timeline button:disabled {opacity:.6;cursor:default}
+#sample {font-size:14px;margin:10px 0 18px}
