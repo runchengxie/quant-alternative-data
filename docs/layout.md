@@ -67,7 +67,9 @@ A reader returning an amount should retain page, currency, original unit, metric
 
 ## Industry galaxy
 
-The [supply network](galaxy.html#en) uses [annual report references](galaxy-model.mjs). The filter selects fiscal years of disclosure. Three.js handles rotation and SVG redraws on interaction or language changes. Run `node tests/galaxy.test.mjs` for timing and supply direction checks. From the repository root, rebuild the math module in a temporary folder as follows. Retain the [MIT license](vendor/three-LICENSE.txt).
+The [network](galaxy.html#en) and [annual table](network-ledger.mjs) share [the industry directory](library.mjs). The [semiconductor sources](galaxy-model.mjs), [other sectors](sector-reports.mjs), [earlier and later reports](sector-history.mjs) and [background pages](network-notes.mjs) keep the PDF URL, file hash, observation time and page together. Use the [Java cross-check](java-audit.md) before adding records. A fiscal year alone cannot date a disclosure.
+
+Play skips gaps. Dragging, the arrow keys and [direct links](galaxy.html?sector=medicine&company=688202&year=2021#en) preserve empty years. The company menu remains available when a label cannot fit. Three.js computes rotation, SVG draws the map and the star field is optional. Run `node tests/galaxy.test.mjs` for the table, timing, play controls, labels and direction. From the repository root, rebuild the math module in a temporary folder as follows. Retain the [MIT license](vendor/three-LICENSE.txt).
 
 ```sh
 out="$PWD/docs/vendor"

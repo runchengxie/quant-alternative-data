@@ -66,6 +66,6 @@ for(const lang of ['zh','en']) {
         }
       }
     }
-    assert.deepEqual([industries.length,reports.size,links],[10,51,110]);
+    assert.deepEqual([industries.length,reports.size,links],[10,75,115]);
   });
 }

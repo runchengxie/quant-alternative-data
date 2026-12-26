@@ -16,7 +16,7 @@ After packaging, use `us-snapshot` to count survivors at each step and `us-sec` 
 
 ## Run from the repository root
 
-Use JDK 21 and Maven 3.9. The first build downloads dependencies. The JAR runs with Java 21 alone.
+Use JDK 21 and Maven 3.9. The first build downloads dependencies. The archive hash check needs only Java 21 after packaging. The optional page check also uses Poppler.
 
 ```sh
 mvn -B -ntp -f src/java/pom.xml clean verify
@@ -57,3 +57,16 @@ Follow [StatementAudit.java](../src/java/src/main/java/filings/cn/StatementAudit
 mvn -B -ntp -f src/java/pom.xml -Dtest=LayoutTest,StatementAuditTest test
 java -jar src/java/target/filing-audit.jar cn-statements --help
 ```
+
+## Check supply relationships against cited pages
+
+Start with `mvn -B -ntp -f src/java/pom.xml -Dtest=LinkAuditTest test`. Follow the CSV match in [LinkAudit.java](../src/java/src/main/java/filings/LinkAudit.java) and the mocked page reader in [LinkAuditTest.java](../src/java/src/test/java/filings/LinkAuditTest.java). Try replacing a full-width letter with a different letter. The reader normalizes width and spacing. A missing label still fails the check.
+
+To reproduce the [industry table](x1.md), use Node.js and Poppler’s `pdftotext` on the archive host. Set `VERIFIED` to the directory containing the [rechecked development registry](research-panel.md), `ROOT` to that registry’s PDF root and `NEW` to a fresh private output directory. Run after packaging. Nothing is downloaded.
+
+```sh
+node tests/network-citations.mjs > "$NEW/links.csv"
+java -jar src/java/target/filing-audit.jar cn-links "$VERIFIED/registry.csv" "$ROOT" "$NEW/links.csv"
+```
+
+[The export](../tests/network-citations.mjs) includes one row per filing. The verifier checks the code, fiscal year, URL, SHA-256 and file bytes before reading the specified one-based PDF page. Each row must have a unique code-year and digest. Only the cited files are opened. This snapshot gives `files=78 links=458 context=6 missing=0`. The six background strings come from three pages. A substring match does not validate meaning, direction or legal identity. Exit 1 reports missing names by index. Exit 2 means an input, extraction or output error. Discard incomplete results. Page text stays local.

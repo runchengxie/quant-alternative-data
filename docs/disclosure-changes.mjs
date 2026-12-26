@@ -19,7 +19,8 @@ export function compare(view,year) {
   const absent=[];
   for (const [a,b,refs] of prior) {
     if (now.has(a+'>'+b)) continue;
-    absent.push({a,b,refs,kind:covered(refs,year)?'unlisted':'missingReport'});
+    const context=refs.some(r=>view.contextOnly?.some(s=>s.year===year && s.code===r.code));
+    absent.push({a,b,refs,kind:covered(refs,year)?'unlisted':context?'notPlotted':'missingReport'});
   }
   return {status,absent};
 }

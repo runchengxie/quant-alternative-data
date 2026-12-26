@@ -16,7 +16,7 @@ export const library = {
   exitMethods: ['exit-evidence','Exit dates and evidence','缺价核对与公告出处','qualifying close 退市整理 复牌'],
   vintage: ['vintages.html','US filings by year','美股年报版本','EdgarTools SEC 10-K 财报 时点 SimFin 版本'],
   rd: ['decade.html?study=rd', 'R&D and growth', '研发与增长', 'R&D investment 研发费用 A股 营收'],
-  network: ['galaxy.html', 'Supply network', '产业图谱', 'suppliers chain galaxy 3D 客户 供应链'],
+  network: ['galaxy.html', 'Supply network', '产业图谱', 'suppliers chain galaxy 3D 客户 供应链 历年披露 产业关系'],
   cases: ['industry.html', 'Chip industry cases', '半导体案例', '采购 供货 关系 case notes'],
   coverage: ['coverage.html', 'Coverage', '数据覆盖', '11457 10000 1457 PDFs 十年原件 五年 缺口 样本 营收 版本 年报 Tushare'],
   pilot: ['projects.html', 'R&D project tracker', '研发项目跟踪', '100 汇川技术 Inovance 项目进展 验证'],
@@ -78,7 +78,7 @@ export function findTopics(query, lang) {
     entries.push({name:s[lang], terms:[s.zh,s.en], href:mapLink(s.id,lang), group:topic('network',lang).name});
     for (const n of s.view.nodes) {
       const code = /^\d{6}$/.test(n.id) ? n.id : '';
-      const extra = ({tsmc:'2330',smic:'688981 00981',sk:'000660',samsung:'005930'})[n.id] || '';
+      const extra = ({tsmc:'2330',umc:'2303 联电 台联电 聯電',smic:'688981 00981',sk:'000660',samsung:'005930'})[n.id] || '';
       entries.push({name:n[lang]+(code?' · '+code:''), group:s[lang],
         href:mapLink(s.id,lang,n.id), terms:[n.en,n.zh,code,extra,s.zh,s.en]});
     }

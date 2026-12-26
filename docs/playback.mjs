@@ -26,7 +26,9 @@ export function player({frames,current,show,status,clock=globalThis}) {
     if (timer!==null) return pause();
     const years=frames();
     if (!years.length) return;
-    if (!years.includes(current()) || current()===years.at(-1)) show(years[0]);
+    if (!years.includes(current()) || current()===years.at(-1)) {
+      show(years.find(y=>y>current())??years[0]);
+    }
     advance();
   }
   return {toggle,seek,pause};

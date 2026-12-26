@@ -4,7 +4,7 @@
 
 ### 26 Dec 2026 UTC
 
-- [x] [Research home](index.html#en) supports search by company, ticker, industry and topic. The 3D preview and [network](galaxy.html#en) share the same 51 reports. The [R&D pilot](projects.html#en) remains available separately.
+- [x] [Research home](index.html#en) supports search by company, ticker, industry and topic. The 3D preview and [network](galaxy.html#en) use the same annual disclosures. The [R&D pilot](projects.html#en) remains available separately.
 - [x] [The front page](index.html#en) compares the same 185 issuers by fiscal year. The [directory](index.html?view=library#en) lists all topics. [Project search](projects.html?project=actuator#en) opens the selected project. See [layout checks](layout.md) and [design sources](reuse.md).
 - [x] [Ten-year study](decade.md) screens structured FY2016–25 mainland financials. R&D and cash protocols at 083f537 and c93a476. Independently recomputed 44 correlation pairs and eight forward tests. Price diagnostics stay local.
 - [x] [International comparison](international.md) covers two SimFin vintaging rules, two HK annual reports and two global-market-research daily receipts. Updated the [reuse log](reuse.md).
@@ -22,7 +22,7 @@
 - [x] Reconciled the two bases for 002567 and quantified the residual for 000785. Highlight annual graph changes and link prior sources.
 - [x] [Rechecked 251 reports](statement-recovery.md) in groups of 62, 181 and eight on the 045a9a6 baseline. Of 243 revenue gaps, 179 matched via Java, 13 more on direct inspection. [Compare three original pages](reading.html#en). No backfill.
 - [ ] Independently review the 47 total-only cases, three unlabelled scopes, one date conflict and open statement lines. Seek issuer rationale for 002567 and consolidation details for 000785.
-- [x] [Annual graph](x1.md) covers 51 filings. NetworkX reproduced 330 annual observations.
+- [x] [Industry reports](x1.md) extend the 4c5b78d baseline to FY2020–25. Of 78 verified pages, 75 support 458 annual observations and three give context. NetworkX reproduced all 115 directed pairs. [Java and Poppler](java-audit.md) found all selected labels. Manual selection preserves coverage gaps.
 - [ ] Independently review passages and aliases. FY2025 covers five of 16 issuers. Check sources and access terms before filling the other 11 gaps.
 
 Inventory A-share annual reports first. Continue earnings Q&A and R&D milestones as auditable pilots. Pick one market, source and target per experiment. Follow the CN1 checklist below for independent validation of A-share R&D extraction. The original 100 filings remain development data.

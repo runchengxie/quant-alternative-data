@@ -35,6 +35,8 @@ export const sectors = [
 ];
 
 const hospitals=new Map([
+  ['英国皇家伦敦医院','Royal London'],['日内瓦大学医院','Geneva University'],
+  ['比利时鲁汶大学医院','UZ Leuven'],['意大利帕多瓦大学附属医院','Padua University'],
   ['凯恩斯医院','Cairns Hospital'],['赫尔辛基城市医院','Helsinki City'],
   ['新加坡中央医院','Singapore General'],['韩国首尔国立大学医院','Seoul National']
 ]);
