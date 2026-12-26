@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import unittest
+from urllib.parse import unquote, urlsplit
 
 from src.quant_alternative_data.__main__ import COMMANDS
 from src.quant_alternative_data.paths import ARTIFACTS, ROOT, example_path
@@ -73,5 +74,7 @@ class LayoutTests(unittest.TestCase):
         for page in [*ROOT.glob("README*.md"), *(ROOT / "docs").glob("*.md")]:
             for link in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
                 if not link.startswith(("https://", "http://", "#")):
-                    target = page.parent / link.split("#")[0]
+                    path = unquote(urlsplit(link).path)
+                    self.assertTrue(path and not Path(path).is_absolute(), link)
+                    target = page.parent / path
                     self.assertTrue(target.exists(), f"{page.name} links to missing {link}")

@@ -57,6 +57,11 @@ export function findTopics(query, lang) {
     entries.push({name:code+' · '+(lang==='zh'?zh:en),group:topic('coverage',lang).name,
       terms:[code,en,zh],href:'coverage.html?code='+code+'#'+lang});
   }
+  for (const [id,en,zh] of [['motor','Frameless motor','高功率密度无框电机'],
+    ['actuator','Linear actuator','直线执行器'],['reducer','Micro planetary reducer','微型行星减速器']]) {
+    entries.push({name:lang==='zh'?zh:en,group:lang==='zh'?'汇川技术':'Inovance',
+      terms:[en,zh,'Inovance','汇川技术','300124'],href:'projects.html?project='+id+'#'+lang});
+  }
   for (const s of industries) {
     entries.push({name:s[lang], terms:[s.zh,s.en], href:mapLink(s.id,lang), group:topic('network',lang).name});
     for (const n of s.view.nodes) {

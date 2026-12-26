@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Explore published financial statements, supplier relationships and a decade of company fundamentals. Trace claims to the original reports.">
+  <meta name="description" content="Read research on earnings quality, industry relationships and the dates behind annual reports. Follow the evidence to the filings.">
   <title>Filing Atlas · Annual report research</title>
+  <meta name="darkreader-lock">
   <script src="theme.js"></script>
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="navigation.css">
   <link rel="stylesheet" href="home.css">
   <script type="module" src="navigation.mjs"></script>
+  <script src="decade-data.js"></script>
   <script type="module" src="home.mjs"></script>
 </head>
 <body class="landing">
@@ -19,76 +21,68 @@
   <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
 </header>
 <main>
-  <div class="mast">
-    <div class="frame">
-      <div class="opening">
-        <div class="eyebrow" id="edition">Alternative data research</div>
-        <h1><span id="line1">Annual reports,</span><br><em id="line2">connected.</em></h1>
-        <p id="introduction">Explore earnings quality and supply chains through public filings. Follow each relationship back to the page that names it.</p>
-        <div class="destinations">
-          <a class="action" id="go-study" href="decade.html">Explore the research</a>
-          <a class="ghost" id="go-map" href="galaxy.html">Supply network</a>
+  <div class="spread">
+    <article class="lead">
+      <div class="kicker" id="section">United States · Research note</div>
+      <h1><a id="headline" href="vintages.html?year=2020">A new date on an old filing</a></h1>
+      <p id="intro">Checking both dates in a financial database left us with no usable pairs for FY2020. Original SEC filings restored 114, among the same 185 firms.</p>
+      <figure id="comparison">
+        <div class="heading">
+          <h2 id="measure">Companies with both years of data</h2>
+          <span id="unit">Out of 185</span>
         </div>
-      </div>
-      <figure id="orb">
-        <svg viewBox="-310 -215 620 430" id="globe" tabindex="0" role="group" aria-labelledby="networkName" aria-describedby="helpText">
-          <defs>
-            <radialGradient id="ocean" cy=".38" cx=".35" r=".69">
-              <stop stop-color="#1a5260" stop-opacity=".3"/>
-              <stop offset=".85" stop-color="#072837" stop-opacity=".15"/>
-              <stop offset="1" stop-color="#40c6b3" stop-opacity=".09"/>
-            </radialGradient>
-            <radialGradient id="spark">
-              <stop stop-color="#b5fff1" stop-opacity=".83"/>
-              <stop offset=".26" stop-color="#61ffe0" stop-opacity=".34"/>
-              <stop offset="1" stop-color="#36e6d3" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="thread">
-              <stop stop-color="#65bcd9" stop-opacity=".5"/>
-              <stop offset=".5" stop-color="#9ffae1"/>
-              <stop offset="1" stop-color="#53d8c8" stop-opacity=".5"/>
-            </linearGradient>
-          </defs>
-          <g id="guide" aria-hidden="true"></g>
-          <g id="links" aria-hidden="true"></g>
-          <g id="subjects"></g>
-        </svg>
+        <div id="legend"></div>
+        <div id="plot">
+          <div id="scale" aria-hidden="true"></div>
+          <div id="periods" role="group" aria-labelledby="measure" aria-describedby="instruction"></div>
+        </div>
         <figcaption>
-          <button id="prev" type="button">←</button>
-          <a id="networkName" href="galaxy.html">Semiconductors</a>
-          <button id="next" type="button">→</button>
+          <div id="instruction"></div>
+          <a id="read-study" href="vintages.html?year=2020">Read the study →</a>
         </figcaption>
-        <div id="helpText"></div>
       </figure>
+    </article>
+    <aside id="notes" aria-label="Research notes"></aside>
+  </div>
+  <section id="industry" aria-labelledby="sector">
+    <div class="sector-notes">
+      <div class="kicker" id="network">Supply chains</div>
+      <h2 id="sector">Industry atlas</h2>
+      <p id="scope"></p>
+      <nav id="industry-list" aria-labelledby="sector"></nav>
+      <p id="limits"></p>
+      <div class="related"><a id="go-map" href="galaxy.html">Open the network</a><a id="cases" href="industry.html">Read the cases</a></div>
     </div>
-  </div>
-  <div class="figures"><div class="frame" id="numbers"></div></div>
-  <div class="frame content">
-    <section aria-labelledby="selected">
-      <div class="headrow">
-        <h2 id="selected">Research highlights</h2>
-        <a id="directory-link" href="index.html?view=library">All topics ↓</a>
-      </div>
-      <div class="picks" id="picks"></div>
-    </section>
-    <section id="directory" aria-labelledby="library-title" tabindex="-1">
-      <div class="headrow">
-        <h2 id="library-title">Research library</h2>
-        <button type="button" id="finder">Search</button>
-      </div>
-      <div id="browse"></div>
-      <div id="industry-list"></div>
-    </section>
-    <noscript>
-      <a href="coverage.html">Sample coverage</a> · <a href="projects.html">R&amp;D projects</a> ·
-      <a href="industry.html">Case notes</a> · <a href="changes.html">Annual changes</a>
-      <p>Interactive charts and search require JavaScript.</p>
-    </noscript>
-    <footer>
-      <p id="disclaimer"></p>
-      <nav><a id="todo"></a><a id="repo">GitHub ↗</a><a id="top" href="index.html"></a></nav>
-    </footer>
-  </div>
+    <figure id="orb">
+      <svg viewBox="-310 -215 620 430" id="globe" tabindex="0" role="group" aria-labelledby="networkName" aria-describedby="helpText">
+        <g id="guide" aria-hidden="true"></g>
+        <g id="links" aria-hidden="true"></g>
+        <g id="subjects"></g>
+      </svg>
+      <figcaption>
+        <button id="prev" type="button">←</button>
+        <a id="networkName" href="galaxy.html">Semiconductors</a>
+        <button id="next" type="button">→</button>
+      </figcaption>
+      <div id="helpText"></div>
+    </figure>
+  </section>
+  <section id="directory" aria-labelledby="library-title" tabindex="-1">
+    <div class="heading">
+      <h2 id="library-title">Research library</h2>
+      <button type="button" id="finder">Search</button>
+    </div>
+    <div id="browse"></div>
+  </section>
+  <noscript>
+    <a href="coverage.html">Sample coverage</a> · <a href="projects.html">R&amp;D projects</a> ·
+    <a href="decade.html">Fundamentals</a> · <a href="changes.html">Annual changes</a>
+    <p>Interactive charts and search require JavaScript.</p>
+  </noscript>
+  <footer>
+    <p id="disclaimer"></p>
+    <nav><a id="todo"></a><a id="repo">GitHub ↗</a><a id="top" href="index.html"></a></nav>
+  </footer>
 </main>
 </body>
 </html>

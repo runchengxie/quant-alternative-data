@@ -1,11 +1,11 @@
 main {max-width:1280px}
 h1 {margin:8px 0;font-size:clamp(32px,5vw,54px)}
-#badge {border:1px solid var(--border);border-radius:20px;padding:3px 14px;font-size:14px}
+#badge {color:var(--muted);font-size:14px}
 #lead {margin:6px 0 20px}
 .workspace {display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px}
 .sky {color:#ebf5ff;background:radial-gradient(ellipse at 30% 30%,#17345288,transparent 55%),
   radial-gradient(ellipse at 72% 70%,#36254799,transparent 50%),#070f21;
-  border-radius:16px;overflow:hidden;align-self:start}
+  border-radius:2px;overflow:hidden;align-self:start}
 .tools {display:flex;align-items:center;gap:7px;padding:14px}
 .tools button {border-color:#546680;min-width:38px;min-height:38px;padding:4px 10px;font-size:14px}
 .tools button[aria-pressed=true],.tools button:hover {background:#d0f7ed;color:#102039}

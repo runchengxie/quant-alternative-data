@@ -6,6 +6,21 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 26 December 2026
 
+### Reading layouts
+
+The [Gazeta demo](https://gazeta.xocoweb.workers.dev/) illustrates a lead story and a narrower column of shorter notes. The [commercial theme listing](https://astro.build/themes/details/gazeta/) was available on the review date. No theme, fonts or code were purchased or imported. The [Tufte CSS example](https://edwardtufte.github.io/tufte-css/) puts notes next to the text they qualify. The [FT Visual Vocabulary](https://ft-interactive.github.io/visual-vocabulary/) illustrates comparisons on common scales. The new layout uses locally drawn figures, existing aggregate data and native HTML controls.
+
+| Repository | License · last push (UTC) | Decision |
+|---|---|---|
+| [Tufte CSS](https://github.com/edwardtufte/tufte-css) | MIT · 2026-06-24 | Keep notes adjacent to figures and reflow them on phones. Use existing typefaces for both scripts. |
+| [The Pudding starter](https://github.com/the-pudding/svelte-starter) | MIT · 2026-12-16 | Useful for longer data stories. No Svelte build for nine static pages. |
+| [FT Visual Vocabulary](https://github.com/ft-interactive/visual-vocabulary) | License undetected by GitHub · 2021-08-18 | Reference only. Source values, interaction and drawing are local. |
+| [OWID Grapher](https://github.com/owid/owid-grapher) | GitHub returned NOASSERTION · 2026-12-25 | Revisit for a larger indicator catalogue after checking individual licenses. |
+
+These four repositories were unarchived. Activity dates describe repository pushes, not releases.
+
+### Research tools
+
 GitHub repository metadata showed all four projects unarchived. Last push dates below are UTC activity signals only.
 
 | Project | License · last push | Decision and next check |

@@ -1,11 +1,11 @@
 import {topic, findTopics} from './library.mjs';
 
 const labels = {
-  en:{title:'Main navigation', skip:'Skip to content', search:'Search',
+  en:{compact:['Home','Research','Network','Data','Index'],section:'Annual report research', title:'Main navigation', skip:'Skip to content', search:'Search',
     hint:'Company, ticker, industry or topic', empty:'No matches. Try a company name or a shorter phrase.',
     close:'Close', library:'All topics', pages:'Pages', papers:'Notes', more:'Related pages',
     menu:'Navigation menu', popular:'Quick links', results:'Matches'},
-  zh:{title:'主导航', skip:'跳到正文',  search:'搜索', hint:'搜索公司、股票代码、行业或主题',
+  zh:{compact:['首页','十年研究','产业图谱','数据覆盖','目录'],section:'财报与产业研究', title:'主导航', skip:'跳到正文',  search:'搜索', hint:'搜索公司、股票代码、行业或主题',
     empty:'没有找到结果，试试公司简称或更短的关键词。',close:'关闭', library:'全部主题',
     pages:'互动页面', papers:'研究文档',more:'相关页面',menu:'导航菜单',popular:'常用入口',results:'匹配结果'}
 };
@@ -22,12 +22,8 @@ document.body.prepend(skip, bar);
 bar.className='atlas-nav';
 bar.innerHTML=`
 <div class="atlas-row">
-  <a class="brand" href="index.html">
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-      <circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="14" transform="rotate(42 16 16)"/>
-      <path d="M3 19Q12 26 29 12"/><circle cx="24" cy="6" r="3.6" fill="currentColor" stroke="none"/>
-    </svg>Filing Atlas
-  </a>
+  <div class="issue"><span id="atlas-section"></span><time datetime="2026-12-26" id="atlas-date"></time></div>
+  <a class="brand" href="index.html">Filing <i>Atlas</i></a>
   <nav id="atlas-sections"></nav>
   <div class="atlas-actions">
     <button id="atlas-query" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k /">
@@ -64,20 +60,31 @@ function draw() {
   lang=location.hash==='#zh'?'zh':'en';
   t=labels[lang];
   skip.textContent=t.skip;
+  get('section').textContent=t.section;
+  const issueDate=get('date');
+  issueDate.textContent=new Intl.DateTimeFormat(lang==='zh'?'zh-CN':'en-GB',
+    {dateStyle:'long',timeZone:'UTC'}).format(new Date(issueDate.dateTime))+' UTC';
   bar.querySelector('.brand').href=topic('overview',lang).href;
   nav.setAttribute('aria-label',t.title);
   const home=location.pathname.endsWith('/');
+  const sectionLabel=(a,full,i)=>{
+    const compact=document.createElement('span'),label=document.createElement('span');
+    label.textContent=full;
+    compact.textContent=t.compact[i];
+    compact.className='short';
+    a.append(label,compact);
+  };
   const directoryView=(home || location.pathname.endsWith('/index.html')) && new URLSearchParams(location.search).get('view')==='library';
-  nav.replaceChildren(...['overview','cash','network','coverage'].map(key=>{
+  nav.replaceChildren(...['overview','cash','network','coverage'].map((key,i)=>{
     const a=document.createElement('a'), page=topic(key,lang);
     a.href=page.href;
-    a.textContent=page.name;
+    sectionLabel(a,page.name,i);
     if ((new URL(a.href).pathname===location.pathname || home && key==='overview') && !directoryView) a.setAttribute('aria-current','page');
     return a;
   }));
   const all=document.createElement('a');
   all.href='index.html?view=library#'+lang;
-  all.textContent=t.library;
+  sectionLabel(all,t.library,4);
   if (directoryView) {
     all.setAttribute('aria-current','page');
     all.onclick=e=>{

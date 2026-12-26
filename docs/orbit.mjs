@@ -8,30 +8,26 @@ function shape(parent,tag,props) {
   return el;
 }
 
-// The dotted sphere is a graticule. Only the bright nodes and edges represent disclosures.
+// A reference grid only. The network is laid out by group, not geography.
 export function grid(parent) {
-  shape(parent,'circle',{r:182,fill:'url(#ocean)',stroke:'#83d6e1','stroke-opacity':0.34});
-  const rot=new Euler(-.34,.2,-.35);
-  const dots=['','',''];
-  for(let i=1;i<52;i++) {
-    const lat=i*Math.PI/52, count=Math.round(104*Math.sin(lat));
-    for(let j=0;j<count;j++) {
-      const lon=j*2*Math.PI/count;
-      const v=new Vector3(Math.cos(lon)*Math.sin(lat),Math.cos(lat),Math.sin(lon)*Math.sin(lat)).applyEuler(rot);
-      const batch=v.z<0?0:v.z<.5?1:2;
-      dots[batch]+='M'+(v.x*182).toFixed(1)+' '+(v.y*182).toFixed(1)+'h.01';
+  const rotation=new Euler(-.28,.1,-.35);
+  const path=(d,opacity)=>shape(parent,'path',{d,fill:'none',stroke:'var(--border)',
+    'stroke-width':.85,'stroke-opacity':opacity});
+  shape(parent,'circle',{r:183,fill:'none',stroke:'var(--border)','stroke-opacity':.65});
+  const lines=(fixed,parallel)=>{
+    let d='',visible=false;
+    for(let i=0;i<=180;i++) {
+      const offset=(i-90)*Math.PI/90;
+      const lon=parallel?offset:fixed;
+      const lat=parallel?fixed:offset/2;
+      const v=new Vector3(Math.cos(lat)*Math.cos(lon),Math.sin(lat),Math.cos(lat)*Math.sin(lon)).applyEuler(rotation);
+      if(v.z>=0) d+=(visible?'L':'M')+(v.x*183).toFixed(1)+' '+(v.y*183).toFixed(1);
+      visible=v.z>=0;
     }
-  }
-  dots.forEach((d,i)=>shape(parent,'path',{d,stroke:'#95dfdc','stroke-width':i===1?1.9:1.4,
-    'stroke-opacity':[.1,.4,.28][i],'stroke-linecap':'round'}));
-  for (const [rx,ry,angle,opacity] of [[278,69,-22,.41],[245,97,36,.24],[210,102,-58,.22],[201,200,0,.21]]) {
-    shape(parent,'ellipse',{rx,ry,transform:'rotate('+angle+')',fill:'none',stroke:'#84e1da',
-      'stroke-width':.9,'stroke-opacity':opacity,'stroke-dasharray':angle?'none':'2 6'});
-  }
-  for(const a of [-.5,.42,1.14,2.75,3.42,4.32]) {
-    const x=Math.cos(a)*278,y=Math.sin(a)*69;
-    shape(parent,'circle',{cx:x,cy:y,r:2,transform:'rotate(-22)',fill:'#98dcd2',opacity:.76});
-  }
+    if(d) path(d,fixed===0?.64:.28);
+  };
+  for(let i=-5;i<=5;i++) lines(i*Math.PI/12,true);
+  for(let i=-12;i<12;i++) lines(i*Math.PI/12,false);
 }
 
 export function projection(industry, yaw, pitch) {
@@ -89,20 +85,19 @@ export function constellation(svg) {
       const cx=(p.x+q.x)/2+(q.y-p.y)*.17;
       const cy=(p.y+q.y)/2-(q.x-p.x)*.17;
       shape(trails,'path',{d:'M'+p.x+' '+p.y+' Q'+cx+' '+cy+' '+q.x+' '+q.y,
-        fill:'none',stroke:'url(#thread)','stroke-width':1.5,opacity:p.z+q.z>0?.95:.67});
+        fill:'none',stroke:'var(--bar)','stroke-width':1.65,opacity:p.z+q.z>0?.96:.58});
     }
     for(const p of [...points].sort((a,b)=>a.z-b.z)) {
       const label=labels.get(p.id), r=p.r;
       const star=shape(stars,'a',{href:mapLink(sector.id,lang,p.id),'aria-label':p[lang],tabindex:label?'0':'-1'});
       shape(star,'title',{}).textContent=p[lang];
-      shape(star,'circle',{cx:p.x,cy:p.y,r:r*4,fill:'url(#spark)','pointer-events':'none'});
       shape(star,'circle',{cx:p.x,cy:p.y,r:12,fill:'transparent'});
-      shape(star,'circle',{cx:p.x,cy:p.y,r,fill:p.degree>2?'#ffcf88':'#88f2dd',stroke:'#e5fff4','stroke-width':1});
-      if (p.degree>2) shape(star,'circle',{cx:p.x,cy:p.y,r:r+4,fill:'none',stroke:'#edca8c','stroke-opacity':.65});
+      shape(star,'circle',{cx:p.x,cy:p.y,r,fill:p.degree>2?'var(--print)':'var(--ink)',stroke:'var(--paper)','stroke-width':1.4});
+      if (p.degree>2) shape(star,'circle',{cx:p.x,cy:p.y,r:r+4,fill:'none',stroke:'var(--print)','stroke-opacity':.65});
       if (label) {
         const {x,y,w,h,font}=label;
-        shape(star,'rect',{x,y,width:w,height:h,rx:6,fill:'#102d3e','fill-opacity':.95,stroke:'#96ddda','stroke-opacity':.28});
-        shape(star,'text',{x:x+w/2,y:y+h/2+font*.34,'font-size':font,'text-anchor':'middle',fill:'#e7fffa'}).textContent=p[lang];
+        shape(star,'rect',{x,y,width:w,height:h,fill:'transparent'});
+        shape(star,'text',{x:x+w/2,y:y+h/2+font*.34,'font-size':font,'text-anchor':'middle',fill:'var(--ink)'}).textContent=p[lang];
       }
     }
     links.replaceChildren(trails);

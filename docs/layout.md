@@ -8,6 +8,10 @@ Run `python3 -m src.quant_alternative_data --help` from the checkout root. For a
 
 [Home](index.html#en) links to the research and industry views. The [R&D tracker](projects.html#en) retains the original 100-report development sample. Press `/` or `Ctrl/⌘ + K` to look up an English or Chinese name or a ticker. Network links retain the sector, selected name and fiscal year. Use the arrow keys to rotate the preview. The full network lists every node in a menu. Search covers indexed topics and names only. It does not scan report text.
 
+Choose a fiscal year on the [front page](index.html#en) with a click, the arrow keys, Home or End. The link below the chart opens that year in the [US comparison](vintages.html?year=2020#en). Its 185 common companies are a subset of the 186 SEC issuers. The snapshot can contain later revisions. A dash means unavailable. On the [library page](index.html?view=library#en) the directory comes first. Search accepts project names such as [linear actuator](projects.html?project=actuator#en).
+
+The edition uses [published US counts](vintage-data.mjs), [forecast summaries](decade-data.js) and [missing-price counts](exit-counts.mjs). Check the wording in [edition.mjs](edition.mjs), coverage and masthead date when changing the feature. The actuator drawing illustrates the category without reproducing a company design. Pages provide system, light and dark modes. They [request that Dark Reader skip recolouring](https://github.com/darkreader/darkreader/blob/main/CONTRIBUTING.md#disabling-dark-reader-on-your-site) because a second pass can obscure chart labels.
+
 Maintain the page directory in [library.mjs](library.mjs). Add both translations, check links and run `node --test tests/*.test.mjs`. Private reports remain standalone without site search.
 
 ## Code
