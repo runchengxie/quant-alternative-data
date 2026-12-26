@@ -46,3 +46,12 @@ java -jar src/java/target/filing-audit.jar artifacts/studies/filings.csv "$PDF_R
 ## 跟着一份缺价记录读 Java
 
 在 [ExitWindow.java](../src/java/src/main/java/filings/exits/ExitWindow.java) 查看同一报价在买回和卖出方向的不同风险。用 `mvn -B -ntp -f src/java/pom.xml -Dtest=ExitWindowTest,ExitAuditTest test` 运行临时样例。试着让退市日期和首次新报价恰好在同一天。原有记录必须保留为空。打包后用 `cn-exits` 运行[离线复算](exit-evidence.zh-CN.md)。
+
+## 用 Java 读合并利润表
+
+从 [StatementAudit.java](../src/java/src/main/java/filings/cn/StatementAudit.java) 的版面指纹检查读到 [Heading.java](../src/java/src/main/java/filings/cn/Heading.java) 和 [Layout.java](../src/java/src/main/java/filings/cn/Layout.java)。在 [LayoutTest.java](../src/java/src/test/java/filings/cn/LayoutTest.java) 中互换集团和母公司表头，或把本年金额留空，先判断为什么该拒绝取数，再运行测试。私有输入见[复算指南](statement-recovery.zh-CN.md)。每份年报输出七行，退出码非零时不要使用部分结果。
+
+```sh
+mvn -B -ntp -f src/java/pom.xml -Dtest=LayoutTest,StatementAuditTest test
+java -jar src/java/target/filing-audit.jar cn-statements --help
+```

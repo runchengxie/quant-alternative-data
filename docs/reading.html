@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="darkreader-lock">
+<title>Reading a filing · Filing Atlas</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="reading.css">
+<script type="module" src="navigation.mjs"></script>
+<main>
+  <header>Filing Atlas<div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div></header>
+  <article>
+    <div class="dateline"><span id="series"></span><span id="folio"></span></div>
+    <h1 id="title">Two revenue lines in one filing</h1>
+    <p id="standfirst"></p>
+    <nav id="cases"></nav>
+    <div class="spread">
+      <div class="ledger">
+        <table>
+          <caption id="issuer"></caption>
+          <thead><tr><th scope="col" id="label"></th><th scope="col" id="units"></th></tr></thead>
+          <tbody id="entries"></tbody>
+        </table>
+        <div class="source"><a id="filing"></a><span id="as-of"></span></div>
+      </div>
+      <aside>
+        <div class="rubric" id="annotation"></div>
+        <div class="amount"><span id="number"></span> <span id="scale"></span></div>
+        <p id="explanation"></p>
+      </aside>
+    </div>
+    <section id="results">
+      <h2 id="count-title"></h2>
+      <p id="population"></p>
+      <div class="spread review">
+        <figure>
+          <div id="sheet" aria-hidden="true"></div>
+          <figcaption id="caption"></figcaption>
+        </figure>
+        <div>
+          <div id="legend" role="group" aria-labelledby="count-title"></div>
+          <p id="diagnostic" aria-live="polite"></p>
+        </div>
+      </div>
+      <p id="limit"></p>
+    </section>
+    <section id="checks">
+      <h2 id="other-title"></h2>
+      <p id="failed"></p>
+      <table aria-labelledby="other-title">
+        <thead><tr id="other-head"></tr></thead>
+        <tbody id="other-fields"></tbody>
+      </table>
+      <p id="rd"></p>
+    </section>
+    <footer><nav><a id="coverage"></a><a id="method"></a><a id="baseline"></a></nav></footer>
+  </article>
+</main>
+<script type="module" src="reading.mjs"></script>
+</html>

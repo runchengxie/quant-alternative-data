@@ -12,6 +12,8 @@
 
 首页使用已公开的[美股配对数量](vintage-data.mjs)、[预测汇总](decade-data.js)和[缺价统计](exit-counts.mjs)。更换主文时核对 [edition.mjs](edition.mjs) 的表述、样本范围和刊期。执行器插图只作示意，不对应公司的实际产品设计。本站支持跟随系统、浅色和深色模式。为避免图表文字被二次改色遮住，页面[请求 Dark Reader 跳过改色](https://github.com/darkreader/darkreader/blob/main/CONTRIBUTING.md#disabling-dark-reader-on-your-site)。
 
+从[读年报](reading.html#zh)进入，或搜索[东方电气](reading.html?code=600875#zh)。核对[各行金额](reading-model.mjs)时查看所链接的原页，按[复查步骤](statement-recovery.zh-CN.md)重算[汇总](statement-counts.mjs)。
+
 页面和研究目录由 [library.mjs](library.mjs) 维护。新增入口时补齐两种语言、检查链接，并运行 `node --test tests/*.test.mjs`。生成本地研究报告时继续使用独立页面，不加载站点搜索。
 
 ## 代码

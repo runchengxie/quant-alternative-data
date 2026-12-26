@@ -6,6 +6,20 @@
 
 ## 2026 年 12 月 26 日
 
+### 年报版式核对
+
+[251 份疑难年报](statement-recovery.zh-CN.md)复用前次对照的原件清单和离线核对方法。Java 沿用 [Poppler 26.12.0](https://archlinux.org/packages/extra/x86_64/poppler/) 的版面文本，系统包列出 GPL 等多项许可。[Tesseract 5.5.6](https://archlinux.org/packages/extra/x86_64/tesseract/) 用于查找扫描报表，[程序代码采用 Apache 2.0](https://github.com/tesseract-ocr/tesseract)。不分发工具、语言模型、PDF 或提取页。
+
+| 项目 | 许可及最近推送日期（UTC） | 决定 |
+|---|---|---|
+| [Apache PDFBox](https://pdfbox.apache.org/3.0/faq.html) | Apache 2.0 · 2026-12-26 | 保留文字顺序和缺字测试。更换 PDF 工具会改变本次输入。 |
+| [Tabula Java](https://github.com/tabulapdf/tabula-java) | MIT · 2025-03-19 | 有文字层时可用来核查表线和单元格位置，报表口径仍需判断。 |
+| [Docling PDF](https://github.com/docling-project/docling-pdf) | MIT · 2026-12-18 | 保留前 40 份对照。[完整 OCR 流程](https://docling-project.github.io/docling/reference/pipeline_options/)需要另备验证样本。 |
+| [A-Share Financials](https://github.com/alicexl/a-share-financials) | README 写明 MIT，GitHub 未识别 · 2026-09-21 | 复用已有结果，保留误取母公司列的反例。 |
+| [Moqian Fin Lens](https://github.com/zhaoxuejie/moqian-fin-lens) | MIT · 2026-11-05 | 用原有 70 份失败记录建立复查清单，保留前次对照。 |
+
+核对时五个仓库均未归档。具体版本见[前次对照](parser-benchmark.zh-CN.md)。这次不比较速度。
+
 ### 网页排版
 
 [Gazeta 演示页](https://gazeta.xocoweb.workers.dev/)用主文搭配窄栏短文。核查时可访问[付费主题页](https://astro.build/themes/details/gazeta/)，未购买或引入其主题、字体和代码。[Tufte CSS 示例](https://edwardtufte.github.io/tufte-css/)把说明放在对应正文旁边。[FT 图表目录](https://ft-interactive.github.io/visual-vocabulary/)展示如何用同一刻度比较数量。本站自行绘图，沿用现有汇总数据和浏览器原生控件。

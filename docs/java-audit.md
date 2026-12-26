@@ -46,3 +46,12 @@ Read [Registry.java](../src/java/src/main/java/filings/Registry.java) for record
 ## Trace a missing exit with Java
 
 Read [ExitWindow.java](../src/java/src/main/java/filings/exits/ExitWindow.java) to see why the same quote can imply different risks for a sale and a cover. Run `mvn -B -ntp -f src/java/pom.xml -Dtest=ExitWindowTest,ExitAuditTest test` on synthetic inputs. Put the first new quote on the delisting date. The original must remain missing. After packaging, use `cn-exits` for [offline replay](exit-evidence.md).
+
+## Read a consolidated income statement
+
+Follow [StatementAudit.java](../src/java/src/main/java/filings/cn/StatementAudit.java) from the layout digest into [Heading.java](../src/java/src/main/java/filings/cn/Heading.java) and [Layout.java](../src/java/src/main/java/filings/cn/Layout.java). In [LayoutTest.java](../src/java/src/test/java/filings/cn/LayoutTest.java), swap the group and parent labels or blank a current-year column. Predict why the amount must be withheld, then run the tests. The [replay guide](statement-recovery.md) explains the private inputs. The reader emits seven rows per filing. Discard partial output on any nonzero exit.
+
+```sh
+mvn -B -ntp -f src/java/pom.xml -Dtest=LayoutTest,StatementAuditTest test
+java -jar src/java/target/filing-audit.jar cn-statements --help
+```

@@ -15,6 +15,9 @@ const copy = {
     chart:'Coverage by fiscal year', options:['Single year','Two consecutive years','Five consecutive years','Revenue candidates'],
     unit:'Count by final fiscal year. Revenue candidates exclude multiple versions. Each view has its own scale.',
     sampleNote:'1,263 codes span FY2020–24 and 263 span FY2021–25. The later FY2025 collection is excluded.',
+    secondTitle:'What happened to the 243 revenue gaps?',
+    secondNote:'We matched 179 amounts and dates by reading consolidated tables in Java and 13 more by checking the original pages. Another 47 matched only total operating revenue. Four remain open.',
+    reading:'Compare the two lines in Dongfang Electric’s report →',
     reader:'How did reported revenue change?',
     basis:'Seven retrospective examples in CNY. NSIG reports in ten thousands of yuan, rounded to 100 yuan. Each row links to the original PDF page. Company revenue cannot be assigned to a named customer.',
     audit:'Of 10,000 PDFs, 4,677 yielded revenue candidates, 5,317 need review and six were withheld as multiple versions. Seven of 2,434 consecutive pairs disagreed on the prior year.',
@@ -35,6 +38,9 @@ const copy = {
     chart:'各财年覆盖情况', options:['单年','连续两年','连续五年','营收候选'],
     unit:'按结束财年计数。营收候选排除多版本。各视图按自身最大值缩放。',
     sampleNote:'1,263 个代码集齐 2020 至 2024 财年的年报，263 个集齐 2021 至 2025 财年。后续补采不计入本快照。',
+    secondTitle:'原先缺营业收入的 243 份，查到了多少？',
+    secondNote:'Java 读取合并报表后，179 份金额和公告日吻合。查看原页又找到 13 份。另有 47 份只对上营业总收入，4 份仍待核对。',
+    reading:'看东方电气同一张表上的两种收入 →',
     reader:'年报披露的营收有何变化？',
     basis:'七个案例均以人民币元展示。沪硅产业原表使用万元，精确到百元。点击各行打开原文页。公司整体营收不能归到某个客户名下。',
     audit:'10,000 份原件中，4,677 份提取到营收候选，5,317 份待复核，6 份因多版本单列。2,434 对相邻年报中，7 对的上年金额不一致。',
@@ -115,6 +121,7 @@ function render() {
   el('switch').onclick = () => { location.hash = zh ? 'en' : 'zh'; };
   for (const [id,value] of Object.entries(t)) if (typeof value === 'string' && !['sensitivity','restrictedScope'].includes(id)) el(id).textContent = value;
   el('home').href = 'index.html#' + lang;
+  el('reading').href = 'reading.html#'+lang;
   el('industry').href = 'industry.html#' + lang;
   el('methods').href = 'https://github.com/runchengxie/quant-alternative-data/blob/main/docs/research-panel' +
     (zh ? '.zh-CN' : '') + '.md';

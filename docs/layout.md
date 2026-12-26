@@ -12,6 +12,8 @@ Choose a fiscal year on the [front page](index.html#en) with a click, the arrow 
 
 The edition uses [published US counts](vintage-data.mjs), [forecast summaries](decade-data.js) and [missing-price counts](exit-counts.mjs). Check the wording in [edition.mjs](edition.mjs), coverage and masthead date when changing the feature. The actuator drawing illustrates the category without reproducing a company design. Pages provide system, light and dark modes. They [request that Dark Reader skip recolouring](https://github.com/darkreader/darkreader/blob/main/CONTRIBUTING.md#disabling-dark-reader-on-your-site) because a second pass can obscure chart labels.
 
+Open [Reading a filing](reading.html#en) or search for [Dongfang Electric](reading.html?code=600875#en). Verify each [reported line](reading-model.mjs) against the linked page and reproduce the [counts](statement-counts.mjs) via the [second comparison](statement-recovery.md).
+
 Maintain the page directory in [library.mjs](library.mjs). Add both translations, check links and run `node --test tests/*.test.mjs`. Private reports remain standalone without site search.
 
 ## Code

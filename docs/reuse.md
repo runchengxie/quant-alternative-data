@@ -6,6 +6,20 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 26 December 2026
 
+### Reading hard-to-parse statements
+
+For [251 unresolved files](statement-recovery.md) we retained the document receipts and offline comparison from the first benchmark. Java reads the existing [Poppler 26.12.0](https://archlinux.org/packages/extra/x86_64/poppler/) layout format. The system package lists several licenses including GPL. [Tesseract 5.5.6](https://archlinux.org/packages/extra/x86_64/tesseract/) ([Apache 2.0 code](https://github.com/tesseract-ocr/tesseract)) helped locate scanned tables. We do not redistribute the tools, language data, PDFs or extracted pages.
+
+| Project | License · last push (UTC) | Decision |
+|---|---|---|
+| [Apache PDFBox](https://pdfbox.apache.org/3.0/faq.html) | Apache 2.0 · Dec 26, 2026 | Keep text ordering and missing glyphs as test cases. A new PDF reader would change the input in this comparison. |
+| [Tabula Java](https://github.com/tabulapdf/tabula-java) | MIT · Mar 19, 2025 | Consider for ruling lines and cell coordinates when an embedded text layer is available. It cannot establish reporting scope. |
+| [Docling PDF](https://github.com/docling-project/docling-pdf) | MIT · Dec 18, 2026 | Earlier 40-file comparison retained. A [full OCR pipeline](https://docling-project.github.io/docling/reference/pipeline_options/) would require a new validation set. |
+| [A-Share Financials](https://github.com/alicexl/a-share-financials) | README says MIT, GitHub undetected · Sep 21, 2026 | Reuse earlier results. Keep a parent-column counterexample. |
+| [Moqian Fin Lens](https://github.com/zhaoxuejie/moqian-fin-lens) | MIT · Nov 5, 2026 | Reuse the 70 failed reads to form the second queue. Preserve the first benchmark. |
+
+All five repositories were unarchived when checked. See the [original comparison](parser-benchmark.md) for library versions. No claim of a faster reader.
+
 ### Reading layouts
 
 The [Gazeta demo](https://gazeta.xocoweb.workers.dev/) illustrates a lead story and a narrower column of shorter notes. The [commercial theme listing](https://astro.build/themes/details/gazeta/) was available on the review date. No theme, fonts or code were purchased or imported. The [Tufte CSS example](https://edwardtufte.github.io/tufte-css/) puts notes next to the text they qualify. The [FT Visual Vocabulary](https://ft-interactive.github.io/visual-vocabulary/) illustrates comparisons on common scales. The new layout uses locally drawn figures, existing aggregate data and native HTML controls.

@@ -54,6 +54,8 @@ for (const lang of ['en','zh']) {
     assert.equal(page('projects',lang).panel.href,'coverage.html#'+lang);
     const n = page('coverage',lang);
     assert.equal(n.filings.children.length,5);
+    assert.equal(n.reading.href,'reading.html#'+lang);
+    for(const count of [179,13,47]) assert.ok(n.secondNote.textContent.includes(count));
     assert.equal(n.totals.children[0].children[0].textContent,'10,000');
     assert.deepEqual(n.checks.children.map(r=>r.children[2].textContent),['1660','1563','1721','1721','1720']);
     assert.match(n.answer.textContent,/22.00%/);
