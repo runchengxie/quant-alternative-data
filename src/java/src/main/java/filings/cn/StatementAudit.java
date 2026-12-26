@@ -1,0 +1,146 @@
+package filings.cn;
+
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVPrinter;
+import org.apache.commons.csv.DuplicateHeaderMode;
+
+import java.io.IOException;
+import java.io.PrintStream;
+import java.io.UncheckedIOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HashSet;
+import java.util.HexFormat;
+import java.util.List;
+import java.util.Set;
+
+/** Local layout receipts in, one row per field per document out, including failures. */
+public final class StatementAudit {
+    private StatementAudit() {}
+
+    public static final String HELP =
+            "java -jar filing-audit.jar cn-statements MANIFEST.csv LAYOUT_DIR";
+    private static final List<String> HEADER =
+            List.of("code", "year", "group", "sha256", "layout_sha256", "pages");
+    private static final CSVFormat INPUT =
+            CSVFormat.RFC4180
+                    .builder()
+                    .setHeader()
+                    .setSkipHeaderRecord(true)
+                    .setDuplicateHeaderMode(DuplicateHeaderMode.DISALLOW)
+                    .get();
+
+    private static String digest(byte[] bytes) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+        } catch (NoSuchAlgorithmException e) {
+            throw new AssertionError(e);
+        }
+    }
+
+    private static String layout(Path folder, String id, String expected, int pages)
+            throws IOException {
+        Path path = folder.resolve(id + ".txt");
+        if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)
+                || Files.size(path) > 64L * 1024 * 1024)
+            throw new IllegalArgumentException("Expected bounded layout file");
+        byte[] bytes = Files.readAllBytes(path);
+        if (!digest(bytes).equals(expected)) throw new IllegalArgumentException("Changed layout");
+        String text = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
+        if (pages < 1
+                || !text.endsWith("\f")
+                || text.chars().filter(c -> c == '\f').count() != pages)
+            throw new IllegalArgumentException("Page count mismatch");
+        return text;
+    }
+
+    static void verify(Path manifest, Path folder, PrintStream out) throws IOException {
+        if (!Files.isDirectory(folder, LinkOption.NOFOLLOW_LINKS)
+                || !Files.isRegularFile(manifest, LinkOption.NOFOLLOW_LINKS))
+            throw new IllegalArgumentException("Missing or linked source");
+        var ids = new HashSet<String>();
+        var years = new HashSet<String>();
+        var csv = new CSVPrinter(out, CSVFormat.RFC4180);
+        csv.printRecord(
+                "sha256",
+                "layout_sha256",
+                "field",
+                "status",
+                "page",
+                "line",
+                "heading_page",
+                "columns",
+                "scale",
+                "amount",
+                "step");
+        try (var in = Files.newBufferedReader(manifest);
+                var records = INPUT.parse(in)) {
+            if (!records.getHeaderNames().equals(HEADER))
+                throw new IllegalArgumentException("Manifest columns");
+            for (var record : records) {
+                if (!record.isConsistent()) throw new IllegalArgumentException("Malformed receipt");
+                String id = record.get("sha256"), layoutId = record.get("layout_sha256");
+                String code = record.get("code"), fiscal = record.get("year");
+                if (!id.matches("[0-9a-f]{64}")
+                        || !layoutId.matches("[0-9a-f]{64}")
+                        || !code.matches("[0-9]{6}")
+                        || !fiscal.matches("20[0-9]{2}")
+                        || !record.get("pages").matches("[1-9]\\d{0,4}")
+                        || !Set.of("both", "income", "statements").contains(record.get("group"))
+                        || !ids.add(id)
+                        || !years.add(code + fiscal))
+                    throw new IllegalArgumentException("Invalid or duplicate receipt");
+                String text = layout(folder, id, layoutId, Integer.parseInt(record.get("pages")));
+                var results = Layout.extract(text, Integer.parseInt(fiscal));
+                for (var field : Layout.Field.values()) {
+                    var result = results.get(field);
+                    var f = result.fact();
+                    if (f == null)
+                        csv.printRecord(
+                                id, layoutId, field, result.status(), "", "", "", "", "", "", "");
+                    else
+                        csv.printRecord(
+                                id,
+                                layoutId,
+                                field,
+                                result.status(),
+                                f.page(),
+                                f.line(),
+                                f.heading(),
+                                f.columns(),
+                                f.scale(),
+                                f.amount().toPlainString(),
+                                f.step().toPlainString());
+                }
+            }
+        }
+        if (ids.isEmpty()) throw new IllegalArgumentException("Empty manifest");
+        csv.flush();
+        if (out.checkError()) throw new IOException("Output failure");
+    }
+
+    public static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length == 2 && args[1].equals("--help")) {
+            out.println(HELP);
+            return 0;
+        }
+        if (args.length != 3) {
+            err.println(HELP);
+            return 2;
+        }
+        try {
+            verify(Path.of(args[1]), Path.of(args[2]), out);
+            return 0;
+        } catch (IOException | UncheckedIOException | IllegalArgumentException e) {
+            err.println(
+                    "Cannot reconcile annual statement layouts. Check receipts and discard partial"
+                            + " output.");
+            return 1;
+        }
+    }
+}

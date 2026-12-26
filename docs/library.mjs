@@ -1,3 +1,4 @@
+import {reports as readings, articleLink} from './reading-model.mjs';
 import * as semiconductor from './galaxy-model.mjs';
 import {network, sectors} from './sector-reports.mjs';
 
@@ -26,6 +27,8 @@ export const library = {
   methods: ['decade','Fundamental tests', '基本面研究方法', 'cash ROA 研发 预测 因子 经营结果 controls'],
   universe: ['universe','Historical universes', '历史股票池', 'A股 上市 退市 universe'],
   filings: ['filings','Filing index', '公告索引', 'SEC 巨潮 cninfo XBRL'],
+  reading: ['reading.html','Reading a filing','读年报','Operating revenue total 营业总收入 营业收入 合并 费用 正负号 括号'],
+  recovery: ['statement-recovery','Second pass on statements','重查报表缺口','Java Tushare 报表核对 OCR 原件 研发费用'],
   parse: ['parser-benchmark','Statement checks', '三表核对', '解析 PDF 资产负债表 现金流量表 Tushare'],
   original: ['research-panel', 'Coverage audit', '年报覆盖复算', '样本 年报 口径'],
   evidence: ['x1', 'Network sources', '产业关系出处', 'X1 网络 关系 证据'],
@@ -56,6 +59,10 @@ export function findTopics(query, lang) {
   for (const [code,en,zh] of [['002249','Five years of sales','五年营收'],['300503','Restatement','前期差错更正']]) {
     entries.push({name:code+' · '+(lang==='zh'?zh:en),group:topic('coverage',lang).name,
       terms:[code,en,zh],href:'coverage.html?code='+code+'#'+lang});
+  }
+  for (const r of readings) {
+    entries.push({name:r[lang]+' · '+r.code, group:topic('reading',lang).name,
+      terms:[r.zh,r.en,r.code],href:articleLink(r.code,lang)});
   }
   for (const [id,en,zh] of [['motor','Frameless motor','高功率密度无框电机'],
     ['actuator','Linear actuator','直线执行器'],['reducer','Micro planetary reducer','微型行星减速器']]) {

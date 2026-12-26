@@ -1,0 +1,70 @@
+main{width:min(990px,100% - 2 * var(--gutter));padding:clamp(30px,5vw,58px) 0 56px}
+.dateline,.source,.rubric,figcaption{font:14px/1.55 var(--sans);color:var(--muted)}
+.dateline,.source{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.dateline{color:var(--link);font-weight:600;letter-spacing:.05em}
+#folio{font:14px/1.5 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+h1{margin:16px 0;font-size:clamp(36px,5vw,64px);max-width:none}
+#standfirst{margin:12px 0 30px;font-size:clamp(18px,1.6vw,21px);max-width:44em;text-wrap:balance}
+#cases{border-block:1px solid var(--border);gap:clamp(20px,4vw,52px)}
+#cases a{display:inline-flex;gap:9px;align-items:baseline;color:var(--muted);padding:12px 0;position:relative;text-decoration:none;font-size:15px}
+#cases a span{font:italic 18px/1 var(--serif)}
+#cases a[aria-current],#cases a:hover{color:var(--link)}
+#cases a[aria-current]::before{content:"";position:absolute;inset:auto 0 -1px;background:currentColor;height:3px}
+.spread{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(235px,1fr);gap:clamp(25px,5.5vw,76px);margin:36px 0 52px}
+table{width:100%;font:16px/1.45 var(--sans);font-variant-numeric:tabular-nums;border-collapse:collapse}
+th,td{padding:9px 0;text-align:right;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left;padding-right:12px;font-weight:400}
+caption{text-align:left;font:600 clamp(20px,2vw,24px)/1.45 var(--serif);padding-bottom:8px}
+thead th{color:var(--muted);font:14px/1.45 var(--sans);border-color:var(--border)}
+.ledger tbody td{font:16px/1.5 var(--mono);white-space:nowrap}
+.ledger tr:first-child>*{font-weight:600}
+.ledger tbody tr:last-child>*{border-bottom:3px double var(--border)}
+.ledger tr.part th{padding-left:1.25em}
+.source{margin-top:13px}
+aside{border-left:1px solid var(--rule);padding-left:clamp(20px,3vw,36px)}
+.rubric{color:var(--link);font-weight:600;margin-top:3px}
+.amount{color:var(--link);font:clamp(19px,2vw,24px)/1.25 var(--serif);margin:3px 0 8px}
+#number{font-size:clamp(43px,5vw,67px);font-variant-numeric:lining-nums;letter-spacing:-.025em}
+#explanation,#diagnostic,#limit{margin:8px 0 0;text-wrap:pretty}
+section{margin:0;padding:28px 0 38px;border-color:var(--ink)}
+#results h2,#checks h2{margin-top:0;font-size:clamp(25px,3vw,34px)}
+section p{max-width:49em;margin:12px 0}
+.review{grid-template-columns:minmax(0,1.2fr) minmax(315px,1fr);margin:26px 0 20px;align-items:start}
+figure{margin:0}
+#sheet{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:clamp(2px,.4vw,5px);margin-top:4px}
+#sheet i,#legend i{aspect-ratio:3/4;display:block;background:var(--bar);box-sizing:border-box}
+#sheet .manual,#legend .manual{background:none;border:2px solid var(--bar)}
+#sheet .total,#legend .total{background:var(--print)}
+#sheet .other,#legend .other{background:var(--ink)}
+#sheet[data-group] i{opacity:.22}
+#sheet[data-group="java"] .java,#sheet[data-group="manual"] .manual,#sheet[data-group="total"] .total,#sheet[data-group="other"] .other{opacity:1}
+figcaption{margin-top:12px}
+#legend button{display:grid;align-items:center;gap:12px;grid-template-columns:12px 1fr 3em;background:none;text-align:left;padding:8px 0;width:100%;border:none;border-bottom:1px solid var(--rule);border-radius:0}
+#legend button:hover,#legend button[aria-pressed=true]{color:var(--link);text-decoration:underline;text-underline-offset:4px}
+#legend b{font:normal 20px/1.2 var(--mono);text-align:right}
+#diagnostic{font-size:15px;margin-top:13px}
+#limit,#rd{font-size:15px;color:var(--muted)}
+#checks table{max-width:790px;margin:18px 0}
+#checks th:not(:first-child){padding-left:12px}
+#checks td{font-family:var(--mono)}
+footer{border-top:1px solid var(--ink);padding-top:24px}
+@media(max-width:740px){
+  .spread,.review{grid-template-columns:100%;gap:24px;margin:26px 0 34px}
+  aside{border:0;padding:0}#sheet{max-width:460px}.review figure{max-width:460px}
+  #cases{justify-content:space-between;gap:8px}#cases a{gap:4px;font-size:14px}
+  #cases a span{font-size:15px}
+}
+@media(max-width:490px){
+  main{width:calc(100% - 36px)}
+  #cases a span{display:none}
+  .dateline,.source,.rubric,figcaption,thead th{font-size:13px}
+  table,.ledger tbody td{font-size:14px}
+  .ledger tr.part th{padding-left:.6em}
+  #checks th{padding-inline:0}
+  #checks th:not(:first-child){padding-left:6px}
+  .source{flex-direction:column}
+  #legend b{font-size:18px}
+  .review{gap:12px}
+  #sheet{gap:3px}
+}
+@media print{.atlas-nav,#cases,footer{display:none} #sheet{print-color-adjust:exact}section,.spread{break-inside:avoid}}

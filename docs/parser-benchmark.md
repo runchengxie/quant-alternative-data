@@ -2,6 +2,8 @@
 
 [简体中文](parser-benchmark.zh-CN.md) · [Research panel](research-panel.md) · [Backlog](todo.md)
 
+[Second pass on 251 filings](statement-recovery.md) · [Compare the original rows](reading.html#en). Of 243 revenue gaps, 179 matched in Java and 13 more on direct reading. Another 47 matched total operating revenue only. Four are still open. The counts below preserve the original benchmark.
+
 ## Completed statement checks (26 Dec 2026 UTC)
 
 The fixed 1,894 reports completed at `6da5090`. Amount and actual announcement date agreed for 1,660 net profits, 1,563 R&D expenses, 1,721 assets, 1,721 liabilities and 1,720 operating cash flows. Each denominator includes 70 reader failures. Agreement does not constitute independent audit. In the separate first 10,000 files, 4,616 of 4,677 revenue candidates matched on amount and actual announcement date.
@@ -24,7 +26,7 @@ For 002567, [original page 122](https://static.cninfo.com.cn/finalpage/2021-04-0
 
 For 000785, page 211 lists two comparative revenues totaling CNY 38,815,199.57 and one blank. The sum exceeds the comparative increase by CNY 9,862,587.05. Check consolidation scope and eliminations before attributing the residual to internal transactions.
 
-Matching the fixed sample by hash gives 251 distinct cases. Start with the 62 shared by the 70 statement failures and 243 unresolved revenue cases, then review 181 revenue-only cases and eight statement failures with local revenue candidates.
+Matching the fixed sample by hash gives 251 distinct cases. We reviewed the 62 shared by the 70 statement failures and 243 unresolved revenue cases first, then the 181 revenue-only cases and eight statement failures with local revenue candidates.
 
 25 December 2026. Keep the fast local summary check. Test two independent statement readers on the unresolved files and review their agreements against the consolidated statement. Keep the original document, version and observation time. No external result replaces a reported value automatically.
 

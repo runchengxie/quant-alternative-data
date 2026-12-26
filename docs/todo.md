@@ -16,7 +16,8 @@
 - [x] Finished 1,894 [statement checks](parser-benchmark.md) at `6da5090`.
 - [x] Checked both filings for seven revenue differences. Added playback and year scrubbing.
 - [x] Reconciled the two bases for 002567 and quantified the residual for 000785. Highlight annual graph changes and link prior sources.
-- [ ] Seek issuer rationale for 002567 and consolidation details for 000785. Review [62 overlapping cases](parser-benchmark.md), then 181 revenue-only and eight statement-only cases.
+- [x] [Rechecked 251 reports](statement-recovery.md) in groups of 62, 181 and eight on the 045a9a6 baseline. Of 243 revenue gaps, 179 matched via Java, 13 more on direct inspection. [Compare three original pages](reading.html#en). No backfill.
+- [ ] Independently review the 47 total-only cases, three unlabelled scopes, one date conflict and open statement lines. Seek issuer rationale for 002567 and consolidation details for 000785.
 - [x] [Annual graph](x1.md) covers 51 filings. NetworkX reproduced 330 annual observations.
 - [ ] Independently review passages and aliases. FY2025 covers five of 16 issuers. Check sources and access terms before filling the other 11 gaps.
 

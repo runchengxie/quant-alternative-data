@@ -23,6 +23,7 @@ COMMANDS = {
     "decade-report": "evaluation.decade_report",
     "international": "evaluation.international",
     "us-vintages": "evaluation.us_study",
+    "statement-recovery": "evaluation.statement_recovery",
     "statement-check": "evaluation.statement_check",
     "revenue-query": "evaluation.revenue_query",
     "us1": "research.us_earnings.pilot",
