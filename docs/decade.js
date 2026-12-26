@@ -128,6 +128,8 @@ function render(){
   }
   choose(rows.find(r=>r.year===selected));
   el('finding').textContent=[t.gain,(summary.gain*100).toFixed(3),t.unit,'·',summary.windows,t.windows].join(' ')+(lang==='zh'?'。':'. ')+t.model;
+  el('exit-link').href='exits.html#'+lang;
+  el('exit-link').textContent=lang==='zh'?'查 176 次缺价的原因和后续报价 →':'Trace the 176 missing prices →';
   el('international').textContent=t.international;
   el('markets').replaceChildren();
   for (const [market,note] of t.markets) {
@@ -140,7 +142,7 @@ function render(){
   el('compare').textContent=t.compare;
   el('compare').href=el('method').href.replace('decade','international');
   if(decadeData[index].prices){
-    el('home').hidden=el('map').hidden=el('vintage').hidden=true;
+    el('home').hidden=el('map').hidden=el('vintage').hidden=el('exit-link').hidden=true;
     const node=el('diagnostics');
     node.hidden=false;node.replaceChildren();
     add(node,'h2',t.private);

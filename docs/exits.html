@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missing prices · Filing Atlas</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="decade.css">
+<link rel="stylesheet" href="exits.css">
+<script type="module" src="navigation.mjs"></script>
+<main>
+  <header>Filing Atlas<div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div></header>
+  <div id="status"></div>
+  <h1 id="title">Why were prices missing a year later?</h1>
+  <p id="answer"></p>
+  <section>
+    <div class="line">
+      <h2 id="causes"></h2>
+      <label><span id="which"></span> <select id="when"></select></label>
+    </div>
+    <div class="split">
+      <div>
+        <div id="mix" aria-hidden="true"></div>
+        <dl id="reasons" aria-live="polite"></dl>
+      </div>
+      <div id="card"><h3 id="focus"></h3><p id="description"></p></div>
+    </div>
+    <small id="base"></small>
+  </section>
+  <section>
+    <h2 id="later"></h2>
+    <div class="split">
+      <div>
+        <div id="timeline" role="group" aria-labelledby="later"></div>
+        <small id="units"></small>
+      </div>
+      <div class="readout" aria-live="polite">
+        <p id="duration"></p>
+        <div id="fraction"></div>
+        <p id="detail"></p>
+      </div>
+    </div>
+    <small id="boundary"></small>
+  </section>
+  <section>
+    <h2 id="listing"></h2>
+    <p id="notice"></p>
+    <p id="limits"></p>
+    <nav><a id="method"></a><a id="study"></a></nav>
+  </section>
+</main>
+<script type="module" src="exits.mjs"></script>
+</html>

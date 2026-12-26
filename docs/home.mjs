@@ -42,9 +42,9 @@ const messages={
 };
 const $=id=>document.getElementById(id);
 const groups=[
-  ['cash','rd','pilot','changes','network','cases'],
+  ['cash','rd','exits','pilot','changes','network','cases'],
   ['coverage','vintage','international','earnings','markets','universe','evidence'],
-  ['methods','vintageMethods','parse','original','filings','protocol','market','more','reuse','java','setup','backlog']
+  ['methods','exitMethods','vintageMethods','parse','original','filings','protocol','market','more','reuse','java','setup','backlog']
 ];
 const show=constellation($('globe'));
 let lang,t;

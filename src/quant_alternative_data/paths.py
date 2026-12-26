@@ -3,6 +3,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ARTIFACTS = ROOT / "artifacts"
+DELISTING_TERMS = ARTIFACTS / "studies" / "delisting-terms.csv"
+LISTING_SUSPENSIONS = ARTIFACTS / "studies" / "listing-suspensions.csv"
 DEVELOPMENT_INDEX = ARTIFACTS / "studies/filings.csv"
 
 _LEGACY_EXAMPLES = {

@@ -41,3 +41,9 @@ GitHub showed these repositories unarchived on December 26 UTC. Reused the proje
 | [Apache Commons CSV](https://github.com/apache/commons-csv) | Apache-2.0 · Dec 25 | Reused the Java dependency for headers and delimiters. Reconcile all 30 screening combinations with Python. |
 
 The [check record](us-vintages.md) separates parser agreement and historical availability.
+
+### Scheduled exit evidence
+
+On 26 December 2026 we checked the market platform at e952518 for daily and suspension semantics, quant-backtest-engine at b0f476c for execution simulation and quant-factor-observatory at c6bb4a8 for publication ownership. Reused the local price and event receipts. This project does not implement execution or publish returns.
+
+GitHub showed these repositories unarchived. [Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded/blob/main/src/alphalens/utils.py) supports forward-return diagnostics. [Qlib](https://github.com/microsoft/qlib/blob/main/qlib/backtest/exchange.py) checks suspensions and directional limits. [Zipline Reloaded](https://github.com/stefan-jansen/zipline-reloaded/blob/main/src/zipline/finance/ledger.py) (Apache-2.0, last push Dec 24 UTC) has separate position closure logic. These cannot supply actual individual settlement receipts. Retain original assignments with [two independent readers](exit-evidence.md). Match dates, entitlements and fill rules before any engine integration.

@@ -42,3 +42,7 @@ The terminal summary counts distinct hashes and company-year pairs among matches
 Supply a UTF-8 CSV with a header. Keep six-digit `code`, four-digit `year`, the static CNINFO finalpage `url` ending in a numeric ID and .PDF or .pdf, and lowercase `sha256`. Extra columns are ignored except for `path`. Without it, the checker uses the ID plus .pdf. With it, give every row a relative PDF path using / between components. Each component starts with an ASCII letter, digit, underscore or hyphen and can also contain dots between the first and last characters. IDs and paths must each be unique.
 
 Read [Registry.java](../src/java/src/main/java/filings/Registry.java) for records and CSV validation, then [Audit.java](../src/java/src/main/java/filings/Audit.java) for streaming hashes and sets. In [AuditTest.java](../src/java/src/test/java/filings/AuditTest.java), try changing the second file in the duplicate test and predict which counts will change.
+
+## Trace a missing exit with Java
+
+Read [ExitWindow.java](../src/java/src/main/java/filings/exits/ExitWindow.java) to see why the same quote can imply different risks for a sale and a cover. Run `mvn -B -ntp -f src/java/pom.xml -Dtest=ExitWindowTest,ExitAuditTest test` on synthetic inputs. Put the first new quote on the delisting date. The original must remain missing. After packaging, use `cn-exits` for [offline replay](exit-evidence.md).

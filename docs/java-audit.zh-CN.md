@@ -42,3 +42,7 @@ java -jar src/java/target/filing-audit.jar artifacts/studies/filings.csv "$PDF_R
 准备带表头的 UTF-8 CSV。保留六位股票代码 `code`、四位财年 `year`、巨潮静态站点 finalpage 下以数字公告编号和 .PDF 或 .pdf 结尾的 `url`，以及小写的 `sha256`。其他列中只有 `path` 会被读取。没有这一列时，用公告编号加 .pdf 找文件。有这一列时，每行都要填相对路径，用 / 分隔。每段只能用英文字母、数字、下划线、连字符和点，首尾不能是点。公告编号和文件路径各自不能重复。
 
 先看 [Registry.java](../src/java/src/main/java/filings/Registry.java) 怎么用 record 表示一条记录，怎么检查 CSV。再看 [Audit.java](../src/java/src/main/java/filings/Audit.java) 怎么分块计算指纹、用集合去重。最后试着修改 [AuditTest.java](../src/java/src/test/java/filings/AuditTest.java) 重复文件测试中的第二份文件，先猜哪些计数会变，再跑测试。
+
+## 跟着一份缺价记录读 Java
+
+在 [ExitWindow.java](../src/java/src/main/java/filings/exits/ExitWindow.java) 查看同一报价在买回和卖出方向的不同风险。用 `mvn -B -ntp -f src/java/pom.xml -Dtest=ExitWindowTest,ExitAuditTest test` 运行临时样例。试着让退市日期和首次新报价恰好在同一天。原有记录必须保留为空。打包后用 `cn-exits` 运行[离线复算](exit-evidence.zh-CN.md)。

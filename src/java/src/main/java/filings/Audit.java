@@ -1,5 +1,6 @@
 package filings;
 
+import filings.exits.ExitAudit;
 import filings.us.Vintages;
 import java.io.IOException;
 import java.io.PrintStream;
@@ -27,11 +28,13 @@ public final class Audit {
         if (args.length == 1 && args[0].equals("--help")) {
             out.println(USAGE);
             out.print(Vintages.HELP);
+            out.println(ExitAudit.HELP);
             return 0;
         }
         if (args.length > 0 && (args[0].equals("us-snapshot") || args[0].equals("us-sec"))) {
             return Vintages.run(args, out, err);
         }
+        if (args.length > 0 && args[0].equals("cn-exits")) return ExitAudit.run(args, out, err);
         boolean panel = args.length == 3 && args[0].equals("--panel");
         if (!panel && args.length != 2) {
             err.println(USAGE);
