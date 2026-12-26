@@ -1,9 +1,11 @@
+import {player} from './playback.mjs';
 import {Vector3, Euler} from './vendor/three-math.js';
 import * as chips from './galaxy-model.mjs';
 import {sectors, network} from './sector-reports.mjs';
 
 const copy = {
   en:{
+    play:'▶ Play',pause:'Ⅱ Pause',again:'↻ Replay',scrub:'Drag to select a fiscal year',
     title:'Supply networks',topic:'Industry',chip:'Semiconductors',categories:['Disclosing supplier','Named customer'],missing:'No sample',coverage:'Issuers covered',gap:'No sample for',multi:'FY2022–{end} · selected disclosures',note:'Selected customer lists. A missing name does not establish a lost customer. Names may refer to brands, groups or institutions. A link does not establish order size, current supply or a specific legal entity. Independent review pending.', back:'← 03　Case notes',home:'01　Research',reset:'Reset',
     lead:'Follow arrows from supplier to customer. Select a name to open the annual report pages behind each link.',
     documents:'reports selected', received:'Retrieved', provenance:'Source details', period:'Fiscal year', all:'All years', select:'Organization', minus:'Zoom out',plus:'Zoom in',
@@ -14,6 +16,7 @@ const copy = {
     scope:'14 annual reports from five issuers. The FY2025 selection includes only KFMI’s disclosure about TSMC. Missing links do not imply a lost customer. Names follow the reports and may refer to groups. Dates refer to reporting years, not contract terms. Independent review pending.'
   },
   zh:{
+    play:'▶ 播放',pause:'Ⅱ 暂停',again:'↻ 重播',scrub:'拖动选择财年',
     title:'产业供应关系',topic:'行业',chip:'半导体',categories:['披露方','年报列名客户'],missing:'暂无样本',coverage:'已覆盖披露方',gap:'暂缺样本',multi:'2022 至 20{end} 财年选例',note:'按财年选取部分客户。名单变化不能证明客户新增或流失。名称可能指品牌、集团或机构。连线不能证明订单金额、当前供货状态或签约主体。尚待独立复核。',back:'← 03　案例解读',home:'01　研究首页',reset:'重置',
     lead:'箭头从供应商指向客户。点击名称，查看每条关系对应的年报和原文页码。',
     documents:'份年报入选',received:'取得时间',provenance:'原件记录',period:'财年',all:'全部年份',select:'选择主体',minus:'缩小',plus:'放大',
@@ -45,6 +48,39 @@ function syncFilters() {
   else url.searchParams.delete('year');
   history.replaceState(null,'',url);
 }
+const frames=()=>years.filter(y=>y && active(y).length);
+const scrub=$('scrub');
+function playbackStatus(running) {
+  $('play').textContent=running?t.pause:year===frames().at(-1)?t.again:t.play;
+}
+function showYear(value) {
+  const changed=year!==value;
+  year=value;
+  syncFilters();
+  updateTrack();
+  details();
+  if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('world').animate([{opacity:0.45},{opacity:1}],{duration:330,easing:'ease-out'});
+  }
+}
+const playback=player({frames,current:()=>year,show:showYear,status:playbackStatus});
+function updateTrack() {
+  const stops=[0,...frames()];
+  scrub.max=stops.length-1;
+  scrub.value=stops.indexOf(year);
+  scrub.setAttribute('aria-valuetext',year||t.all);
+  $('frame').value=year||t.all;
+  for (const [index,item] of [...$('timeline').children].entries()) {
+    item.setAttribute('aria-pressed',String(years[index]===year));
+  }
+}
+$('play').onclick=playback.toggle;
+scrub.onpointerdown=playback.pause;
+scrub.oninput=()=>playback.seek([0,...frames()][Number(scrub.value)]);
+document.addEventListener('visibilitychange',()=>{ if (document.hidden) playback.pause(); });
+window.addEventListener('pagehide',playback.pause);
+document.querySelector('.workspace').addEventListener('pointerdown',playback.pause);
+document.querySelector('.workspace').addEventListener('focusin',playback.pause);
 function timeline() {
   const bar=$('timeline');
   bar.setAttribute('aria-label',t.period);
@@ -56,12 +92,7 @@ function timeline() {
     button.setAttribute('aria-pressed',String(y===year));
     summary.textContent=count?count+' '+t.edges:t.missing;
     button.append(summary);
-    button.onclick=()=>{
-      year=y;
-      syncFilters();
-      for (const item of bar.children) item.setAttribute('aria-pressed',String(item===button));
-      details();
-    };
+    button.onclick=()=>playback.seek(y);
     return button;
   }));
 }
@@ -205,6 +236,9 @@ function render() {
   $('sector').value=sector.id;
   if (!years.includes(year)||!active(year).length) { year=0; syncFilters(); }
   timeline();
+  scrub.setAttribute('aria-label',t.scrub);
+  updateTrack();
+  playback.pause();
   $('topic').textContent=t.topic;
   $('context').textContent=t.multi.replace('{end}',String(Math.max(...reports.map(r=>r.year))).slice(-2));
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';

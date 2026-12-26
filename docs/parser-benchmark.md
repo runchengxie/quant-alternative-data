@@ -6,6 +6,20 @@
 
 The fixed 1,894 reports completed at `6da5090`. Amount and actual announcement date agreed for 1,660 net profits, 1,563 R&D expenses, 1,721 assets, 1,721 liabilities and 1,720 operating cash flows. Each denominator includes 70 reader failures. Agreement does not constitute independent audit. In the separate first 10,000 files, 4,616 of 4,677 revenue candidates matched on amount and actual announcement date.
 
+## Seven comparative revenue differences
+
+We verified both original hashes in the 10,000-file snapshot. Amounts link to the source pages. Differences in CNY equal the later comparative less the original. Two comparative tables display units of CNY 10,000 to two decimals, a precision of CNY 100. Keep both versions and never backfill later comparatives into earlier observations.
+
+| Code | FY | Original | Later comparative | Difference | Review |
+|---|---|---:|---:|---:|---|
+| 002196 | 2020 | [1,142,570,026.69](https://static.cninfo.com.cn/finalpage/2021-04-30/1209869410.PDF#page=6) | [1,142,656,149.74](https://static.cninfo.com.cn/finalpage/2022-04-15/1212924995.PDF#page=7) | +86,123.05 | [Common control. Difference matches the acquired entity’s comparative revenue](https://static.cninfo.com.cn/finalpage/2022-04-15/1212924995.PDF#page=221) |
+| 300503 | 2021 | [1,139,981,967.55](https://static.cninfo.com.cn/finalpage/2022-04-22/1213019939.PDF#page=10) | [1,140,288,026.30](https://static.cninfo.com.cn/finalpage/2023-04-28/1216659965.PDF#page=9) | +306,058.75 | [Exact correction in the prior-period error table](https://static.cninfo.com.cn/finalpage/2023-04-28/1216659965.PDF#page=96) |
+| 300442 | 2021 | [691,645,162.55](https://static.cninfo.com.cn/finalpage/2022-04-27/1213138841.PDF#page=11) | [2,047,187,400.62](https://static.cninfo.com.cn/finalpage/2023-04-22/1216525921.PDF#page=8) | +1,355,542,238.07 | [Reverse acquisition. Consolidation basis changed](https://static.cninfo.com.cn/finalpage/2023-04-22/1216525921.PDF#page=165) |
+| 000785 | 2020 | [8,992,909,458.68](https://static.cninfo.com.cn/finalpage/2021-04-29/1209855196.PDF#page=7) | [9,021,862,071.20](https://static.cninfo.com.cn/finalpage/2022-04-22/1213028572.PDF#page=9) | +28,952,612.52 | [Common-control transactions. Reconcile eliminations](https://static.cninfo.com.cn/finalpage/2022-04-22/1213028572.PDF#page=211) |
+| 002567 | 2020 | [18,513,676,056.52](https://static.cninfo.com.cn/finalpage/2021-04-02/1209626148.PDF#page=9) | [18,526,853,339.68](https://static.cninfo.com.cn/finalpage/2022-04-29/1213212330.PDF#page=7) | +13,177,283.16 | Cause unresolved |
+| 688180 | 2020 | [1,594,896,563.71](https://static.cninfo.com.cn/finalpage/2021-03-31/1209496730.PDF#page=8) | [1,594,896,600.00](https://static.cninfo.com.cn/finalpage/2022-04-01/1212767061.PDF#page=8) | +36.29 | Consistent with rounding to CNY 100 |
+| 300750 | 2020 | [50,319,487,697.20](https://static.cninfo.com.cn/finalpage/2021-04-28/1209834834.PDF#page=6) | [50,319,487,700.00](https://static.cninfo.com.cn/finalpage/2022-04-22/1213027750.PDF#page=8) | +2.80 | Consistent with rounding to CNY 100 |
+
 25 December 2026. Keep the fast local summary check. Test two independent statement readers on the unresolved files and review their agreements against the consolidated statement. Keep the original document, version and observation time. No external result replaces a reported value automatically.
 
 ## Forty checked reports

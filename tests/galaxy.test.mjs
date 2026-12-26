@@ -105,3 +105,42 @@ test('Keep annual citations separate, including gaps in issuer coverage',()=>{
   assert.equal(views.flatMap(v=>v.active(0)).length,86);
   assert.equal(views.flatMap(v=>v.active(0)).flatMap(e=>e[2]).length,259);
 });
+
+import {player} from '../docs/playback.mjs';
+
+test('Play skips overview and gaps, stops at last report, replays and cancels on seek',()=>{
+  let year=0, running=false, handle=0;
+  const timers=new Map();
+  const clock={
+    setTimeout(fn,delay) {
+      assert.ok(delay>0);
+      timers.set(++handle,fn);
+      return handle;
+    },
+    clearTimeout(id) { timers.delete(id); }
+  };
+  function tick() {
+    assert.equal(timers.size,1);
+    const [[id,fn]]=timers;
+    timers.delete(id);
+    fn();
+  }
+  const control=player({frames:()=>[2022,2024,2025],current:()=>year,
+    show:y=>{year=y},status:value=>{running=value},clock});
+  control.toggle();
+  assert.deepEqual([year,running],[2022,true]);
+  tick();
+  assert.equal(year,2024);
+  control.toggle();
+  assert.deepEqual([year,running,timers.size],[2024,false,0]);
+  control.toggle();
+  tick();
+  assert.deepEqual([year,running,timers.size],[2025,false,0]);
+  control.toggle();
+  assert.equal(year,2022);
+  control.seek(2024);
+  assert.deepEqual([year,running,timers.size],[2024,false,0]);
+  control.toggle();
+  control.pause();
+  assert.equal(timers.size,0);
+});
