@@ -1,15 +1,14 @@
 import {compare} from './disclosure-changes.mjs';
 import {player} from './playback.mjs';
 import {Vector3, Euler} from './vendor/three-math.js';
-import * as chips from './galaxy-model.mjs';
-import {sectors, network} from './sector-reports.mjs';
+import {industries as catalog} from './library.mjs';
 
 const copy = {
   en:{
     first:'First in sample',returned:'Seen again',continued:'Both years',unpaired:'No comparable baseline',
     missingReport:'Report missing',unlisted:'Not in this selection',prior:'Prior links to check',limit:'A missing link does not prove customer loss.',
     play:'▶ Play',pause:'Ⅱ Pause',again:'↻ Replay',scrub:'Drag to select a fiscal year',
-    title:'Supply networks',topic:'Industry',chip:'Semiconductors',categories:['Disclosing supplier','Named customer'],missing:'No sample',coverage:'Issuers covered',gap:'No sample for',multi:'FY2022–{end} · selected disclosures',note:'Selected customer lists. A missing name does not establish a lost customer. Names may refer to brands, groups or institutions. A link does not establish order size, current supply or a specific legal entity. Independent review pending.', back:'← 03　Case notes',home:'01　Research',reset:'Reset',
+    title:'Supply networks',topic:'Industry',chip:'Semiconductors',categories:['Disclosing supplier','Named customer'],missing:'No sample',coverage:'Issuers covered',gap:'No sample for',multi:'FY2022–{end} · selected disclosures',note:'Selected customer lists. A missing name does not establish a lost customer. Names may refer to brands, groups or institutions. A link does not establish order size, current supply or a specific legal entity. Independent review pending.', back:'← Case notes',home:'Research',reset:'Reset',
     lead:'Follow arrows from supplier to customer. Select a name to open the annual report pages behind each link.',
     documents:'reports selected', received:'Retrieved', provenance:'Source details', period:'Fiscal year', all:'All years', select:'Organization', minus:'Zoom out',plus:'Zoom in',
     groups:['Materials','Equipment','Chipmakers','Design & packaging'],
@@ -22,7 +21,7 @@ const copy = {
     first:'样本内首次出现',returned:'再次出现',continued:'连续两年列名',unpaired:'上年无可比样本',
     missingReport:'本年缺报告',unlisted:'本年选例未列',prior:'回查上年关系',limit:'未列名不能证明客户流失。',
     play:'▶ 播放',pause:'Ⅱ 暂停',again:'↻ 重播',scrub:'拖动选择财年',
-    title:'产业供应关系',topic:'行业',chip:'半导体',categories:['披露方','年报列名客户'],missing:'暂无样本',coverage:'已覆盖披露方',gap:'暂缺样本',multi:'2022 至 20{end} 财年选例',note:'按财年选取部分客户。名单变化不能证明客户新增或流失。名称可能指品牌、集团或机构。连线不能证明订单金额、当前供货状态或签约主体。尚待独立复核。',back:'← 03　案例解读',home:'01　研究首页',reset:'重置',
+    title:'产业供应关系',topic:'行业',chip:'半导体',categories:['披露方','年报列名客户'],missing:'暂无样本',coverage:'已覆盖披露方',gap:'暂缺样本',multi:'2022 至 20{end} 财年选例',note:'按财年选取部分客户。名单变化不能证明客户新增或流失。名称可能指品牌、集团或机构。连线不能证明订单金额、当前供货状态或签约主体。尚待独立复核。',back:'← 案例解读',home:'研究首页',reset:'重置',
     lead:'箭头从供应商指向客户。点击名称，查看每条关系对应的年报和原文页码。',
     documents:'份年报入选',received:'取得时间',provenance:'原件记录',period:'财年',all:'全部年份',select:'选择主体',minus:'缩小',plus:'放大',
     groups:['材料','设备','芯片制造','设计与封测'],
@@ -34,7 +33,6 @@ const copy = {
 };
 const $ = id => document.getElementById(id);
 const colors = ['#69e2cb','#ffbf7b','#98bdff','#df9cec'];
-const catalog=[{id:'chips',view:chips},...sectors.map(s=>({...s,view:network(s)}))];
 let sector=catalog.find(s=>s.id===new URLSearchParams(location.search).get('sector'))||catalog[0];
 let nodes, reports, byId;
 const active=year=>sector.view.active(year);
@@ -42,13 +40,14 @@ const adjacent=(id,year)=>active(year).filter(([a,b])=>a===id||b===id)
   .map(([a,b,sources])=>({id:a===id?b:a,upstream:b===id,sources}));
 let lang;
 const label=id=>byId.get(id)[lang];
-let selected='tsmc', space=true, yaw=0, pitch=0, zoom=1, drag=null;
+let selected=new URLSearchParams(location.search).get('company') || 'tsmc', space=true, yaw=0, pitch=0, zoom=1, drag=null;
 let t;
 const years=[0,2022,2023,2024,2025];
 let year=Number(new URLSearchParams(location.search).get('year'));
 function syncFilters() {
   const url=new URL(location.href);
   url.searchParams.set('sector',sector.id);
+  url.searchParams.set('company',selected);
   if (year) url.searchParams.set('year',year);
   else url.searchParams.delete('year');
   history.replaceState(null,'',url);
@@ -61,7 +60,6 @@ function playbackStatus(running) {
 function showYear(value) {
   const changed=year!==value;
   year=value;
-  syncFilters();
   updateTrack();
   details();
   if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -213,6 +211,7 @@ function details() {
   comparison();
   const edges=active(year), shown=new Set(edges.flatMap(([a,b])=>[a,b]));
   if (!shown.has(selected)) selected=shown.has('tsmc')?'tsmc':edges[0][0];
+  syncFilters();
   const firm=byId.get(selected), links=adjacent(selected,year);
   $('badge').textContent=shown.size+' '+t.firms+' · '+edges.length+' '+t.edges;
   const sample=reports.filter(r=>!year||r.year===year);
@@ -286,7 +285,7 @@ function render() {
   if (customerList) { t.groups=t.categories; t.scope=t.note; }
   $('sector').replaceChildren(...catalog.map(s=>new Option(s[lang]||t.chip,s.id)));
   $('sector').value=sector.id;
-  if (!years.includes(year)||!active(year).length) { year=0; syncFilters(); }
+  if (!years.includes(year)||!active(year).length) year=0;
   timeline();
   scrub.setAttribute('aria-label',t.scrub);
   updateTrack();
@@ -309,7 +308,6 @@ function render() {
 $('sector').onchange=()=>{
   sector=catalog.find(s=>s.id===$('sector').value);
   if (!active(year).length) year=0;
-  syncFilters();
   selected=sector.id==='chips'?'tsmc':active(year)[0][0];
   yaw=pitch=0; zoom=1;
   render();

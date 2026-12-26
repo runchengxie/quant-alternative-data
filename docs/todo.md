@@ -4,6 +4,7 @@
 
 ### 26 Dec 2026 UTC
 
+- [x] [Research home](index.html#en) supports search by company, ticker, industry and topic. The 3D preview and [network](galaxy.html#en) share the same 51 reports. The [R&D pilot](projects.html#en) remains available separately.
 - [x] [Ten-year study](decade.md) screens structured FY2016–25 mainland financials. R&D and cash protocols at 083f537 and c93a476. Independently recomputed 44 correlation pairs and eight forward tests. Price diagnostics stay local.
 - [x] [International comparison](international.md) covers two SimFin vintaging rules, two HK annual reports and two global-market-research daily receipts. Updated the [reuse log](reuse.md).
 - [ ] Prioritize original vintages and historical investability. Check missing 12-month exits and delisting proceeds in China, obtain as-filed SEC vintages in the US and build a historical HK universe with peer groups. Freeze market-specific holdouts and stop rules before further tests. No signal or portfolio release.

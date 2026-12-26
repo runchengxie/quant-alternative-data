@@ -44,7 +44,9 @@ def render(data, output):
     if script(data) != (DOCS/"decade-data.js").read_text():
         raise ValueError("Recheck commentary before publishing a different snapshot")
     html = (DOCS/"decade.html").read_text()
-    for name in ("atlas.css", "decade.css"):
+    # Local reports keep the standalone header and do not load site modules.
+    html = html.replace('<script type="module" src="navigation.mjs"></script>', "")
+    for name in ("atlas.css", "navigation.css", "decade.css"):
         html = html.replace(f'<link rel="stylesheet" href="{name}">',
                             "<style>"+(DOCS/name).read_text()+"</style>")
     for name in ("theme.js", "decade-data.js", "decade.js"):

@@ -4,6 +4,12 @@
 
 Run `python3 -m src.quant_alternative_data --help` from the checkout root. For a specific command, use e.g. `python3 -m src.quant_alternative_data x1 --help`.
 
+## Site navigation
+
+[Home](index.html#en) links to the research and industry views. The [R&D tracker](projects.html#en) retains the original 100-report development sample. Press `/` or `Ctrl/⌘ + K` to look up an English or Chinese name or a ticker. Network links retain the sector, selected name and fiscal year. Use the arrow keys to rotate the preview. The full network lists every node in a menu. Search covers indexed topics and names only. It does not scan report text.
+
+Maintain the page directory in [library.mjs](library.mjs). Add both translations, check links and run `node --test tests/*.test.mjs`. Private reports remain standalone without site search.
+
 ## Code
 
 Add Python implementations under [src/quant_alternative_data](../src/quant_alternative_data/) and tests under [tests](../tests/).

@@ -1,0 +1,74 @@
+import * as semiconductor from './galaxy-model.mjs';
+import {network, sectors} from './sector-reports.mjs';
+
+// One directory serves navigation, the homepage, search and the interactive graph.
+export const industries = [
+  {id:'chips', en:'Semiconductors', zh:'半导体', view:semiconductor},
+  ...sectors.map(s=>({id:s.id,en:s.en,zh:s.zh,view:network(s)}))
+];
+
+export const library = {
+  overview: ['index.html', 'Overview', '首页', 'home'],
+  cash: ['decade.html', 'Fundamentals', '十年研究', 'cash flow profitability roa 现金流 基本面 盈利 A股'],
+  rd: ['decade.html?study=rd', 'R&D and growth', '研发与增长', 'R&D investment 研发费用 A股 营收'],
+  network: ['galaxy.html', 'Supply network', '产业图谱', 'suppliers chain galaxy 3D 客户 供应链'],
+  cases: ['industry.html', 'Chip industry cases', '半导体案例', '采购 供货 关系 case notes'],
+  coverage: ['coverage.html', 'Coverage', '数据覆盖', '10000 PDFs 样本 营收 版本 年报 Tushare'],
+  pilot: ['projects.html', 'R&D project tracker', '研发项目跟踪', '100 汇川技术 Inovance 项目进展 验证'],
+  changes: ['changes.html', 'Annual changes', '年报变化', '文本 相似度 text factor 词频 因子定义'],
+  markets: ['markets', 'Six markets and sources', '六市场与数据来源', '中国台湾 韩国 日本 Japan Taiwan Korea 港股 美股'],
+  international: ['international', 'US and Hong Kong', '美股与港股', 'SimFin US HK 腾讯 中芯国际 SEC 10-K 财报版本'],
+  earnings: ['us1','US earnings releases', '美股业绩公告', 'Intel AMD 美股 英特尔'],
+  methods: ['decade','Fundamental tests', '基本面研究方法', 'cash ROA 研发 预测 因子 经营结果 controls'],
+  universe: ['universe','Historical universes', '历史股票池', 'A股 上市 退市 universe'],
+  filings: ['filings','Filing index', '公告索引', 'SEC 巨潮 cninfo XBRL'],
+  parse: ['parser-benchmark','Statement checks', '三表核对', '解析 PDF 资产负债表 现金流量表 Tushare'],
+  original: ['research-panel', 'Coverage audit', '年报覆盖复算', '样本 年报 口径'],
+  evidence: ['x1', 'Network sources', '产业关系出处', 'X1 网络 关系 证据'],
+  protocol: ['cn1','Independent review', '盲审流程', 'CN1 holdout'],
+  market: ['market-baselines','Market benchmarks','行情基准','市场比较'],
+  more: ['directions','Research questions','研究方向','A股 map'],
+  reuse: ['reuse','Libraries and sources','开源工具与参考资料','开源 工具 源码'],
+  java: ['java-audit','Java filing audit','Java 年报校验','JDK Maven'],
+  backlog: ['todo','Research backlog','研究待办','roadmap TODO progress 进度 验收'],
+  setup: ['getting-started','Run the examples','运行示例','Python install 快速开始']
+};
+export const repo = 'https://github.com/runchengxie/quant-alternative-data';
+export function topic(key, lang) {
+  const [target, en, zh, tags] = library[key];
+  const external = !target.includes('.html');
+  const href = external ? repo+'/blob/main/docs/'+target+(lang==='zh'?'.zh-CN':'')+'.md' : target+'#'+lang;
+  return {key, name:lang==='zh'?zh:en, href, external, terms:[en,zh,tags]};
+}
+export function mapLink(id, lang, name) {
+  const params = new URLSearchParams({sector:id});
+  if (name) params.set('company', name);
+  return 'galaxy.html?'+params+'#'+lang;
+}
+
+const clean=s=>s.toLowerCase().normalize('NFKC').replace(/[\s.&·-]+/g,'');
+export function findTopics(query, lang) {
+  const entries = Object.keys(library).map(key=>topic(key,lang));
+  for (const [code,en,zh] of [['002249','Five years of sales','五年营收'],['300503','Restatement','前期差错更正']]) {
+    entries.push({name:code+' · '+(lang==='zh'?zh:en),group:topic('coverage',lang).name,
+      terms:[code,en,zh],href:'coverage.html?code='+code+'#'+lang});
+  }
+  for (const s of industries) {
+    entries.push({name:s[lang], terms:[s.zh,s.en], href:mapLink(s.id,lang), group:topic('network',lang).name});
+    for (const n of s.view.nodes) {
+      const code = /^\d{6}$/.test(n.id) ? n.id : '';
+      const extra = ({tsmc:'2330',smic:'688981 00981',sk:'000660',samsung:'005930'})[n.id] || '';
+      entries.push({name:n[lang]+(code?' · '+code:''), group:s[lang],
+        href:mapLink(s.id,lang,n.id), terms:[n.en,n.zh,code,extra,s.zh,s.en]});
+    }
+  }
+  const words=query.trim().split(/\s+/).map(clean).filter(Boolean);
+  if (!words.length) return entries.slice(1,11);
+  const score=({terms})=>{
+    const fields=terms.map(clean);
+    if (!words.every(q=>fields.some(t=>t.includes(q)))) return 0;
+    if (fields.slice(0,2).some(t=>t===clean(query))) return 3;
+    return fields.slice(0,2).some(t=>t.startsWith(words[0])) ? 2 : 1;
+  };
+  return entries.filter(score).sort((a,b)=>score(b)-score(a));
+}

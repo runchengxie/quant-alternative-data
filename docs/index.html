@@ -1,96 +1,94 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>R&amp;D disclosure atlas · A 股研发披露</title>
-<meta name="color-scheme" content="light dark">
-<script src="theme.js"></script>
-<link rel="stylesheet" href="atlas.css">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Explore published financial statements, supplier relationships and a decade of company fundamentals. Trace claims to the original reports.">
+  <title>Filing Atlas · Annual report research</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="home.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="home.mjs"></script>
+</head>
+<body class="landing">
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
 <main>
-<header>ALTERNATIVE DATA　/　01 <div class="controls">
-<select id="appearance" aria-label="Appearance"></select>
-<button id="switch" type="button">中文</button>
-</div></header>
-<nav class="pages"><a id="changes" href="changes.html">Annual changes →</a><a id="map" href="industry.html">03　Industry map →</a><a id="galaxy" href="galaxy.html">04　Supply network →</a><a id="panel" href="coverage.html">05　Coverage →</a></nav>
-<div class="research-entry"><strong id="ten"></strong><p id="intro"></p><a id="desk" href="decade.html"></a></div>
-<h1 id="title">Can we follow R&amp;D projects across annual reports?</h1>
-<p id="lead"></p>
-<section><div class="line"><h2 id="chart"></h2><select id="metric" aria-labelledby="chart"></select></div>
-<div id="bars" aria-live="polite"></div><small id="note"></small></section>
-<section><h2 id="case"></h2><select id="project" aria-labelledby="case"></select><p id="detail" aria-live="polite"></p>
-<nav><a href="https://static.cninfo.com.cn/finalpage/2025-04-29/1223371383.PDF#page=34">2024 · p.34 ↗</a><a href="https://static.cninfo.com.cn/finalpage/2026-04-28/1225208488.PDF#page=35">2025 · pp.35–36 ↗</a></nav></section>
-<section aria-labelledby="progress"><h2 id="progress"></h2><div id="studies"></div>
-<nav><a id="coverage"></a><a id="universe"></a><a id="backlog"></a></nav></section>
-<footer><nav id="links"></nav><small id="limit"></small></footer>
+  <div class="mast">
+    <div class="frame">
+      <div class="opening">
+        <div class="eyebrow" id="edition">Alternative data research</div>
+        <h1><span id="line1">Annual reports,</span><br><em id="line2">connected.</em></h1>
+        <p id="introduction">Explore earnings quality and supply chains through public filings. Follow each relationship back to the page that names it.</p>
+        <div class="destinations">
+          <a class="action" id="go-study" href="decade.html">Explore the research</a>
+          <a class="ghost" id="go-map" href="galaxy.html">Supply network</a>
+        </div>
+      </div>
+      <figure id="orb">
+        <svg viewBox="-310 -215 620 430" id="globe" tabindex="0" role="group" aria-labelledby="networkName" aria-describedby="helpText">
+          <defs>
+            <radialGradient id="ocean" cy=".38" cx=".35" r=".69">
+              <stop stop-color="#1a5260" stop-opacity=".3"/>
+              <stop offset=".85" stop-color="#072837" stop-opacity=".15"/>
+              <stop offset="1" stop-color="#40c6b3" stop-opacity=".09"/>
+            </radialGradient>
+            <radialGradient id="spark">
+              <stop stop-color="#b5fff1" stop-opacity=".83"/>
+              <stop offset=".26" stop-color="#61ffe0" stop-opacity=".34"/>
+              <stop offset="1" stop-color="#36e6d3" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="thread">
+              <stop stop-color="#65bcd9" stop-opacity=".5"/>
+              <stop offset=".5" stop-color="#9ffae1"/>
+              <stop offset="1" stop-color="#53d8c8" stop-opacity=".5"/>
+            </linearGradient>
+          </defs>
+          <g id="guide" aria-hidden="true"></g>
+          <g id="links" aria-hidden="true"></g>
+          <g id="subjects"></g>
+        </svg>
+        <figcaption>
+          <button id="prev" type="button">←</button>
+          <a id="networkName" href="galaxy.html">Semiconductors</a>
+          <button id="next" type="button">→</button>
+        </figcaption>
+        <div id="helpText"></div>
+      </figure>
+    </div>
+  </div>
+  <div class="figures"><div class="frame" id="numbers"></div></div>
+  <div class="frame content">
+    <section aria-labelledby="selected">
+      <div class="headrow">
+        <h2 id="selected">Research highlights</h2>
+        <a id="directory-link" href="index.html?view=library">All topics ↓</a>
+      </div>
+      <div class="picks" id="picks"></div>
+    </section>
+    <section id="directory" aria-labelledby="library-title" tabindex="-1">
+      <div class="headrow">
+        <h2 id="library-title">Research library</h2>
+        <button type="button" id="finder">Search</button>
+      </div>
+      <div id="browse"></div>
+      <div id="industry-list"></div>
+    </section>
+    <noscript>
+      <a href="coverage.html">Sample coverage</a> · <a href="projects.html">R&amp;D projects</a> ·
+      <a href="industry.html">Case notes</a> · <a href="changes.html">Annual changes</a>
+      <p>Interactive charts and search require JavaScript.</p>
+    </noscript>
+    <footer>
+      <p id="disclaimer"></p>
+      <nav><a id="todo"></a><a id="repo">GitHub ↗</a><a id="top" href="index.html"></a></nav>
+    </footer>
+  </div>
 </main>
-<script>
-const el=id=>document.getElementById(id);
-const values=[[12,13,16,15,17],[18,18,19,16,19],[20,20,20,20,20]];
-const labels={
-en:['Can we follow R&D projects across annual reports?','Of 100 reports, 73 matched one exact project table header. Only 8 of 20 issuers matched every year. A second rule located 22 more candidate tables, bringing coverage to 95.','Reports with a match','Exact table header|Project progress|R&D spending','20 Shenzhen issuers per year. Whitespace removed before matching. A missing heading does not imply missing R&D.','Inovance · Three projects, two reports','Frameless motor|Linear actuator|Micro planetary reducer','Planning → Validation|Development → Validation|Development → Development','The labels describe disclosures. Customer acceptance and deliveries remain unconfirmed.','Study|27 misses|Research map|Source CSV','Convenience sample · FY2021–25 · No return test · Updated 2026-12-24'],
-zh:['年报里的研发项目，能连续追踪五年吗？','100 份年报中，73 份匹配了固定的项目表头，只有 8 家公司连续五年都匹配。补充邻近字段规则后，又定位到 22 份候选表格，合计 95 份。','各财年匹配份数','连续三列表头|项目进展|研发投入','每年 20 家深市公司。全文去除空白后匹配。未找到表头不能说明企业没有研发活动。','汇川技术 · 三个项目，两份年报','高功率密度无框电机|直线执行器|微型行星减速器','计划 → 验证|开发 → 验证|开发 → 开发','阶段来自年报披露，尚不能确认客户验收或批量交付。','研究全文|27 份复核|研究地图|逐份来源 CSV','便利样本 · 2021 至 2025 财年 · 尚未检验收益 · 2026-12-24 更新']};
-const research = {
-  en: {
-    title: 'Research progress · 26 Dec 2026 UTC', more: 'Full backlog and acceptance criteria',
-    asia: ['Four Asian markets', 'One example each from Hong Kong, Japan, Korea and Taiwan. R&D expense and capex are measured separately.'],
-    universe: '2016–25 universe checks',
-    coverage: 'Six markets · sample and sources',
-    cn: ['A-share disclosures', 'The first 10,000 distinct PDFs cover 2,226 codes. 263 have five consecutive reports ending in 2025. The separate 30-report holdout awaits independent review.'],
-    us: ['US earnings', 'The index covers 20 releases from 10 issuers. Ten have publication times. All archived copies arrived too late for historical replay.'],
-    cross: ['Supply chains', 'Explore 110 reported links across 10 themes in 51 annual reports. Nine case notes explain what the evidence supports.'],
-    market: ['Market benchmarks', 'No market return results are available for this sample.']
-  },
-  zh: {
-    title: '研究进度 · 2026 年 12 月 26 日 UTC', more: '完整待办与验收条件',
-    asia: ['港股、日股、韩股和台股', '每个市场先核查一家公司，分开记录研发费用与资本开支。样本尚不足以比较市场表现。'],
-    universe: '2016 至 2025 年股票池检查',
-    coverage: '六市场样本与来源',
-    cn: ['A 股披露', '首批 10,000 份去重年报覆盖 2,226 个证券代码，263 个集齐 2021 至 2025 财年。单列的 30 份盲审年报仍待两人独立标注。'],
-    us: ['美股业绩', '已登记 10 家公司的 20 条业绩公告，其中 10 条标明发布时间。原件均为事后取得，暂不能做历史回放。'],
-    cross: ['供应链', '按 10 个行业主题查看 51 份年报披露的 110 条关系。另有九组案例，说明哪些结论仍缺证据。'],
-    market: ['行情基准', '暂无这批样本的市场收益检验结果。']
-  }
-};
-let lang=location.hash==='#zh'?'zh':'en';
-function render(){
-renderAppearance(lang);
-el('desk').href='decade.html#'+lang;
-el('ten').textContent=lang==='zh'?'十年基本面研究　/　2016–2025':'Fundamental research　/　FY2016–25';
-el('intro').textContent=lang==='zh'?'现金流对次年盈利的预测有小幅帮助。三年研发投入的结果更弱，且只有五年可以检验。':'Cash flow modestly improves next-year profitability forecasts. R&D history adds less and has only five testable years.';
-el('desk').textContent=lang==='zh'?'查看逐年样本和检验结果 →':'Explore annual samples and tests →';
-el('panel').href='coverage.html#'+lang;
-el('panel').textContent=lang==='zh'?'05　年报覆盖 →':'05　Coverage →';
-el('galaxy').href='galaxy.html#'+lang;
-el('galaxy').textContent=lang==='zh'?'04　供应关系网络 →':'04　Supply network →';
-el('map').href='industry.html#'+lang;
-el('map').textContent=lang==='zh'?'03　产业图谱 →':'03　Industry map →';
-const t=labels[lang],zh=lang==='zh',suffix=zh?'.zh-CN':'';
-document.documentElement.lang=zh?'zh-CN':'en';
-el('switch').textContent=zh?'English':'中文';
-for(const [id,i] of Object.entries({title:0,lead:1,chart:2,note:4,case:5,limit:10}))el(id).textContent=t[i];
-for(const [id,i] of [['metric',3],['project',6]]){
-const s=el(id),index=Math.max(0,s.selectedIndex);
-s.replaceChildren(...t[i].split('|').map(x=>new Option(x)));s.selectedIndex=index;
-}
-el('bars').innerHTML=values[el('metric').selectedIndex].map((v,i)=>'<div class="bar">'+(2021+i)+'<i><b style="width:'+v*5+'%"></b></i><span>'+v+' / 20</span></div>').join('');
-el('detail').textContent=t[7].split('|')[el('project').selectedIndex]+'　'+t[8];
-const root='https://github.com/runchengxie/quant-alternative-data/blob/main/';
-const copy=research[lang];
-el('changes').href='changes.html#'+lang;
-el('changes').textContent=zh?'02　年报变化与因子定义 →':'02　Annual changes and factor definitions →';
-el('progress').textContent=copy.title;
-el('universe').textContent=copy.universe;
-el('universe').href=root+'docs/universe'+suffix+'.md';
-el('coverage').textContent=copy.coverage;
-el('coverage').href=root+'docs/markets'+suffix+'.md';
-el('backlog').textContent=copy.more;
-el('backlog').href=root+'docs/todo'+suffix+'.md';
-el('studies').replaceChildren(...Object.entries({cn:'cn1',us:'us1',asia:null,cross:'x1',market:'market-baselines'}).map(([key,guide])=>{
-  const p=document.createElement('p'),a=document.createElement('a');
-  a.href=guide ? root+'docs/'+guide+suffix+'.md' : el('coverage').href;
-  a.textContent=copy[key][0];p.append(a,' · ',copy[key][1]);return p;
-}));
-el('links').replaceChildren(...t[9].split('|').map((x,i)=>{const a=document.createElement('a');a.textContent=x;a.href=root+['docs/pilot'+suffix+'.md','docs/exceptions'+suffix+'.md','docs/directions'+suffix+'.md','artifacts/studies/filings.csv'][i];return a}));
-}
-el('switch').onclick=()=>{lang=lang==='en'?'zh':'en';location.hash=lang;render()};
-window.onhashchange=()=>{lang=location.hash==='#zh'?'zh':'en';render()};
-el('project').onchange=el('metric').onchange=render;render();
-</script></html>
+</body>
+</html>
