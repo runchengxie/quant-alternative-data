@@ -2,6 +2,12 @@
 
 [简体中文](research-panel.zh-CN.md) · [Coverage chart](coverage.html#en) · [Backlog](todo.md)
 
+## First 10,000 PDFs (26 Dec 2026 UTC)
+
+Coverage uses 10,000 distinct originals before the follow-up, spanning 2,226 security codes and 9,997 distinct code-years. For each code require the ending year and the preceding four years. 1,263 codes qualify through FY2024 and 263 through FY2025. Different samples prevent inference about delistings.
+
+At `6da5090`, `revenue-scan` and `revenue-query --summary` produced 4,677 candidates and 2,434 consecutive pairs. Seven pairs disagree on prior revenue. 5,317 need review and six files have multiple versions. Two years of figures for each of the five network issuers were separately checked against PDF pages. NSIG was converted from ten thousands of yuan. The 1,300-file study below is historical.
+
 The 25 December 2026 snapshot has 1,300 distinct verified PDFs for 764 codes and 1,297 code-years. Three code-years have multiple files. There are 528 consecutive pairs but only 20 codes span FY2021–25. This is a fixed checkpoint, with no adjustment for code changes or estimate of market share.
 
 ## Which gap matters?

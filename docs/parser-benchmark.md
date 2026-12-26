@@ -2,6 +2,10 @@
 
 [简体中文](parser-benchmark.zh-CN.md) · [Research panel](research-panel.md) · [Backlog](todo.md)
 
+## Completed statement checks (26 Dec 2026 UTC)
+
+The fixed 1,894 reports completed at `6da5090`. Amount and actual announcement date agreed for 1,660 net profits, 1,563 R&D expenses, 1,721 assets, 1,721 liabilities and 1,720 operating cash flows. Each denominator includes 70 reader failures. Agreement does not constitute independent audit. In the separate first 10,000 files, 4,616 of 4,677 revenue candidates matched on amount and actual announcement date.
+
 25 December 2026. Keep the fast local summary check. Test two independent statement readers on the unresolved files and review their agreements against the consolidated statement. Keep the original document, version and observation time. No external result replaces a reported value automatically.
 
 ## Forty checked reports

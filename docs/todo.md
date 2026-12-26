@@ -2,14 +2,11 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
-### Progress on 2026-12-25
+### 26 Dec 2026 UTC
 
-- [x] P0 subtask. At `6da5090`, all 8,500 PDFs in the frozen registry passed hash and archive volume checks. The files span 1,974 security codes and 8,497 security-years, totaling 41,138,107,085 bytes.
-- P1 [FY2025 preview](universe.md) reviewed the first 54 exceptions. Retain unresolved versions and unmatched cases and recompute against the final registry.
-- [x] P2 subtask. Verified [all four readers and revenue checks](parser-benchmark.md) on 1,894 reports with `5c26d74`. Of 772 leads, 770 matched on amount and actual date. Research only.
-- [x] P2 subtask. Checked the first 200 fields across three statements in 40 reports. Continue the remaining 1,854 and review units, pages and consolidation scope. Resolve 243 outstanding revenue cases, Guolian parent substitution and Create Century revisions.
-- P0 collection continues. Verify 10,000 originals and 5,483 index queries separately. Disclosure obligations and full fiscal year costs remain open.
-  Of 3,801 verified receipts, FY2025 had 3,747 original candidates, 40 title or version ambiguities and 14 without full report titles. Only 26 of those security-years had PDFs in the contemporaneous registry. Adjudication remains open for 54 exceptions. Keep index hits separate from downloads.
+- [x] Completed 10,000 distinct originals, 5,483 index queries and [coverage counts](research-panel.md). Of 5,459 FY2025 queries, 287 were held, 5,096 eligible and 76 unresolved. Follow-up is running.
+- [x] Finished 1,894 [statement checks](parser-benchmark.md) at `6da5090`. Investigate 70 reader failures, 243 unresolved revenue cases and seven prior-year conflicts in the 10,000-file scan.
+- [x] Replaced the fictional network with [annual disclosures](x1.md). Independent review and broader FY2025 evidence remain open.
 
 Inventory A-share annual reports first. Continue earnings Q&A and R&D milestones as auditable pilots. Pick one market, source and target per experiment. Follow the CN1 checklist below for independent validation of A-share R&D extraction. The original 100 filings remain development data.
 

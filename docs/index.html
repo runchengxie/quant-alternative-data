@@ -9,7 +9,7 @@
 <select id="appearance" aria-label="Appearance"></select>
 <button id="switch" type="button">中文</button>
 </div></header>
-<nav class="pages"><a id="changes" href="changes.html">Annual changes →</a><a id="map" href="industry.html">03　Industry map →</a><a id="galaxy" href="galaxy.html">04　Galaxy demo →</a><a id="panel" href="coverage.html">05　Coverage →</a></nav>
+<nav class="pages"><a id="changes" href="changes.html">Annual changes →</a><a id="map" href="industry.html">03　Industry map →</a><a id="galaxy" href="galaxy.html">04　Supply network →</a><a id="panel" href="coverage.html">05　Coverage →</a></nav>
 <h1 id="title">Can we follow R&amp;D projects across annual reports?</h1>
 <p id="lead"></p>
 <section><div class="line"><h2 id="chart"></h2><select id="metric" aria-labelledby="chart"></select></div>
@@ -28,24 +28,24 @@ en:['Can we follow R&D projects across annual reports?','Of 100 reports, 73 matc
 zh:['年报里的研发项目，能连续追踪五年吗？','100 份年报中，73 份匹配了固定的项目表头，只有 8 家公司连续五年都匹配。补充邻近字段规则后，又定位到 22 份候选表格，合计 95 份。','各财年匹配份数','连续三列表头|项目进展|研发投入','每年 20 家深市公司。全文去除空白后匹配。未找到表头不能说明企业没有研发活动。','汇川技术 · 三个项目，两份年报','高功率密度无框电机|直线执行器|微型行星减速器','计划 → 验证|开发 → 验证|开发 → 开发','阶段来自年报披露，尚不能确认客户验收或批量交付。','研究全文|27 份复核|研究地图|逐份来源 CSV','便利样本 · 2021 至 2025 财年 · 尚未检验收益 · 2026-12-24 更新']};
 const research = {
   en: {
-    title: 'Research progress · 24 Dec 2026', more: 'Full backlog and acceptance criteria',
+    title: 'Research progress · 26 Dec 2026 UTC', more: 'Full backlog and acceptance criteria',
     asia: ['Four Asian markets', 'One example each from Hong Kong, Japan, Korea and Taiwan. R&D expense and capex are measured separately.'],
     universe: '2016–25 universe checks',
     coverage: 'Six markets · sample and sources',
-    cn: ['A-share disclosures', 'We verified 30 reports from 10 additional companies. Two independent reviews are pending. A separate archive audit verified 1,000 distinct PDFs across 468 codes. Of 388 new pairs, 387 yielded text in both years.'],
+    cn: ['A-share disclosures', 'The first 10,000 distinct PDFs cover 2,226 codes. 263 have five consecutive reports ending in 2025. The separate 30-report holdout awaits independent review.'],
     us: ['US earnings', 'The index covers 20 releases from 10 issuers. Ten have publication times. All archived copies arrived too late for historical replay.'],
-    cross: ['Supply chains', 'Explore six cases involving TSMC and SK hynix on the industry map. Both events were observed too late. No new equipment orders have been verified.'],
-    market: ['Market benchmarks', 'Simulated calendars test time zones, night sessions and contract rolls. No real returns have been measured.']
+    cross: ['Supply chains', 'The network traces 24 supplier relationships to 14 annual reports. Nine case notes explain what the evidence supports.'],
+    market: ['Market benchmarks', 'No market return results are available for this sample.']
   },
   zh: {
-    title: '研究进度 · 2026 年 12 月 24 日', more: '完整待办与验收条件',
+    title: '研究进度 · 2026 年 12 月 26 日 UTC', more: '完整待办与验收条件',
     asia: ['港股、日股、韩股和台股', '每个市场先核查一家公司，分开记录研发费用与资本开支。样本尚不足以比较市场表现。'],
     universe: '2016 至 2025 年股票池检查',
     coverage: '六市场样本与来源',
-    cn: ['A 股披露', '另选 10 家公司，已核验 30 份年报文件，待两人独立标注。单独的归档核验覆盖 468 个证券代码、1,000 份不同指纹的原件。新增的 388 对中有 387 对两年都能提取文字。'],
+    cn: ['A 股披露', '首批 10,000 份去重年报覆盖 2,226 个证券代码，263 个集齐 2021 至 2025 财年。单列的 30 份盲审年报仍待两人独立标注。'],
     us: ['美股业绩', '已登记 10 家公司的 20 条业绩公告，其中 10 条标明发布时间。原件均为事后取得，暂不能做历史回放。'],
-    cross: ['供应链', '产业图谱展示台积电和海力士的六组案例。两起事件都发现得太晚，尚未核实新增设备订单。'],
-    market: ['行情基准', '已用模拟交易日历检查时区、夜盘和换月处理，尚未检验真实收益。']
+    cross: ['供应链', '供应关系网络从 14 份年报中整理出 24 条供货关系。另有九组案例，说明哪些结论仍缺证据。'],
+    market: ['行情基准', '暂无这批样本的市场收益检验结果。']
   }
 };
 let lang=location.hash==='#zh'?'zh':'en';
@@ -54,7 +54,7 @@ renderAppearance(lang);
 el('panel').href='coverage.html#'+lang;
 el('panel').textContent=lang==='zh'?'05　年报覆盖 →':'05　Coverage →';
 el('galaxy').href='galaxy.html#'+lang;
-el('galaxy').textContent=lang==='zh'?'04　产业星系演示 →':'04　Galaxy demo →';
+el('galaxy').textContent=lang==='zh'?'04　供应关系网络 →':'04　Supply network →';
 el('map').href='industry.html#'+lang;
 el('map').textContent=lang==='zh'?'03　产业图谱 →':'03　Industry map →';
 const t=labels[lang],zh=lang==='zh',suffix=zh?'.zh-CN':'';

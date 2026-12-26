@@ -1,35 +1,36 @@
 import {Vector3, Euler} from './vendor/three-math.js';
-import {nodes, active, adjacent} from './galaxy-model.mjs';
+import {nodes, active, adjacent, reports} from './galaxy-model.mjs';
 
 const copy = {
   en:{
-    title:'Industry galaxy', badge:'Synthetic demo · 24 firms',
-    back:'← 03　Public disclosures', home:'01　Research atlas', reset:'Reset',
-    lead:'Choose a firm to trace its suppliers and customers. Move through three periods to see contracts start and end.',
-    period:'Period', select:'Explore a fictional firm', minus:'Zoom out', plus:'Zoom in',
-    groups:['Materials','Tools','Wafers','Packaging'],
-    roles:['Cluster hub','Firm'], from:'Supplier', to:'Customer', count:'Direct links',
-    empty:'No active links in this period.', plot:'Illustrative semiconductor network',
-    help:'Drag or use the arrow keys on the map to rotate in 3D. Use + and − to zoom. The menu and relationship list work with a keyboard.',
-    scope:'All companies, contracts and periods are fictional. Arrows point to customers. Larger nodes mark hubs. Distance and size do not measure exposure or market value.'
+    title:'Semiconductor supply network', back:'← 03　Case notes',home:'01　Research',reset:'Reset',
+    lead:'Follow arrows from supplier to customer. Select a firm to open the annual report pages behind each link.',
+    documents:'reports selected', received:'Retrieved', provenance:'Source details', period:'Fiscal year', all:'All years', select:'Company', minus:'Zoom out',plus:'Zoom in',
+    groups:['Materials','Equipment','Chipmakers','Design & packaging'],
+    from:'Supplier',to:'Customer',count:'Connections',plot:'Reported supply relationships',
+    firms:'firms',edges:'links', revenue:'FY2023–24 revenue ↗',issuer:'Reported by ',page:'p. ',empty:'No record in this selection.',
+    help:'Drag or use arrow keys to rotate in 3D. Use the company menu and the linked report pages for keyboard navigation.',
+    scope:'14 annual reports from five issuers. The FY2025 selection includes only KFMI’s disclosure about TSMC. Missing links do not imply a lost customer. Names follow the reports and may refer to groups. Dates refer to reporting years, not contract terms. Independent review pending.'
   },
   zh:{
-    title:'产业星系', badge:'合成演示 · 24 家虚构公司',
-    back:'← 03　查看真实披露', home:'01　研究首页', reset:'重置',
-    lead:'选一家公司，查看它的供应商和客户。拖动时间轴，观察哪些合同生效或到期。',
-    period:'模拟时期', select:'选择虚构公司', minus:'缩小', plus:'放大',
-    groups:['材料','设备','晶圆','封装'], roles:['中心企业','企业'],
-    from:'供应商', to:'客户', count:'直接关系数', empty:'本期没有生效的关系。', plot:'半导体产业关系示意图',
-    help:'在三维模式下拖动图谱，或聚焦后用方向键旋转。用加减按钮缩放。也可以用键盘操作公司菜单和关系列表。',
-    scope:'公司、合同和时期均为虚构。箭头指向客户，大节点表示各组的中心企业。距离和大小不代表业务敞口或市值。'
+    title:'半导体供应关系',back:'← 03　案例解读',home:'01　研究首页',reset:'重置',
+    lead:'箭头从供应商指向客户。点击公司，查看每条关系对应的年报和原文页码。',
+    documents:'份年报入选',received:'取得时间',provenance:'原件记录',period:'财年',all:'全部年份',select:'选择公司',minus:'缩小',plus:'放大',
+    groups:['材料','设备','芯片制造','设计与封测'],
+    from:'供应商',to:'客户',count:'直接关系',plot:'年报披露的供货关系',
+    firms:'家企业',edges:'条关系',revenue:'查看 2023、2024 年营收 ↗',issuer:'披露方 · ',page:'第 ',empty:'本次筛选没有相关记录。',
+    help:'在三维模式下拖动或用方向键旋转。也可以用键盘选择公司，再打开对应的年报。',
+    scope:'选取 5 家披露方的 14 份年报。2025 财年目前只收录了江丰电子对台积电的一条披露。没有连线不能推断客户流失。名称沿用报告口径，可能指集团。年份为财年，不能推断合同期限。尚待独立复核。'
   }
 };
 const $ = id => document.getElementById(id);
 const colors = ['#69e2cb','#ffbf7b','#98bdff','#df9cec'];
-const anchors = [[-162,-117,60],[160,-116,-85],[-156,113,-55],[157,114,74]];
-let selected='F0', space=true, yaw=0, pitch=0, zoom=1, drag=null;
+const byId=new Map(nodes.map(n=>[n.id,n]));
+let lang;
+const label=id=>byId.get(id)[lang];
+let selected='tsmc', space=true, yaw=0, pitch=0, zoom=1, drag=null;
 let t;
-const step = () => Number($('step').value);
+const step = () => [0,2022,2023,2024,2025][Number($('step').value)];
 const clamp = (n,limit) => Math.max(-limit,Math.min(limit,n));
 function element(parent,tag,attributes) {
   const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -53,23 +54,21 @@ for (let i=1;i<=980;i++) {
 }
 
 function position(node,rotation) {
-  const {index,group}=node;
-  const angle=index*2*Math.PI/5 + [0.3,0.45,0.53,1.05][group];
-  const v=new Vector3(...anchors[group]);
-  if (index) v.add(new Vector3(111*Math.cos(angle),86*Math.sin(angle),55*Math.sin(2*angle)));
+  const v=new Vector3(node.x,node.y,node.z);
   if (space) v.applyEuler(rotation);
   const k=zoom*(space ? 950/(950-v.z) : 1);
-  return {...node,x:v.x*k,y:v.y*k,z:space?v.z:0,r:(index?8:16)*k};
+  return {...node,x:v.x*k,y:v.y*k,z:space?v.z:0,r:(node.id===selected?15:9)*k};
 }
 function draw() {
   const rotation=new Euler(pitch,yaw,0,'YXZ');
-  const points=nodes.map(node=>position(node,rotation)).sort((a,b)=>a.z-b.z);
+  const shown=new Set(active(step()).flatMap(([a,b])=>[a,b]));
+  const points=nodes.filter(n=>shown.has(n.id)).map(node=>position(node,rotation)).sort((a,b)=>a.z-b.z);
   const lookup=new Map(points.map(p=>[p.id,p]));
   const world=$('world');
   world.replaceChildren();
   const connected=new Set(adjacent(selected,step()).map(n=>n.id));
-  for (const p of points.filter(p=>p.index===0)) {
-    element(world,'ellipse',{cx:p.x,cy:p.y,rx:145*zoom,ry:110*zoom,
+  for (const p of points.filter(p=>p.id===selected || connected.has(p.id))) {
+    element(world,'ellipse',{cx:p.x,cy:p.y,rx:91*zoom,ry:76*zoom,
       fill:'url(#halo'+p.group+')'});
   }
   for (const [from,to] of active(step())) {
@@ -87,30 +86,64 @@ function draw() {
   for (const p of points) {
     const hit=p.id===selected, color=colors[p.group];
     const group=element(world,'g',{'data-id':p.id,transform:'translate('+p.x+' '+p.y+')'});
-    element(group,'title',{}).textContent=t.groups[p.group]+' '+p.id;
+    element(group,'title',{}).textContent=label(p.id);
     element(group,'circle',{r:p.r*3,fill:'url(#glow)',opacity:hit?1:0.42,'pointer-events':'none'});
     if (hit) element(group,'circle',{r:p.r+8,fill:'none',stroke:'#fff','stroke-width':2});
     element(group,'circle',{r:Math.max(17,p.r),fill:'transparent'});
-    element(group,'circle',{r:p.r,fill:color,opacity:hit||connected.has(p.id)||!p.index?1:0.66});
-    if (hit || !p.index || connected.has(p.id)) {
+    element(group,'circle',{r:p.r,fill:color,opacity:hit||connected.has(p.id)?1:0.66});
+    {
       element(group,'text',{y:-p.r-13,'text-anchor':'middle'}).textContent=
-        p.index ? p.id : t.groups[p.group]+' '+p.id;
+        label(p.id);
     }
   }
 }
 function details() {
-  const firm=nodes.find(n=>n.id===selected), links=adjacent(selected,step());
+  const edges=active(step()), shown=new Set(edges.flatMap(([a,b])=>[a,b]));
+  if (!shown.has(selected)) selected=shown.has('tsmc')?'tsmc':edges[0][0];
+  const firm=byId.get(selected), links=adjacent(selected,step());
+  $('badge').textContent=shown.size+' '+t.firms+' · '+edges.length+' '+t.edges;
+  const sample=reports.filter(r=>!step()||r.year===step());
+  $('sample').textContent=sample.length+' '+t.documents;
+  $('provenance').textContent=t.provenance;
+  const date=new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeStyle:'medium',timeZone:'UTC'});
+  $('receipts').replaceChildren(...sample.map(r=>{
+    const row=document.createElement('p'), a=document.createElement('a'), digest=document.createElement('code');
+    a.href=r.url+'#page='+r.page;
+    a.textContent=label(r.code)+' · '+r.year+' ↗';
+    digest.textContent='SHA-256 '+r.sha;
+    row.append(a,' · '+t.received+' '+date.format(new Date(r.received))+' UTC',digest);
+    return row;
+  }));
+  $('company').replaceChildren(...nodes.filter(n=>shown.has(n.id)).map(n=>
+    new Option(label(n.id)+(/^\d/.test(n.id)?' · '+n.id:''),n.id)));
   $('company').value=selected;
-  $('epoch').value='T'+step();
-  $('step').setAttribute('aria-valuetext','T'+step());
-  $('name').textContent=t.groups[firm.group]+' · '+selected;
-  $('description').textContent=links.length?t.roles[Number(firm.index!==0)]:t.empty;
+  $('epoch').value=step()||t.all;
+  $('step').setAttribute('aria-valuetext',step()||t.all);
+  $('name').textContent=label(selected);
+  $('description').textContent=t.groups[firm.group];
+  const revenue=$('revenue');
+  revenue.hidden=!/^\d{6}$/.test(selected);
+  revenue.href='coverage.html?code='+selected+'#'+lang;
+  revenue.textContent=t.revenue;
   $('count').textContent=t.count+' · '+links.length;
   $('neighbors').replaceChildren(...links.map(link=>{
-    const b=document.createElement('button');
-    b.textContent=(link.upstream?t.from:t.to)+' · '+link.id;
+    const card=document.createElement('div'), b=document.createElement('button');
+    b.textContent=(link.upstream?t.from:t.to)+' · '+label(link.id);
     b.onclick=()=>{choose(link.id);$('company').focus({preventScroll:true})};
-    return b;
+    card.append(b);
+    const caption=document.createElement('small');
+    caption.textContent=t.issuer+label(link.sources[0].code);
+    card.append(caption);
+    for (const report of link.sources) {
+      const a=document.createElement('a');
+      a.href=report.url+'#page='+report.page;
+      a.target='_blank'; a.rel='noopener noreferrer';
+      a.textContent=report.year+' · '+t.page+report.page+(lang==='zh'?' 页':'')+' ↗';
+      a.title=label(report.code)+' · '+report.year;
+      a.setAttribute('aria-label',label(report.code)+' '+a.textContent);
+      card.append(a);
+    }
+    return card;
   }));
   draw();
 }
@@ -127,7 +160,7 @@ function mode(enabled) {
   draw();
 }
 function render() {
-  const lang=location.hash==='#zh'?'zh':'en';
+  lang=location.hash==='#zh'?'zh':'en';
   t=copy[lang];
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
   renderAppearance(lang);
@@ -139,7 +172,7 @@ function render() {
   $('switch').onclick=()=>{location.hash=lang==='zh'?'en':'zh'};
   $('back').href='industry.html#'+lang;
   $('home').href='index.html#'+lang;
-  $('company').replaceChildren(...nodes.map(n=>new Option(t.groups[n.group]+' · '+n.id,n.id)));
+  $('legend').replaceChildren(...t.groups.map((name,i)=>{const l=document.createElement('span');l.textContent=name;l.style.color=colors[i];return l}));
   details();
 }
 $('company').onchange=e=>choose(e.target.value);
