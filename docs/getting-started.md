@@ -48,6 +48,7 @@ Before working with real data, read the [local archive guide](local-archive.md) 
 ```sh
 python3 -B -m unittest
 uv run --no-project --with duckdb==1.4.3 python -B -m unittest
+node --test tests/*.test.mjs
 ```
 
 [Trading calendars and universes](universe.md) · [Six markets](markets.md) · [Yearly comparisons](panel.md) · [Research topics](directions.md)

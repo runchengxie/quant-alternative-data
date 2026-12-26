@@ -2,15 +2,13 @@
 
 [English](README.md) · [打开互动图表](https://runchengxie.github.io/quant-alternative-data/#zh) · [半导体产业图谱](https://runchengxie.github.io/quant-alternative-data/industry.html#zh)
 
-[十年基本面研究](https://runchengxie.github.io/quant-alternative-data/decade.html#zh)显示，现金流能小幅改善盈利排名预测。缺失退出价格会改变价差结论，暂不用于交易。[港美股对照与限制](docs/international.zh-CN.md) · [美股逐年对照](https://runchengxie.github.io/quant-alternative-data/vintages.html#zh)
+汇川技术在 2024 年年报里把直线执行器列为开发中。下一份年报写的是验证阶段。客户下单了吗？我们[逐页对照了两份年报](docs/pilot.zh-CN.md)，还没找到能确认订单或客户验收的记录。用这类研发进展预测经营表现或股票收益，效果还有待检验。
 
-一家公司说新产品已经进入验证阶段，客户拿到货了吗？
+[十年基本面研究](https://runchengxie.github.io/quant-alternative-data/decade.html#zh)单独检验了现金流指标。我们用经营现金流减去净利润，再除以期末总资产。加入这个指标后，模型预测次年盈利排名的平均绝对误差在六个年度里降低了 0.105 个百分点。
 
-我们对照了汇川技术的两份年报。2024 年，直线执行器还在开发。到了 2025 年，公司把它列为验证阶段。年报能告诉我们研发往前走了一步，但客户是否下单、是否验收，我们还没找到能确认的证据。
+我们看过初步结果后才加做这项预测检验。股价比较还受退出价格缺失的影响。按不利情景处理缺失值后，高低两组扣费后的十二个月平均价差从正转负。[查看样本和假设](docs/decade.zh-CN.md)
 
-[看两个年份的原文页码和三个项目的对照](docs/pilot.zh-CN.md)
-
-这个项目研究公司公告里哪些变化能帮助预测未来的经营情况。每条线索都要回到原文核对，还要弄清楚当时能不能看到这条消息。目前还没有证据表明这些线索能提高预测准确率或选股收益。
+[港美股对照与限制](docs/international.zh-CN.md) · [美股逐年对照](https://runchengxie.github.io/quant-alternative-data/vintages.html#zh)
 
 ## 从哪里看起
 
