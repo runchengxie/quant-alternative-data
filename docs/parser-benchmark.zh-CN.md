@@ -16,9 +16,15 @@
 | 300503 | 2021 | [1,139,981,967.55](https://static.cninfo.com.cn/finalpage/2022-04-22/1213019939.PDF#page=10) | [1,140,288,026.30](https://static.cninfo.com.cn/finalpage/2023-04-28/1216659965.PDF#page=9) | +306,058.75 | [前期差错更正表列明金额](https://static.cninfo.com.cn/finalpage/2023-04-28/1216659965.PDF#page=96) |
 | 300442 | 2021 | [691,645,162.55](https://static.cninfo.com.cn/finalpage/2022-04-27/1213138841.PDF#page=11) | [2,047,187,400.62](https://static.cninfo.com.cn/finalpage/2023-04-22/1216525921.PDF#page=8) | +1,355,542,238.07 | [反向购买，合并报表口径变更，不宜直接比较](https://static.cninfo.com.cn/finalpage/2023-04-22/1216525921.PDF#page=165) |
 | 000785 | 2020 | [8,992,909,458.68](https://static.cninfo.com.cn/finalpage/2021-04-29/1209855196.PDF#page=7) | [9,021,862,071.20](https://static.cninfo.com.cn/finalpage/2022-04-22/1213028572.PDF#page=9) | +28,952,612.52 | [涉及同一控制下合并，仍需核对抵销明细](https://static.cninfo.com.cn/finalpage/2022-04-22/1213028572.PDF#page=211) |
-| 002567 | 2020 | [18,513,676,056.52](https://static.cninfo.com.cn/finalpage/2021-04-02/1209626148.PDF#page=9) | [18,526,853,339.68](https://static.cninfo.com.cn/finalpage/2022-04-29/1213212330.PDF#page=7) | +13,177,283.16 | 原因未确认 |
+| 002567 | 2020 | [18,513,676,056.52](https://static.cninfo.com.cn/finalpage/2021-04-02/1209626148.PDF#page=9) | [18,526,853,339.68](https://static.cninfo.com.cn/finalpage/2022-04-29/1213212330.PDF#page=7) | +13,177,283.16 | 原报的营业总收入与后报上年营业收入相等 |
 | 688180 | 2020 | [1,594,896,563.71](https://static.cninfo.com.cn/finalpage/2021-03-31/1209496730.PDF#page=8) | [1,594,896,600.00](https://static.cninfo.com.cn/finalpage/2022-04-01/1212767061.PDF#page=8) | +36.29 | 符合百元舍入 |
 | 300750 | 2020 | [50,319,487,697.20](https://static.cninfo.com.cn/finalpage/2021-04-28/1209834834.PDF#page=6) | [50,319,487,700.00](https://static.cninfo.com.cn/finalpage/2022-04-22/1213027750.PDF#page=8) | +2.80 | 符合百元舍入 |
+
+002567 的[原报第 122 页](https://static.cninfo.com.cn/finalpage/2021-04-02/1209626148.PDF#page=122)分列营业总收入和营业收入。两者相差 13,177,283.16 元。[次年合并利润表第 143 页](https://static.cninfo.com.cn/finalpage/2022-04-29/1213212330.PDF#page=143)的上年两行均为原报总额。[原报第 216 页](https://static.cninfo.com.cn/finalpage/2021-04-02/1209626148.PDF#page=216)和[次年第 243 页](https://static.cninfo.com.cn/finalpage/2022-04-29/1213212330.PDF#page=243)显示差额全部落在主营业务，其他业务相同。保留两个口径，列报变化的原因仍需公司说明。
+
+000785 第 211 页两笔有金额的比较期收入合计 38,815,199.57 元，比合并报表上年数增量多 9,862,587.05 元。另有一行收入为空。仍需核对抵销和合并范围，不能把余差直接记作内部交易。
+
+固定样本按原件哈希交叉核对。70 份三表读取失败中，62 份也在 243 份未解营收内，另 8 份已有本地营收候选。先查 62 份重叠案例，再查仅营收未解的 181 份和仅三表读取失败的 8 份，共 251 份。
 
 2026 年 12 月 25 日。保留本地摘要检查。对于剩余文件，用两套合并报表解析器交叉核对，再查看原文。保留公告原件、版本和观察时间。外部结果不自动覆盖已披露金额。
 

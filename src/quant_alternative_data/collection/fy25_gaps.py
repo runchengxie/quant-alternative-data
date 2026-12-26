@@ -99,15 +99,46 @@ def audit(jobs, folder, registry, partial=False):
     return results
 
 
+def combined_registry(registry, supplements=()):
+    """Include separately archived FY2025 filings without changing the base snapshot."""
+    with registry.open(newline="") as f:
+        yield from csv.DictReader(f)
+    excluded = set(frozen_sample(load_protocol()))
+    for manifest in supplements:
+        with manifest.open(newline="") as f:
+            for row in csv.DictReader(f):
+                code = row["code"]
+                if code in excluded or len(code) != 6 or not code.isascii() or not code.isdigit():
+                    raise ValueError("Invalid or excluded supplementary code")
+                prefix = "https://static.cninfo.com.cn/"
+                url = row["url"]
+                match = cn_pdf.PATH.fullmatch(url.removeprefix(prefix))
+                path = Path(row["path"])
+                if (row["year"] != "2025" or not url.startswith(prefix) or not match
+                        or date.fromisoformat(match[1]).year != 2026
+                        or not path.is_absolute() or path.resolve() != path
+                        or path.stem != match[2] or path.suffix.lower() != ".pdf"
+                        or not path.is_file()):
+                    raise ValueError("Invalid supplementary original")
+                with path.open("rb") as pdf:
+                    digest = sha256()
+                    for chunk in iter(lambda: pdf.read(1024 * 1024), b""):
+                        digest.update(chunk)
+                if digest.hexdigest() != row["sha256"]:
+                    raise ValueError("Supplementary hash mismatch")
+                yield row
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("plan", "index", "registry"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--partial", action="store_true", help="Mark unfinished queries pending")
+    parser.add_argument("--supplement", action="append", type=Path, default=[],
+                        help="Additional trusted FY2025 registry CSV with absolute PDF paths")
     args = parser.parse_args()
     jobs = json.loads(args.plan.read_bytes())["jobs"]
-    with args.registry.open(newline="") as f:
-        rows = audit(jobs, args.index, csv.DictReader(f), args.partial)
+    rows = audit(jobs, args.index, combined_registry(args.registry, args.supplement), args.partial)
     print(json.dumps(dict(counts=Counter(r["status"] for r in rows), rows=rows), ensure_ascii=False))
 
 

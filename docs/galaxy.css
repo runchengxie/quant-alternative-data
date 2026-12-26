@@ -61,3 +61,11 @@ summary {cursor:pointer;color:var(--link)}
   .transport {font-size:13px;gap:6px;padding:6px}
   #play {font-size:inherit}
 }
+#delta {font-size:14px;margin:-6px 0 16px}
+#changes {display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-weight:600}
+#changes span {padding:3px 9px;background:var(--track);border-radius:6px}
+#changes [data-kind=first] {background:#b8f8d7;color:#103b2d;border-bottom:2px dashed #087844}
+#changes [data-kind=returned] {background:#ecd7ff;color:#472362;border-bottom:2px dotted #80499f}
+#prior {margin-top:8px}
+#past {max-height:12em;overflow:auto}
+#past div {padding:6px 0;border-bottom:1px solid var(--rule)}
