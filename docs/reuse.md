@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 26 December 2026
 
+### Following a delisted security
+
+Checked [AKShare](https://github.com/akfamily/akshare/tree/6772b8db175e81a6f9071624bb85eecf1ad7d4a4) on December 26, 2026. The repository was active, MIT licensed and pushed that day. Its [exchange lists](https://github.com/akfamily/akshare/blob/6772b8db175e81a6f9071624bb85eecf1ad7d4a4/akshare/stock/issue/stock_info.py) can check membership. The [special quotes module](https://github.com/akfamily/akshare/blob/6772b8db175e81a6f9071624bb85eecf1ad7d4a4/akshare/stock/quote/stock_zh_a_special.py) covers the current board. Neither provides a shareholder’s settlement nor a dated chain of entitlements. The code license does not grant data rights.
+
+Keep the existing platform snapshot and [pair the public documents](exit-evidence.md) with the frozen exit audit. Use the [NEEQ review directory](https://www.neeq.com.cn/disclosure/t_delisted_project_list.html) for leads. The [transfer rules](https://www.neeq.com.cn/class_g/200029178.html) took effect on August 28, 2026, after all scheduled dates in this study. Check the rules and transfer calendar in force on each event date before estimating liquidity.
+
 ### Reading hard-to-parse statements
 
 For [251 unresolved files](statement-recovery.md) we retained the document receipts and offline comparison from the first benchmark. Java reads the existing [Poppler 26.12.0](https://archlinux.org/packages/extra/x86_64/poppler/) layout format. The system package lists several licenses including GPL. [Tesseract 5.5.6](https://archlinux.org/packages/extra/x86_64/tesseract/) ([Apache 2.0 code](https://github.com/tesseract-ocr/tesseract)) helped locate scanned tables. We do not redistribute the tools, language data, PDFs or extracted pages.

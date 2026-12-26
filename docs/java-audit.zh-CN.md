@@ -47,6 +47,8 @@ java -jar src/java/target/filing-audit.jar artifacts/studies/filings.csv "$PDF_R
 
 在 [ExitWindow.java](../src/java/src/main/java/filings/exits/ExitWindow.java) 查看同一报价在买回和卖出方向的不同风险。用 `mvn -B -ntp -f src/java/pom.xml -Dtest=ExitWindowTest,ExitAuditTest test` 运行临时样例。试着让退市日期和首次新报价恰好在同一天。原有记录必须保留为空。打包后用 `cn-exits` 运行[离线复算](exit-evidence.zh-CN.md)。
 
+[NoticeAudit.java](../src/java/src/main/java/filings/exits/NoticeAudit.java)按代码和到期日对原始分组去重。运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=NoticeAuditTest test`，在临时样例里把第二个退市日期移到到期日之后。出现这种分歧时，Java 应在输出计数前停止。再与 [Python 结果](exit-evidence.zh-CN.md)对照。
+
 ## 用 Java 读合并利润表
 
 从 [StatementAudit.java](../src/java/src/main/java/filings/cn/StatementAudit.java) 的版面指纹检查读到 [Heading.java](../src/java/src/main/java/filings/cn/Heading.java) 和 [Layout.java](../src/java/src/main/java/filings/cn/Layout.java)。在 [LayoutTest.java](../src/java/src/test/java/filings/cn/LayoutTest.java) 中互换集团和母公司表头，或把本年金额留空，先判断为什么该拒绝取数，再运行测试。私有输入见[复算指南](statement-recovery.zh-CN.md)。每份年报输出七行，退出码非零时不要使用部分结果。

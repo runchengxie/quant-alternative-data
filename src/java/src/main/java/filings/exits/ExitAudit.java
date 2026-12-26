@@ -25,7 +25,7 @@ public final class ExitAudit {
     private static final CSVFormat INPUT = CSVFormat.RFC4180.builder().setHeader()
             .setSkipHeaderRecord(true).setDuplicateHeaderMode(DuplicateHeaderMode.DISALLOW).get();
 
-    private static void read(Path file, Consumer<CSVRecord> consume) throws IOException {
+    static void read(Path file, Consumer<CSVRecord> consume) throws IOException {
         try (var in = Files.newBufferedReader(file); var records = INPUT.parse(in)) {
             for (var r : records) {
                 if (!r.isConsistent()) throw new IllegalArgumentException("Malformed CSV row");

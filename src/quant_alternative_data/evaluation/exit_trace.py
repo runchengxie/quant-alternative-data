@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from src.quant_alternative_data.evaluation import exit_check as audit
 from src.quant_alternative_data.evaluation.decade import digest, unique
 from src.quant_alternative_data.evaluation.exit_evidence import PART, validate_output, POSITION
+from src.quant_alternative_data.evaluation.exit_notices import reviewed_terms, timing
 from src.quant_alternative_data.paths import DELISTING_TERMS, LISTING_SUSPENSIONS
 
 
@@ -65,32 +66,10 @@ def explain(p, events, notices):
     return sources[0]
 
 
-def reviewed_terms(path):
-    result = {}
-    with path.open(encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f):
-            kind = row["form"]
-            key = row["symbol"], row["delisted"]
-            datetime.strptime(key[1],"%Y%m%d")
-            if kind not in {"exchange","election","registration","transfer_notice"} or key in result:
-                raise ValueError("Invalid or repeated corporate action")
-            ref = urlsplit(row["source"])
-            if ref.scheme != "https" or ref.hostname not in {"static.cninfo.com.cn","www.citics.com",
-                                                             "static.sse.com.cn","www.sse.com.cn"}:
-                raise ValueError("Unrecognized document")
-            shares = audit.amount(row,"shares_per_old")
-            cash = audit.amount(row,"cash_option_cny")
-            if (bool(row["successor"]) != (kind=="exchange") or row["successor"] == key[0]
-                    or (shares is not None) != (kind=="exchange") or (shares is not None and shares <= 0)
-                    or (cash is not None) != (kind=="election") or (cash is not None and cash <= 0)):
-                raise ValueError("Inconsistent exchange or optional cash terms")
-            result[key] = row
-    return result
-
-
 def reconcile_terms(db, contract, meta, gaps):
     """Check the successor's identity and bar only. Never impute an election, proceeds or exchange value."""
     records = reviewed_terms(DELISTING_TERMS)
+    dates = timing(records, gaps.values())
     assets = json.loads(contract.read_bytes())["assets"]
 
     def checked(name, suffix=""):
@@ -126,7 +105,7 @@ def reconcile_terms(db, contract, meta, gaps):
         if found>1:
             raise ValueError("Duplicate successor quote")
         p["successor_quote"] = "present" if found else "missing"
-    return dict(terms=dict(Counter(p["terms"] for p in gaps.values() if p["terms"])),
+    return dict(notice_timing=dates, terms=dict(Counter(p["terms"] for p in gaps.values() if p["terms"])),
                 successor_quotes=sum(p["successor_quote"]=="present" for p in gaps.values()))
 
 

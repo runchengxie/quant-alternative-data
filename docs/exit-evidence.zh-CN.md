@@ -35,7 +35,21 @@
 
 ### 退市以后，股东能拿到什么？
 
-61 家中已核对[9 家的条款](../artifacts/studies/delisting-terms.csv)。其中 5 家涉及换股，承接股票在原定到期日均有报价。仍需核实个人持有资格、零碎股处理、交割时间和公司行动，不能直接认定可变现金额。[亚星客车现金选择权](https://static.cninfo.com.cn/finalpage/2024-09-06/1221146786.PDF#page=2)要求有效申报。[资金汇付公告](https://static.cninfo.com.cn/finalpage/2024-09-13/1221217961.PDF#page=1)披露的是总体情况，无法判断某个股东是否行权。另有 3 家有股份确权或转让公告。本次未核实任何个人实际回收金额。其余 52 家的条款待查。
+[61 家公司的公开出处](../artifacts/studies/delisting-terms.csv)都已收录。可在[名录](exits.html?notice=600747#zh)里搜公司简称、原代码或退市板块代码。下表按本次选用的主要证据分类。一家公司还可能有其他安排。
+
+| 主要证据 | 公司数 | 能确认什么 |
+|---|---:|---|
+| 换股 | 5 | 能核对比例和承接股票。5 只承接股票在原定到期日都有报价。个人持有资格、零碎股处理和交割日仍要另查。 |
+| 现金选择权 | 1 | 符合条件的股东[可以按每股 6.42 元申报](https://static.cninfo.com.cn/finalpage/2024-09-06/1221146786.PDF#page=2)。[总汇款额](https://static.cninfo.com.cn/finalpage/2024-09-13/1221217961.PDF#page=1)无法说明某个股东是否行权。 |
+| 股份确权 | 49 | 公告说明登记办法。其中[深天地的公告](https://www.tfzq.com/8960378932557775107.html)列出原代码，退市板块代码来自[后来的股东会公告](https://static.cninfo.com.cn/finalpage/2025-06-04/1223762854.PDF#page=1)。 |
+| 转让日公告 | 2 | [大连大福](https://pdf.dfcfw.com/pdf/H2_AN202006161385360414_1.pdf#page=1)和[宋都股份](https://pdf.dfcfw.com/pdf/H2_AN202309111598202041_1.pdf#page=1)列出了开始转让日。只写预计最晚期限的公告不归入这一类。 |
+| 后续文件 | 4 | 刚泰控股、宜华生活、中昌数据、粤泰集团的后续文件能核对退市板块代码。对照文件列出原证券。尚未从这些记录核实初始登记日。 |
+
+大连大福更正公告所列的开始转让日是 2020 年 6 月 19 日，比 6 月 1 日的观察日晚 18 天。即使后来能查到报价，原来那天仍然缺价。华业资本的[摘牌公告](https://static.cninfo.com.cn/finalpage/2020-01-31/1207285956.PDF#page=1)写 2020 年 2 月 5 日，[确权公告](https://finance.sina.com.cn/roll/2020-02-21/doc-iimxyqvz4579927.shtml)写 2 月 6 日。两天都落在同一持有期里，所以保留证券主表日期并注明分歧。如果其中一天超出持有期，程序会停止核对。
+
+名录链接公司和券商公告，部分原件由财经网站转载，另有一份[法院网站刊载的拍卖公告](https://pccz.court.gov.cn/pcajxxw/pcgg/ggxq?id=DEA1160FF1C13009AE61FC7CC13A435D)。公司简称方便搜索，匹配时用原交易所代码和退市日期。退市板块代码与换股所得的承接股票代码分别保存。所引文件日期取主要文件的发布页日期或存档日期，PDF 采用存档日期，均按北京时间（UTC+8）。这个日期无法证明首次公开时间。对照文件还可能更晚。
+
+2026 年 12 月 26 日，Java 从原始 18,326 条分组记录开始，Python 从去重后的 176 次缺价开始，两边核对结果一致。7 份主要文件晚于原定到期日，1 家的两份文件有日期分歧。两份列明开始转让日的公告中，有 1 份的开始日迟于到期日。文件日期早于到期日也不足以证明当时已经能取得文件。本次只作事后核对，原有 176 次缺价的分类和后续报价日期都没改。没有据此推算个人实际交割情况、回收金额或新收益。
 
 ## 离线复现
 
@@ -53,6 +67,22 @@ evidence check "$RUN/private" "$RUN/audit.csv" > "$RUN/diagnostics.json"
 evidence trace "$RUN/private" "$RUN/audit.csv" "$CONTRACT" "$SUSPEND" "$RUN/events"
 evidence chart "$RUN/events/summary.json" > "$RUN/counts.mjs"
 cmp docs/exit-counts.mjs "$RUN/counts.mjs"
+evidence notices > "$RUN/notices.mjs"
+cmp docs/exit-notices.mjs "$RUN/notices.mjs"
+java -Xmx240m -jar src/java/target/filing-audit.jar cn-notices \
+  "$RUN/private/positions.csv" artifacts/studies/delisting-terms.csv > "$RUN/timing.json"
+python -B - "$RUN" <<'PY'
+import json, sys
+from pathlib import Path
+run = Path(sys.argv[1])
+java = json.loads((run / "timing.json").read_bytes())
+python = json.loads((run / "events/summary.json").read_bytes())["notice_timing"]
+if java != python:
+    raise SystemExit("Date counts differ")
+print(java)
+PY
 ~~~
 
 复算核对了 77 个原始输入指纹，沿用 CN1 排除规则。每项研究先固定分组，再核查结果。[Java](../src/java/src/main/java/filings/exits/ExitWindow.java) 逐条核对退出窗口，[Python](../src/quant_alternative_data/evaluation/exit_check.py) 独立复查。私有明细、价格检验和回执只保留在任务目录。`chart` 只导出日期和计数。所有汇总均为事后重建。
+
+`notices` 只接受固定的[公开文件索引](../artifacts/studies/delisting-terms.csv)，不读分组数据。`cn-notices` 只输出核对计数。

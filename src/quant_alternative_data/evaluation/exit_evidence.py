@@ -1,4 +1,4 @@
-"""Reconcile the fixed 12-month A-share exit diagnostics. All input and output stay private."""
+"""Reconcile the fixed 12-month A-share exit diagnostics. Keep individual assignments private. Review chart counts and public notice links separately."""
 import argparse
 from collections import defaultdict
 import csv
@@ -236,7 +236,12 @@ def main():
         trace.add_argument(name, type=Path)
     chart = sub.add_parser("chart", help="Print only checked event counts for public review")
     chart.add_argument("summary", type=Path)
+    sub.add_parser("notices", help="Print a directory using the public notice register alone")
     args = cli.parse_args()
+    if args.command == "notices":
+        from src.quant_alternative_data.evaluation.exit_notices import public_notices
+        print(public_notices())
+        return
     if args.command == "chart":
         from src.quant_alternative_data.evaluation.exit_trace import public_counts
         print(public_counts(json.loads(args.summary.read_bytes())))

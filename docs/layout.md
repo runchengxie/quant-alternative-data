@@ -14,6 +14,8 @@ The edition uses [published US counts](vintage-data.mjs), [forecast summaries](d
 
 Open [Reading a filing](reading.html#en) or search for [Dongfang Electric](reading.html?code=600875#en). Verify each [reported line](reading-model.mjs) against the linked page and reproduce the [counts](statement-counts.mjs) via the [second comparison](statement-recovery.md).
 
+Search for [Dalian Dafu](exits.html?notice=600747#en) by either 600747 or 400078. The [notice directory](exit-notices.mjs) comes from reviewed public documents alone. Generate it with [the offline commands](exit-evidence.md). Keep the date chart independent from the notice filters.
+
 Maintain the page directory in [library.mjs](library.mjs). Add both translations, check links and run `node --test tests/*.test.mjs`. Private reports remain standalone without site search.
 
 ## Code

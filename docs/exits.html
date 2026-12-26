@@ -15,6 +15,7 @@
   <div id="status"></div>
   <h1 id="title">Why were prices missing a year later?</h1>
   <p id="answer"></p>
+  <a id="jump" href="#"></a>
   <section>
     <div class="line">
       <h2 id="causes"></h2>
@@ -44,9 +45,28 @@
     </div>
     <small id="boundary"></small>
   </section>
-  <section>
+  <section id="directory">
     <h2 id="listing"></h2>
     <p id="notice"></p>
+    <div class="register">
+      <div class="lookup">
+        <div class="filters">
+          <label><span id="lookup-label"></span>
+            <input type="search" id="filter" spellcheck="false" autocomplete="off" aria-controls="issuers">
+          </label>
+          <label><span id="type-label"></span>
+            <select id="kind" aria-controls="issuers"></select>
+          </label>
+        </div>
+        <div id="issuers"></div>
+        <div class="pager">
+          <button type="button" id="back">←</button>
+          <span id="range" role="status"></span>
+          <button type="button" id="forward">→</button>
+        </div>
+      </div>
+      <article id="document" tabindex="-1" aria-live="polite" aria-atomic="true"></article>
+    </div>
     <p id="limits"></p>
     <nav><a id="method"></a><a id="study"></a></nav>
   </section>
