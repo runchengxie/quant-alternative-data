@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Explore the charts](https://runchengxie.github.io/quant-alternative-data/) · [Semiconductor map](https://runchengxie.github.io/quant-alternative-data/industry.html#en)
 
+[Ten years of fundamentals](https://runchengxie.github.io/quant-alternative-data/decade.html#en) show a small improvement in profitability rank forecasts. Missing exits change the spread conclusion. No trading use. [US and Hong Kong comparisons](docs/international.md)
+
 A company says a new product has entered testing. Has a customer actually received it?
 
 Inovance listed its linear actuator as under development in its 2024 annual report. In 2025, the company described it as undergoing validation. That tells us the project advanced. The evidence we found so far leaves customer acceptance and orders unconfirmed.

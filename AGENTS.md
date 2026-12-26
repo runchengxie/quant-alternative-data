@@ -18,3 +18,7 @@ From the checkout root run the applicable checks and report the revision, result
 - Python 3.11+ with time zone data and DuckDB: `python -B -m unittest`. Check command help and run `python -B -m src.quant_alternative_data holdout draw` for protocol or layout changes. A relocation must preserve the entire draw.
 - Java 21 and Maven: `mvn -B -ntp -f src/java/pom.xml clean verify` for audit or registry changes.
 - Graph: `node tests/galaxy.test.mjs && node tests/panel.test.mjs`. For changes to Pages check links in both languages and verify the deployed revision.
+
+## Research reuse review
+
+At project intake, before each new research stage or major method change, and when refreshing a benchmark, check the owning repositories and current upstream projects for reusable methods. Record the date, source, license, maintenance evidence, limits and decision in [the reuse log](docs/reuse.md). Compare on identical inputs before replacing an implementation. Code licenses do not grant rights to data or model weights. Keep checks offline when network access is restricted and mark external findings pending. Small fixes need no new survey.

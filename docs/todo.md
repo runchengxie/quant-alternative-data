@@ -4,6 +4,9 @@
 
 ### 26 Dec 2026 UTC
 
+- [x] [Ten-year study](decade.md) screens structured FY2016–25 mainland financials. R&D and cash protocols at 083f537 and c93a476. Independently recomputed 44 correlation pairs and eight forward tests. Price diagnostics stay local.
+- [x] [International comparison](international.md) covers two SimFin vintaging rules, two HK annual reports and two global-market-research daily receipts. Updated the [reuse log](reuse.md).
+- [ ] Prioritize original vintages and historical investability. Check missing 12-month exits and delisting proceeds in China, obtain as-filed SEC vintages in the US and build a historical HK universe with peer groups. Freeze market-specific holdouts and stop rules before further tests. No signal or portfolio release.
 - [x] Completed 10,000 distinct originals, 5,483 index queries and [coverage counts](research-panel.md). Of 5,459 FY2025 queries, 287 were held, 5,096 eligible and 76 unresolved. Follow-up paused at 1,456 of 5,096 after three incomplete HTTP 200 transfers.
 - [ ] Review access terms and incomplete files before any restart. Reuse verified originals, keep a single throttled worker and stop on refusal. Verified all 1,456 follow-up receipts. X1 already holds KFMI. This leaves 3,639 planned originals after deduplication.
 - [x] Finished 1,894 [statement checks](parser-benchmark.md) at `6da5090`.
