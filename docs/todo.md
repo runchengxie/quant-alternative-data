@@ -5,10 +5,11 @@
 ### 26 Dec 2026 UTC
 
 - [x] Completed 10,000 distinct originals, 5,483 index queries and [coverage counts](research-panel.md). Of 5,459 FY2025 queries, 287 were held, 5,096 eligible and 76 unresolved. Follow-up paused at 1,456 of 5,096 after three incomplete HTTP 200 transfers.
-- [ ] Review access terms and incomplete files before any restart. Reuse verified originals, keep a single throttled worker and stop on refusal. 3,640 eligible files remain.
+- [ ] Review access terms and incomplete files before any restart. Reuse verified originals, keep a single throttled worker and stop on refusal. Verified all 1,456 follow-up receipts. X1 already holds KFMI. This leaves 3,639 planned originals after deduplication.
 - [x] Finished 1,894 [statement checks](parser-benchmark.md) at `6da5090`.
 - [x] Checked both filings for seven revenue differences. Added playback and year scrubbing.
-- [ ] Resolve 002567 and reconcile eliminations for 000785. Review 70 reader failures and 243 unresolved revenue cases. These groups may overlap.
+- [x] Reconciled the two bases for 002567 and quantified the residual for 000785. Highlight annual graph changes and link prior sources.
+- [ ] Seek issuer rationale for 002567 and consolidation details for 000785. Review [62 overlapping cases](parser-benchmark.md), then 181 revenue-only and eight statement-only cases.
 - [x] [Annual graph](x1.md) covers 51 filings. NetworkX reproduced 330 annual observations.
 - [ ] Independently review passages and aliases. FY2025 covers five of 16 issuers. Check sources and access terms before filling the other 11 gaps.
 

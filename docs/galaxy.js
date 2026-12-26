@@ -1,3 +1,4 @@
+import {compare} from './disclosure-changes.mjs';
 import {player} from './playback.mjs';
 import {Vector3, Euler} from './vendor/three-math.js';
 import * as chips from './galaxy-model.mjs';
@@ -5,6 +6,8 @@ import {sectors, network} from './sector-reports.mjs';
 
 const copy = {
   en:{
+    first:'First in sample',returned:'Seen again',continued:'Both years',unpaired:'No comparable baseline',
+    missingReport:'Report missing',unlisted:'Not in this selection',prior:'Prior links to check',limit:'A missing link does not prove customer loss.',
     play:'▶ Play',pause:'Ⅱ Pause',again:'↻ Replay',scrub:'Drag to select a fiscal year',
     title:'Supply networks',topic:'Industry',chip:'Semiconductors',categories:['Disclosing supplier','Named customer'],missing:'No sample',coverage:'Issuers covered',gap:'No sample for',multi:'FY2022–{end} · selected disclosures',note:'Selected customer lists. A missing name does not establish a lost customer. Names may refer to brands, groups or institutions. A link does not establish order size, current supply or a specific legal entity. Independent review pending.', back:'← 03　Case notes',home:'01　Research',reset:'Reset',
     lead:'Follow arrows from supplier to customer. Select a name to open the annual report pages behind each link.',
@@ -16,6 +19,8 @@ const copy = {
     scope:'14 annual reports from five issuers. The FY2025 selection includes only KFMI’s disclosure about TSMC. Missing links do not imply a lost customer. Names follow the reports and may refer to groups. Dates refer to reporting years, not contract terms. Independent review pending.'
   },
   zh:{
+    first:'样本内首次出现',returned:'再次出现',continued:'连续两年列名',unpaired:'上年无可比样本',
+    missingReport:'本年缺报告',unlisted:'本年选例未列',prior:'回查上年关系',limit:'未列名不能证明客户流失。',
     play:'▶ 播放',pause:'Ⅱ 暂停',again:'↻ 重播',scrub:'拖动选择财年',
     title:'产业供应关系',topic:'行业',chip:'半导体',categories:['披露方','年报列名客户'],missing:'暂无样本',coverage:'已覆盖披露方',gap:'暂缺样本',multi:'2022 至 20{end} 财年选例',note:'按财年选取部分客户。名单变化不能证明客户新增或流失。名称可能指品牌、集团或机构。连线不能证明订单金额、当前供货状态或签约主体。尚待独立复核。',back:'← 03　案例解读',home:'01　研究首页',reset:'重置',
     lead:'箭头从供应商指向客户。点击名称，查看每条关系对应的年报和原文页码。',
@@ -124,6 +129,41 @@ function position(node,rotation) {
   const k=zoom*(space ? 950/(950-v.z) : 1);
   return {...node,x:v.x*k,y:v.y*k,z:space?v.z:0,r:(node.id===selected?15:9)*k};
 }
+let changes;
+function comparison() {
+  changes=compare(sector.view,year);
+  $('delta').hidden=!changes;
+  $('prior').open=false;
+  $('past').replaceChildren();
+  if (!changes) return;
+  const {status,absent}=changes;
+  const counts=[...status.values(),...absent.map(r=>r.kind)];
+  $('changes').textContent=(year-1)+' → '+year;
+  for (const kind of ['continued','first','returned','unpaired','unlisted','missingReport']) {
+    const count=counts.filter(k=>k===kind).length;
+    if (!count) continue;
+    const item=document.createElement('span');
+    item.dataset.kind=kind;
+    item.textContent=t[kind]+' '+count;
+    $('changes').append(item);
+  }
+  $('prior').hidden=!absent.length;
+  $('priorTitle').textContent=t.prior+' · '+t.limit;
+  for (const {a,b,kind,refs} of absent) {
+    const row=document.createElement('div');
+    row.textContent=label(a)+' → '+label(b)+' · '+t[kind]+' ';
+    for (const r of refs) {
+      const source=document.createElement('a');
+      source.textContent=label(r.code)+' '+r.year+' · '+t.page+r.page+(lang==='zh'?' 页':'')+' ↗';
+      source.href=r.url+'#page='+r.page;
+      source.target='_blank';
+      source.rel='noopener noreferrer';
+      row.append(source);
+    }
+    $('past').append(row);
+  }
+}
+$('prior').addEventListener('toggle',()=>{ if ($('prior').open) playback.pause(); });
 function draw() {
   const rotation=new Euler(pitch,yaw,0,'YXZ');
   const shown=new Set(active(year).flatMap(([a,b])=>[a,b]));
@@ -141,11 +181,18 @@ function draw() {
     const lit=from===selected || to===selected;
     const dx=b.x-a.x, dy=b.y-a.y, length=Math.hypot(dx,dy);
     if (length<a.r+b.r+12) continue;
+    const kind=changes?.status.get(from+'>'+to);
+    const highlight=kind==='first'||kind==='returned';
     const line=element(world,'g',{transform:'translate('+a.x+' '+a.y+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')',
-      opacity:lit?1:0.38});
+      opacity:lit||highlight?1:0.38});
     const end=length-b.r-5;
-    const ink=lit?'#fbf5cd':'#8daecf';
-    element(line,'line',{x1:a.r+3,x2:end,stroke:ink,'stroke-width':lit?2.2:1.2});
+    if (kind) {
+      line.dataset.kind=kind;
+      element(line,'title',{}).textContent=label(from)+' → '+label(to)+' · '+t[kind];
+    }
+    const ink=kind==='first'?'#55f6a5':kind==='returned'?'#e5acff':lit?'#fbf5cd':'#8daecf';
+    element(line,'line',{x1:a.r+3,x2:end,stroke:ink,'stroke-width':highlight?3:lit?2.2:1.2,
+      'stroke-dasharray':kind==='first'?'9 4':kind==='returned'?'3 4':'none'});
     element(line,'path',{d:'M'+end+' 0 l-10 -4 v8 Z',fill:ink});
   }
   for (const p of points) {
@@ -163,6 +210,7 @@ function draw() {
   }
 }
 function details() {
+  comparison();
   const edges=active(year), shown=new Set(edges.flatMap(([a,b])=>[a,b]));
   if (!shown.has(selected)) selected=shown.has('tsmc')?'tsmc':edges[0][0];
   const firm=byId.get(selected), links=adjacent(selected,year);
@@ -199,6 +247,10 @@ function details() {
     card.append(b);
     const caption=document.createElement('small');
     caption.textContent=t.issuer+label(link.sources[0].code);
+    if (changes) {
+      const key=link.upstream?link.id+'>'+selected:selected+'>'+link.id;
+      caption.textContent+=' · '+t[changes.status.get(key)];
+    }
     card.append(caption);
     for (const report of link.sources) {
       const a=document.createElement('a');

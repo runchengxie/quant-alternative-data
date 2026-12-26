@@ -34,6 +34,8 @@ Audit a `cn-intake-plan` plan, saved CNINFO index and downloaded registry offlin
 python -B -m src.quant_alternative_data fy25-gaps "$PLAN" "$INDEX" "$REGISTRY" --partial
 ```
 
+For other archives append `--supplement "$CSV"` once per trusted private manifest with columns `code,year,url,sha256,path`. Verify issuer and fiscal year before use. Supply absolute paths named by announcement ID. The audit checks paths and hashes without rewriting the base snapshot. Three follow-up batches contain 1,456 files. Including X1’s KFMI announcement 1225108970 and the base gives 11,457 distinct files, leaving 3,639 planned originals. Collection remains paused.
+
 Use partial mode to mark unfinished requests pending. Omit it for the final audit. Of 5,483 planned queries, 5,459 cover FY2025 and 24 cover prior years only. Verify request scope, page hashes, issuer, security and announcement IDs. Keep a unique identifiable original for the same issuer and retain later corrections in order. Review cancellations, multiple originals, different archived versions and ID conflicts. No match means no recognized title. Preserve .pdf or .PDF in the source URL and use .PDF on disk.
 
 The 2026-12-25 preview used an 8,700-file registry. Of 3,893 checked queries, 26 already had originals, 3,812 lacked originals (including 54 lowercase extensions), 29 had unclear titles, 11 had multiple originals, one had marked versions only and 14 had no match. Indexing continues. Recompute against the final registry before fetching anything.

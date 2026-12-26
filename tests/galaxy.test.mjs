@@ -144,3 +144,24 @@ test('Play skips overview and gaps, stops at last report, replays and cancels on
   control.pause();
   assert.equal(timers.size,0);
 });
+
+import {compare} from '../docs/disclosure-changes.mjs';
+
+test('Contrast successive fiscal years without treating coverage gaps as lost sales',()=>{
+  const battery=network(sectors.find(s=>s.id==='battery'));
+  assert.equal(compare(battery,0),null);
+  assert.equal(compare(battery,2022),null);
+  const early=compare(battery,2023);
+  assert.deepEqual(early.absent.map(e=>[e.kind,e.b,e.refs[0].page]),[['unlisted','battery-蜂巢能源',18]]);
+  const full=compare(battery,2024);
+  assert.equal(full.status.get('002850>battery-蜂巢能源'),'returned');
+  assert.equal(full.status.get('002850>battery-广汽集团'),'first');
+  assert.equal(full.status.get('300568>battery-宁德时代'),'continued');
+  const partial=compare(battery,2025);
+  assert.equal(partial.absent.length,8);
+  assert.ok(partial.absent.every(e=>e.kind==='missingReport' && e.refs[0].page===36));
+  assert.ok([...partial.status.values()].every(k=>k==='continued'));
+  const chip=compare({reports,active},2024);
+  assert.equal(chip.status.get('600481>tsmc'),'unpaired');
+  assert.equal(chip.status.get('tsmc>688213'),'continued');
+});

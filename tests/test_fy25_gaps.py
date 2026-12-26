@@ -1,3 +1,4 @@
+from hashlib import sha256
 import json
 from datetime import datetime
 from pathlib import Path
@@ -28,6 +29,26 @@ class GapTests(unittest.TestCase):
                                     ({("000001", "2025"): {"2"}}, {"2"}, "held_other_version"),
                                     ({("000001", "2025"): {"1"}}, {"1"}, "held")]:
             self.assertEqual(gaps.assess(JOB, [page(record())], held, ids)["status"], expected)
+
+    @patch.object(ci, "build_form", return_value=FORM)
+    def test_supplement_avoids_duplicate_across_archives(self, _form):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp).resolve()
+            base, extra = folder/"base.csv", folder/"extra.csv"
+            base.write_text("code,year,url,sha256,path\n")
+            pdf = folder/"1.PDF"
+            pdf.write_bytes(b"%PDF-1.4\n%%EOF")
+            url = "https://static.cninfo.com.cn/" + record()["adjunctUrl"]
+            extra.write_text(base.read_text() +
+                             f"000001,2025,{url},{sha256(pdf.read_bytes()).hexdigest()},{pdf}\n")
+            with patch.object(ci, "fetch", return_value=json.dumps(page(record())).encode()):
+                ci.collect(FORM, folder/"000001")
+            def result():
+                return gaps.audit([JOB], folder, gaps.combined_registry(base, [extra]))[0]
+            self.assertEqual(result()["status"], "held")
+            pdf.write_bytes(b"truncated")
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                result()
 
     def test_versions_and_owner(self):
         for item, expected in [(record(2), "several_clean_titles"),
