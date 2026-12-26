@@ -4,6 +4,12 @@
 
 在仓库根目录运行 `python3 -m src.quant_alternative_data --help` 查看命令。查看单个命令的选项时，可以运行 `python3 -m src.quant_alternative_data x1 --help`。
 
+## 网页导航
+
+[首页](index.html#zh)展示研究和行业入口。[研发跟踪](projects.html#zh)保留原来的 100 份开发样本。按 `/` 或 `Ctrl/⌘ + K` 查中英文名称或股票代码，图谱链接会保留行业、选中的主体和财年。用方向键旋转三维预览。图谱的下拉菜单列出所有节点。搜索范围限于已收录主题和主体，不查年报全文。
+
+页面和研究目录由 [library.mjs](library.mjs) 维护。新增入口时补齐两种语言、检查链接，并运行 `node --test tests/*.test.mjs`。生成本地研究报告时继续使用独立页面，不加载站点搜索。
+
 ## 代码
 
 Python 新功能放在 [src/quant_alternative_data](../src/quant_alternative_data/)，测试放在 [tests](../tests/)。

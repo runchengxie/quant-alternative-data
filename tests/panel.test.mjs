@@ -25,7 +25,7 @@ function page(name,lang,search="") {
     getElementById:id=>nodes[id] || nodes.routes?.children.find(n=>n.id===id),
     documentElement:{}, createElement:()=>new Element()
   };
-  const script = name==='index' ? html.split('<script>')[1].split('</script>')[0] :
+  const script = name==='projects' ? html.split('<script>')[1].split('</script>')[0] :
     readFileSync('docs/'+name+'.js','utf8');
   const data = name==='decade' ? readFileSync('docs/decade-data.js','utf8') : '';
   runInNewContext(data+script,{document,URLSearchParams,location:{search,hash:'#'+lang},window:{},Option:Element,renderAppearance(){}});
@@ -41,7 +41,7 @@ function page(name,lang,search="") {
 }
 for (const lang of ['en','zh']) {
   test('coverage '+lang,()=>{
-    assert.equal(page('index',lang).panel.href,'coverage.html#'+lang);
+    assert.equal(page('projects',lang).panel.href,'coverage.html#'+lang);
     const n = page('coverage',lang);
     assert.equal(n.filings.children.length,5);
     assert.equal(n.totals.children[0].children[0].textContent,'10,000');

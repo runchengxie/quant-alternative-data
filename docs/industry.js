@@ -26,7 +26,7 @@ function sourceYear(id) {
 }
 const copy = {
   en:{
-    home:'← 01　R&D disclosures', annual:'02　Annual changes',
+    home:'← Overview', annual:'Annual changes',
     title:'Semiconductor industry map',
     lead:'Which suppliers can we identify in company filings? Select a row to inspect the evidence.',
     limit:'Snapshot · 25 Dec 2026 UTC. All nine cases await independent review. Both investment events were first observed after the seven-day window. No case is scored.',
@@ -96,7 +96,7 @@ const copy = {
     }
   },
   zh:{
-    home:'← 01　研发披露', annual:'02　年报变化',
+    home:'← 研究首页', annual:'年报变化',
     title:'半导体产业图谱',
     lead:'哪些供货关系能从公告里查到？选一行，查看原文和还没弄清的问题。',
     limit:'截至 2026 年 12 月 25 日（UTC），九组关系均待独立复核。两起投资事件首次入库时都已超过七天窗口，本页没有案例参与评分。',
@@ -189,9 +189,9 @@ function render() {
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
   renderAppearance(lang);
   el('coverage').href='coverage.html#'+lang;
-  el('coverage').textContent=lang==='zh'?'05　年报覆盖 →':'05　Coverage →';
+  el('coverage').textContent=lang==='zh'?'年报覆盖 →':'Coverage →';
   el('galaxy').href='galaxy.html#'+lang;
-  el('galaxy').textContent=lang==='zh'?'04　供应关系网络 →':'04　Supply network →';
+  el('galaxy').textContent=lang==='zh'?'供应关系网络 →':'Supply network →';
   el('switch').textContent = zh ? 'English' : '中文';
   el('switch').onclick = () => { location.hash = zh ? 'en' : 'zh'; };
   for (const key of ['title','lead','limit','home','annual','rules']) el(key).textContent = text[key];

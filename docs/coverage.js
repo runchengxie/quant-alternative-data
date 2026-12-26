@@ -8,7 +8,7 @@ const years = [
 ];
 const copy = {
   en: {
-    home:'01　Research', industry:'03　Industry map', date:'26 DEC 2026 UTC　/　FIRST 10,000 PDFs',
+    home:'Research', industry:'Industry map', date:'26 DEC 2026 UTC　/　FIRST 10,000 PDFs',
     title:'How many companies can we follow for five years?',
     totals:['Distinct PDFs','Codes','Code-years','Five years to 2025'],
     note:'Three code-years have multiple files. We count each once. Coverage follows security codes and can split companies that changed codes.',
@@ -28,7 +28,7 @@ const copy = {
     methods:'Methods, limitations and reproduction ↗'
   },
   zh: {
-    home:'01　研究首页', industry:'03　产业图谱', date:'2026 年 12 月 26 日 UTC　/　首批 10,000 份原件',
+    home:'研究首页', industry:'半导体案例', date:'2026 年 12 月 26 日 UTC　/　首批 10,000 份原件',
     title:'有多少家公司能连续追踪五年？',
     totals:['去重原件','证券代码','证券年度','截至 2025 连续五年'],
     note:'有 3 个证券年度各有多份文件，统计时各算一次。这里按证券代码追踪，公司换码会导致记录中断。',

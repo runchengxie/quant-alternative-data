@@ -16,3 +16,16 @@ GitHub 仓库元数据显示下列项目均未归档。最近推送时间按 UTC
 | [Docling](https://github.com/docling-project/docling) | MIT · 12 月 26 日 | 已有[解析对照](parser-benchmark.zh-CN.md)。替换前先在 62 份重叠失败样本的同一批页面上比较。 |
 
 本项目负责计算和来源核验。现有 quant-factor-observatory 负责发布审查后的因子汇总，quant-backtest-engine 负责模拟成交，global-market-research 独立核查行情存档。跨项目读取和展示不涉及实盘操作。
+
+### 首页和导航
+
+12 月 26 日复核了以下未归档项目。日期是 GitHub 仓库的最近推送日（UTC）。保留本项目的静态 Pages 和双语链接，不复制模板或迁移框架。
+
+| 参考 | 许可证及最近推送 | 取舍 |
+|---|---|---|
+| [Observable Framework](https://github.com/observablehq/framework) | ISC · 5 月 15 日 | 把数据与页面分开，图谱和预览读取同一组披露。这里无需构建服务器。 |
+| [Starlight](https://starlight.astro.build/guides/site-search/) | MIT · 12 月 25 日 | 参考键盘搜索与全站导航。小目录直接查双语名称及代码，暂不引入全文索引。 |
+| [Astro Theme Scholars](https://github.com/jxpeng98/astro-theme-scholars) | MIT · 12 月 12 日 | 参考按主题组织研究成果。项目以报告出处为主，省略个人履历模块。 |
+| [Three.js](https://threejs.org/manual/en/rendering-on-demand.html) | MIT · 12 月 24 日 | 复用项目已有的数学模块。按操作更新 SVG，不额外引入渲染器。 |
+
+维护时运行 `node tests/home.test.mjs`。比较全部行业的节点、披露关系和跳转地址。球面网格只作背景，位置和大小不代表交易金额。

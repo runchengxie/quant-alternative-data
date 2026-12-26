@@ -25,7 +25,7 @@ class CoverageTests(unittest.TestCase):
             self.assertRegex(r['url'], r'^https://static\.cninfo\.com\.cn/finalpage/[0-9-]+/\d+\.PDF$')
         by_year = [[sum(int(r[k]) for r in rows if r['year'] == y) for y in years]
                    for k in ['heading', 'progress', 'investment']]
-        html = (ROOT / 'docs/index.html').read_text(encoding='utf-8')
+        html = (ROOT / 'docs/projects.html').read_text(encoding='utf-8')
         self.assertEqual(json.loads(re.search('const values=(.*?);', html)[1]), by_year)
         self.assertEqual(sum(all(r['heading'] == '1' for r in rows if r['code'] == c)
                              for c in codes), 8)
