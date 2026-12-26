@@ -40,3 +40,36 @@ test('The local Three.js build rotates across the depth axis', () => {
   const p=new Vector3(1,0,0).applyEuler(new Euler(0,Math.PI/2,0,'YXZ'));
   assert.ok(Math.abs(p.z+1)<1e-10);
 });
+
+import {sectors, network} from '../docs/sector-reports.mjs';
+
+test('FY2024 customer lists retain each supplier and its source page', () => {
+  assert.equal(new Set(sectors.map(s=>s.id)).size,9);
+  const rows=sectors.flatMap(s=>s.rows);
+  assert.equal(rows.length,11);
+  for (const key of ['url','sha']) assert.equal(new Set([...reports,...rows].map(r=>r[key])).size,25);
+  let count=0;
+  for (const sector of sectors) {
+    const {nodes,links}=network(sector);
+    const ids=new Map(nodes.map(n=>[n.id,n]));
+    assert.equal(ids.size,nodes.length);
+    for (const n of nodes) assert.ok(n.en && n.zh && [n.x,n.y,n.z].every(Number.isFinite));
+    assert.equal(new Set(links.map(([a,b])=>a+'>'+b)).size,links.length);
+    for (const [supplier,buyer,[r]] of links) {
+      assert.equal(r.code,supplier);
+      assert.equal(ids.get(supplier).group,0);
+      assert.equal(ids.get(buyer).group,1);
+      assert.ok(r.customers.some(([zh,en])=>zh===ids.get(buyer).zh && en===ids.get(buyer).en));
+      assert.equal(r.year,2024);
+      assert.match(r.sha,/^[a-f0-9]{64}$/);
+      assert.ok(Number.isFinite(Date.parse(r.received)));
+      assert.match(r.url,/^https:\/\/static\.cninfo\.com\.cn\/finalpage\/2025-\d{2}-\d{2}\/\d+\.PDF$/);
+      assert.ok(Number.isInteger(r.page) && r.page>0);
+    }
+    count+=links.length;
+  }
+  assert.equal(count,82);
+  const battery=network(sectors.find(s=>s.id==='battery'));
+  assert.deepEqual(battery.links.filter(([,b])=>b==='battery-宁德时代')
+    .map(([a,,[r]])=>[a,r.page]),[['300568',36],['002850',13]]);
+});
