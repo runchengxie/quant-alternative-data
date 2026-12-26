@@ -1,6 +1,7 @@
 """Offline operating diagnostics only. Never combine issuers or price returns across markets."""
 import argparse
 import csv
+from contextlib import contextmanager
 from datetime import date
 from io import StringIO
 import json
@@ -56,21 +57,44 @@ def load_table(name, rows, strict):
     return {k: v for k, v in out.items() if v is not None}
 
 
-def read_archive(stream):
-    versions = {"bounded": {}, "latest": {}}
+@contextmanager
+def decompress(path, expected):
+    if not expected or digest(path) != expected:
+        raise ValueError("US snapshot mismatch")
+    with subprocess.Popen(["zstd", "-dc", "--long=27", "--", str(path.resolve())],
+                          stdout=subprocess.PIPE) as process:
+        try:
+            yield process.stdout
+            while process.stdout.read(1024*1024):
+                pass
+            if process.wait():
+                raise ValueError("Unpacking failed")
+        finally:
+            process.stdout.close()
+
+
+def members(stream):
+    seen = set()
     with tarfile.open(mode="r|", fileobj=stream) as archive:
         for member in archive:
             name = member.name.removeprefix("USA/")
             if name not in TABLES:
                 continue
-            if name in versions["latest"] or not member.isfile() or member.size > 100_000_000:
+            if name in seen or not member.isfile() or not 0 < member.size <= 100_000_000:
                 raise ValueError("Unrecognized or repeated statement")
-            text = archive.extractfile(member).read().decode("utf-8-sig")
-            for mode, tables in versions.items():
-                reader = csv.DictReader(StringIO(text), delimiter=";")
-                tables[name] = load_table(name, reader, mode == "bounded")
-    if set(versions["latest"]) != TABLES.keys():
+            seen.add(name)
+            yield name, archive.extractfile(member).read()
+    if seen != TABLES.keys():
         raise ValueError("Incomplete US archive")
+
+
+def read_archive(stream):
+    versions = {"bounded": {}, "latest": {}}
+    for name, raw in members(stream):
+        text = raw.decode("utf-8-sig")
+        for mode, tables in versions.items():
+            reader = csv.DictReader(StringIO(text), delimiter=";")
+            tables[name] = load_table(name, reader, mode == "bounded")
     return versions
 
 
@@ -136,15 +160,8 @@ def main():
     args = parser.parse_args()
     data = {"hk": hong_kong(), "historical_availability_verified": False}
     if args.us:
-        if not args.sha256 or digest(args.us) != args.sha256:
-            raise ValueError("US snapshot mismatch")
-        with subprocess.Popen(["zstd", "-dc", "--long=27", "--", str(args.us.resolve())],
-                              stdout=subprocess.PIPE) as process:
-            tables = read_archive(process.stdout)
-            while process.stdout.read(1024*1024):
-                pass
-            if process.wait():
-                raise ValueError("Unpacking failed")
+        with decompress(args.us, args.sha256) as stream:
+            tables = read_archive(stream)
         data["us"] = {k: us_panel(v) for k, v in tables.items()}
         data["sha256"] = args.sha256
     print(json.dumps(data, allow_nan=False))

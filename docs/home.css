@@ -50,6 +50,7 @@
 #directory-link {font-size:15px;font-weight:600}
 .content nav a:hover,#directory-link:hover {text-decoration:underline}
 .picks,#browse {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(min-width:851px){.picks {grid-template-columns:repeat(2,1fr)}}
 .picks a {display:flex;flex-direction:column;align-items:flex-start;padding:clamp(18px,2.2vw,34px);border-radius:10px;color:var(--ink);
   background:var(--card);border:1px solid var(--rule);transition:border-color .2s,box-shadow .2s}
 .picks a:hover {border-color:var(--link);box-shadow:0 10px 26px #04192609}

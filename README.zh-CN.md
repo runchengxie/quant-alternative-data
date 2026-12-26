@@ -2,7 +2,7 @@
 
 [English](README.md) · [打开互动图表](https://runchengxie.github.io/quant-alternative-data/#zh) · [半导体产业图谱](https://runchengxie.github.io/quant-alternative-data/industry.html#zh)
 
-[十年基本面研究](https://runchengxie.github.io/quant-alternative-data/decade.html#zh)显示，现金流能小幅改善盈利排名预测。缺失退出价格会改变价差结论，暂不用于交易。[港美股对照与限制](docs/international.zh-CN.md)
+[十年基本面研究](https://runchengxie.github.io/quant-alternative-data/decade.html#zh)显示，现金流能小幅改善盈利排名预测。缺失退出价格会改变价差结论，暂不用于交易。[港美股对照与限制](docs/international.zh-CN.md) · [美股逐年对照](https://runchengxie.github.io/quant-alternative-data/vintages.html#zh)
 
 一家公司说新产品已经进入验证阶段，客户拿到货了吗？
 

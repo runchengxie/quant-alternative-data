@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>US filings · Filing Atlas</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="navigation.css">
+<script type="module" src="navigation.mjs"></script>
+<link rel="stylesheet" href="decade.css">
+<link rel="stylesheet" href="vintages.css">
+<main>
+  <header>Filing Atlas<div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div></header>
+  <div id="status"></div>
+  <h1 id="title">Which version of an annual report was available?</h1>
+  <p id="answer"></p>
+  <div class="year-control">
+    <label for="fiscal" id="year-label"></label>
+    <select id="fiscal"></select>
+    <input type="range" id="year-track" step="1" min="2015" max="2024" aria-labelledby="year-label">
+  </div>
+  <section id="matching">
+    <h2 id="cohort"></h2>
+    <div class="split">
+      <div><div id="sources" aria-live="polite"></div><small id="legend"></small></div>
+      <aside id="card"><h3 id="why"></h3><p id="issue"></p></aside>
+    </div>
+  </section>
+  <section>
+    <h2 id="scope"></h2>
+    <p id="approach"></p>
+    <div id="metrics" aria-live="polite"></div>
+    <div class="line">
+      <h2 id="relationship"></h2>
+      <div id="options" role="group" aria-labelledby="relationship"><button id="cash"></button><button id="rd"></button></div>
+    </div>
+    <p id="definition"></p>
+    <div id="results">
+      <table>
+        <thead><tr id="columns"></tr></thead>
+        <tbody id="annual"></tbody>
+      </table>
+    </div>
+    <p id="finding"></p>
+    <p id="limits"></p>
+  </section>
+  <footer><nav><a id="methods"></a><a id="compare"></a><a id="replicate"></a></nav></footer>
+</main>
+<script type="module" src="vintages.mjs"></script>
+</html>

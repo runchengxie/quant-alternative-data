@@ -10,6 +10,7 @@ export const industries = [
 export const library = {
   overview: ['index.html', 'Overview', '首页', 'home'],
   cash: ['decade.html', 'Fundamentals', '十年研究', 'cash flow profitability roa 现金流 基本面 盈利 A股'],
+  vintage: ['vintages.html','US filings by year','美股年报版本','EdgarTools SEC 10-K 财报 时点 SimFin 版本'],
   rd: ['decade.html?study=rd', 'R&D and growth', '研发与增长', 'R&D investment 研发费用 A股 营收'],
   network: ['galaxy.html', 'Supply network', '产业图谱', 'suppliers chain galaxy 3D 客户 供应链'],
   cases: ['industry.html', 'Chip industry cases', '半导体案例', '采购 供货 关系 case notes'],
@@ -18,6 +19,7 @@ export const library = {
   changes: ['changes.html', 'Annual changes', '年报变化', '文本 相似度 text factor 词频 因子定义'],
   markets: ['markets', 'Six markets and sources', '六市场与数据来源', '中国台湾 韩国 日本 Japan Taiwan Korea 港股 美股'],
   international: ['international', 'US and Hong Kong', '美股与港股', 'SimFin US HK 腾讯 中芯国际 SEC 10-K 财报版本'],
+  vintageMethods: ['us-vintages','US dates and methods','美股取数与复算方法','Java Python 时间窗口 10-K'],
   earnings: ['us1','US earnings releases', '美股业绩公告', 'Intel AMD 美股 英特尔'],
   methods: ['decade','Fundamental tests', '基本面研究方法', 'cash ROA 研发 预测 因子 经营结果 controls'],
   universe: ['universe','Historical universes', '历史股票池', 'A股 上市 退市 universe'],

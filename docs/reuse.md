@@ -29,3 +29,15 @@ On Dec 26 we checked the following unarchived projects. Dates indicate the last 
 | [Three.js](https://threejs.org/manual/en/rendering-on-demand.html) | MIT · Dec 24 | Use the project's existing math module. Update SVG on interaction without an extra renderer. |
 
 Run `node tests/home.test.mjs` to compare nodes, disclosures and destinations across industries. The sphere is a background grid. Position and size do not encode transaction amounts.
+
+### US annual filing comparisons
+
+GitHub showed these repositories unarchived on December 26 UTC. Reused the project SEC submissions archive and the international operating measures. The licensed SimFin snapshot remains local.
+
+| Project | License · last push | Decision and next check |
+|---|---|---|
+| [EdgarTools](https://github.com/dgunning/edgartools) | MIT · Dec 25 | Pinned 6.7.0 to parse the same Companyfacts files offline as Java. Check parser APIs and dates on upgrades. Preserve conflicts and missing observations. |
+| [Jackson Core](https://github.com/FasterXML/jackson-core) | Apache-2.0 · Dec 26 | Used 2.21.2 on Java 21 for streaming and duplicate key detection. Check new concepts against original filings. |
+| [Apache Commons CSV](https://github.com/apache/commons-csv) | Apache-2.0 · Dec 25 | Reused the Java dependency for headers and delimiters. Reconcile all 30 screening combinations with Python. |
+
+The [check record](us-vintages.md) separates parser agreement and historical availability.

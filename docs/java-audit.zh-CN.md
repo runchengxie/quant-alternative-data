@@ -2,7 +2,17 @@
 
 [English](java-audit.md) · [运行示例](getting-started.zh-CN.md) · [本地归档](local-archive.zh-CN.md)
 
-这个工具离线核对磁盘上的文件和巨潮登记表里的 SHA-256 指纹是否一致。第一次练习直接跑测试就行，测试会自己生成临时文件，不用下载年报。
+这个离线工具能核对巨潮 PDF 指纹，也能按原始申报编号提取美股年报数字。第一次练习直接跑测试就行，不用下载年报。
+
+## 用两年报表学 Java
+
+先读 [Filing.java](../src/java/src/main/java/filings/us/Filing.java) 里的 record 和时区转换。把测试里的接收时间从 03:59:59 UTC 往后推一秒，观察纽约日期怎样改变入选结果。再读 [CompanyFacts.java](../src/java/src/main/java/filings/us/CompanyFacts.java) 如何用 Jackson 流式读取 JSON，[Statements.java](../src/java/src/main/java/filings/us/Statements.java) 如何用 BigDecimal 区分金额相同与冲突。最后看 [SnapshotTest.java](../src/java/src/test/java/filings/us/SnapshotTest.java) 里次年利润为零的案例。试着把修订日提前一天，先猜有几家公司能配齐两年。
+
+```sh
+mvn -B -ntp -f src/java/pom.xml -Dtest=FilingTest,SecPanelTest,SnapshotTest test
+```
+
+打包后可用 `us-snapshot` 统计逐步筛选的样本量，用 `us-sec` 提取原始 10-K 的年度数字。见[美股取数与复算](us-vintages.zh-CN.md)。下文介绍巨潮 PDF 核对。
 
 ## 在仓库根目录运行
 
