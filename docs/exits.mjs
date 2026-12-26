@@ -1,3 +1,4 @@
+import {directory} from './notice-view.mjs';
 import {dates,horizons,select} from './exit-model.mjs';
 import {topic} from './library.mjs';
 
@@ -17,7 +18,8 @@ const labels={
     detail:(n,missing)=>'A qualifying quote returned for '+n+' of these cases. '+missing+' remained without one. We require positive volume, close and adjustment factor on the same code.',
     boundary:'The original window stops at 20 sessions. Longer searches describe coverage only. Follow-up ends at the first valid quote, delisting, 252 sessions or December 2, 2026, whichever comes first. No later prices replace the original observations.',
     listing:'What happens after delisting?',
-    notice:'Among 61 delistings we checked nine cases. Five involved share exchanges and one offered an optional cash payment. Three notices concern registration or transfer. Terms for 52 cases still need review.',
+    jump:'Look up the 61 delistings ↓',
+    notice:'Five companies arranged share exchanges. One offered cash to eligible shareholders. We found transfer board codes for the other 55. In seven cases the main source appeared after the scheduled exit. Search all years below.',
     limits:'A quoted price cannot prove a trade could have filled. We have no verified individual settlement amounts. This is a check of evidence, not a track record.'
   },
   zh:{
@@ -34,7 +36,8 @@ const labels={
     detail:(n,missing)=>'其中 '+n+' 次重新查到报价，还有 '+missing+' 次没查到。只认原代码，要求当日成交量、收盘价和复权因子都为正。',
     boundary:'原检查窗口止于 20 个交易日。更长时间只查有无报价。找到报价、股票退市、满 252 个交易日或到 2026 年 12 月 2 日时停止，以最早发生的为准。后来的价格不填回原日期。',
     listing:'退市以后，股份怎么处理？',
-    notice:'61 家退市公司中，已核对 9 家的公告。5 家涉及换股，1 家提供现金选择权，另 3 家有确权或转让安排。其余 52 家的条款待查。',
+    jump:'查 61 家公司的退市公告 ↓',
+    notice:'5 家安排了换股，1 家提供现金选择权。其余 55 家都查到了退市板块代码。我们引用的主要文件中，有 7 份在原定到期日之后才发布。下方可以查所有年份。',
     limits:'有报价也可能无法按该价格成交。缺少投资者实际交割记录，无法据此确认回收金额。图表只说明数据覆盖情况。'
   }
 };
@@ -89,7 +92,7 @@ function render() {
   renderAppearance(lang);
   $('switch').textContent=lang==='zh'?'English':'中文';
   $('switch').onclick=()=>{location.hash=lang==='zh'?'en':'zh'};
-  for(const key of ['status','title','answer','causes','which','focus','description','base','later','units','boundary','listing','notice','limits']) {
+  for(const key of ['status','title','answer','jump','causes','which','focus','description','base','later','units','boundary','listing','notice','limits']) {
     $(key).textContent=t[key];
   }
   const fmt=new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeZone:'Asia/Shanghai'});
@@ -110,6 +113,7 @@ function render() {
     $(id).href=target.href;
   }
   choose(selected.day,selected.n);
+  directory(lang);
 }
 $('when').onchange=e=>choose(e.target.value,selected.n);
 window.addEventListener('hashchange',render);

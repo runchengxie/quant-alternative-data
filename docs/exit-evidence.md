@@ -35,7 +35,21 @@ Cumulative reappearances were 11, 37 and 63 at 1, 5 and 20 sessions. After inspe
 
 ### What delisting means for investors
 
-We reviewed [nine cases](../artifacts/studies/delisting-terms.csv) among the 61. Five had share exchanges. Their successors all had quotes on the original target date. This alone cannot establish individual entitlements, rounding, timing, corporate actions or realizable prices. The [Yaxing election](https://static.cninfo.com.cn/finalpage/2024-09-06/1221146786.PDF#page=2) required an eligible submission. The [aggregate payment notice](https://static.cninfo.com.cn/finalpage/2024-09-13/1221217961.PDF#page=1) cannot tell us who opted in. Three other cases have registration or transfer notices. No individual proceeds are verified. Terms for another 52 cases remain open.
+We linked [public documents for all 61 companies](../artifacts/studies/delisting-terms.csv). Search by name or either code in the [directory](exits.html?notice=600747#en). Each category describes the main evidence we selected. A company can have other arrangements.
+
+| Evidence | Companies | What we could establish |
+|---|---:|---|
+| Share exchange | 5 | Stated ratio and successor. All five successors had a quote at the scheduled exit. Rounding, eligibility and delivery still matter. |
+| Cash election | 1 | An eligible holder [could elect CNY 6.42](https://static.cninfo.com.cn/finalpage/2024-09-06/1221146786.PDF#page=2). The [total paid](https://static.cninfo.com.cn/finalpage/2024-09-13/1221217961.PDF#page=1) does not identify individual elections. |
+| Share registration | 49 | A notice describes the registration procedure. For [Shen Tiandi](https://www.tfzq.com/8960378932557775107.html), a [later filing](https://static.cninfo.com.cn/finalpage/2025-06-04/1223762854.PDF#page=1) supplies the board code. |
+| Transfer schedule | 2 | The notices for [Dalian Dafu](https://pdf.dfcfw.com/pdf/H2_AN202006161385360414_1.pdf#page=1) and [Songdu](https://pdf.dfcfw.com/pdf/H2_AN202309111598202041_1.pdf#page=1) give specific start dates. We did not treat a projected deadline as a start date. |
+| Later record | 4 | Later documents for Gangtai, Yihua, Zhongchang and Yuetai identify the board code. The paired document anchors the original security. We have not verified an initial registration date from these records. |
+
+The corrected Dalian Dafu schedule gives June 19, 2020, 18 calendar days after the June 1 observation. Even a valid later quote cannot fill that gap. For Huaye, the [delisting announcement](https://static.cninfo.com.cn/finalpage/2020-01-31/1207285956.PDF#page=1) gives February 5, 2020. The [registration notice](https://finance.sina.com.cn/roll/2020-02-21/doc-iimxyqvz4579927.shtml) gives February 6. Both dates fall inside the same holding window. Keep the instrument date and record the conflict. Stop if either date falls outside the window.
+
+The public register links issuer and broker disclosures, including copies on financial sites and a [court-hosted sale notice](https://pccz.court.gov.cn/pcajxxw/pcgg/ggxq?id=DEA1160FF1C13009AE61FC7CC13A435D). Names are search labels. Match on original exchange code and delisting date. The transfer board code is separate from a successor received in a merger. The source date follows the publication or archive page of the main document, including the archive date for PDFs. Dates use China Standard Time (UTC+8). An archive date cannot establish first public availability. Context documents can be later still.
+
+On December 26, 2026, Java read the original 18,326 assignments and Python used the 176 distinct gaps. Both found seven main sources dated after the scheduled exit, one date disagreement and one of the two announced starts after that exit. Earlier document dates alone cannot establish what an investor knew. The analysis is retrospective. The original 176 classifications and follow-up dates are unchanged. No individual settlement, realized proceeds or new return is inferred.
 
 ## Reproduce offline
 
@@ -53,6 +67,22 @@ evidence check "$RUN/private" "$RUN/audit.csv" > "$RUN/diagnostics.json"
 evidence trace "$RUN/private" "$RUN/audit.csv" "$CONTRACT" "$SUSPEND" "$RUN/events"
 evidence chart "$RUN/events/summary.json" > "$RUN/counts.mjs"
 cmp docs/exit-counts.mjs "$RUN/counts.mjs"
+evidence notices > "$RUN/notices.mjs"
+cmp docs/exit-notices.mjs "$RUN/notices.mjs"
+java -Xmx240m -jar src/java/target/filing-audit.jar cn-notices \
+  "$RUN/private/positions.csv" artifacts/studies/delisting-terms.csv > "$RUN/timing.json"
+python -B - "$RUN" <<'PY'
+import json, sys
+from pathlib import Path
+run = Path(sys.argv[1])
+java = json.loads((run / "timing.json").read_bytes())
+python = json.loads((run / "events/summary.json").read_bytes())["notice_timing"]
+if java != python:
+    raise SystemExit("Date counts differ")
+print(java)
+PY
 ~~~
 
 The replay checked 77 original input fingerprints and preserved the fixed CN1 exclusions. Each study group is frozen before checking outcomes. The Java [exit window](../src/java/src/main/java/filings/exits/ExitWindow.java) is checked independently by [Python](../src/quant_alternative_data/evaluation/exit_check.py). Retain the private receipts and output files only in the task directory. The chart command exports dates and counts only. The aggregate is descriptive and was reconstructed later.
+
+`notices` reads only the fixed [public register](../artifacts/studies/delisting-terms.csv), independently of the private assignments. `cn-notices` emits audit counts only.

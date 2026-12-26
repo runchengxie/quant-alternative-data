@@ -28,3 +28,46 @@ section {padding-bottom:0}
   #timeline button {gap:10px;padding-inline:7px}
   .readout {padding-inline:0}
 }
+
+#jump {display:inline-block;margin-top:4px}
+.register {display:grid;grid-template-columns:minmax(280px, .88fr) minmax(0,1.12fr);align-items:start;
+  gap:clamp(26px,6vw,86px);margin:32px 0}
+.filters {display:grid;grid-template-columns:minmax(120px,1fr) auto;gap:12px;align-items:end}
+.filters label {font-size:13px;color:var(--muted)}
+.filters input,.filters select {display:block;margin:5px 0 0;background:transparent;
+  border:1px solid var(--border);color:var(--ink);border-radius:0;padding:6px 9px;height:42px;font:16px var(--sans)}
+#filter {width:100%;min-width:0}
+#filter::placeholder {color:var(--muted)}
+#issuers {margin:22px 0 10px;border-top:1px solid var(--border)}
+#issuers button {display:grid;grid-template-columns:5.8em 1fr auto;align-items:center;text-align:left;
+  width:100%;padding:11px 9px;border:0;border-radius:0;border-bottom:1px solid var(--rule)}
+#issuers button:hover {background:var(--track)}
+#issuers button[aria-current] {color:var(--accent);box-shadow:inset 3px 0 var(--accent);font-weight:650}
+#issuers span:first-child,#issuers span:last-child {font:14px var(--mono)}
+#issuers span:last-child {color:var(--muted)}
+.pager {display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:14px}
+.pager button {font:24px/1 var(--serif);border:0;min-height:44px;min-width:44px}
+.pager button:disabled {opacity:.35;cursor:default}
+#document {border-top:2px solid var(--ink);padding-top:12px}
+#document>b {font:600 14px var(--sans);color:var(--link)}
+#document h3 {font:600 clamp(28px,3vw,40px)/1.4 var(--serif);margin:6px 0 16px}
+#document h3 span {display:inline-block;font:16px var(--mono);color:var(--muted);padding-left:14px}
+#document dl {display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:15px;border-block:1px solid var(--rule);padding:13px 0}
+#document dt,#document dd {margin:0}
+#document dd {font-variant-numeric:tabular-nums}
+.references {display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+#document small {margin-bottom:0}
+#document:focus {outline:none}
+.return {display:none}
+@media(max-width:780px){
+  .register {grid-template-columns:minmax(0,1fr);gap:22px}
+  .return {display:block;border:0;padding:12px 0;color:var(--link);font-size:15px}
+  #issuers {margin:14px 0 4px}
+  #issuers button {padding-block:8px}
+}
+@media(max-width:420px){
+  .filters {grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .filters select {max-width:135px}
+  #document dl {font-size:14px;gap:6px}
+  #document h3 span {font-size:14px}
+}

@@ -14,6 +14,8 @@
 
 从[读年报](reading.html#zh)进入，或搜索[东方电气](reading.html?code=600875#zh)。核对[各行金额](reading-model.mjs)时查看所链接的原页，按[复查步骤](statement-recovery.zh-CN.md)重算[汇总](statement-counts.mjs)。
 
+搜原代码 600747 或退市板块代码 400078，都能打开[大连大福](exits.html?notice=600747#zh)。按[离线复算步骤](exit-evidence.zh-CN.md)生成[公告名录](exit-notices.mjs)，输入只用已核对的公开文件。公告筛选与上方的到期日图表相互独立。
+
 页面和研究目录由 [library.mjs](library.mjs) 维护。新增入口时补齐两种语言、检查链接，并运行 `node --test tests/*.test.mjs`。生成本地研究报告时继续使用独立页面，不加载站点搜索。
 
 ## 代码

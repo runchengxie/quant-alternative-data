@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 26 日
 
+### 退市后怎样核对股票代码
+
+2026 年 12 月 26 日查阅 [AKShare](https://github.com/akfamily/akshare/tree/6772b8db175e81a6f9071624bb85eecf1ad7d4a4)。仓库仍在维护，采用 MIT 许可，当天有推送。[沪深退市名单](https://github.com/akfamily/akshare/blob/6772b8db175e81a6f9071624bb85eecf1ad7d4a4/akshare/stock/issue/stock_info.py)可用于核对公司范围。[特殊股票行情](https://github.com/akfamily/akshare/blob/6772b8db175e81a6f9071624bb85eecf1ad7d4a4/akshare/stock/quote/stock_zh_a_special.py)能查当日板块。两者都无法逐日还原股东权利和个人实际交割。代码许可不包含数据授权。
+
+沿用行情平台快照，在原有到期日核对中[逐份比对公开文件](exit-evidence.zh-CN.md)。[全国股转系统的审核目录](https://www.neeq.com.cn/disclosure/t_delisted_project_list.html)可作线索。[现行转让办法](https://www.neeq.com.cn/class_g/200029178.html)从 2026 年 8 月 28 日生效，晚于本研究全部原定到期日。评估流动性前应逐期查当时的规则和转让日历。
+
 ### 年报版式核对
 
 [251 份疑难年报](statement-recovery.zh-CN.md)复用前次对照的原件清单和离线核对方法。Java 沿用 [Poppler 26.12.0](https://archlinux.org/packages/extra/x86_64/poppler/) 的版面文本，系统包列出 GPL 等多项许可。[Tesseract 5.5.6](https://archlinux.org/packages/extra/x86_64/tesseract/) 用于查找扫描报表，[程序代码采用 Apache 2.0](https://github.com/tesseract-ocr/tesseract)。不分发工具、语言模型、PDF 或提取页。

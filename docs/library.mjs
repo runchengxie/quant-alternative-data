@@ -1,3 +1,4 @@
+import {notices, noticeLink, terms as noticeTerms} from './notice-model.mjs';
 import {reports as readings, articleLink} from './reading-model.mjs';
 import * as semiconductor from './galaxy-model.mjs';
 import {network, sectors} from './sector-reports.mjs';
@@ -11,7 +12,7 @@ export const industries = [
 export const library = {
   overview: ['index.html', 'Overview', '首页', 'home'],
   cash: ['decade.html', 'Fundamentals', '十年研究', 'cash flow profitability roa 现金流 基本面 盈利 A股'],
-  exits: ['exits.html','Missing prices','到期缺价','delisting suspension exit quote 涨跌停 停牌 退市 现金选择权 换股'],
+  exits: ['exits.html','Missing prices','到期缺价','delisting suspension exit quote 涨跌停 停牌 退市 现金选择权 换股 确权 公告 转让'],
   exitMethods: ['exit-evidence','Exit dates and evidence','缺价核对与公告出处','qualifying close 退市整理 复牌'],
   vintage: ['vintages.html','US filings by year','美股年报版本','EdgarTools SEC 10-K 财报 时点 SimFin 版本'],
   rd: ['decade.html?study=rd', 'R&D and growth', '研发与增长', 'R&D investment 研发费用 A股 营收'],
@@ -59,6 +60,10 @@ export function findTopics(query, lang) {
   for (const [code,en,zh] of [['002249','Five years of sales','五年营收'],['300503','Restatement','前期差错更正']]) {
     entries.push({name:code+' · '+(lang==='zh'?zh:en),group:topic('coverage',lang).name,
       terms:[code,en,zh],href:'coverage.html?code='+code+'#'+lang});
+  }
+  for(const r of notices) {
+    entries.push({name:r.issuer+' · '+r.symbol, group:lang==='zh'?'退市公告':'Delisting documents',
+      terms:noticeTerms(r),href:noticeLink(r,lang)});
   }
   for (const r of readings) {
     entries.push({name:r[lang]+' · '+r.code, group:topic('reading',lang).name,

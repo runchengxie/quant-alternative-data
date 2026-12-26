@@ -136,7 +136,7 @@ class ExitEvidenceTests(unittest.TestCase):
 
     def test_exchanges_and_optional_cash_cannot_be_treated_as_proceeds(self):
         rows = trace.reviewed_terms(trace.DELISTING_TERMS)
-        self.assertEqual(len(rows),9)
+        self.assertEqual(len(rows),61)
         swap = rows["601989.SH","20250905"]
         self.assertEqual((swap["successor"],swap["shares_per_old"]),("600150.SH","0.1339"))
         self.assertEqual(swap["cash_option_cny"],"")
