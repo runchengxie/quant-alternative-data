@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Explore the charts](https://runchengxie.github.io/quant-alternative-data/) · [Semiconductor map](https://runchengxie.github.io/quant-alternative-data/industry.html#en)
 
-[Ten years of fundamentals](https://runchengxie.github.io/quant-alternative-data/decade.html#en) show a small improvement in profitability rank forecasts. Missing exits change the spread conclusion. No trading use. [US and Hong Kong comparisons](docs/international.md)
+[Ten years of fundamentals](https://runchengxie.github.io/quant-alternative-data/decade.html#en) show a small improvement in profitability rank forecasts. Missing exits change the spread conclusion. No trading use. [US and Hong Kong comparisons](docs/international.md) · [Explore US filings](https://runchengxie.github.io/quant-alternative-data/vintages.html#en)
 
 A company says a new product has entered testing. Has a customer actually received it?
 

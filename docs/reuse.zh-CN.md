@@ -29,3 +29,15 @@ GitHub 仓库元数据显示下列项目均未归档。最近推送时间按 UTC
 | [Three.js](https://threejs.org/manual/en/rendering-on-demand.html) | MIT · 12 月 24 日 | 复用项目已有的数学模块。按操作更新 SVG，不额外引入渲染器。 |
 
 维护时运行 `node tests/home.test.mjs`。比较全部行业的节点、披露关系和跳转地址。球面网格只作背景，位置和大小不代表交易金额。
+
+### 美股版本与跨语言核对
+
+12 月 26 日按 UTC 查看 GitHub，以下三个仓库均未归档。复用本项目 SEC 目录和原有国际比较公式。只在本地使用获准读取的 SimFin 快照。
+
+| 上游 | 许可证及最近推送 | 决定与下一次核验 |
+|---|---|---|
+| [EdgarTools](https://github.com/dgunning/edgartools) | MIT · 12 月 25 日 | 固定 6.7.0，离线解析与 Java 相同的 Companyfacts 文件。升级时先复核接口与日期规则，保留冲突和缺失。 |
+| [Jackson Core](https://github.com/FasterXML/jackson-core) | Apache-2.0 · 12 月 26 日 | Java 21 用 2.21.2 流式读取单个公司的事实数据，拒绝重复键。新科目先与原件对照。 |
+| [Apache Commons CSV](https://github.com/apache/commons-csv) | Apache-2.0 · 12 月 25 日 | 沿用 Java 模块的依赖，处理 SimFin 表头和分隔符。对照 Python 的 30 组筛选计数。 |
+
+[复核记录](us-vintages.zh-CN.md)区分解析一致与历史可用性。

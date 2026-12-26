@@ -3,7 +3,7 @@ const dictionary={
   en:{
     international:'How far does the evidence travel?',compare:'Market rules and original filings ↗',
     markets:[['Mainland China','Ten fiscal years screened. Six R&D cohorts survive. No verified historical trading access.'],
-      ['United States','Nine latest-version comparisons. Cash quality is positive in nine, R&D history in one. No year meets the stricter publication and revision screen after grouping.'],
+      ['United States','The SimFin revision screen leaves no testable year. A separate SEC pilot of 186 issuers restores ten cash comparisons and eight R&D comparisons. The selected sample cannot establish trading performance.'],
       ['Hong Kong','Two annual-report cases. Tencent’s cash measure rose from 3.48% to 3.59%. SMIC’s fell from 4.97% to 4.22%. Two firms cannot establish a factor.']],
 
     home:'← Research',map:'Supply networks',method:'Method & replication ↗',
@@ -29,7 +29,7 @@ const dictionary={
   zh:{
     international:'同一个问题，换个市场还成立吗？',compare:'各市场口径与原报 ↗',
     markets:[['沪深 A 股','筛查十个财年，研发指标只有六个年度可分组。历史交易时点未核实。'],
-      ['美股','按最新修订值，九次比较中现金指标九次为正，研发指标一次为正。严格限制发布与修订日期后，没有一年满足分组条件。'],
+      ['美股','SimFin 快照加上修订日限制后，没有一年满足分组条件。另查 186 家公司的 SEC 原始申报，现金指标有十年可测，研发有八年。选定样本不能证明交易表现。'],
       ['港股','腾讯的现金支撑指标从 3.48% 升到 3.59%，中芯国际从 4.97% 降到 4.22%。两家公司仅作原文核对。']],
 
     home:'← 研究首页',map:'产业图谱',method:'研究方法与复现 ↗',
@@ -135,10 +135,12 @@ function render(){
     add(item,'strong',market);
     item.append(' · '+note);
   }
+  el('vintage').textContent=lang==='zh'?'查看美股逐年配对 →':'Explore US filing years →';
+  el('vintage').href='vintages.html#'+lang;
   el('compare').textContent=t.compare;
   el('compare').href=el('method').href.replace('decade','international');
   if(decadeData[index].prices){
-    el('home').hidden=el('map').hidden=true;
+    el('home').hidden=el('map').hidden=el('vintage').hidden=true;
     const node=el('diagnostics');
     node.hidden=false;node.replaceChildren();
     add(node,'h2',t.private);

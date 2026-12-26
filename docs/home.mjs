@@ -12,6 +12,7 @@ const messages={
     selected:'Research highlights',directory:'Browse all topics ↓',library:'Research library',
     picks:{
       cash:['China · FY2016–25','Do cash flows help predict profits?', 'Cash flow slightly improves next-year profit forecasts after adjusting for industry and other factors.','9 comparable years'],
+      vintage:['United States · SEC','Which earnings were public?', 'The FY2020 revision screen lost every pair. Original 10-K filings recover 114 on the same issuer list.','185 matched issuers'],
       rd:['China · R&D','Does past R&D predict sales growth?', 'Three years of spending add little to this forecast. Only five years have enough history to test.','5 comparable years'],
       cases:['Semiconductors','Who supplies whom?', 'Trace both directions of a transaction. SmartSens, for example, buys from TSMC.','9 case notes']
     },
@@ -29,6 +30,7 @@ const messages={
     selected:'精选研究',directory:'浏览全部主题 ↓',library:'研究目录',
     picks:{
       cash:['A 股 · 2016–2025 财年','现金流能改善盈利预测吗？','考虑行业等差异后，现金流能小幅改善对次年盈利排名的预测。','9 个可比年度'],
+      vintage:['美股 · SEC 年报','当时能看到哪一版财报？','2020 财年，限制快照修订日期后没有一家公司能配齐两年数据。回查原始申报后，可配对 114 家。','185 家公司对照'],
       rd:['A 股 · 研发投入','三年研发投入能预示收入增长吗？','三年研发费用对预测的额外帮助很小。受连续披露限制，只有五个年度可以比较。','5 个可比年度'],
       cases:['半导体 · 供应关系','谁在给谁供货？','沿着年报查清供货方向。比如思特威向台积电采购，这条关系要从买方披露查起。','9 组案例']
     },
@@ -41,8 +43,8 @@ const messages={
 const $=id=>document.getElementById(id);
 const groups=[
   ['cash','rd','pilot','changes','network','cases'],
-  ['coverage','international','earnings','markets','universe','evidence'],
-  ['methods','parse','original','filings','protocol','market','more','reuse','java','setup','backlog']
+  ['coverage','vintage','international','earnings','markets','universe','evidence'],
+  ['methods','vintageMethods','parse','original','filings','protocol','market','more','reuse','java','setup','backlog']
 ];
 const show=constellation($('globe'));
 let lang,t;

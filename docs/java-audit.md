@@ -2,7 +2,17 @@
 
 [简体中文](java-audit.zh-CN.md) · [Examples](getting-started.md) · [Archive](local-archive.md)
 
-The offline checker answers one question. Do the files on disk match the SHA-256 fingerprints in a trusted CNINFO registry? Start with the tests. They use temporary files and need no reports.
+This offline tool verifies CNINFO PDF hashes and extracts US annual facts by original accession. The tests create temporary data. You can start without any filings.
+
+## Learn Java with two years of filings
+
+Start with records and time zones in [Filing.java](../src/java/src/main/java/filings/us/Filing.java). Move the acceptance time one second past 03:59:59 UTC in the cutoff test and check the New York date. Follow the Jackson stream in [CompanyFacts.java](../src/java/src/main/java/filings/us/CompanyFacts.java) into the BigDecimal comparisons in [Statements.java](../src/java/src/main/java/filings/us/Statements.java). In [SnapshotTest.java](../src/java/src/test/java/filings/us/SnapshotTest.java), next-year profit is zero. Move the revision date back one day and predict how many pairs survive.
+
+```sh
+mvn -B -ntp -f src/java/pom.xml -Dtest=FilingTest,SecPanelTest,SnapshotTest test
+```
+
+After packaging, use `us-snapshot` to count survivors at each step and `us-sec` to extract original 10-K observations. See the [US reproduction guide](us-vintages.md). The remaining examples cover CNINFO PDFs.
 
 ## Run from the repository root
 

@@ -29,6 +29,12 @@ SimFin USA snapshot dated 7 July 2026. Use USD December 31 general-company state
 
 Compare next-year operating results with the [same two formulas](decade.md). Adjust ranks for snapshot industry and one contemporaneous baseline (net income/assets or R&D/revenue). Require five observations per industry and 30 per year. Latest revised figures give mean partial rank correlations of +0.141 (nine positive years of nine) and −0.059 (one of nine). Static industry membership and revisions leak information. Requiring publication after period end and recorded revision on or after publication, both by the following May 31 for each statement, leaves zero testable years. Missing original vintages cannot be recovered by dropping a date filter. This is a sensitivity test, not an investment result.
 
+### Use original SEC accessions
+
+The [annual comparison](vintages.html#en) fixes 185 identities across sources. For FY2020, there are 160 pairs in the latest SimFin snapshot, 159 with first publication dates restricted and zero with revision dates also restricted. Original 10-K accessions yield 114 pairs. A later revision date does not prove the number changed.
+
+The primary SEC study retains one extra issuer without a unique SimFin match. Across 1,006 cash pairs the mean adjusted rank correlation is +0.246. Nine raw years are negative and all ten adjusted years are positive. For R&D and growth, 602 pairs yield eight negative adjusted years averaging −0.101. Selection uses FY2020 filings and later industry codes. See [sample, limits and reproduction](us-vintages.md).
+
 ## Hong Kong · FY2024 and FY2025
 
 Use consolidated profit including minorities and year-end total assets from the FY2025 comparative tables. Confirm cash flow separately. Tencent reports in millions of CNY and SMIC in thousands of USD.
