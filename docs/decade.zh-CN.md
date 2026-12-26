@@ -1,6 +1,6 @@
 # 连续投入研发，能比单年费用多解释什么？
 
-[English](decade.md) · [待办](todo.zh-CN.md)
+[English](decade.md) · [待办](todo.zh-CN.md) · [到期缺价与退市核对](exit-evidence.zh-CN.md)
 
 ## 研究设计（2026 年 12 月 26 日）
 

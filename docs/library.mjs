@@ -10,6 +10,8 @@ export const industries = [
 export const library = {
   overview: ['index.html', 'Overview', '首页', 'home'],
   cash: ['decade.html', 'Fundamentals', '十年研究', 'cash flow profitability roa 现金流 基本面 盈利 A股'],
+  exits: ['exits.html','Missing prices','到期缺价','delisting suspension exit quote 涨跌停 停牌 退市 现金选择权 换股'],
+  exitMethods: ['exit-evidence','Exit dates and evidence','缺价核对与公告出处','qualifying close 退市整理 复牌'],
   vintage: ['vintages.html','US filings by year','美股年报版本','EdgarTools SEC 10-K 财报 时点 SimFin 版本'],
   rd: ['decade.html?study=rd', 'R&D and growth', '研发与增长', 'R&D investment 研发费用 A股 营收'],
   network: ['galaxy.html', 'Supply network', '产业图谱', 'suppliers chain galaxy 3D 客户 供应链'],

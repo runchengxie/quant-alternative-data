@@ -1,6 +1,6 @@
 # Does sustained R&D spending add information?
 
-[简体中文](decade.zh-CN.md) · [Backlog](todo.md)
+[简体中文](decade.zh-CN.md) · [Backlog](todo.md) · [Exit and delisting review](exit-evidence.md)
 
 ## Research design · 26 December 2026
 

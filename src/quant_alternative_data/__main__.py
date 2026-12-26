@@ -19,6 +19,7 @@ COMMANDS = {
     "parser-benchmark": "evaluation.benchmarks.cli",
     "income-check": "evaluation.income_check",
     "decade": "evaluation.decade",
+    "exit-evidence": "evaluation.exit_evidence",
     "decade-report": "evaluation.decade_report",
     "international": "evaluation.international",
     "us-vintages": "evaluation.us_study",
