@@ -51,7 +51,7 @@ A reader returning an amount should retain page, currency, original unit, metric
 
 ## Industry galaxy
 
-The [galaxy demo](galaxy.html#en) uses its own fictional sample. Three.js handles rotation and SVG redraws on interaction or language changes. Run `node tests/galaxy.test.mjs` for timing and supply direction checks. From the repository root, rebuild the math module in a temporary folder as follows. Retain the [MIT license](vendor/three-LICENSE.txt).
+The [supply network](galaxy.html#en) uses [annual report references](galaxy-model.mjs). The filter selects fiscal years of disclosure. Three.js handles rotation and SVG redraws on interaction or language changes. Run `node tests/galaxy.test.mjs` for timing and supply direction checks. From the repository root, rebuild the math module in a temporary folder as follows. Retain the [MIT license](vendor/three-LICENSE.txt).
 
 ```sh
 out="$PWD/docs/vendor"

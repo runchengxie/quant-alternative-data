@@ -191,7 +191,7 @@ function render() {
   el('coverage').href='coverage.html#'+lang;
   el('coverage').textContent=lang==='zh'?'05　年报覆盖 →':'05　Coverage →';
   el('galaxy').href='galaxy.html#'+lang;
-  el('galaxy').textContent=lang==='zh'?'04　产业星系演示 →':'04　Galaxy demo →';
+  el('galaxy').textContent=lang==='zh'?'04　供应关系网络 →':'04　Supply network →';
   el('switch').textContent = zh ? 'English' : '中文';
   el('switch').onclick = () => { location.hash = zh ? 'en' : 'zh'; };
   for (const key of ['title','lead','limit','home','annual','rules']) el(key).textContent = text[key];

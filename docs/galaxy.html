@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Industry galaxy · 产业星系</title>
+<title>Semiconductor supply network · 半导体供应关系</title>
 <script src="theme.js"></script>
 <link rel="stylesheet" href="atlas.css">
 <link rel="stylesheet" href="galaxy.css">
@@ -29,19 +29,21 @@
       </defs>
       <g id="stars"></g><g id="world"></g>
     </svg>
-    <div class="time"><label for="step" id="period"></label>
-      <input id="step" type="range" value="1" min="0" max="2" step="1"><output id="epoch" for="step"></output>
+    <div id="legend"></div>
+    <div class="time"><label for="step" id="period"></label><span id="sample"></span>
+      <input id="step" type="range" value="0" min="0" max="4" step="1"><output id="epoch" for="step"></output>
     </div>
   </div>
   <aside>
     <label for="company" id="select"></label><select id="company"></select>
     <div aria-live="polite"><h2 id="name"></h2><p id="description"></p>
-    <strong id="count"></strong></div>
+    <a id="revenue" hidden></a><strong id="count"></strong></div>
     <div id="neighbors"></div>
   </aside>
 </div>
 <small id="help"></small>
 <p id="scope"></p>
+<details><summary id="provenance"></summary><div id="receipts"></div></details>
 </main>
 <script type="module" src="galaxy.js"></script>
 </html>

@@ -8,7 +8,7 @@
 #totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px}
 #totals strong{display:block;font:normal clamp(29px,4vw,44px) Georgia,serif}
 #bars .bar{margin:7px 0}#bars b{height:12px}
-#scores .bar{grid-template-columns:minmax(100px,30%) 1fr 66px}
+#checks .bar,#scores .bar{grid-template-columns:minmax(100px,30%) 1fr 66px}
 #scores .bar:first-child b{background:var(--muted)}
 #filings a{display:grid;grid-template-columns:4em 1fr 5em;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;text-decoration:none}
 #filings span:last-child{text-align:right;text-decoration:underline}
@@ -25,7 +25,7 @@
 <section>
 <div class="line"><h2 id="chart"></h2><select id="metric" aria-labelledby="chart"></select></div>
 <small id="unit"></small><div id="bars" aria-live="polite"></div>
-<p id="simulation"></p><p id="swap"></p>
+<p id="sampleNote"></p><p id="audit"></p>
 </section>
 <section>
 <div class="line"><h2 id="reader"></h2><select id="example" aria-labelledby="reader"></select></div>
@@ -33,6 +33,7 @@
 <div id="filings"></div><a id="correction" hidden></a>
 <small id="basis"></small>
 </section>
+<section><h2 id="verification"></h2><p id="verificationNote"></p><div id="checks"></div><a id="verificationLink"></a></section>
 <section><h2 id="question"></h2><small id="scope"></small>
 <select id="experiment" aria-labelledby="question"></select><div id="scores"></div><p id="caution"></p></section>
 <footer><a id="methods"></a></footer>

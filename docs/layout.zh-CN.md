@@ -51,7 +51,7 @@ Python 新功能放在 [src/quant_alternative_data](../src/quant_alternative_dat
 
 ## 产业星系
 
-[星系演示](galaxy.html#zh)使用独立的虚构样本。Three.js 负责三维旋转，SVG 只在交互或切换语言时重绘。运行 `node tests/galaxy.test.mjs` 检查时间边界和供货方向。下列命令从仓库根目录在临时目录重建数学模块。保留 [MIT 许可证](vendor/three-LICENSE.txt)。
+[供货网络](galaxy.html#zh)使用[年报来源与关系](galaxy-model.mjs)，财年筛选只表示披露年份。Three.js 负责三维旋转，SVG 只在交互或切换语言时重绘。运行 `node tests/galaxy.test.mjs` 检查时间边界和供货方向。下列命令从仓库根目录在临时目录重建数学模块。保留 [MIT 许可证](vendor/three-LICENSE.txt)。
 
 ```sh
 out="$PWD/docs/vendor"
