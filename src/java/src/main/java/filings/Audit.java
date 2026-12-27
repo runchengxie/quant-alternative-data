@@ -34,6 +34,7 @@ public final class Audit {
             out.println(NoticeAudit.HELP);
             out.println(StatementAudit.HELP);
             out.println(LinkAudit.HELP);
+            out.println(GapAudit.HELP);
             return 0;
         }
         if (args.length > 0 && (args[0].equals("us-snapshot") || args[0].equals("us-sec"))) {
@@ -43,6 +44,7 @@ public final class Audit {
         if (args.length > 0 && args[0].equals("cn-notices")) return NoticeAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("cn-statements")) return StatementAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("cn-links")) return LinkAudit.run(args, out, err, LinkAudit::extract);
+        if (args.length > 0 && args[0].equals("cn-gaps")) return GapAudit.run(args, out, err);
         boolean panel = args.length == 3 && args[0].equals("--panel");
         if (!panel && args.length != 2) {
             err.println(USAGE);

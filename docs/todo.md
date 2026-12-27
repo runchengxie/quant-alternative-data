@@ -4,6 +4,9 @@
 
 ### 27 Dec 2026 UTC
 
+- [x] [Reconcile filings and study samples](archive-review.md). Rechecked 5,096 announcements and 2,783 early gaps. Matched 53 suspension days by prior code. Added Java inventory checks and Python missing-exit stress tests.
+- [ ] Verify reporting obligations by exchange, the 76 pending records, one unresolved transfer and management discussion boundaries. Keep collection paused pending verification of bulk access terms.
+
 - [x] [Audited the timing](event-study.md) of 20 releases by ten US semiconductor companies. Six releases have complete times and verified originals. None was usable from this archive by the first open after publication.
 - [x] Article contents preserve the language. Printing pauses the industry timeline and keeps method links.
 

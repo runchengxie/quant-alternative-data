@@ -24,6 +24,7 @@ COMMANDS = {
     "decade": "evaluation.decade",
     "exit-evidence": "evaluation.exit_evidence",
     "decade-report": "evaluation.decade_report",
+    "decade-sensitivity": "evaluation.decade_sensitivity",
     "international": "evaluation.international",
     "us-vintages": "evaluation.us_study",
     "statement-recovery": "evaluation.statement_recovery",
