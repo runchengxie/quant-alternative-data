@@ -11,7 +11,7 @@ select{max-width:100%;min-height:42px;font-size:15px}
 figure{margin:0}
 .legend,figcaption,#scopeNote,#note{font:14px/1.55 var(--sans);color:var(--muted)}
 .legend{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;margin:16px 0 8px}
-.legend span::before{content:"";background:var(--bar);display:inline-block;width:15px;height:9px;margin-right:7px}
+.legend span::before{content:"";background:var(--comparison-hatch);display:inline-block;width:15px;height:9px;margin-right:7px}
 #extraKey::before{background:var(--print)}
 .caption,#bars .bar,#gapBars .bar{grid-template-columns:40px minmax(0,1fr) 58px 56px;margin:0;line-height:1.2;min-height:29px;font-size:15px;gap:12px}
 #bars .bar:first-child{font-weight:600;border-bottom:1px solid var(--rule);margin-bottom:4px;padding-bottom:5px}
@@ -68,3 +68,4 @@ footer{border-top:1px solid var(--ink);padding-top:24px}
   #totals strong{display:block}
   #scores .bar,#checks .bar{font-size:14px;gap:8px}
 }
+#scores .bar:first-child b{box-shadow:none}

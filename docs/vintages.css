@@ -9,8 +9,7 @@
 #sources i,#sources b {display:block;background:var(--track);height:14px}
 #sources b {background:var(--border)}
 #sources div:first-child b {
-  background:repeating-linear-gradient(-45deg,transparent,transparent 2px,var(--bar) 2px,var(--bar) 3.2px);
-  border:1px solid var(--bar)
+  background:var(--comparison-hatch)
 }
 #sources div:last-child b {background:var(--print)}
 #sources strong {font-variant-numeric:tabular-nums;text-align:right}
@@ -24,7 +23,7 @@
 #annual td>span {display:flex;align-items:center;justify-content:flex-end;gap:15px}
 .rho {display:block;flex:1;height:14px;background:linear-gradient(to right,transparent calc(50% - .5px),var(--border) calc(50% - .5px) calc(50% + .5px),transparent 0)}
 .rho b {background:var(--print);height:10px;position:relative;top:2px;display:block}
-#annual td:last-child .rho b {background:var(--bar)}
+#annual td:last-child .rho b {background:var(--comparison-hatch)}
 #finding {margin-top:28px;font-weight:600}
 footer {margin:32px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
 @media(max-width:620px){
