@@ -29,8 +29,7 @@ main section,.spread {margin:0;padding:var(--gap) 0;border-top:2px solid var(--i
 #legend b {font:600 14px/1.45 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);min-width:1.7em}
 #legend span::before {content:"";display:inline-block;height:12px;width:10px}
 #legend span:nth-of-type(1)::before,#periods i:first-child {
-  background:repeating-linear-gradient(-45deg,transparent,transparent 2px,var(--bar) 2px,var(--bar) 3.2px);
-  border:1px solid var(--bar)
+  background:var(--comparison-hatch)
 }
 #legend span:nth-of-type(2)::before,#periods i:nth-child(2) {background:var(--print)}
 #legend span:nth-of-type(3)::before,#periods i:nth-child(3) {

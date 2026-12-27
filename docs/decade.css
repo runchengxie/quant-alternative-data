@@ -14,7 +14,7 @@ h1 {font-size:clamp(30px,4vw,52px);max-width:100%;margin:18px 0 24px}
 #key {display:flex;gap:20px;color:var(--muted);font-size:14px;margin-bottom:14px}
 #key span:before {content:"";display:inline-block;width:12px;height:9px;margin-right:6px}
 #key span:first-child:before,.raw {background:var(--print)}
-#key span:last-child:before,.adjusted {background:var(--bar)}
+#key span:last-child:before,.adjusted {background:var(--comparison-hatch)}
 #chart button {display:grid;grid-template-columns:48px 1fr 62px;align-items:center;gap:10px;width:100%;padding:6px;border:1px solid transparent;font-size:14px;font-variant-numeric:tabular-nums}
 #chart button:is(:hover,[aria-pressed=true]) {border-color:var(--border);background:var(--track);color:var(--ink)}
 .track {display:grid;gap:3px;background:linear-gradient(to right,transparent calc(50% - .5px),var(--border) calc(50% - .5px) calc(50% + .5px),transparent 0)}
