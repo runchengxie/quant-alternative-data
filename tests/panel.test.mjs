@@ -39,6 +39,10 @@ function page(name,lang,search="") {
       assert.equal(node.href,"https://static.cninfo.com.cn/finalpage/2023-04-28/1216659965.PDF#page=178");
       continue;
     }
+    if (node === nodes.cashNotice) {
+      assert.equal(node.href,'https://static.cninfo.com.cn/finalpage/2026-06-13/1225367349.PDF#page=1');
+      continue;
+    }
     const path = node.href.split(/[?#]/)[0].replace('https://github.com/runchengxie/quant-alternative-data/blob/main/','');
     assert.ok(existsSync(path.startsWith('docs/') ? path : 'docs/'+path),path);
   }
@@ -77,17 +81,45 @@ for (const lang of ['en','zh']) {
       if(id==='actuator') assert.match(n.detail.textContent,/Development → Validation|开发 → 验证/);
     }
   });
+  test('the quarterly cash correction reverses Q1 and Q2 rank, with no change to the sum · '+lang,()=>{
+    const n=page('coverage',lang,'?code=000926');
+    n.show({persisted:false});
+    assert.equal(n.cashRevision.scrolled,true);
+    assert.equal(n.exampleTable.scrolled,undefined);
+    const [original, revised]=n.cashBars.children;
+    assert.match(original.children[0].href,/2026-04-29\/1225245158.PDF#page=9$/);
+    assert.match(revised.children[0].href,/2026-06-13\/1225367351.PDF#page=8$/);
+    for(const [row, amounts] of [[original,[57510639607,10848632586]],[revised,[27460924701,40898347492]]]) {
+      const cells=row.children.slice(2);
+      assert.deepEqual(cells.map(c=>c.children[0].textContent),lang==='zh'?['一季度','二季度']:['Q1','Q2']);
+      const values=cells.map(cell=>Number(cell.children[2].textContent.replace(/[,.]/g,'')));
+      assert.deepEqual(values,amounts);
+      assert.equal(values[0]+values[1],68359272193);
+      assert.equal(row.children[1]['aria-hidden'],'true');
+      const [a,b]=row.children[1].children.map(cell=>parseFloat(cell.style.width));
+      assert.ok(Math.abs(a+b-100)<1e-8);
+      assert.ok(Math.abs(a-100*values[0]/68359272193)<1e-8);
+    }
+    assert.ok(n.cashSum.textContent.includes('683,592,721.93'));
+    assert.ok(n.cashWhy.textContent.includes('300,497,149.06'));
+    assert.ok(n.cashNotice.textContent.length>4);
+  });
   test('coverage '+lang,()=>{
     assert.equal(page('projects',lang).panel.href,'coverage.html#'+lang);
     const n = page('coverage',lang);
     assert.equal(n.filings.children.length,5);
+    assert.match(n.title.textContent,/549/);
+    for(const count of ['1,458','812','263']) assert.ok(n.lead.textContent.includes(count));
+    assert.ok(n.reviewLink.href.endsWith(lang==='zh'?'filing-review.zh-CN.md':'filing-review.md'));
+    assert.ok(n.reviewLink.textContent.length>5);
+    assert.ok(!n.sampleNote.textContent.includes('{'));
     assert.equal(n.reading.href,'reading.html#'+lang);
     for(const count of [179,13,47]) assert.ok(n.secondNote.textContent.includes(count));
-    assert.deepEqual(n.totals.children.slice(0,3).map(b=>b.children[0].textContent),['11,457','2,987','11,454']);
+    assert.deepEqual(n.totals.children.slice(0,3).map(b=>b.children[0].textContent),['11,458','2,987','11,455']);
     assert.match(n.totals.children[3].children[0].textContent,/GiB$/);
     assert.equal(n.decade.href,'decade.html#'+lang);
     assert.equal(n.drill.href,'coverage.html?span=10#'+lang);
-    assert.deepEqual(n.partition.children.map(r=>r.children[1].textContent),['761','34','114','548']);
+    assert.deepEqual(n.partition.children.map(r=>r.children[1].textContent),['761','34','114','549']);
     assert.deepEqual(n.checks.children.map(r=>r.children[2].textContent),['1660','1563','1721','1721','1720']);
     assert.match(n.answer.textContent,/22.00%/);
     n.example.value='1'; n.example.onchange();
@@ -101,14 +133,14 @@ for (const lang of ['en','zh']) {
     n.experiment.value="original"; n.experiment.onchange();
     assert.equal(n.scores.children[0].children[2].textContent,"15.366");
     assert.equal(n.url,'?code=300503#'+lang);
-    assert.equal(n.bars.children[0].children[2].textContent,'811');
-    assert.equal(n.bars.children[0].children[3].textContent,'+548');
+    assert.equal(n.bars.children[0].children[2].textContent,'812');
+    assert.equal(n.bars.children[0].children[3].textContent,'+549');
     assert.equal(n.bars.children[7].children[2].textContent,'—');
     assert.equal(n.bars.children[6].children[2].textContent,'0');
-    assert.equal(n.bars.children[0].children[4].textContent,'1,744');
+    assert.equal(n.bars.children[0].children[4].textContent,'1,745');
     assert.equal(n.bars.children[1].children[4].textContent,'2,054');
     assert.equal(n.restKey.hidden,false);
-    for(const [metric,old,total] of [['1',9997,11454],['2',7459,8121],['5',1549,2097],['revenue',4677,4677]]) {
+    for(const [metric,old,total] of [['1',9997,11455],['2',7459,8122],['5',1549,2098],['revenue',4677,4677]]) {
       n.metric.value=metric;
       n.metric.onchange();
       const sum=col=>n.bars.children.reduce((s,r)=>s+Number(r.children[col].textContent.replace(/[—,]/g,'')),0);
@@ -125,14 +157,17 @@ for (const lang of ['en','zh']) {
     assert.deepEqual(n.bars.children.map(r=>r.children[0]),['2025','2024']);
     assert.deepEqual(n.bars.children.map(r=>r.children[2].textContent),['0','0']);
     assert.ok(n.bars.children.every(r=>r.children[1].children.every(b=>b.style.width==='0%')));
-    assert.deepEqual(n.gapBars.children.map(r=>r.children[2].textContent),['488','12','3','3','1']);
-    assert.deepEqual(n.partition.children.map(r=>r.children[1].textContent),['18','471','169']);
-    assert.equal(n.gapBars.children.reduce((s,r)=>s+Number(r.children[3].textContent),0),2783);
+    assert.deepEqual(n.gapBars.children.map(r=>r.children[2].textContent),['489','12','3','3','1']);
+    assert.deepEqual(n.partition.children.map(r=>r.children[1].textContent),['18','472','169']);
+    assert.equal(n.gapBars.children.reduce((s,r)=>s+Number(r.children[3].textContent),0),2787);
     assert.ok(n.sampleNote.textContent.includes('153'));
-    assert.ok(n.sampleNote.textContent.includes('658'));
+    assert.ok(n.sampleNote.textContent.includes('659'));
+    assert.ok(n.sampleNote.textContent.includes('2,787'));
+    assert.ok(n.gapTitle.textContent.includes('659'));
+    assert.ok(n.unit.textContent.includes('659'));
     n.metric.value='2';n.metric.onchange();
     assert.equal(n.earlier.hidden,true);
-    assert.equal(n.bars.children[0].children[2].textContent,'949');
+    assert.equal(n.bars.children[0].children[2].textContent,'950');
     assert.equal(page('coverage',lang,'?span=bad').metric.value,'5');
   });
   test('relationship filter '+lang,()=>{

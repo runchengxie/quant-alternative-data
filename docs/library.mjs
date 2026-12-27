@@ -19,7 +19,8 @@ export const library = {
   rd: ['decade.html?study=rd', 'R&D and growth', '研发与增长', 'R&D investment 研发费用 A股 营收'],
   network: ['galaxy.html', 'Supply network', '产业图谱', 'suppliers chain galaxy 3D 客户 供应链 历年披露 产业关系'],
   cases: ['industry.html', 'Chip industry cases', '半导体案例', '采购 供货 关系 case notes'],
-  coverage: ['coverage.html', 'Coverage', '数据覆盖', '11457 10000 1457 PDFs 十年原件 五年 缺口 样本 营收 版本 年报 结构化数据'],
+  coverage: ['coverage.html', 'Coverage', '数据覆盖', '11458 11457 10000 1457 1458 PDFs 十年原件 五年 缺口 样本 营收 版本 年报 结构化数据'],
+  dateReview: ['filing-review','Filing dates and issuers','核对公告日期和公司主体','BSE Beijing 北交所 日期差异 301396 601992 600463 300085 退市换码 宏景科技 空港股份'],
   pilot: ['projects.html', 'R&D project tracker', '研发项目跟踪', '100 汇川技术 Inovance 项目进展 验证'],
   changes: ['changes.html', 'Annual changes', '年报变化', '文本 相似度 text factor 词频 因子定义'],
   markets: ['markets', 'Six markets and sources', '六市场与数据来源', '中国台湾 韩国 日本 Japan Taiwan Korea 港股 美股'],
@@ -59,7 +60,10 @@ export function mapLink(id, lang, name) {
 const clean=s=>s.toLowerCase().normalize('NFKC').replace(/[\s.&·-]+/g,'');
 export function findTopics(query, lang) {
   const entries = Object.keys(library).map(key=>topic(key,lang));
-  for (const [code,en,zh] of [['002249','Five years of sales','五年营收'],['300503','Restatement','前期差错更正']]) {
+  for (const [code,en,zh] of [
+    ['002249','Five years of sales','五年营收'],['300503','Restatement','前期差错更正'],
+    ['000926','Hubei Fuxing · Quarterly cash correction','福星股份 · 季度现金流更正']
+  ]) {
     entries.push({name:code+' · '+(lang==='zh'?zh:en),group:topic('coverage',lang).name,
       terms:[code,en,zh],href:'coverage.html?code='+code+'#'+lang});
   }

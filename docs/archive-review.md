@@ -2,6 +2,8 @@
 
 [简体中文](archive-review.zh-CN.md) · [Backlog](todo.md) · [Historical sample](research-panel.md)
 
+This review predates the recovery of one file. See the [updated dates and counts](filing-review.md).
+
 Review dated 27 December 2026. Of the 1,744 codes archived for FY2025, the local security snapshot matches 1,657 in Shenzhen, 87 in Shanghai and none in Beijing. The sample cannot represent the whole market. Keep subsequent delistings in historical lists and verify code changes and reporting obligations. A year-end listing screen only identifies gaps.
 
 ## Match by announcement

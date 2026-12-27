@@ -2,6 +2,8 @@
 
 [简体中文](annual-review.zh-CN.md) · [Backlog](todo.md) · [Annual panel](panel.md)
 
+[27 December 2026 update](filing-review.md) · The broader title check flags possible second versions. It cannot qualify a report for collection. The counts below describe earlier snapshots.
+
 ## Coverage check on 2026-12-25
 
 Among 5,373 year-end securities in the FY2024 proxy, 1,879 now have original report candidates. The registry still matches 418 of them. These are title checks only. The archive still contains 1,000 distinct files across years.

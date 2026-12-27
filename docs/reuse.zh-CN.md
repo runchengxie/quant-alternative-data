@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 27 日
 
+### 核对披露日
+
+[AKShare](https://github.com/akfamily/akshare)（MIT，最近推送于 2026 年 12 月 26 日 UTC）有[披露时间表](https://github.com/akfamily/akshare/actions/runs/29806805624)。预约日无法证明收到时间或文件版本。保留项目自己的索引回执和 `cn_versions` 分类方法。[离线复核](filing-review.zh-CN.md)在原来 5,459 次查询上重放 `fy25-gaps`。[DuckDB](https://github.com/duckdb/duckdb)（MIT，最近推送于 2026 年 12 月 24 日 UTC）已能关联本地报表和上市信息。本轮没有增加接口或依赖。
+
 ### 逐年比较管理层讨论
 
 [Lazy Prices](https://www.nber.org/papers/w25084)（2018 年 9 月）和[一项 A 股披露研究](https://onlinelibrary.wiley.com/doi/10.1111/acfi.13076)（2023 年 3 月 13 日）提供了[比较年报文字](discussion.zh-CN.md)的思路。章节、字符组合和样本均有差异，不沿用论文的估计值。[lazy-prices](https://github.com/iqueipopg/lazy-prices)（MIT，最近推送于 2026 年 9 月 19 日 UTC）面向美股。两个 A 股提取项目 [Xingyixxxx](https://github.com/Xingyixxxx/Annual-report-to-MDA-txt) 和 [ayananerv](https://github.com/ayananerv/Annual-report-to-MDA-txt) 最近分别于 2026 年 1 月 29 日、3 月 25 日（UTC）推送，都未查到许可证。未引入代码或模型。沿用本项目隔离运行的 Poppler 和 Java 报表版面校验方法，便于在同一批原件上对照。有歧义的页面留在本地核读。
@@ -87,13 +91,13 @@ GitHub 仓库元数据显示下列项目均未归档。最近推送时间按 UTC
 
 ### 美股版本与跨语言核对
 
-12 月 26 日按 UTC 查看 GitHub，以下三个仓库均未归档。复用本项目 SEC 目录和原有国际比较公式。只在本地使用获准读取的 SimFin 快照。
+12 月 26 日按 UTC 查看 GitHub，以下三个仓库均未归档。复用本项目 SEC 目录和原有国际比较公式。只在本地使用获准读取的美股财务快照。
 
 | 上游 | 许可证及最近推送 | 决定与下一次核验 |
 |---|---|---|
 | [EdgarTools](https://github.com/dgunning/edgartools) | MIT · 12 月 25 日 | 固定 6.7.0，离线解析与 Java 相同的 Companyfacts 文件。升级时先复核接口与日期规则，保留冲突和缺失。 |
 | [Jackson Core](https://github.com/FasterXML/jackson-core) | Apache-2.0 · 12 月 26 日 | Java 21 用 2.21.2 流式读取单个公司的事实数据，拒绝重复键。新科目先与原件对照。 |
-| [Apache Commons CSV](https://github.com/apache/commons-csv) | Apache-2.0 · 12 月 25 日 | 沿用 Java 模块的依赖，处理 SimFin 表头和分隔符。对照 Python 的 30 组筛选计数。 |
+| [Apache Commons CSV](https://github.com/apache/commons-csv) | Apache-2.0 · 12 月 25 日 | 沿用 Java 模块的依赖，处理表头和分隔符。对照 Python 的 30 组筛选计数。 |
 
 [复核记录](us-vintages.zh-CN.md)区分解析一致与历史可用性。
 

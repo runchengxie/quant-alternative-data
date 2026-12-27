@@ -29,6 +29,7 @@ COMMANDS = {
     "us-vintages": "evaluation.us_study",
     "statement-recovery": "evaluation.statement_recovery",
     "layout-batch": "evaluation.layout_batch",
+    "filing-review": "evaluation.filing_review",
     "statement-check": "evaluation.statement_check",
     "revenue-query": "evaluation.revenue_query",
     "us1": "research.us_earnings.pilot",
