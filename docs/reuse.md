@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 27 December 2026
 
+### Comparing annual discussions
+
+[Lazy Prices](https://www.nber.org/papers/w25084) (September 2018) and [a study of A-share disclosures](https://onlinelibrary.wiley.com/doi/10.1111/acfi.13076) (13 March 2023) motivate a [text comparison](discussion.md). Our headings, trigrams and coverage differ. We do not transfer their estimates. [lazy-prices](https://github.com/iqueipopg/lazy-prices) (MIT, last push 19 September 2026 UTC) uses US filings. Two mainland extraction projects, [Xingyixxxx](https://github.com/Xingyixxxx/Annual-report-to-MDA-txt) and [ayananerv](https://github.com/ayananerv/Annual-report-to-MDA-txt), had pushes on 29 January and 25 March 2026 UTC respectively. No license was detected for either. We imported no code or models. Retain this project's isolated Poppler reader and Java statement layout checks for comparison on the same PDFs. Keep ambiguous pages local for review.
+
 The [inventory review](archive-review.md) keeps Registry and [Commons CSV 1.14.1](https://commons.apache.org/proper/commons-csv/changes.html) (Apache-2.0, released 27 July 2025). Checked each row against Python sets without replacing the parser. [Alphalens](https://github.com/quantopian/alphalens/releases) (Apache-2.0, v0.4.0 release available) provides a reference for [rank correlation](https://github.com/quantopian/alphalens/blob/master/alphalens/performance.py). Its standard rank correlation differs from our residual correlation after industry and financial controls. Kept the existing decade implementation and reconciled annual results. No added dependencies or data licenses.
 
 ## 26 December 2026

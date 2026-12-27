@@ -5,7 +5,9 @@
 ### 27 Dec 2026 UTC
 
 - [x] [Reconcile filings and study samples](archive-review.md). Rechecked 5,096 announcements and 2,783 early gaps. Matched 53 suspension days by prior code. Added Java inventory checks and Python missing-exit stress tests.
-- [ ] Verify reporting obligations by exchange, the 76 pending records, one unresolved transfer and management discussion boundaries. Keep collection paused pending verification of bulk access terms.
+- [x] [Freeze 174 pairs for the A7 check](discussion.md). Added resumable local extraction, Java section checks and a second calculation with digits masked.
+- [ ] Verify reporting obligations by exchange, the 76 pending records and one unresolved transfer. Keep collection paused pending verification of bulk access terms.
+- [ ] Compare the A7 results to the previous 125 pairs. Recalculate 174 pairs, inspect the first 18 selected pairs and record failures.
 
 - [x] [Audited the timing](event-study.md) of 20 releases by ten US semiconductor companies. Six releases have complete times and verified originals. None was usable from this archive by the first open after publication.
 - [x] Article contents preserve the language. Printing pauses the industry timeline and keeps method links.

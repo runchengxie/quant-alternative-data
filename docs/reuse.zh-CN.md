@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 27 日
 
+### 逐年比较管理层讨论
+
+[Lazy Prices](https://www.nber.org/papers/w25084)（2018 年 9 月）和[一项 A 股披露研究](https://onlinelibrary.wiley.com/doi/10.1111/acfi.13076)（2023 年 3 月 13 日）提供了[比较年报文字](discussion.zh-CN.md)的思路。章节、字符组合和样本均有差异，不沿用论文的估计值。[lazy-prices](https://github.com/iqueipopg/lazy-prices)（MIT，最近推送于 2026 年 9 月 19 日 UTC）面向美股。两个 A 股提取项目 [Xingyixxxx](https://github.com/Xingyixxxx/Annual-report-to-MDA-txt) 和 [ayananerv](https://github.com/ayananerv/Annual-report-to-MDA-txt) 最近分别于 2026 年 1 月 29 日、3 月 25 日（UTC）推送，都未查到许可证。未引入代码或模型。沿用本项目隔离运行的 Poppler 和 Java 报表版面校验方法，便于在同一批原件上对照。有歧义的页面留在本地核读。
+
 [补档复核](archive-review.zh-CN.md)沿用本项目 Registry 和 [Commons CSV 1.14.1](https://commons.apache.org/proper/commons-csv/changes.html)（Apache-2.0，2025 年 7 月 27 日发布）。与 Python 集合逐条核对，不替换解析器。[Alphalens](https://github.com/quantopian/alphalens/releases)（Apache-2.0，可查 v0.4.0 发布记录）提供[因子排名相关性](https://github.com/quantopian/alphalens/blob/master/alphalens/performance.py)参考。其常规排名相关性与本项目控制行业和多项财务变量后的残差相关性口径不同，保留已有 decade 计算并复核原始年度结果。未引入新依赖或数据许可。
 
 ## 2026 年 12 月 26 日

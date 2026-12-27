@@ -43,7 +43,7 @@ public final class StatementAudit {
         }
     }
 
-    private static String layout(Path folder, String id, String expected, int pages)
+    static String layout(Path folder, String id, String expected, int pages)
             throws IOException {
         Path path = folder.resolve(id + ".txt");
         if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)
