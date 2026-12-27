@@ -1,6 +1,6 @@
 # Disclosure research across six markets
 
-[简体中文](markets.zh-CN.md) · [Backlog](todo.md) · [Research page](https://runchengxie.github.io/quant-alternative-data/)
+[简体中文](markets.zh-CN.md) · [Backlog](todo.md) · [Research page](https://runchengxie.com/quant-alternative-data/)
 
 24 December 2026. These records support checks on document coverage and definitions. Different fiscal periods, sectors and sample sizes preclude pooling returns.
 
