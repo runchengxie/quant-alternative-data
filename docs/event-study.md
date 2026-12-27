@@ -9,3 +9,69 @@ The event-study.v1 report uses the latest of publication, observation and effect
 Only after the coverage review, add `--forecasts predictions.json`. Supply a JSON array with id, version, sha256, trained, forecast, outcome (three offset timestamps), actual, baseline and augmented (finite numbers). Forecast after training and observation, before the open, with outcomes after the open. Positive MAE reduction means smaller absolute errors on the supplied pairs. Verify frozen models, outcomes, sample selection and calendar independently. Synthetic checks establish no investment result, industry coverage or ten-year history.
 
 Collection remains separate. [SEC access](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) requires identification and aggregate rate control. The existing per-client one-second spacing cannot coordinate machines. The [CNINFO](https://www.cninfo.com.cn/) index reader stops on refusals and Retry-After. No general harvesting or redistribution license was confirmed. Use authorized saved data only.
+
+## What was available at the first open?
+
+None of 20 earnings releases was usable from this archive at its first post-release open. The [reviewed list](../artifacts/us1/announcements.csv) covers two releases per company for ten US semiconductor companies, April–September 2026. It was assembled in December. This retrospective check measures the local archive. It cannot establish industry-wide coverage, historical investability or when an outside reader saw a release.
+
+| Evidence in the index | Releases |
+| --- | ---: |
+| Stated publication time, verified original and receipt | 6 |
+| Publication time only | 4 |
+| Verified original and receipt without a confirmed publication time | 4 |
+| Neither time | 6 |
+
+Ten original HTML files matched their URL, SHA-256 and receipt time. For the six with both times we also checked each displayed timestamp against the index. A page date, an unconfirmed machine timestamp and a separate SEC exhibit cannot fill a missing release time. The six receipts arrived on 24 December, after the regular open. Median delay was 4,616.52 hours, spanning a median of 134 missed opens (range 98–170).
+
+At 1 October 2026 00:00 New York time, none had both timestamps available. By 27 December 2026 14:46:20 UTC, 6/20 were ready, with **0/20 elapsed eligible opens**. The next scheduled regular open was 28 December at 14:30 UTC. Treat it as pending. No execution, forecasts or returns were tested.
+
+A separate [Research Desk](https://github.com/runchengxie/research-desk/commit/8f60558d5dfe14b0747d01c12eb6c263508fdf5a) import used the ten reviewed titles, with effective times on 27 December. Original receipt times were rounded up to milliseconds for E1. A second import added nothing. The export had ten missing IDs, four incomplete times, six pending opens and no revisions. There was one archived version per title. Earlier edits cannot be ruled out. The five Blackwell summaries are a separate replay check. None of these earnings headlines establishes product delivery.
+
+### Reproduce the receipt check
+
+Use an empty external task directory in RUN and the authorized flat HTML directory in IR_ARCHIVE. Each example.html.meta contains the original url, first_seen and sha256 for example.html. Missing files stay in the denominator. A changed file, mismatched receipt or symbolic link fails the check. Only versions identified by the reviewed index can count. No live provider or model is used.
+
+Use the [Nasdaq US schedule](https://www.nasdaq.com/market-activity/stock-market-holiday-schedule) reviewed on 27 December 2026. This example covers 2026 regular opens. Early closes do not change the opening time. Check the schedule again for other windows. The command checks ordering and local hours but cannot detect a missing session or stock-specific halt.
+
+```sh
+python3 -B - "$RUN/calendar.json" <<'PY'
+import csv, json, sys
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
+
+closed = {"01-01", "01-19", "02-16", "04-03", "05-25",
+          "06-19", "07-03", "09-07", "11-26", "12-25"}
+ny = ZoneInfo("America/New_York")
+days = (date(2026, 1, 1) + timedelta(days=i) for i in range(365))
+opens = [datetime.combine(d, time(9, 30), ny).isoformat() for d in days
+         if d.weekday() < 5 and d.strftime("%m-%d") not in closed]
+with open("artifacts/us1/announcements.csv", encoding="utf-8") as f:
+    ids = ["ir." + r["ticker"] + "." + r["fiscal_label"].replace(" ", "")
+           for r in csv.DictReader(f)]
+assert len(opens) == 251 and len(set(ids)) == len(ids) == 20
+with open(sys.argv[1], "x", encoding="utf-8") as f:
+    json.dump(dict(market="NASDAQ", calendar_start="2026-01-01T00:00:00-05:00",
+                   expected=ids, opens=opens), f)
+PY
+python3 -B -m src.quant_alternative_data release-coverage "$RUN/calendar.json" \
+  --archive "$IR_ARCHIVE" --as-of 2026-12-27T14:46:20Z
+python3 -B -m src.quant_alternative_data announcements --delays --as-of 2026-12-27T14:46:20Z
+```
+
+Repeat with `--as-of 2026-10-01T00:00:00-04:00`. The counts of missing fields and verified originals describe the full archive. Only rows observed before the cutoff contribute to ready. opened requires a strictly later open before the cutoff. timely counts the subset usable on the first open after publication. The older announcements command checks index fields alone.
+
+For E1 use `event-study history.json calendar.json --as-of 2026-12-27T14:46:20Z`. The cutoff is exclusive for observations, sessions and forecast outcomes. Without a cutoff the supplied schedule may include future opens. pending_open, after_cutoff and superseded are diagnostics. When a dated correction with only day-end precision supersedes a version before the same open, neither enters the sample. Only samples should reach downstream analysis. Keep complete histories, receipts and per-record results outside Git.
+
+## Source permissions checked on 27 December 2026
+
+Keep investor-relations collection off. We checked the five hosts behind the ten existing originals, with one request per robots file and no retrieval of news pages. Entries below refer to the generic user-agent group. The check used the existing owner archive. Receipt verification establishes neither permission nor a right to retain or redistribute files. Confirm site scope, individual releases and any separate license before reuse.
+
+| Host and policy | Practical limit |
+| --- | --- |
+| [AMD](https://www.amd.com/en/legal/copyright.html) · [robots](https://ir.amd.com/robots.txt) | The response was HTML-labelled and listed /form-submit. The site limits use and restricts commercial and public reproduction. |
+| [Intel](https://www.intel.com/content/www/us/en/legal/terms-of-use.html) · [robots](https://www.intc.com/robots.txt) | Empty HTTP 200. Section 4.1.14 restricts automated searches without written permission, with a narrow exception. Confirm applicability to the investor host. |
+| [Microchip](https://www.microchip.com/en-us/about/legal-information/website-terms-and-conditions) · [robots](https://ir.microchip.com/robots.txt) | The HTML-labelled response listed /form-submit. Its content license excludes robots, mining and similar extraction. |
+| [NVIDIA](https://www.nvidia.com/en-us/about-nvidia/terms-of-service/) · [robots](https://nvidianews.nvidia.com/robots.txt) | The file excludes /file. Section 3.2 also restricts automated access and extraction. |
+| [Micron](https://www.micron.com/legal/terms-of-use) · [robots](https://investors.micron.com/robots.txt) | The file specifies a 10-second delay. The terms constrain automated request volume and limit ordinary personal viewing to transient storage. Obtain separate confirmation for an archive. |
+
+Recheck the exact host and redirects before any separately authorized access. Stop on refusals, challenges or unclear rights. Do not treat a time delay as permission. This review covers no other hosts.

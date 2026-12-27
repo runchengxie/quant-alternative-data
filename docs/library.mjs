@@ -25,6 +25,7 @@ export const library = {
   markets: ['markets', 'Six markets and sources', '六市场与数据来源', '中国台湾 韩国 日本 Japan Taiwan Korea 港股 美股'],
   international: ['international', 'US and Hong Kong', '美股与港股', '财报数据库 US HK 腾讯 中芯国际 SEC 10-K 财报版本'],
   vintageMethods: ['us-vintages','US dates and methods','美股取数与复算方法','Java Python 时间窗口 10-K'],
+  releases: ['event-study','Earnings at the first open','业绩公告在首次开盘时的可用性','R3 event study release timing clocks NASDAQ 半导体 首次开盘 时点 回执'],
   earnings: ['us1','US earnings releases', '美股业绩公告', 'Intel AMD 美股 英特尔'],
   methods: ['decade','Fundamental tests', '基本面研究方法', 'cash ROA 研发 预测 因子 经营结果 controls'],
   universe: ['universe','Historical universes', '历史股票池', 'A股 上市 退市 universe'],

@@ -88,3 +88,12 @@ test('Repeated changes keep updating the issue even when its link is absolute',(
     delete globalThis.document;
   }
 });
+
+test('Release audit links open both instructions from the directory and search',()=>{
+  for(const [lang, file] of [['en','event-study.md'],['zh','event-study.zh-CN.md']]){
+    const {href}=topic('releases',lang);
+    assert.ok(href.endsWith('/docs/'+file));
+    assert.ok(findTopics('NASDAQ',lang).some(item=>item.href===href));
+    assert.match(read(file), /release-coverage/);
+  }
+});

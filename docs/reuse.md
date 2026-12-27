@@ -98,3 +98,9 @@ GitHub showed these repositories unarchived. [Alphalens Reloaded](https://github
 ## 27 December 2026 · R3
 
 Reviewed [exchange_calendars](https://github.com/gerrymanoim/exchange_calendars) (Apache-2.0, repository pushed 1 December UTC) and Research Desk E1 cf6922d. Prefer the original version ledger with explicit supplied opens. A maintained calendar library can help cross-check schedules but cannot certify completeness, trading rights or security-level halts. No library or data imported. The new audit uses synthetic observations and does not replace a benchmark.
+
+### First regular open after a release
+
+On 27 December 2026, retained the [frozen US1 index](../artifacts/us1/announcements.csv) at 83425bd and compared the existing announcements audit with [IR receipt verification](event-study.md) on the same 20 entries. Both returned six complete timestamps by the review date and identical minimum, median and maximum lag to two decimals. The second check also verifies bytes and distinguishes an upcoming session from an elapsed one. Research Desk 8f60558 provided the E1 contract. The NASDAQ market identifier matches global-market-research dddef13.
+
+[exchange_calendars 4.13.2](https://pypi.org/project/exchange_calendars/4.13.2/) (Apache-2.0, released 10 March 2026) resolves XNAS to XNYS. We used it only as an offline comparator. All 251 regular opens agreed with an independent 2026 reconstruction from the [Nasdaq schedule](https://www.nasdaq.com/market-activity/stock-market-holiday-schedule). No package dependency was added. Neither calendar establishes single-security availability, data rights or access to earlier document versions.
