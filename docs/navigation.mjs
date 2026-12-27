@@ -1,11 +1,12 @@
+import {annotate,issueYear} from './annotations.mjs';
 import {topic, findTopics} from './library.mjs';
 
 const labels = {
-  en:{compact:['Home','Research','Network','Data','Index'],section:'Annual report research', title:'Main navigation', skip:'Skip to content', search:'Search',
+  en:{compact:['Home','Issue','Study','Map','Data','Index'],section:'Annual report research', title:'Main navigation', skip:'Skip to content', search:'Search',
     hint:'Company, ticker, industry or topic', empty:'No matches. Try a company name or a shorter phrase.',
     close:'Close', library:'All topics', pages:'Pages', papers:'Notes', more:'Related pages',
     menu:'Navigation menu', popular:'Quick links', results:'Matches'},
-  zh:{compact:['首页','十年研究','产业图谱','数据覆盖','目录'],section:'财报与产业研究', title:'主导航', skip:'跳到正文',  search:'搜索', hint:'搜索公司、股票代码、行业或主题',
+  zh:{compact:['首页','专题','十年','图谱','数据','目录'],section:'财报与产业研究', title:'主导航', skip:'跳到正文',  search:'搜索', hint:'搜索公司、股票代码、行业或主题',
     empty:'没有找到结果，试试公司简称或更短的关键词。',close:'关闭', library:'全部主题',
     pages:'互动页面', papers:'研究文档',more:'相关页面',menu:'导航菜单',popular:'常用入口',results:'匹配结果'}
 };
@@ -75,16 +76,17 @@ function draw() {
     a.append(label,compact);
   };
   const directoryView=(home || location.pathname.endsWith('/index.html')) && new URLSearchParams(location.search).get('view')==='library';
-  nav.replaceChildren(...['overview','cash','network','coverage'].map((key,i)=>{
+  nav.replaceChildren(...['overview','issue','cash','network','coverage'].map((key,i)=>{
     const a=document.createElement('a'), page=topic(key,lang);
     a.href=page.href;
+    if(key==='issue')a.id='atlas-issue';
     sectionLabel(a,page.name,i);
     if ((new URL(a.href).pathname===location.pathname || home && key==='overview') && !directoryView) a.setAttribute('aria-current','page');
     return a;
   }));
   const all=document.createElement('a');
   all.href='index.html?view=library#'+lang;
-  sectionLabel(all,t.library,4);
+  sectionLabel(all,t.library,5);
   if (directoryView) {
     all.setAttribute('aria-current','page');
     all.onclick=e=>{
@@ -94,6 +96,9 @@ function draw() {
     };
   }
   nav.append(all);
+  annotate(lang);
+  const year=new URLSearchParams(location.search).get('year');
+  if(year && location.pathname.endsWith('/vintages.html'))issueYear(year);
   related?.setAttribute('aria-label',t.more);
   menu.setAttribute('aria-label',t.menu);
   trigger.setAttribute('aria-label',t.search);

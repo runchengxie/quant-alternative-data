@@ -1,3 +1,4 @@
+import {issueYear} from './annotations.mjs';
 import {years} from './vintage-data.mjs';
 import {topic} from './library.mjs';
 
@@ -54,6 +55,7 @@ function node(tag,value) {
 }
 function choose(y) {
   year=y;
+  issueYear(year);
   const url=new URL(location.href);
   url.searchParams.set('year',year);
   url.searchParams.set('study',index?'rd':'cash');

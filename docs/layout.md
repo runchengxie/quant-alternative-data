@@ -2,6 +2,8 @@
 
 [简体中文](layout.zh-CN.md) · [Run an example](getting-started.md) · [Home](../README.md) · [Java audit](java-audit.md)
 
+The [front page](index.html#en) uses a newspaper layout. On the [issue cover](issue.html?year=2020#en), each line counts one issuer. Orange counts those with a cash measure and next-year earnings from SEC originals. Line order carries no issuer identity. Only the lead story follows the selected year. The three companion pieces retain their own dates. [Research articles](vintages.html?year=2020#en) place sample and method notes beside the text or immediately below on narrow screens. All three share navigation, appearance and bilingual catalogs. Run `node tests/edition.test.mjs` for data and link checks.
+
 Run `python3 -m src.quant_alternative_data --help` from the checkout root. For a specific command, use e.g. `python3 -m src.quant_alternative_data x1 --help`.
 
 ## Site navigation

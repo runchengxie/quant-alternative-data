@@ -10,6 +10,7 @@ export const industries = [
 ];
 
 export const library = {
+  issue: ['issue.html','Special issue','研究专题','专题 封面 目录 版本 annual report magazine'],
   overview: ['index.html', 'Overview', '首页', 'home'],
   cash: ['decade.html', 'Fundamentals', '十年研究', 'cash flow profitability roa 现金流 基本面 盈利 A股'],
   exits: ['exits.html','Missing prices','到期缺价','delisting suspension exit quote 涨跌停 停牌 退市 现金选择权 换股 确权 公告 转让'],

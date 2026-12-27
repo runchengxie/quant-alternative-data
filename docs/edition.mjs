@@ -14,7 +14,7 @@ export function studyLink(year,lang) {
 }
 
 export const groups=[
-  ['cash','rd','exits','pilot','changes','network','cases'],
+  ['issue','cash','rd','exits','pilot','changes','network','cases'],
   ['coverage','reading','vintage','international','earnings','markets','universe','evidence'],
   ['methods','exitMethods','vintageMethods','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
 ];
