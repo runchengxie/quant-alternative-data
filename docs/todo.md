@@ -106,6 +106,7 @@ Test each idea in one market before adapting local sources in the other. Check c
 - [ ] R1 Talent flows, hiring and technical output
 - [ ] R2 Trademarks, brand searches and consumer demand
 - [ ] R3 Social posts, images, videos and product delivery
+  - [Offline event coverage and paired forecast audit](event-study.md) is implemented. Real industry coverage and frozen holdout evidence remain open.
 - [ ] R4 Tenders, repeat orders, shipping and supply chains
 - [ ] R5 Industrial activity, satellite observations and capacity
 - [ ] R6 Governance, organization and management commitments

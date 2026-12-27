@@ -110,6 +110,12 @@ class CollectTests(unittest.TestCase):
         (self.out / "page-0001.json").unlink()
         self.assertStops("missing page-0001.json")
 
+    def test_server_requested_backoff_stops_batch(self):
+        failure = http_error(503)
+        failure.headers["Retry-After"] = "300"
+        self.assertStops("Retry-After", failure, body(1))
+        self.assertEqual(self.opener.pages, [1])
+
     def test_resume_requests_only_missing_pages(self):
         self.assertStops("HTTP 403", body(61), http_error(403))
         self.assertEqual(self.names(), ["page-0001.json", "request.json"])

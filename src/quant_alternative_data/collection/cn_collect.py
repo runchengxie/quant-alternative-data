@@ -71,6 +71,8 @@ def fetch(opener, form, page, sleep):
         except (OSError, HTTPException) as error:
             if isinstance(error, HTTPError):
                 error.close()
+                if error.headers and error.headers.get("Retry-After") is not None:
+                    raise ValueError(f"Page {page}: HTTP {error.code}, stopped on Retry-After") from error
                 if error.code < 500:
                     raise ValueError(f"Page {page}: stopped on HTTP {error.code}") from error
             if delay is None:

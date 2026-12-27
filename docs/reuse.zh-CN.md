@@ -94,3 +94,7 @@ GitHub 仓库元数据显示下列项目均未归档。最近推送时间按 UTC
 2026 年 12 月 26 日复查了行情平台 e952518 的停复牌和日线口径、quant-backtest-engine b0f476c 的执行模拟边界，以及 quant-factor-observatory c6bb4a8 的发布职责。继续使用已有离线行情和事件回执。没有在本项目重建回测引擎或发布收益。
 
 GitHub 显示下列仓库均未归档。上文的 [Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded/blob/main/src/alphalens/utils.py) 支持跨期收益分析，[Qlib](https://github.com/microsoft/qlib/blob/main/qlib/backtest/exchange.py) 把停牌和方向性限制纳入交易判断。[Zipline Reloaded](https://github.com/stefan-jansen/zipline-reloaded/blob/main/src/zipline/finance/ledger.py)（Apache-2.0，最近推送 12 月 24 日 UTC）单独处理平仓事件。这些实现都不能提供个案交割回执。沿用原有分组，在同一输入上让两种语言[独立核对](exit-evidence.zh-CN.md)。以后接入执行模拟时须对齐日期、实际持有权和成交规则。
+
+## 2026 年 12 月 27 日 · R3
+
+核对了 [exchange_calendars](https://github.com/gerrymanoim/exchange_calendars)（Apache-2.0，仓库于 UTC 12 月 1 日有推送）和 Research Desk E1 cf6922d。沿用原始版本记录并显式提供开盘时刻。日历库可交叉核对时间表，无法证明完整性、交易资格或个股停牌。未引入该库或数据。新检查使用合成观察值，不替换既有基准。

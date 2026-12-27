@@ -5,6 +5,7 @@ import sys
 
 # Only these modules are command-line programs. Each owns its own argument parser.
 COMMANDS = {
+    "event-study": "evaluation.event_study",
     "audit-filings": "research.cn_rd.audit_filings",
     "review-headers": "research.cn_rd.review_headers",
     "milestones": "research.cn_rd.milestones",
