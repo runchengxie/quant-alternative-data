@@ -4,6 +4,10 @@
 
 Check local owners and upstream options at intake, new research stages, significant method changes and benchmark refreshes. Record evidence and alternatives before switching tools. No scheduled network job is needed. Verify data and model rights separately.
 
+## 27 December 2026
+
+The [inventory review](archive-review.md) keeps Registry and [Commons CSV 1.14.1](https://commons.apache.org/proper/commons-csv/changes.html) (Apache-2.0, released 27 July 2025). Checked each row against Python sets without replacing the parser. [Alphalens](https://github.com/quantopian/alphalens/releases) (Apache-2.0, v0.4.0 release available) provides a reference for [rank correlation](https://github.com/quantopian/alphalens/blob/master/alphalens/performance.py). Its standard rank correlation differs from our residual correlation after industry and financial controls. Kept the existing decade implementation and reconciled annual results. No added dependencies or data licenses.
+
 ## 26 December 2026
 
 ### Checking the supply map

@@ -4,6 +4,10 @@
 
 立项、进入新研究阶段、重大方法变更和刷新基准时，复查本地负责人和上游工具，记录依据再决定是否切换。没有新增定时联网任务。数据与模型权利另行核对。
 
+## 2026 年 12 月 27 日
+
+[补档复核](archive-review.zh-CN.md)沿用本项目 Registry 和 [Commons CSV 1.14.1](https://commons.apache.org/proper/commons-csv/changes.html)（Apache-2.0，2025 年 7 月 27 日发布）。与 Python 集合逐条核对，不替换解析器。[Alphalens](https://github.com/quantopian/alphalens/releases)（Apache-2.0，可查 v0.4.0 发布记录）提供[因子排名相关性](https://github.com/quantopian/alphalens/blob/master/alphalens/performance.py)参考。其常规排名相关性与本项目控制行业和多项财务变量后的残差相关性口径不同，保留已有 decade 计算并复核原始年度结果。未引入新依赖或数据许可。
+
 ## 2026 年 12 月 26 日
 
 ### 核对产业图谱
