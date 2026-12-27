@@ -1,14 +1,14 @@
 # What can company disclosures tell us about a business?
 
-[简体中文](README.zh-CN.md) · [Explore the charts](https://runchengxie.github.io/quant-alternative-data/) · [Semiconductor map](https://runchengxie.github.io/quant-alternative-data/industry.html#en)
+[简体中文](README.zh-CN.md) · [Explore the charts](https://runchengxie.com/quant-alternative-data/) · [Semiconductor map](https://runchengxie.com/quant-alternative-data/industry.html#en)
 
 Inovance listed its linear actuator as under development in its FY2024 annual report and under validation in the next one. Did a customer place an order? [Compare the two filings](docs/pilot.md). We found no confirmation of orders or customer acceptance. The predictive value of these project milestones for business performance or stock returns remains open.
 
-[Ten years of fundamentals](https://runchengxie.github.io/quant-alternative-data/decade.html#en) tests a separate measure of cash quality. We subtract net income from operating cash flow and divide by year-end assets. Adding this measure reduced the mean absolute error in next year's profitability rank by 0.105 percentage points across six forecast years.
+[Ten years of fundamentals](https://runchengxie.com/quant-alternative-data/decade.html#en) tests a separate measure of cash quality. We subtract net income from operating cash flow and divide by year-end assets. Adding this measure reduced the mean absolute error in next year's profitability rank by 0.105 percentage points across six forecast years.
 
 We added this forecast check after seeing preliminary results. The price comparison also depends on missing exit prices. Under an adverse scenario for those exits, the average 12-month spread between the high and low groups turned negative after costs. [Check the sample and assumptions](docs/decade.md).
 
-[US and Hong Kong comparisons](docs/international.md) · [Explore US filings](https://runchengxie.github.io/quant-alternative-data/vintages.html#en)
+[US and Hong Kong comparisons](docs/international.md) · [Explore US filings](https://runchengxie.com/quant-alternative-data/vintages.html#en)
 
 ## Where to start
 

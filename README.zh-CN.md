@@ -1,14 +1,14 @@
 # 从公司公告里，能看出哪些经营变化？
 
-[English](README.md) · [打开互动图表](https://runchengxie.github.io/quant-alternative-data/#zh) · [半导体产业图谱](https://runchengxie.github.io/quant-alternative-data/industry.html#zh)
+[English](README.md) · [打开互动图表](https://runchengxie.com/quant-alternative-data/#zh) · [半导体产业图谱](https://runchengxie.com/quant-alternative-data/industry.html#zh)
 
 汇川技术在 2024 年年报里把直线执行器列为开发中。下一份年报写的是验证阶段。客户下单了吗？我们[逐页对照了两份年报](docs/pilot.zh-CN.md)，还没找到能确认订单或客户验收的记录。用这类研发进展预测经营表现或股票收益，效果还有待检验。
 
-[十年基本面研究](https://runchengxie.github.io/quant-alternative-data/decade.html#zh)单独检验了现金流指标。我们用经营现金流减去净利润，再除以期末总资产。加入这个指标后，模型预测次年盈利排名的平均绝对误差在六个年度里降低了 0.105 个百分点。
+[十年基本面研究](https://runchengxie.com/quant-alternative-data/decade.html#zh)单独检验了现金流指标。我们用经营现金流减去净利润，再除以期末总资产。加入这个指标后，模型预测次年盈利排名的平均绝对误差在六个年度里降低了 0.105 个百分点。
 
 我们看过初步结果后才加做这项预测检验。股价比较还受退出价格缺失的影响。按不利情景处理缺失值后，高低两组扣费后的十二个月平均价差从正转负。[查看样本和假设](docs/decade.zh-CN.md)
 
-[港美股对照与限制](docs/international.zh-CN.md) · [美股逐年对照](https://runchengxie.github.io/quant-alternative-data/vintages.html#zh)
+[港美股对照与限制](docs/international.zh-CN.md) · [美股逐年对照](https://runchengxie.com/quant-alternative-data/vintages.html#zh)
 
 ## 从哪里看起
 
