@@ -12,7 +12,7 @@
 - [x] [Research home](index.html#en) supports search by company, ticker, industry and topic. The 3D preview and [network](galaxy.html#en) use the same annual disclosures. The [R&D pilot](projects.html#en) remains available separately.
 - [x] [The front page](index.html#en) compares the same 185 issuers by fiscal year. The [directory](index.html?view=library#en) lists all topics. [Project search](projects.html?project=actuator#en) opens the selected project. See [layout checks](layout.md) and [design sources](reuse.md).
 - [x] [Ten-year study](decade.md) screens structured FY2016–25 mainland financials. R&D and cash protocols at 083f537 and c93a476. Independently recomputed 44 correlation pairs and eight forward tests. Price diagnostics stay local.
-- [x] [International comparison](international.md) covers two SimFin vintaging rules, two HK annual reports and two global-market-research daily receipts. Updated the [reuse log](reuse.md).
+- [x] [International comparison](international.md) covers two database vintaging rules, two HK annual reports and two global-market-research daily receipts. Updated the [reuse log](reuse.md).
 - [x] [US filing dates](us-vintages.md) checked with Java and EdgarTools for 191 issuers, with 186 in the primary study and 185 in the matched comparison. Independently reproduced 54 correlation pairs. [Change the year](vintages.html#en).
 - [x] [Missing exits](exit-evidence.md) replayed 18,326 original assignments. All 176 distinct gaps have dated evidence. [Explore dates](exits.html#en).
 - [x] The [notice directory](exits.html?notice=600747#en) covers 61 companies. Java and Python agree on dates and coverage. Seven main documents appeared later than the relevant exit. The 55 board codes only identify securities.

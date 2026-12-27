@@ -21,7 +21,7 @@ Of the additions, 761 were new stock codes in this archive, 34 had earlier recor
 
 ### Why is there no ten-year run?
 
-Keep the same 811 codes. In the 2 December 2026 [Tushare](https://tushare.pro/document/2?doc_id=25) local snapshot, all matched once. Of these, 153 listed after 2016. The other 658 were already listed by 31 December 2016, with no delisting recorded through 31 December 2025. Together they lack 2,783 earlier code-years. Of the 658, 18 lack three, 471 lack four, and 169 lack all five. [Inspect the gaps](coverage.html?span=10#en).
+Keep the same 811 codes. In the 2 December 2026 [security master](https://tushare.pro/document/2?doc_id=25) local snapshot, all matched once. Of these, 153 listed after 2016. The other 658 were already listed by 31 December 2016, with no delisting recorded through 31 December 2025. Together they lack 2,783 earlier code-years. Of the 658, 18 lack three, 471 lack four, and 169 lack all five. [Inspect the gaps](coverage.html?span=10#en).
 
 | Fiscal year | 2016 | 2017 | 2018 | 2019 | 2020 |
 |---|---:|---:|---:|---:|---:|

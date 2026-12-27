@@ -23,7 +23,7 @@ const copy = {
     labelsGaps:['Missing three years','Missing four years','Missing all five'],
     labelsScan:['Revenue candidates','Need review','Multiple versions'],
     limits:['The groups describe the archive. A stock new to this file set may have listed years ago.',
-      'Listing dates use the 2 Dec 2026 Tushare snapshot. This screen cannot establish a filing obligation or track a change of code.',
+      'Listing dates use the 2 Dec 2026 structured data snapshot. This screen cannot establish a filing obligation or track a change of code.',
       'Seven of 2,434 adjacent pairs disagree on the prior year. The 300503 example below shows a correction.'],
     single:['Each stock code with a report counts once per fiscal year. The total includes the supplement.'],
     jumps:['Where are the ten-year gaps? →','Back to five years →'],
@@ -63,7 +63,7 @@ const copy = {
     labelsGaps:['缺三年','缺四年','五年都缺'],
     labelsScan:['提取到营收候选','待复核','多版本单列'],
     limits:['首次进入档案的股票也可能已上市多年。',
-      '上市日期取自 2026 年 12 月 2 日的 Tushare 快照。仅凭上市日期无法判断披露义务，也无法衔接换码记录。',
+      '上市日期取自 2026 年 12 月 2 日的结构化数据快照。仅凭上市日期无法判断披露义务，也无法衔接换码记录。',
       '2,434 对相邻年报中，有 7 对的上年金额不一致。下方的 300503 是前期差错更正案例。'],
     single:['各财年按有年报原件的证券代码计数，同一代码同一财年只算一次。新增已包含在合计中。'],
     jumps:['十年原件缺在哪些年份？ →','回看五年覆盖 →'],
@@ -282,7 +282,7 @@ function render() {
     (zh ? '.zh-CN' : '') + '.md';
   drawCoverage(lang,t);
   el('verification').textContent=zh?'五项财务数据与外部记录相符吗？':'How often did five fields agree with the reference?';
-  el('verificationNote').textContent=zh?'单独抽取 1,894 份单版本年报，与 2026 年 11 月 21 日的 Tushare 快照比较。下图统计金额及实际公告日都相符的份数，分母包括解析失败和缺失。数据源一致不能证明读数正确。':'Separate sample of 1,894 single-version reports against the 21 Nov 2026 Tushare snapshot. Counts require both amount and actual announcement date to agree. Missing and failed reads stay in the denominator. Agreement does not establish accuracy.';
+  el('verificationNote').textContent=zh?'单独抽取 1,894 份单版本年报，与 2026 年 11 月 21 日的结构化数据快照比较。下图统计金额及实际公告日都相符的份数，分母包括解析失败和缺失。数据源一致不能证明读数正确。':'Separate sample of 1,894 single-version reports against the 21 Nov 2026 structured data snapshot. Counts require both amount and actual announcement date to agree. Missing and failed reads stay in the denominator. Agreement does not establish accuracy.';
   const names=zh?['合并净利润','研发费用','总资产','总负债','经营现金流净额']:['Net profit','R&D expense','Assets','Liabilities','Operating cash flow'];
   el('checks').replaceChildren(...[1660,1563,1721,1721,1720].map((v,i)=>bar(names[i],v,1894,0)));
   el('verificationLink').textContent=zh?'对照方法与错读案例 ↗':'Comparison methods and errors ↗';

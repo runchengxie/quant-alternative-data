@@ -19,7 +19,7 @@ export const copy = {
         note:'An expense database may store the magnitude as a positive number. Preserve the sign in the filing, and explain any conversion in a separate field. This line cannot tell us total R&D investment.'}
     },
     countTitle:(matched,n)=>matched+' of '+n+' revenue gaps matched on a second look',
-    population:'An earlier review of 1,894 single-version annual reports left these revenue figures unresolved. A match needs the same amount to the cent and the same actual announcement date on a single Tushare consolidated record.',
+    population:'An earlier review of 1,894 single-version annual reports left these revenue figures unresolved. A match needs the same amount to the cent and the same actual announcement date on a single consolidated statement record.',
     caption:'One mark per filing, grouped by outcome.',
     legend:['Java reader','Direct page reading','Only total revenue matched','Still open'],
     details:[
@@ -56,7 +56,7 @@ export const copy = {
         note:'有的数据库用正数记录费用大小。核对时先保留报表上的符号，需要换算就另设一列。利润表中的研发费用也不能代表全部研发投入。'}
     },
     countTitle:(matched,n)=>n+' 份待查年报，有 '+matched+' 份对上了营业收入',
-    population:'上次核对 1,894 份单版本年报时，这批营业收入仍有疑问。我们要求金额精确到分，原件公告日期也要和同一条 Tushare 合并报表记录的实际公告日一致。',
+    population:'上次核对 1,894 份单版本年报时，这批营业收入仍有疑问。我们要求金额精确到分，原件公告日期也要和同一条结构化合并报表记录的实际公告日一致。',
     caption:'每格代表一份年报，按核对结果分组。',
     legend:['Java 提取相符','查看原页后相符','只对上营业总收入','仍待核对'],
     details:[

@@ -31,9 +31,9 @@ Compare next-year operating results with the [same two formulas](decade.md). Adj
 
 ### Use original SEC accessions
 
-The [annual comparison](vintages.html#en) fixes 185 identities across sources. For FY2020, there are 160 pairs in the latest SimFin snapshot, 159 with first publication dates restricted and zero with revision dates also restricted. Original 10-K accessions yield 114 pairs. A later revision date does not prove the number changed.
+The [annual comparison](vintages.html#en) fixes 185 identities across sources. For FY2020, there are 160 pairs in the latest database snapshot, 159 with first publication dates restricted and zero with revision dates also restricted. Original 10-K accessions yield 114 pairs. A later revision date does not prove the number changed.
 
-The primary SEC study retains one extra issuer without a unique SimFin match. Across 1,006 cash pairs the mean adjusted rank correlation is +0.246. Nine raw years are negative and all ten adjusted years are positive. For R&D and growth, 602 pairs yield eight negative adjusted years averaging −0.101. Selection uses FY2020 filings and later industry codes. See [sample, limits and reproduction](us-vintages.md).
+The primary SEC study retains one extra issuer without a unique database match. Across 1,006 cash pairs the mean adjusted rank correlation is +0.246. Nine raw years are negative and all ten adjusted years are positive. For R&D and growth, 602 pairs yield eight negative adjusted years averaging −0.101. Selection uses FY2020 filings and later industry codes. See [sample, limits and reproduction](us-vintages.md).
 
 ## Hong Kong · FY2024 and FY2025
 
