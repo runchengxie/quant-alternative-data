@@ -1,6 +1,7 @@
 package filings;
 
 import filings.cn.StatementAudit;
+import filings.cn.DiscussionAudit;
 import filings.exits.ExitAudit;
 import filings.exits.NoticeAudit;
 import filings.us.Vintages;
@@ -33,6 +34,7 @@ public final class Audit {
             out.println(ExitAudit.HELP);
             out.println(NoticeAudit.HELP);
             out.println(StatementAudit.HELP);
+            out.println(DiscussionAudit.HELP);
             out.println(LinkAudit.HELP);
             out.println(GapAudit.HELP);
             return 0;
@@ -43,6 +45,7 @@ public final class Audit {
         if (args.length > 0 && args[0].equals("cn-exits")) return ExitAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("cn-notices")) return NoticeAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("cn-statements")) return StatementAudit.run(args, out, err);
+        if (args.length > 0 && args[0].equals("cn-mda")) return DiscussionAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("cn-links")) return LinkAudit.run(args, out, err, LinkAudit::extract);
         if (args.length > 0 && args[0].equals("cn-gaps")) return GapAudit.run(args, out, err);
         boolean panel = args.length == 3 && args[0].equals("--panel");

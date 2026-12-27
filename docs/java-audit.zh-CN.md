@@ -58,6 +58,10 @@ mvn -B -ntp -f src/java/pom.xml -Dtest=LayoutTest,StatementAuditTest test
 java -jar src/java/target/filing-audit.jar cn-statements --help
 ```
 
+## 比较两年管理层讨论
+
+按 [A7 示例](discussion.zh-CN.md)追踪章节标题、原页和相邻财年。先运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=DiscussionTest,DiscussionAuditTest test`。试着只改样例中的一个年份，比较两种文字变化值。
+
 ## 对照原页检查供货关系
 
 先运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=LinkAuditTest test`。读 [LinkAudit.java](../src/java/src/main/java/filings/LinkAudit.java) 如何匹配两份清单，再看 [LinkAuditTest.java](../src/java/src/test/java/filings/LinkAuditTest.java) 怎样模拟读取一页。试着把全角字母换成另一个字母。程序会统一全半角和空格，但找不到名称时仍会报错。

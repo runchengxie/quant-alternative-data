@@ -58,6 +58,10 @@ mvn -B -ntp -f src/java/pom.xml -Dtest=LayoutTest,StatementAuditTest test
 java -jar src/java/target/filing-audit.jar cn-statements --help
 ```
 
+## Compare two discussions
+
+Use [the A7 walkthrough](discussion.md) to trace section headings, physical pages and adjacent years. Run `mvn -B -ntp -f src/java/pom.xml -Dtest=DiscussionTest,DiscussionAuditTest test`. Change just one year in the fixture and compare the two text distances.
+
 ## Check supply relationships against cited pages
 
 Start with `mvn -B -ntp -f src/java/pom.xml -Dtest=LinkAuditTest test`. Follow the CSV match in [LinkAudit.java](../src/java/src/main/java/filings/LinkAudit.java) and the mocked page reader in [LinkAuditTest.java](../src/java/src/test/java/filings/LinkAuditTest.java). Try replacing a full-width letter with a different letter. The reader normalizes width and spacing. A missing label still fails the check.
