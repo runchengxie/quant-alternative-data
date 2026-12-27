@@ -137,3 +137,6 @@ footer {border-top:3px double var(--ink);display:flex;flex-wrap:wrap;margin-top:
   #periods,#legend {print-color-adjust:exact}
   #directory,#finder,#orb button,footer nav {display:none}
 }
+
+#issue-link{color:var(--link);font:600 14px var(--sans);text-decoration:none;border-bottom:1px solid;padding:4px 0}
+#issue-link:hover{text-decoration:underline}

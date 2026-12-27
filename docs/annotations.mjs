@@ -1,0 +1,41 @@
+import {topic} from './library.mjs';
+
+const notes={
+  vintages:['answer','vintageMethods','The comparison fixes 185 issuers. The separate SEC study includes one additional issuer.','两种来源对照时固定 185 家公司。单看 SEC 申报时多一家。'],
+  decade:['answer','methods','Ten years of structured financials do not imply ten complete years of original PDFs.','十年研究使用结构化财务数据。年报原件仍有年份缺失。'],
+  exits:['answer','exitMethods','An exchange notice can explain a missing quote. Settlement proceeds require separate evidence.','公告能解释为什么没有报价。股东实际收到多少钱，还需另查。'],
+  reading:['standfirst','recovery','Use the units and reporting scope printed on the cited page before comparing figures.','先核对所引原页的金额单位和合并范围，再比较数字。'],
+  projects:['lead','protocol','A change in project status alone cannot confirm a customer order.','研发项目进入验证阶段，仍需订单或合同才能确认采购。'],
+  changes:['lead','filings','Changes in wording can also reflect a new template. Compare the passages in context.','模板变化也会改变文本相似度。判断业务变化前应对照上下文。'],
+  industry:['lead','evidence','Read the direction of supply carefully. A named chipmaker may supply the reporting company.','核对供货方向时要看清谁在采购。年报里提到的芯片厂也可能是供应商。']
+};
+
+export function annotate(lang){
+  const key=location.pathname.split('/').pop().split('.')[0];
+  if(!Object.hasOwn(notes,key))return;
+  const [id,ref,en,zh]=notes[key], lead=document.getElementById(id);
+  let aside=document.getElementById('margin-note');
+  if(!aside){
+    const row=document.createElement('div');
+    row.className='article-opening';
+    aside=document.createElement('aside');
+    aside.id='margin-note';
+    lead.before(row);
+    row.append(lead,aside);
+    document.querySelector('main').classList.add('research-note');
+  }
+  const label=document.createElement('b'), link=document.createElement('a');
+  label.textContent=lang==='zh'?'读图与口径':'Reading the data';
+  const source=topic(ref,lang);
+  link.href=source.href;
+  link.textContent=source.name+' ↗';
+  aside.replaceChildren(label,lang==='zh'?zh:en,link);
+}
+
+export function issueYear(year){
+  const link=document.getElementById('atlas-issue');
+  if(!link)return;
+  const url=new URL(link.href);
+  url.searchParams.set('year',year);
+  link.href=url.href;
+}

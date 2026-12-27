@@ -4,6 +4,7 @@
 
 ### 26 Dec 2026 UTC
 
+- [x] The [issue](issue.html#en) shares the front-page US sample. Added method notes to articles. See [layout and checks](layout.md).
 - [x] [Research home](index.html#en) supports search by company, ticker, industry and topic. The 3D preview and [network](galaxy.html#en) use the same annual disclosures. The [R&D pilot](projects.html#en) remains available separately.
 - [x] [The front page](index.html#en) compares the same 185 issuers by fiscal year. The [directory](index.html?view=library#en) lists all topics. [Project search](projects.html?project=actuator#en) opens the selected project. See [layout checks](layout.md) and [design sources](reuse.md).
 - [x] [Ten-year study](decade.md) screens structured FY2016–25 mainland financials. R&D and cash protocols at 083f537 and c93a476. Independently recomputed 44 correlation pairs and eight forward tests. Price diagnostics stay local.

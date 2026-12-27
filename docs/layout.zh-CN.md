@@ -2,6 +2,8 @@
 
 [English](layout.md) · [运行示例](getting-started.zh-CN.md) · [首页](../README.zh-CN.md) · [用 Java 核对年报](java-audit.zh-CN.md)
 
+[研究首页](index.html#zh)采用报刊分栏。[专题](issue.html?year=2020#zh)用一条线表示一家样本公司，橙色表示能从 SEC 原始申报配齐当年现金指标和次年盈利的数量。线条顺序不对应具体公司。只有首篇跟随所选财年，其余三篇保留原来的披露年份。[研究正文](vintages.html?year=2020#zh)用旁注说明样本和取数规则，窄屏下移到相应段落之后。首页、专题和正文共用导航、外观和中英文目录。运行 `node tests/edition.test.mjs` 检查数据和链接。
+
 在仓库根目录运行 `python3 -m src.quant_alternative_data --help` 查看命令。查看单个命令的选项时，可以运行 `python3 -m src.quant_alternative_data x1 --help`。
 
 ## 网页导航

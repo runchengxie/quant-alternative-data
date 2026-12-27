@@ -47,3 +47,44 @@ for(const lang of ['zh','en']) {
     }
   });
 }
+
+import {issue,leaf} from '../docs/issue-model.mjs';
+
+test('The special issue keeps the same annual cohort, source and localized links',()=>{
+  for(const lang of ['en','zh']){
+    assert.equal(issue(lang,1999).year,featureYear);
+    assert.equal(findTopics('研究专题',lang)[0].href,'issue.html#'+lang);
+    for(const {year,values} of series){
+      const view=issue(lang,year);
+      assert.equal(view.year,year);
+      assert.equal(view.original,values[1]);
+      assert.ok(view.caption.includes(String(values[1])));
+      assert.equal(view.articles[0][2],studyLink(year,lang));
+      assert.equal(view.articles.length,4);
+      for(const [title,summary,url] of view.articles){
+        assert.ok(title && summary && url.endsWith('#'+lang));
+        assert.ok(read(url.split(/[?#]/)[0]).includes('navigation.mjs'));
+      }
+      if(values[0]===null)assert.match(view.articles[0][1],/2025/);
+      else assert.equal(values[2],0);
+    }
+  }
+  const paths=Array.from({length:cohort},(_,i)=>leaf(i));
+  assert.equal(new Set(paths).size,185);
+  assert.ok(paths.every(path=>!path.includes('NaN')));
+});
+
+import {issueYear} from '../docs/annotations.mjs';
+
+test('Repeated changes keep updating the issue even when its link is absolute',()=>{
+  const link={href:'https://example.org/research/issue.html#zh'};
+  globalThis.document={getElementById:id=>id==='atlas-issue'?link:null};
+  try {
+    for(const year of [2020,2018,2024]){
+      issueYear(year);
+      assert.equal(link.href,'https://example.org/research/issue.html?year='+year+'#zh');
+    }
+  } finally {
+    delete globalThis.document;
+  }
+});

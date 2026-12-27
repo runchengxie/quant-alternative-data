@@ -1,3 +1,4 @@
+import {issueYear} from './annotations.mjs';
 import {industries, mapLink, topic, repo} from './library.mjs';
 import {constellation} from './orbit.mjs';
 import {cohort,copy,featureYear,groups,series,stories,studyLink} from './edition.mjs';
@@ -24,6 +25,9 @@ function link(key) {
 
 function selectYear(row) {
   year=row.year;
+  issueYear(year);
+  $('issue-link').href='issue.html?year='+year+'#'+lang;
+  $('issue-link').textContent=topic('issue',lang).name+'　01　↗';
   $('legend').replaceChildren(element('strong',t.year(year)),...row.values.map((n,i)=>{
     const item=element('span',t.keys[i]);
     item.append(element('b',n??t.shortMissing));
