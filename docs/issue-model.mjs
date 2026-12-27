@@ -4,8 +4,8 @@ const copy={
   "zh": {
     "head": "旧年报里的新日期",
     "intro": "我们用 185 家美股公司当年的现金指标对照次年盈利。财报可用日期的认定方法，会怎样影响样本量？",
-    "claim": "{y} 财年，按 SimFin 的发布日和修订日筛选，一家也没配齐。用 SEC 原始申报可配齐 {original} 家。",
-    "noSim": "SimFin 的这批快照缺少 2025 财年盈利，无法配对。回查 SEC 原始申报，2024 财年能配齐 {original} 家。",
+    "claim": "{y} 财年，按数据库的发布日和修订日筛选，一家也没配齐。用 SEC 原始申报可配齐 {original} 家。",
+    "noSim": "数据库的这批快照缺少 2025 财年盈利，无法配对。回查 SEC 原始申报，2024 财年能配齐 {original} 家。",
     "cover": "专题目录",
     "edition": "财报版本专题",
     "leaves": "每条线代表一家公司。用 SEC 原始申报能配齐 {original} 家，图中标为橙色。",
@@ -35,8 +35,8 @@ const copy={
   "en": {
     "head": "A new date on an old filing",
     "intro": "We took the same 185 US companies and paired each year’s cash measure with earnings a year later. How many pairs survive a change in the filing date rule?",
-    "claim": "For FY{y}, screening both publication and revision dates in SimFin leaves no pairs. The original SEC filings give us {original}.",
-    "noSim": "The SimFin snapshot lacks FY2025 earnings for a comparison. We can pair {original} companies from the SEC filings for FY2024.",
+    "claim": "For FY{y}, screening both publication and revision dates in the financial database leaves no pairs. The original SEC filings give us {original}.",
+    "noSim": "The database snapshot lacks FY2025 earnings for a comparison. We can pair {original} companies from the SEC filings for FY2024.",
     "cover": "In this issue",
     "edition": "The filing dates issue",
     "leaves": "Each line represents one company. The {original} orange lines represent the companies we could pair using SEC originals.",

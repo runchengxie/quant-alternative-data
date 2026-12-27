@@ -3,7 +3,7 @@ const dictionary={
   en:{
     international:'How far does the evidence travel?',compare:'Market rules and original filings ↗',
     markets:[['Mainland China','Ten fiscal years screened. Six R&D cohorts survive. No verified historical trading access.'],
-      ['United States','The SimFin revision screen leaves no testable year. A separate SEC pilot of 186 issuers restores ten cash comparisons and eight R&D comparisons. The selected sample cannot establish trading performance.'],
+      ['United States','The database revision screen leaves no testable year. A separate SEC pilot of 186 issuers restores ten cash comparisons and eight R&D comparisons. The selected sample cannot establish trading performance.'],
       ['Hong Kong','Two annual-report cases. Tencent’s cash measure rose from 3.48% to 3.59%. SMIC’s fell from 4.97% to 4.22%. Two firms cannot establish a factor.']],
 
     home:'← Research',map:'Supply networks',method:'Method & replication ↗',
@@ -22,14 +22,14 @@ const dictionary={
     forecast:'How much does it help a forecast?',gain:'Mean reduction in absolute rank error',unit:'rank percentage points',windows:'forward years',
     model:'Each prediction uses at least three earlier cohorts. The baseline includes industry adjustment, size, valuation, margin, growth, momentum and current profitability or R&D intensity.',
     limits:'The 12-month price spread changes sign under an adverse missing-exit scenario after costs. The data were reconstructed later. No historical trading access or investable alpha has been established.',
-    source:'¹ Distinct archived security codes by fiscal year, counted separately from the financial sample. Financials and prices use local Tushare snapshots. No missing R&D values are filled with zeros. Updated 26 Dec 2026 UTC.',
+    source:'¹ Distinct archived security codes by fiscal year, counted separately from the financial sample. Financials and prices use local structured data snapshots. No missing R&D values are filled with zeros. Updated 26 Dec 2026 UTC.',
     private:'Private price diagnostics',table:['FY','Months','Comparable names¹','Rank IC','Gross spread','Cost stress','Adverse exits','Missing high / low'],
     risk:'¹ Number of securities in the correlation. Spreads compare the top and bottom fifths. Costs deduct 25 bp per transaction on both legs. The adverse scenario assigns −100% to missing high exits and +100% to missing low exits. This is a scenario, not a loss bound.'
   },
   zh:{
     international:'同一个问题，换个市场还成立吗？',compare:'各市场口径与原报 ↗',
     markets:[['沪深 A 股','筛查十个财年，研发指标只有六个年度可分组。历史交易时点未核实。'],
-      ['美股','SimFin 快照加上修订日限制后，没有一年满足分组条件。另查 186 家公司的 SEC 原始申报，现金指标有十年可测，研发有八年。选定样本不能证明交易表现。'],
+      ['美股','数据库快照加上修订日限制后，没有一年满足分组条件。另查 186 家公司的 SEC 原始申报，现金指标有十年可测，研发有八年。选定样本不能证明交易表现。'],
       ['港股','腾讯的现金支撑指标从 3.48% 升到 3.59%，中芯国际从 4.97% 降到 4.22%。两家公司仅作原文核对。']],
 
     home:'← 研究首页',map:'产业图谱',method:'研究方法与复现 ↗',
@@ -47,7 +47,7 @@ const dictionary={
     forecast:'对预测究竟有多大帮助？',gain:'平均绝对排名误差降低',unit:'个排名百分点',windows:'个向前检验年度',
     model:'每次只用此前至少三个年度的样本训练。基准考虑行业、规模、估值、净利率、营收增长、动量，以及当期盈利能力或研发费用率。',
     limits:'扣除假设成本后，如果对缺失退出价格作不利假设，十二个月的平均组间价差就会转负。数据为事后重建，未验证历史可得性，尚不能认定存在可交易的超额收益。',
-    source:'¹ 原件归档按财年统计不同证券代码，与结构化财务样本分开计数。财务和行情来自本地 Tushare 快照。未披露的研发费用不填零。更新于 2026 年 12 月 26 日 UTC。',
+    source:'¹ 原件归档按财年统计不同证券代码，与结构化财务样本分开计数。财务和行情来自本地结构化数据快照。未披露的研发费用不填零。更新于 2026 年 12 月 26 日 UTC。',
     private:'本地价格检验',table:['财年','月数','可比证券¹','排名相关','毛价差','计费后','不利退出','缺价高组 / 低组'],
     risk:'¹ 可比证券数用于计算相关性。价差取排名最高和最低各五分之一的等权均值之差。两组买卖各扣 25 个基点。缺价时按高组亏损 100%、低组上涨 100% 做压力测试，实际损失可能更大。'
   }
