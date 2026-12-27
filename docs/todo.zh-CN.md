@@ -2,6 +2,10 @@
 
 [English](todo.md) · [A 股研究地图](directions.zh-CN.md) · [已有试验](pilot.zh-CN.md)
 
+### 2026 年 12 月 27 日 UTC
+
+- [x] 文章页内目录保留语言。打印时暂停产业图谱时间轴，保留方法链接。
+
 ### 2026 年 12 月 26 日 UTC
 
 - [x] [专题](issue.html#zh)沿用首页的美股样本，正文补充口径旁注。见[版式与验证](layout.zh-CN.md)。

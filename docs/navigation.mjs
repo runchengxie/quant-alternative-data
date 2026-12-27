@@ -2,11 +2,11 @@ import {annotate,issueYear} from './annotations.mjs';
 import {topic, findTopics} from './library.mjs';
 
 const labels = {
-  en:{compact:['Home','Issue','Study','Map','Data','Index'],section:'Annual report research', title:'Main navigation', skip:'Skip to content', search:'Search',
+  en:{contents:'On this page',print:'Print / Save PDF',compact:['Home','Issue','Study','Map','Data','Index'],section:'Annual report research', title:'Main navigation', skip:'Skip to content', search:'Search',
     hint:'Company, ticker, industry or topic', empty:'No matches. Try a company name or a shorter phrase.',
     close:'Close', library:'All topics', pages:'Pages', papers:'Notes', more:'Related pages',
     menu:'Navigation menu', popular:'Quick links', results:'Matches'},
-  zh:{compact:['首页','专题','十年','图谱','数据','目录'],section:'财报与产业研究', title:'主导航', skip:'跳到正文',  search:'搜索', hint:'搜索公司、股票代码、行业或主题',
+  zh:{contents:'本页目录',print:'打印或保存 PDF',compact:['首页','专题','十年','图谱','数据','目录'],section:'财报与产业研究', title:'主导航', skip:'跳到正文',  search:'搜索', hint:'搜索公司、股票代码、行业或主题',
     empty:'没有找到结果，试试公司简称或更短的关键词。',close:'关闭', library:'全部主题',
     pages:'互动页面', papers:'研究文档',more:'相关页面',menu:'导航菜单',popular:'常用入口',results:'匹配结果'}
 };
@@ -97,6 +97,7 @@ function draw() {
   }
   nav.append(all);
   annotate(lang);
+  editionTools();
   const year=new URLSearchParams(location.search).get('year');
   if(year && location.pathname.endsWith('/vintages.html'))issueYear(year);
   related?.setAttribute('aria-label',t.more);
@@ -161,3 +162,39 @@ bar.addEventListener('focusout',e=>{if (e.relatedTarget && !bar.contains(e.relat
 trigger.onclick=openSearch;
 window.addEventListener('hashchange',draw);
 draw();
+
+// Fragments select the language. Move focus without replacing the fragment.
+function editionTools(){
+  const anchor=main.querySelector('.article-opening') || (main.querySelector('#scrub') && main.querySelector('h1')?.closest('.line'));
+  if(!anchor)return;
+  const tools=main.querySelector('.edition-tools') || document.createElement('div');
+  tools.className='edition-tools';
+  const index=document.createElement('details'), title=document.createElement('summary');
+  const list=document.createElement('ol'), print=document.createElement('button');
+  title.textContent=t.contents;
+  index.append(title,list);
+  index.ontoggle=()=>{
+    if(!index.open)return;
+    const headings=Array.from(main.querySelectorAll('h2[id]')).filter(h=>h.getClientRects().length && h.innerText.trim());
+    list.replaceChildren(...headings.map(h=>{
+      const li=document.createElement('li'), jump=document.createElement('button');
+      jump.type='button';
+      jump.textContent=h.innerText.trim();
+      jump.onclick=()=>{
+        index.open=false;
+        h.tabIndex=-1;
+        h.focus({preventScroll:true});
+        h.scrollIntoView({block:'start'});
+      };
+      li.append(jump);
+      return li;
+    }));
+  };
+  print.type='button';
+  print.textContent=t.print;
+  print.onclick=()=>window.print();
+  tools.replaceChildren(index,print);
+  if(!tools.isConnected)anchor.after(tools);
+  const figures=main.querySelectorAll('h2:is(#cohort,#relationship,#chart,#verification,#plotTitle,#causes,#later)');
+  figures.forEach((h,i)=>{h.dataset.figure=(lang==='zh'?'图 ':'Fig. ')+String(i+1).padStart(2,'0')});
+}
