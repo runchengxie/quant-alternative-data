@@ -2,6 +2,10 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
+### 27 Dec 2026 UTC
+
+- [x] Article contents preserve the language. Printing pauses the industry timeline and keeps method links.
+
 ### 26 Dec 2026 UTC
 
 - [x] The [issue](issue.html#en) shares the front-page US sample. Added method notes to articles. See [layout and checks](layout.md).

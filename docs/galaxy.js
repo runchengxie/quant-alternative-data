@@ -84,7 +84,7 @@ function showYear(value) {
   updateTrack();
   details();
   if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    $('world').animate([{opacity:0.45},{opacity:1}],{duration:330,easing:'ease-out'});
+    $('world').animate([{opacity:0.45},{opacity:1}],{duration:220,easing:'ease-out'});
   }
 }
 const playback=player({frames,current:()=>year,show:showYear,status:playbackStatus});
@@ -103,6 +103,7 @@ scrub.oninput=()=>playback.seek(years[Number(scrub.value)]);
 scrub.onkeydown=e=>{
   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key)) playback.pause();
 };
+window.addEventListener('beforeprint',playback.pause);
 document.addEventListener('visibilitychange',()=>{ if (document.hidden) playback.pause(); });
 window.addEventListener('pagehide',playback.pause);
 document.querySelector('.workspace').addEventListener('pointerdown',playback.pause);
