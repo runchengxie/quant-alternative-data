@@ -144,6 +144,7 @@ Test each idea in one market before adapting local sources in the other. Check c
 - [ ] R2 Trademarks, brand searches and consumer demand
 - [ ] R3 Social posts, images, videos and product delivery
   - [x] [Check complete claim histories](event-study.md) and [return selected filing references](filings.md) offline. Synthetic tests retain the disputed correction and count one filing across two codes.
+  - [x] [Pin expected IDs, sessions and input versions](event-study.md). Both commands reproduced the previous results for 20 releases and rejected a changed panel or a missing open. Scoring requires a matching lock.
   - [A first timing check](event-study.md) covers US semiconductor earnings. Obtain contemporaneous, authorized product delivery evidence and freeze an independent sample before comparing forecasts.
 - [ ] R4 Tenders, repeat orders, shipping and supply chains
 - [ ] R5 Industrial activity, satellite observations and capacity

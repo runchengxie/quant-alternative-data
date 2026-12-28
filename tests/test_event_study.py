@@ -81,6 +81,9 @@ class Study(TestCase):
             baseline=0,
             augmented=1,
         )
+        with self.assertRaisesRegex(ValueError, "lock"):
+            compare(report, [row])
+        report = audit(HISTORY, PANEL, lock=report["input_lock"])
         self.assertEqual(compare(report, [row])["mae_reduction"], 1)
         with self.assertRaises(ValueError):
             compare(report, [dict(row, forecast=LATER)])
@@ -94,7 +97,8 @@ class Study(TestCase):
         self.assertEqual(upcoming["pending_open"], [["a", 2]])
         self.assertEqual(audit(HISTORY, PANEL, as_of=FIRST)["pending_open"], [])
         self.assertEqual(audit(HISTORY, PANEL, as_of=LATER)["coverage"], 0)
-        past = audit(HISTORY, PANEL, as_of="2026-01-05T09:30:01+08:00")
+        past = audit(HISTORY, PANEL, as_of="2026-01-05T09:30:01+08:00",
+                     lock=upcoming["input_lock"])
         self.assertEqual(past["coverage"], 0.25)
         self.assertEqual(past["pending_open"], [])
         with self.assertRaises(ValueError):
@@ -185,7 +189,51 @@ class Study(TestCase):
                 audit(bad, PANEL)
         # Extra valid claims are verified but stay outside every panel count.
         extra = export(rows + [dict(ROW, id="outside", effective=None, available=None)])
-        self.assertEqual(audit(extra, PANEL), dict(report, history_sha256=extra["manifest"]["sha256"]))
+        enlarged = audit(extra, PANEL)
+        self.assertNotEqual(enlarged.pop("input_lock"), report.pop("input_lock"))
+        self.assertEqual(enlarged, dict(report, history_sha256=extra["manifest"]["sha256"]))
+
+    def test_fixed_history_alone_does_not_fix_coverage_or_session(self):
+        panel = dict(PANEL, history_sha256=HISTORY["manifest"]["sha256"])
+        report = audit(HISTORY, panel)
+        subset = dict(panel, expected=["a"])
+        shifted = dict(panel, opens=[FIRST, "2026-01-06T09:30:00+08:00"])
+        self.assertEqual((report["coverage"], audit(HISTORY, subset)["coverage"]), (0.25, 1))
+        self.assertNotEqual(report["samples"], audit(HISTORY, shifted)["samples"])
+        self.assertFalse(report["lock_verified"])
+        lock = report["input_lock"]
+        for change in (subset, shifted, dict(panel, market="other"),
+                       dict(panel, expected=["a", "b", "c", "e"]),
+                       dict(panel, calendar_start="2025-12-31T00:00:00Z"),
+                       dict(panel, opens=[LATER])):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "lock"):
+                audit(HISTORY, change, lock=lock)
+        with self.assertRaisesRegex(ValueError, "lock"):
+            audit(export([ROW]), PANEL, lock=lock)
+        for altered in ({}, dict(lock, expected_count=4.0), dict(lock, other=True)):
+            with self.assertRaisesRegex(ValueError, "lock"):
+                audit(HISTORY, PANEL, lock=altered)
+
+    def test_lock_compares_instants_and_sets_but_does_not_freeze_the_query_time(self):
+        lock = audit(HISTORY, PANEL)["input_lock"]
+        equivalent = dict(PANEL, expected=["d", "c", "b", "a"],
+                          calendar_start="2026-01-01T08:00:00+08:00",
+                          opens=["2026-01-02T01:30:00Z", "2026-01-05T01:30:00Z"])
+        early = audit(HISTORY, equivalent, as_of=LATER, lock=lock)
+        self.assertTrue(early["lock_verified"])
+        self.assertEqual(early["samples"], [])
+        self.assertEqual(audit(HISTORY, PANEL, lock=lock)["coverage"], 0.25)
+        self.assertNotIn('"a"', json.dumps(lock))
+        for change in (
+            dict(market=["SSE"]), dict(market=" "), dict(expected=["a "]),
+            dict(opens={FIRST: 1}), dict(opens=[LATER, FIRST]),
+            dict(opens=["2026-01-02T01:30:00.0000009Z", LATER]),
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                audit(HISTORY, dict(PANEL, **change))
+        with self.assertRaises(ValueError):
+            audit(dict(schema="company-events.result.v1", as_of=None, results=[ROW]),
+                  PANEL, legacy_history=True, lock=lock)
 
     def test_frozen_panel_rejects_an_older_valid_store_and_unverified_history(self):
         panel = dict(PANEL, history_sha256=HISTORY["manifest"]["sha256"])

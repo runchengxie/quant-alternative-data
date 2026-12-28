@@ -11,6 +11,8 @@ from statistics import median
 from zoneinfo import ZoneInfo
 
 from .event_study import instant, session_calendar
+from .replay_lock import check_inputs, digest, lock_options, read_lock
+from ..processing.desk import read_json
 from ..research.us_earnings.announcements import INDEX, audit
 
 
@@ -27,7 +29,7 @@ def verified_files(rows, archive):
     for path in archive.glob("*.html.meta"):
         if path.is_symlink() or not path.is_file():
             raise ValueError("expected a regular receipt file")
-        meta = json.loads(path.read_text(encoding="utf-8"))
+        meta = read_json(path)
         row = target.get(meta["url"])
         if not row:
             continue
@@ -47,7 +49,7 @@ def verified_files(rows, archive):
     return verified
 
 
-def coverage(rows, panel, archive, as_of):
+def coverage(rows, panel, archive, as_of, *, lock=None):
     """Diagnose release timing. No original or feature content leaves the archive."""
     rows = list(rows)
     audit(rows, as_of)
@@ -66,6 +68,11 @@ def coverage(rows, panel, archive, as_of):
             "use Nasdaq regular opens through the first open at or after cutoff"
         )
     verified = verified_files(rows, archive)
+    inputs = check_inputs(
+        panel["market"], expected, start, opens, lock,
+        index_sha256=digest(sorted(rows, key=release_id)),
+        verified_sha256=digest(sorted(verified)),
+    )
     missing_public, missing_receipt, unverified = [], [], []
     results = []
     for row in rows:
@@ -119,12 +126,14 @@ def coverage(rows, panel, archive, as_of):
         if hours
         else None,
         rows=results,
+        **inputs,
     )
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("calendar", type=Path)
+    lock_options(p)
     p.add_argument(
         "--archive",
         required=True,
@@ -137,11 +146,14 @@ if __name__ == "__main__":
         help="exclusive observation and regular-session cutoff",
     )
     args = p.parse_args()
-    with INDEX.open(encoding="utf-8", newline="") as f:
-        report = coverage(
-            csv.DictReader(f),
-            json.loads(args.calendar.read_text(encoding="utf-8")),
-            args.archive,
-            args.as_of,
-        )
-    print(json.dumps(report, allow_nan=False))
+    try:
+        with INDEX.open(encoding="utf-8", newline="") as f:
+            report = coverage(
+                csv.DictReader(f), read_json(args.calendar), args.archive,
+                args.as_of, lock=read_lock(args.lock),
+            )
+        data = json.dumps(report["input_lock"] if args.freeze else report, allow_nan=False)
+    except (ValueError, TypeError, KeyError, OSError, OverflowError, csv.Error):
+        p.error("Check the release index, receipts, calendar, input lock and cutoff. "
+                "See docs/event-study.md")
+    print(data)

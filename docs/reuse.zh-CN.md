@@ -174,3 +174,7 @@ GitHub 显示下列仓库均未归档。上文的 [Alphalens Reloaded](https://g
 2026 年 12 月 27 日沿用 83425bd 的 [US1 固定清单](../artifacts/us1/announcements.csv)，在同样 20 条记录上对照原有 announcements 和[原件回执核对](event-study.zh-CN.md)。两种方法在复核日都得到 6 条时间齐全的记录。最短、中位和最长延迟保留两位小数均一致。新命令还核对原件字节，区分未来与已经发生的开盘。E1 接口来自 Research Desk 8f60558，市场名 NASDAQ 与 global-market-research dddef13 一致。
 
 [exchange_calendars 4.13.2](https://pypi.org/project/exchange_calendars/4.13.2/)（Apache-2.0，2026 年 3 月 10 日发布）将 XNAS 映射到 XNYS。本次仅用作离线对照。按 [Nasdaq 日历](https://www.nasdaq.com/market-activity/stock-market-holiday-schedule)独立复算 2026 年的 251 次常规开盘，结果逐项相同。未新增依赖。两种日历均不能证明个股可交易、数据使用权或早期版本可得。
+
+### 2026 年 12 月 28 日 · 固定研究输入
+
+参考 [DVC](https://github.com/treeverse/dvc) 的 [dvc.lock](https://doc.dvc.org/user-guide/project-structure/dvcyaml-files#dvclock-file) 分开记录参数和依赖摘要的做法。仓库采用 Apache-2.0，12 月 25 日 UTC 有推送。现有 Python 核查只需比较本地清单，无需引入流水线或远端存储。沿用上次独立核对的 251 次开盘和 Research Desk 0e860d4 的历史导出。[双入口复算](event-study.zh-CN.md)未变更样本和算法。工具许可不包含年报、原件或交易日历的授权。

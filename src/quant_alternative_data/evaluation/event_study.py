@@ -6,16 +6,22 @@ from datetime import datetime, timezone
 import json
 from math import isfinite
 from pathlib import Path
+import re
 from statistics import mean
 
 from ..processing.desk import read_json, verify_history
+from .replay_lock import check_inputs, lock_options, read_lock
+
+
+STAMP = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}"
+                   r"(?::[0-9]{2}(?:\.[0-9]{1,6})?)?(?:Z|[+-][0-9]{2}:[0-5][0-9])")
 
 
 def instant(value):
-    dt = datetime.fromisoformat(value)
-    if dt.utcoffset() is None:
-        raise ValueError("timezone required")
-    return dt.astimezone(timezone.utc)
+    # fromisoformat silently truncates sub-microsecond digits.
+    if not isinstance(value, str) or not STAMP.fullmatch(value):
+        raise ValueError("expected timestamp with zone and at most microsecond precision")
+    return datetime.fromisoformat(value).astimezone(timezone.utc)
 
 
 def session_calendar(panel):
@@ -24,27 +30,35 @@ def session_calendar(panel):
     if (
         not isinstance(expected, list)
         or not expected
-        or not all(isinstance(key, str) and key.strip() for key in expected)
+        or not all(isinstance(key, str) and key and key == key.strip() for key in expected)
         or len(set(expected)) != len(expected)
     ):
         raise ValueError("unique expected claim IDs required")
+    if not isinstance(panel["opens"], list):
+        raise ValueError("expected a list of opens")
     opens = list(map(instant, panel["opens"]))
     start = instant(panel["calendar_start"])
     if (
         not opens
         or opens != sorted(set(opens))
         or opens[0] < start
-        or not panel["market"]
+        or not isinstance(panel["market"], str)
+        or not panel["market"] or panel["market"] != panel["market"].strip()
     ):
         raise ValueError("ordered exchange calendar required")
     return set(expected), start, opens
 
 
-def audit(history, panel, as_of=None, *, legacy_history=False):
+def audit(history, panel, as_of=None, *, legacy_history=False, lock=None):
     inventory, digest = verify_history(history, legacy_history)
     if "history_sha256" in panel and (digest is None or panel["history_sha256"] != digest):
         raise ValueError("history does not match the frozen panel")
     expected, start, opens = session_calendar(panel)
+    if legacy_history and lock is not None:
+        raise ValueError("legacy history cannot verify an input lock")
+    inputs = {} if legacy_history else check_inputs(
+        panel["market"], expected, start, opens, lock, history_sha256=digest,
+    )
     cutoff = instant(as_of) if as_of is not None else None
     versions = {k: n for k, n in inventory.items() if k in expected}
     missing_times, proxies, excluded = [], [], []
@@ -127,6 +141,7 @@ def audit(history, panel, as_of=None, *, legacy_history=False):
         missing_times=missing_times,
         proxies=proxies,
         outside_calendar=excluded,
+        **inputs,
     )
     report["legacy_samples" if legacy_history else "samples"] = list(selected.values())
     return report
@@ -136,6 +151,8 @@ def compare(report, forecasts):
     """Compare supplied frozen forecasts on the same unique outcomes."""
     if report.get("schema") != "event-study.v1" or not report.get("history_sha256"):
         raise ValueError("scoring requires a verified history")
+    if report.get("lock_verified") is not True:
+        raise ValueError("scoring requires a matching input lock")
     eligible = {(s["id"], s["version"]): s for s in report["samples"]}
     seen, gains = set(), []
     for row in forecasts:
@@ -176,24 +193,30 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("history", type=Path)
     p.add_argument("calendar", type=Path)
+    lock_options(p)
     mode = p.add_mutually_exclusive_group()
-    mode.add_argument("--forecasts", type=Path)
+    mode.add_argument("--forecasts", type=Path, help="score paired outcomes with --lock")
     mode.add_argument("--legacy-history", action="store_true",
                       help="inspect an unverified v1 query only, without scoring")
     p.add_argument("--as-of", help="exclusive cutoff for elapsed opens and outcomes")
     args = p.parse_args()
+    if args.forecasts and not args.lock:
+        p.error("--forecasts requires --lock from an independent --freeze run")
+    if args.legacy_history and (args.freeze or args.lock):
+        p.error("--legacy-history cannot freeze or verify inputs")
     try:
         report = audit(
             read_json(args.history),
             read_json(args.calendar),
             as_of=args.as_of,
             legacy_history=args.legacy_history,
+            lock=read_lock(args.lock),
         )
         if args.forecasts:
             report["holdout"] = compare(report, read_json(args.forecasts))
-        data = json.dumps(report, allow_nan=False)
+        data = json.dumps(report["input_lock"] if args.freeze else report, allow_nan=False)
     except (ValueError, TypeError, KeyError, OSError, OverflowError):
         # Parser errors may include private paths, IDs and source values.
-        p.error("Check --export-history, manifest, calendar, cutoff and forecasts. "
+        p.error("Check --export-history, manifest, calendar, input lock, cutoff and forecasts. "
                 "Inspect prior queries with --legacy-history. See docs/event-study.md")
     print(data)

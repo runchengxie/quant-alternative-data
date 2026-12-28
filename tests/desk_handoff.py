@@ -117,12 +117,37 @@ class Handoff(TestCase):
                          [("open", 1, False), ("revised", 2, True)])
         self.assertEqual(report["samples"][1]["sha256"], history["results"][-1]["sha256"])
 
+        frozen = study(path, "--freeze")
+        self.assertEqual(report["input_lock"], frozen)
+        self.assertNotIn("revised", json.dumps(frozen))
+        lock = self.write("inputs.json", frozen)
+        self.assertTrue(study(path, "--lock", lock, "--as-of", END)["lock_verified"])
+        predictions = self.write("predictions.json", [dict(
+            id="open", version=1, sha256=report["samples"][0]["sha256"],
+            trained="2026-01-31T00:00:00Z", forecast=OPEN,
+            outcome="2026-02-04T00:00:00Z", actual=2, baseline=0, augmented=1,
+        )])
+        study(path, "--forecasts", predictions, succeeds=False)
+        study(path, "--freeze", "--forecasts", predictions, succeeds=False)
+        scored = study(path, "--forecasts", predictions, "--lock", lock)
+        self.assertEqual(scored["holdout"], dict(paired=1, unscored=1, mae_reduction=1))
+        study(path, "--lock", self.write("null.json", None), succeeds=False)
+        lock.write_text('{"market":"ambiguous",' + lock.read_text()[1:])
+        study(path, "--lock", lock, succeeds=False)
+        self.write("inputs.json", frozen)
+        panel = json.loads(calendar.read_text())
+        self.write("calendar.json", dict(panel, expected=["open"]))
+        study(path, "--lock", lock, "--forecasts", predictions, succeeds=False)
+        self.write("calendar.json", panel)
+
         query = self.write("query.json", desk("--history", "--query", "firstpass"))
         study(query, succeeds=False)
         preview = study(query, "--legacy-history")
         self.assertEqual(preview["legacy_samples"][-1]["version"], 1)
         self.assertNotIn("samples", preview)
         study(query, "--legacy-history", "--forecasts", self.write("empty.json", []), succeeds=False)
+        study(query, "--legacy-history", "--freeze", succeeds=False)
+        study(query, "--legacy-history", "--lock", lock, succeeds=False)
         tampered = deepcopy(history)
         tampered["results"].pop()
         study(self.write("truncated.json", tampered), succeeds=False)

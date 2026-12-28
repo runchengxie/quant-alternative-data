@@ -2,6 +2,8 @@ import csv
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
@@ -87,6 +89,11 @@ class ReleaseCoverage(TestCase):
         self.assertEqual(self.run_case()["unverified"], ["ir.A.Q1"])
 
     def test_changed_versions_or_receipts_cannot_enter_the_sample(self):
+        raw = self.receipt.read_text()
+        self.receipt.write_text('{"url":"ambiguous",' + raw[1:])
+        with self.assertRaises(ValueError):
+            self.run_case()
+        self.receipt.write_text(raw)
         self.body.write_bytes(b"different")
         with self.assertRaises(ValueError):
             self.run_case()
@@ -117,8 +124,55 @@ class ReleaseCoverage(TestCase):
         self.assertEqual(len({release_id(r) for r in rows}), 20)
         self.assertEqual(len({r["ticker"] for r in rows}), 10)
 
+    def test_release_cli_accepts_only_unambiguous_saved_inputs(self):
+        with INDEX.open(encoding="utf8", newline="") as f:
+            ids = [release_id(row) for row in csv.DictReader(f)]
+        panel = dict(PANEL, expected=ids, calendar_start="2026-01-01T00:00:00Z")
+        calendar = self.root / "calendar.json"
+        calendar.write_text(json.dumps(panel))
+        lock = self.root / "input.json"
+
+        def run(*args):
+            return subprocess.run([
+                sys.executable, "-B", "-m", "src.quant_alternative_data",
+                "release-coverage", calendar, "--archive", self.root, "--as-of", END,
+                *args,
+            ], text=True, capture_output=True)
+
+        frozen = run("--freeze")
+        self.assertEqual(frozen.returncode, 0, frozen.stderr)
+        self.assertNotIn("rows", json.loads(frozen.stdout))
+        lock.write_text(frozen.stdout)
+        verified = run("--lock", lock)
+        self.assertEqual(verified.returncode, 0, verified.stderr)
+        self.assertTrue(json.loads(verified.stdout)["lock_verified"])
+        for data in (json.dumps(dict(panel, opens=[FIRST, LAST])),
+                     '{"market":"ambiguous",' + json.dumps(panel)[1:]):
+            calendar.write_text(data)
+            rejected = run("--lock", lock)
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertEqual(rejected.stdout, "")
+            self.assertNotIn(str(self.root), rejected.stderr)
+            self.assertNotIn("Traceback", rejected.stderr)
+
     def test_no_duplicate_credit_from_an_identical_cached_copy(self):
         (self.root / "copy.html").write_bytes(self.body.read_bytes())
         (self.root / "copy.html.meta").write_bytes(self.receipt.read_bytes())
         self.assertEqual(self.run_case()["verified"], 1)
         self.assertEqual(self.run_case()["opened"], 1)
+
+    def test_lock_detects_missing_session_index_and_receipt_drift(self):
+        lock = self.run_case()["input_lock"]
+        self.assertNotIn("example.org", json.dumps(lock))
+        self.assertNotIn("ir.A.Q1", json.dumps(lock))
+        self.assertTrue(coverage([ROW], PANEL, self.root, FIRST, lock=lock)["lock_verified"])
+        shorter = dict(PANEL, opens=[FIRST, LAST])
+        self.assertEqual(self.run_case(panel=shorter)["opened"], 0)
+        with self.assertRaisesRegex(ValueError, "lock"):
+            coverage([ROW], shorter, self.root, END, lock=lock)
+        with self.assertRaisesRegex(ValueError, "lock"):
+            coverage([dict(ROW, published_at="")], PANEL, self.root, END, lock=lock)
+        self.body.unlink()
+        self.assertEqual(self.run_case()["verified"], 0)
+        with self.assertRaisesRegex(ValueError, "lock"):
+            coverage([ROW], PANEL, self.root, END, lock=lock)

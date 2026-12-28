@@ -12,13 +12,28 @@ python3 -B -m src.quant_alternative_data event-study "$RUN/history.json" "$RUN/c
 
 The synthetic calendar `{"market":"SSE","expected":["demo-01"],"calendar_start":"2026-02-01T00:00:00Z","opens":["2026-02-03T09:30:00+08:00"]}` yields one sample with the ledger example. Set expected IDs independently. Supply a complete, licensed exchange schedule for the market and interval. The audit cannot distinguish gaps from holidays.
 
-The audit checks the entire `company-events.history.v1` snapshot before selecting expected IDs. It verifies the full scope, contiguous versions, row count, last version per ID, payload digest and timing. Save the report’s `history_sha256` separately. To freeze a panel, set `history_sha256` in its calendar to that digest. This also rejects a different internally consistent snapshot. Confirm provenance and missing material against independent receipts. A manifest cannot detect a correction never entered in the ledger.
+The audit verifies the entire `company-events.history.v1` snapshot before selection, including scope, contiguous versions, row count, last version per ID, digest and timing. The existing optional calendar field `history_sha256` still pins the history alone.
+
+## Freeze membership and trading sessions
+
+Review the IDs, market and full calendar independently before seeing outcomes. Use `--freeze` to keep the manifest in a separately controlled private directory, REVIEW. These examples refuse to overwrite existing files. If generation fails, inspect the inputs and discard any empty output.
+
+```sh
+(umask 077 && set -C && python3 -B -m src.quant_alternative_data event-study \
+  "$RUN/history.json" "$RUN/calendar.json" --freeze > "$REVIEW/claims.lock.json")
+python3 -B -m src.quant_alternative_data event-study "$RUN/history.json" "$RUN/calendar.json" \
+  --lock "$REVIEW/claims.lock.json" --as-of 2026-02-03T01:30:01Z
+```
+
+`replay-inputs.v1` records the market, calendar start and counts, with separate digests for the expected ID set, ordered opens and full history. ID order and equivalent zone offsets do not matter. Use offset timestamps with up to six fractional digits for the calendar and milliseconds for ledger entries. A different market, an omitted future open, an equal-size ID substitution or an alternative history fails verification. Each query records its own cutoff so one lock can serve multiple replays.
+
+Reports include `input_lock` and `lock_verified`. Only an exact match against the supplied lock sets the flag. Exploratory coverage remains available without one. Preserve old files and document a new freeze when inputs change. A lock detects drift. It cannot establish when it was created, whether the original calendar was complete or whether every correction was recorded. Check receipts, models and outcomes separately.
 
 Even an unfiltered `--history` query lacks this manifest. For a prior `company-events.result.v1` file with no cutoff, use `--legacy-history` only for inspection. The output is `event-study.legacy.v1` with `legacy_samples` and no verified digest. It cannot be scored or used with a pinned panel. Regenerate the export from the approved ledger for research.
 
 The event-study.v1 report uses the latest of publication, observation and effective times and the first strictly later open. Multiple corrections before that open collapse to the last available version. Coverage is the fraction of expected IDs with at least one aligned sample. Report missing IDs, missing times, revisions, publication proxies and out-of-calendar cases separately. Inspect delay_seconds and disputed before analysis. Date-end proxies never qualify. Retain prior exports to audit deletions.
 
-Only after the coverage review, add `--forecasts predictions.json`. Supply a JSON array with id, version, sha256, trained, forecast, outcome (three offset timestamps), actual, baseline and augmented (finite numbers). Forecast after training and observation, before the open, with outcomes after the open. Positive MAE reduction means smaller absolute errors on the supplied pairs. Verify frozen models, outcomes, sample selection and calendar independently. Synthetic checks establish no investment result, industry coverage or ten-year history.
+After reviewing coverage, add `--forecasts predictions.json` to the command with `--lock`. Scoring requires a matching lock. Supply a JSON array with id, version, sha256, trained, forecast, outcome (three offset timestamps), actual, baseline and augmented (finite numbers). Forecast after training and observation, before the open, with outcomes after the open. Positive MAE reduction means smaller absolute errors on the supplied pairs. Synthetic checks establish no investment result, industry coverage or ten-year history.
 
 Collection remains separate. [SEC access](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) requires identification and aggregate rate control. The existing per-client one-second spacing cannot coordinate machines. The [CNINFO](https://www.cninfo.com.cn/) index reader stops on refusals and Retry-After. No general harvesting or redistribution license was confirmed. Use authorized saved data only.
 
@@ -69,10 +84,16 @@ with open(sys.argv[1], "x", encoding="utf-8") as f:
     json.dump(dict(market="NASDAQ", calendar_start="2026-01-01T00:00:00-05:00",
                    expected=ids, opens=opens), f)
 PY
+(umask 077 && set -C && python3 -B -m src.quant_alternative_data release-coverage "$RUN/calendar.json" \
+  --archive "$IR_ARCHIVE" --as-of 2026-12-27T14:46:20Z --freeze > "$REVIEW/releases.lock.json")
 python3 -B -m src.quant_alternative_data release-coverage "$RUN/calendar.json" \
-  --archive "$IR_ARCHIVE" --as-of 2026-12-27T14:46:20Z
+  --archive "$IR_ARCHIVE" --as-of 2026-12-27T14:46:20Z --lock "$REVIEW/releases.lock.json"
 python3 -B -m src.quant_alternative_data announcements --delays --as-of 2026-12-27T14:46:20Z
 ```
+
+Use a separate release lock. It binds the full reviewed index and the set of verified originals by ID. Losing an original changes that set. Preserve the original archive to reproduce a past run. Release and claim locks are not interchangeable.
+
+At the 28 December 2026 07:03 UTC cutoff, we replayed the same 20 entries, 251 opens and complete Desk export. All previous report fields matched in both commands with and without verification. Ten originals were verified and all six complete records were pending an open. Both commands rejected the prior lock after removing either the 23 or 28 December session in memory. These earnings records cannot establish product delivery.
 
 Repeat with `--as-of 2026-10-01T00:00:00-04:00`. The counts of missing fields and verified originals describe the full archive. Only rows observed before the cutoff contribute to ready. opened requires a strictly later open before the cutoff. timely counts the subset usable on the first open after publication. The older announcements command checks index fields alone.
 
