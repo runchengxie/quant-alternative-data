@@ -119,6 +119,7 @@ Test each idea in one market before adapting local sources in the other. Check c
 - [ ] R1 Talent flows, hiring and technical output
 - [ ] R2 Trademarks, brand searches and consumer demand
 - [ ] R3 Social posts, images, videos and product delivery
+  - [x] [Check complete claim histories](event-study.md) and [return selected filing references](filings.md) offline. Synthetic tests retain the disputed correction and count one filing across two codes.
   - [A first timing check](event-study.md) covers US semiconductor earnings. Obtain contemporaneous, authorized product delivery evidence and freeze an independent sample before comparing forecasts.
 - [ ] R4 Tenders, repeat orders, shipping and supply chains
 - [ ] R5 Industrial activity, satellite observations and capacity

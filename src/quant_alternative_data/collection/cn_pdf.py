@@ -40,21 +40,27 @@ MAX_BYTES = 128 * 1024 * 1024
 TIMEOUT, DEADLINE = 45, 300
 
 
-def locate(record, root):
-    """Return (announcement ID, URL, folder) after checking the record and root."""
+def reference(record):
+    """Validate a saved record and return its ID, PDF URL and directory date."""
     path = record.get("adjunct_path") if isinstance(record, dict) else None
     match = PATH.fullmatch(path) if isinstance(path, str) else None
     if not match or record.get("announcement_id") != match[2]:
         raise ValueError("Expected adjunct_path finalpage/YYYY-MM-DD/announcement_id.PDF or .pdf")
     date.fromisoformat(match[1])
+    return match[2], BASE + path, match[1]
+
+
+def locate(record, root):
+    """Return (announcement ID, URL, folder) after checking the record and root."""
+    number, url, day = reference(record)
     if not isinstance(root, Path) or not root.is_absolute():
         raise ValueError("Root must be an absolute Path")
-    folder = root.resolve() / "finalpage" / match[1] / match[2]
+    folder = root.resolve() / "finalpage" / day / number
     if folder.resolve() != folder:
         raise ValueError(f"Symlink inside the archive: {folder}")
     if any(parent == REPO or git_marker(parent) for parent in (folder, *folder.parents)):
         raise ValueError("Root must be outside any Git checkout")
-    return match[2], BASE + path, folder
+    return number, url, folder
 
 
 def download(url):

@@ -15,6 +15,26 @@ Each page commits separately. Correct a conflicting input and rerun the command.
 
 This does not download documents or check pagination completeness. Title hints do not establish amendment chains. Neither source timestamps nor SEC acceptance alone establish tradability.
 
+## Use a reviewed page in Research Desk
+
+`cninfo-catalog` opens the existing index read-only. Use it for an authorized mainland filing with one or more codes on a reviewed page. It reads no PDF and makes no request. Store the following synthetic selection in `$OUT/review.json`. Substitute the actual announcement ID, reviewed metadata and lowercase SHA-256 of the exact page file imported above. Select each ID once.
+
+```json
+{"schema":"cninfo-review.v1","entities":[],"filings":[
+  {"id":"1001","index_sha256":"REPLACE","issuer":"SYN","market":"SZSE",
+   "day":"2026-02-01","form":"notice","published":null,"seen":"2026-02-02T09:00:00+08:00"}
+]}
+```
+
+Supply the reviewed day, issuer, exchange, form and actual observation time of the links on that page. Keep the archive receipt separately. Leave unverified publication time null. The command uses neither the index timestamp nor the PDF directory date for publication. For confirmed identity add dated [entity records](https://github.com/runchengxie/research-desk/blob/main/docs/disclosures.md). An empty list leaves all identities unresolved.
+
+```sh
+(umask 077 && set -C && python3 -B -m src.quant_alternative_data cninfo-catalog "$OUT/index.sqlite" "$OUT/review.json" > "$OUT/catalog.json")
+node "$RESEARCH_DESK_CHECKOUT/packages/editorial-workbench/scripts/disclosures.ts" --catalog "$OUT/catalog.json" --code 000001
+```
+
+Only use the output after a successful export. The `disclosures.v1` draft contains one row per code on the selected page, including leading zeros. The workbench validates the catalog and counts the filing once. Other pages cannot add codes to this observation. Missing receipts, repeated IDs and outputs over 2 MiB fail. Use separate files for separate observations. A title hint establishes no amendment link. Verify the body, attachments and claims separately. For the reverse exchange see [claim history](event-study.md).
+
 ## Collect a bounded sample
 
 Use `python -m src.quant_alternative_data cn-queue DIAGNOSTIC STOCKS OUTPUT` with a saved CNINFO stockList. The optional `--pilot DIRECTORY` checks completed 2016–2025 pages before excluding their exact code/orgId pairs. Review coverage.csv before passing issuers.txt to cn_collect. The directory is a lookup aid, not historical ownership evidence. Use [classify_pages](annual-review.md) on saved pages to check names and versions. With only parsed rows use `cn_versions.classify` without short-name matching. For one reviewed row, `cn_pdf.fetch(row, absolute_path)` saves or verifies a PDF and receipt. Space requests apart, stop on refusal and retain the originals.

@@ -15,6 +15,26 @@ python -m src.quant_alternative_data filings "$OUT/index.sqlite" --cik 2488 "$RA
 
 此步骤不下载正文，也不保证已取齐分页。标题提示无法证明修订关系。仅凭公告时间或 SEC 接收时间无法确认可交易时点。
 
+## 将核过的索引页交给工作台
+
+`cninfo-catalog` 只读打开已有索引，适用于获准使用的内地公告。同一页上的一份公告可以关联多个代码。命令不读取 PDF，也不发出网络请求。将下列模拟选择保存为 `$OUT/review.json`，替换公告编号、人工核实的资料及上一步实际导入的索引页文件的 SHA-256（小写）。每个公告编号只选一次。
+
+```json
+{"schema":"cninfo-review.v1","entities":[],"filings":[
+  {"id":"1001","index_sha256":"REPLACE","issuer":"SYN","market":"SZSE",
+   "day":"2026-02-01","form":"notice","published":null,"seen":"2026-02-02T09:00:00+08:00"}
+]}
+```
+
+请核实日期、主体、交易所、公告类型和实际观察到该页关联的时间。另行保留存档回执。发布时间未核实时填 null。命令不会拿索引时间或 PDF 目录日期代替发布时间。确认主体后补入带有效期的[主体记录](https://github.com/runchengxie/research-desk/blob/main/docs/disclosures.zh-CN.md)。留空时所有代码的主体都待核。
+
+```sh
+(umask 077 && set -C && python3 -B -m src.quant_alternative_data cninfo-catalog "$OUT/index.sqlite" "$OUT/review.json" > "$OUT/catalog.json")
+node "$RESEARCH_DESK_CHECKOUT/packages/editorial-workbench/scripts/disclosures.ts" --catalog "$OUT/catalog.json" --code 000001
+```
+
+导出成功后才可使用结果。`disclosures.v1` 草稿按所选页面的证券代码逐行输出，保留前导零。工作台校验目录，同一公告只计一次。其他页出现的代码不会补入本次观察。回执缺失、编号重复或输出超出 2 MiB 时导出失败。不同观察另存文件。标题提示不足以建立更正关联，正文、附件和主张仍需另核。反向交接见[主张历史](event-study.zh-CN.md)。
+
 ## 采集指定样本
 
 运行 `python -m src.quant_alternative_data cn-queue DIAGNOSTIC STOCKS OUTPUT`，其中 STOCKS 为已保存的巨潮 stockList 文件。可选参数 `--pilot DIRECTORY` 先核验 2016 至 2025 年已采集的分页，再排除代码和机构编号都匹配的任务。核对 coverage.csv 后再把 issuers.txt 交给 cn_collect。目录只用于查询，无法证明历史归属。有完整分页时用 [classify_pages](annual-review.zh-CN.md) 核对简称和版本。只有解析行时用 `cn_versions.classify`，不猜测简称。对已核实的单条记录，调用 `cn_pdf.fetch(row, absolute_path)` 保存或核验 PDF 和回执。请求间留出间隔，遇到拒绝应停止，保留原件。

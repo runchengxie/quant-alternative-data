@@ -43,6 +43,7 @@ COMMANDS = {
     "us-universe": "universe.us_universe",
     "cn-text": "processing.cn_text",
     "filings": "processing.filings",
+    "cninfo-catalog": "processing.desk_catalog",
     "archive": "collection.archive",
     "cn-queue": "collection.cn_queue",
     "cn-intake-plan": "collection.intake_plan",

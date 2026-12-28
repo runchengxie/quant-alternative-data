@@ -1,0 +1,131 @@
+"""Opt-in offline tests of both checkouts. Run with -m unittest tests.desk_handoff."""
+
+from copy import deepcopy
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+
+from src.quant_alternative_data.paths import ROOT
+from tests.test_desk_catalog import convert, prepare, SEEN
+
+
+OPEN = "2026-02-02T09:30:00+08:00"
+NEXT = "2026-02-03T09:30:00+08:00"
+END = "2026-02-03T09:30:00.001+08:00"
+
+
+def claim(key, observed, precision="timestamp"):
+    text = "送样，交付待核实。"
+    proof = dict(
+        fields=["issuer", "product", "kind", "assertion"], medium="original",
+        source="synthetic", location="p.1", stance="support", excerpt=text, quote="送样",
+        published="2026-02-01T23:59:59.999+08:00", publication_precision=precision,
+        first_seen=observed, source_sha256="e" * 64,
+    )
+    return dict(id=key, version=1, issuer="SYN", product="demo", unit=None, event=None,
+                kind="sample_shipping", note="firstpass", assertion=text,
+                effective=observed or SEEN, evidence=[proof])
+
+
+class Handoff(TestCase):
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.desk = Path(os.environ["RESEARCH_DESK_CHECKOUT"]).resolve(strict=True)
+
+    def write(self, name, data):
+        path = self.folder / name
+        path.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+        return path
+
+    def desk_cli(self, script, *args):
+        path = self.desk / "packages/editorial-workbench/scripts" / (script + ".ts")
+        return json.loads(subprocess.check_output(["node", path, *args], cwd=self.desk))
+
+    def test_selected_page_to_one_document(self):
+        index, review = prepare(self.folder)
+        for published in (None, SEEN):
+            review["filings"][0]["published"] = published
+            result = convert(index, review)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            path = self.write("catalog.json", json.loads(result.stdout))
+
+            def query(*args):
+                return self.desk_cli("disclosures", "--catalog", path, *args)
+
+            report = query()
+            self.assertEqual(report["diligence"]["unknown"], ["1001"])
+            (filing,) = report["filings"]
+            self.assertEqual(filing["body"], "missing")
+            self.assertEqual(filing["index_sha256"], review["filings"][0]["index_sha256"])
+            self.assertEqual([s["code"] for s in filing["securities"]], ["000001", "000002"])
+            for code in ("000001", "000002"):
+                (row,) = query("--code", code)["filings"]
+                self.assertEqual((row["id"], row["code"]), ("1001", code))
+            self.assertEqual(len(query("--as-of", SEEN)["filings"]), int(published is not None))
+
+    def test_snapshots_to_strict_open_audit(self):
+        original = claim("revised", "2026-02-02T08:00:00+08:00")
+        correction = dict(claim("revised", SEEN), version=2, note="corrected")
+        correction["evidence"].append(
+            dict(correction["evidence"][0], stance="refute", fields=["kind"], source="counter")
+        )
+        claims = [original, correction, claim("open", OPEN), claim("gap", None),
+                  claim("coarse", SEEN, "date_end_proxy")]
+        batch = self.write("batch.json", dict(schema="company-events.v1", claims=claims))
+        calendar = self.write("calendar.json", dict(
+            market="SSE", opens=[OPEN, NEXT], calendar_start="2026-02-01T00:00:00+08:00",
+            expected=["absent", "gap", "coarse", "revised", "open"],
+        ))
+
+        def desk(*args):
+            return self.desk_cli("company-events", "--store", self.folder / "events.sqlite", *args)
+
+        def study(path, *args, succeeds=True):
+            cmd = [sys.executable, "-B", "-m", "src.quant_alternative_data",
+                   "event-study", path, calendar, *args]
+            result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+            if succeeds:
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return json.loads(result.stdout)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, "")
+            self.assertNotIn("Traceback", result.stderr)
+            self.assertNotIn(str(self.folder), result.stderr)
+
+        self.assertEqual(desk("--import", batch)["inserted"], 5)
+        self.assertEqual(desk("--import", batch)["duplicates"], 5)
+        self.assertEqual(desk("--id", "open", "--as-of", OPEN)["results"][0]["version"], 1)
+        history = desk("--export-history")
+        path = self.write("history.json", history)
+        self.assertNotIn("送样", path.read_text(encoding="utf-8"))
+        payload = json.dumps(history["results"], sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(sha256(payload).hexdigest(), history["manifest"]["sha256"])
+        self.assertEqual(study(path, "--as-of", OPEN)["samples"], [])
+        self.assertEqual(study(path, "--as-of", NEXT)["pending_open"], [["open", 1]])
+        report = study(path, "--as-of", END)
+        self.assertEqual(report["history_sha256"], history["manifest"]["sha256"])
+        self.assertEqual(report["missing"], ["absent"])
+        self.assertEqual(report["missing_times"], [["gap", 1]])
+        self.assertEqual(report["proxies"], [["coarse", 1]])
+        self.assertEqual(report["coverage"], 2 / 5)
+        self.assertEqual([(s["id"], s["version"], s["disputed"]) for s in report["samples"]],
+                         [("open", 1, False), ("revised", 2, True)])
+        self.assertEqual(report["samples"][1]["sha256"], history["results"][-1]["sha256"])
+
+        query = self.write("query.json", desk("--history", "--query", "firstpass"))
+        study(query, succeeds=False)
+        preview = study(query, "--legacy-history")
+        self.assertEqual(preview["legacy_samples"][-1]["version"], 1)
+        self.assertNotIn("samples", preview)
+        study(query, "--legacy-history", "--forecasts", self.write("empty.json", []), succeeds=False)
+        tampered = deepcopy(history)
+        tampered["results"].pop()
+        study(self.write("truncated.json", tampered), succeeds=False)
+        # An ambiguous JSON document must not be silently repaired by the parser.
+        path.write_text('{"scope":"filtered",' + path.read_text(encoding="utf-8")[1:], encoding="utf-8")
+        study(path, succeeds=False)
