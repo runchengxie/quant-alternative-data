@@ -4,6 +4,49 @@
 
 A different number, longer table or new reporting template can change the text even when a company's plans stay the same. A7 compares adjacent years in the development archive. It measures changes in text. It cannot identify a change in strategy or a tradable event on its own.
 
+## How far did masking the digits move the rankings?
+
+[Annual results and 36 source filings](discussion.html#en) · 28 December 2026 UTC
+
+Of 174 pairs selected in advance, 135 were comparable. Ranking them by the change in management commentary gave a correlation of 0.995 between the original and masked scores. Masking lowered 40 scores and raised 95. It can merge distinct sequences, changing both the intersection and the union. Tables, page headers and boilerplate remain. A high score cannot tell us how far management changed its strategy.
+
+| Later FY | Comparable / selected | Median characters in later year | With digits | Masked | Rank correlation |
+|---|---:|---:|---:|---:|---:|
+| 2020 | 22 / 24 | 17,870 | 0.652 | 0.670 | 0.991 |
+| 2021 | 0 / 30 | — | — | — | — |
+| 2022 | 29 / 30 | 23,031 | 0.616 | 0.622 | 0.989 |
+| 2023 | 27 / 30 | 26,988 | 0.618 | 0.620 | 0.994 |
+| 2024 | 27 / 30 | 27,470 | 0.643 | 0.658 | 0.981 |
+| 2025 | 30 / 30 | 27,359 | 0.662 | 0.680 | 0.996 |
+| Pooled | 135 / 174 | 25,322 | 0.632 | 0.639 | 0.995 |
+
+The score columns show medians over comparable pairs. Rank correlations use those same pairs with average ranks for ties. The pooled row counts each pair once. A firm can recur. In FY2021, the heading family changed for 28 of the 30 selected pairs. Two more lacked a complete match. Other years contributed nine more incomplete matches. A dash means there was no comparison.
+
+### Why can two readable reports still fail to match?
+
+We checked both headings on the PDF pages for the 18 pairs selected in advance. All 33 machine matches out of 36 reports agreed with the pages. Three more had visible headings but retained missing machine results. Fourteen pairs could be compared, two changed template and two missed at least one report. The page check was part of development. A second reader remains necessary. Matching a title cannot establish that every character or table was extracted correctly.
+
+- [China CITIC Bank](discussion.html?code=601998#en) starts both FY2020 and FY2021 discussions on physical page 23. The later discussion moved to Chapter 2, outside the specified Chapters 3 and 4.
+- [Sungrow](discussion.html?code=300274#en) and [Jiangsu Nonghua](discussion.html?code=000816#en) have both sets of headings. In FY2020 material matters followed the discussion. Governance followed a year later. The sections may differ in scope.
+- [Guosen Securities](discussion.html?code=002736#en) has visible titles on pages 27 and 55 in FY2022, but the text extraction is garbled. In FY2023 the design separates the section number from the heading on pages 32 and 63. Neither year receives an imputed score.
+- In all three FY2025 examples, including [Chengzhi](discussion.html?code=000990#en), the following heading adds environment and society. We can locate the section, though the required disclosures inside may have changed.
+
+### Replaying the archive
+
+Keep the frozen 11,457 development files separate from later additions. We located 10,992 candidates. Another 417 had incomplete boundaries, 46 were ambiguous and two timed out. Removing 3,331 with no prior year and eight involving repeated versions left 8,118 adjacent pairs. Of those, 6,311 were comparable, 1,402 changed template and 405 lacked at least one section. The selected pairs are included. The 3,331 without a prior report include all 56 filings before FY2020 (three per year in FY2015–18 and 44 in FY2019). The chart starts with FY2020 as the later year. The two median scores were 0.607 and 0.612 with rank correlation 0.997. The matched firms cannot stand in for the market.
+
+The earlier 100 pairs yielded 93 matches. An earlier second pass over the seven gaps and 25 more pairs added 27 matches. This replay reproduced the boundaries, character counts and raw changes for those 120 pairs. Five remain unmatched. Python uses character offsets and sets of strings. Java uses sets of integers. We extended the independent calculation from the fixed check to all files. Both calculations start with the same layouts and can share PDF conversion errors.
+
+Set `RUN` to the original private directory containing `precheck.json`, `precheck.csv` and `checked/`. Set `OLD` to the directory containing the two pilot files. `SECTIONS` is the Java output for these layouts. The command checks the fingerprints for this specific run. Synthetic tests need no private inputs. The site excerpt contains only aggregate values.
+
+```sh
+python -B -m unittest tests.test_discussion_replay
+python -B -m src.quant_alternative_data discussion-replay "$RUN" "$OLD" "$SECTIONS"
+python -B -m src.quant_alternative_data discussion-replay "$RUN" "$OLD" "$SECTIONS" --all-files --pages | cmp - docs/discussion-data.mjs
+```
+
+Review the missing and changed templates first. Keep these results if the rule changes and validate any new method on unseen documents. The [earlier word-frequency exercise](changes.html#en) used whole reports and five Han characters at a time, a different scope and calculation.
+
 ## Keep the original file and its boundaries
 
 Use the previously screened **development** registry and its matching file audit. Never pass a mixed archive or blind set. Set `REGISTRY` and `AUDIT` to those two CSVs, `EXPECTED` to the independently recorded registry SHA-256, `ROOT` to the PDF root and `OUT` to a new directory on private storage. Use canonical absolute paths. The parent of `OUT` must exist. Build with [Java 21](java-audit.md). Local extraction needs Linux, Bubblewrap and Poppler.

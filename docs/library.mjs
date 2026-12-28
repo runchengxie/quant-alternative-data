@@ -5,6 +5,7 @@ import {copy as readingText} from './reading-copy.mjs';
 import * as semiconductor from './galaxy-model.mjs';
 import {network, sectors} from './sector-reports.mjs';
 import {caseLink,companies,issuerName} from './rd-companies.mjs';
+import {pairs as discussions,discussionLink} from './discussion-pages.mjs';
 
 // One directory serves navigation, the homepage, search and the interactive graph.
 export const industries = [
@@ -27,6 +28,8 @@ export const library = {
   coverage: ['coverage.html', 'Coverage', '数据覆盖', '11458 11457 10000 1457 1458 PDFs 十年原件 五年 缺口 样本 营收 版本 年报 结构化数据'],
   dateReview: ['filing-review','Filing dates and issuers','核对公告日期和公司主体','BSE Beijing 北交所 日期差异 301396 601992 600463 300085 退市换码 宏景科技 空港股份'],
   pilot: ['projects.html', 'R&D project tracker', '研发项目跟踪', '100 汇川技术 Inovance 项目进展 验证'],
+  discussion: ['discussion.html','Changes in management commentary','管理层讨论改了多少','MD&A A7 管理层讨论与分析 经营情况讨论与分析 隐去数字 年报模板 text masking disclosure'],
+  discussionMethods: ['discussion','How we compare report sections','年报章节核对方法','A7 复算 Java 版面 三字符 Jaccard comparison chapters'],
   changes: ['changes.html', 'Annual changes', '年报变化', '文本 相似度 text factor 词频 因子定义'],
   markets: ['markets', 'Six markets and sources', '六市场与数据来源', '中国台湾 韩国 日本 Japan Taiwan Korea 港股 美股'],
   international: ['international', 'US and Hong Kong', '美股与港股', '财报数据库 US HK 腾讯 中芯国际 SEC 10-K 财报版本'],
@@ -81,6 +84,10 @@ export function findTopics(query, lang) {
   for(const r of notices) {
     entries.push({name:r.issuer+' · '+r.symbol, group:lang==='zh'?'退市公告':'Delisting documents',
       terms:noticeTerms(r),href:noticeLink(r,lang)});
+  }
+  for(const pair of discussions) {
+    entries.push({name:pair[lang]+' · '+pair.code,group:topic('discussion',lang).name,
+      terms:[pair.en,pair.zh,pair.code,'A7 MD&A 管理层讨论 年报'],href:discussionLink({pair},lang)});
   }
   for (const r of comparisons) {
     const title=l=>readingText[l].history.items[r.id].name;

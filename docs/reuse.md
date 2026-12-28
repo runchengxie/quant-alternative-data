@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 28 December 2026
 
+### Checking management discussions on identical layouts
+
+We kept the Java implementation from `2f26042` and the same isolated Poppler 26.12.0 layouts. The [Python check](../src/quant_alternative_data/evaluation/discussion_text.py) uses character positions, [Unicode 15.0 script ranges](https://www.unicode.org/Public/15.0.0/ucd/Scripts.txt) and string sets. [pdfplumber](https://github.com/jsvine/pdfplumber) (MIT, last pushed 21 November 2026) and [PyMuPDF](https://github.com/pymupdf/PyMuPDF) (AGPL-3.0, 27 December 2026) could check page geometry later. A different decoder would change the input to the [current comparison](discussion.md). We did not add a reader or copy upstream code. Rechecked the three discussion repositories recorded on 27 December. Push dates and licenses were unchanged.
+
 ### R&D across markets
 
 [Sparkline’s international study](https://www.sparklinecapital.com/post/international-intangible-value) (16 April 2024) motivates a [separate test of expensed R&D](rd-markets.md). We used no external portfolio, code or weights. This project owns the existing mainland and US samples as of `1b9a51f`. The overseas market project’s price history cannot establish earlier filing vintages. Keep the same original SEC records and mainland rows, including missing outcomes. [Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded) (Apache-2.0, push on 23 December) offers quantile diagnostics, but its forward-return cleaning needs a separate check against our fixed membership and missing exits. Keep the paired tests and independent Java calculation. [EdgarTools](https://github.com/dgunning/edgartools) (MIT, 27 December) remains useful for a future filing comparison. Do not refresh the sample here.
