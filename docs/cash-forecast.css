@@ -1,0 +1,79 @@
+#test,#sample {font:600 clamp(22px,2.2vw,30px)/1.3 var(--serif);margin:0}
+figure {margin:0}
+#target,#timing,#reading,#limits,#interpret {max-width:49em}
+#comparison {margin:8px 0 18px}
+.playbar,.controls-row {display:flex;align-items:center;gap:10px 18px}
+.playbar {margin-bottom:14px}
+#play {font-size:15px;min-width:5em}
+#scrub {flex:1;min-width:0;accent-color:var(--link);cursor:ew-resize;height:26px}
+#current {min-width:3.2em;color:var(--link);font-weight:600}
+#axis,#years button {
+  display:grid;grid-template-columns:3.6em 4.6em minmax(0,1fr) 4.8em;
+  align-items:center;gap:10px;width:100%;text-align:right;border:0;
+  border-radius:0;padding:0 6px;font:15px/1.4 var(--sans);font-variant-numeric:tabular-nums
+}
+#years button {min-height:44px;border-top:1px solid var(--rule)}
+#years button:first-child {border-top:1px solid var(--ink);font-weight:650}
+#years button:last-child {border-bottom:1px solid var(--rule)}
+#years button:is(:hover,[aria-pressed=true]) {background:color-mix(in srgb,var(--ink) 6%,transparent)}
+#years button[aria-pressed=true] span:first-child {color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#years button span:first-child,#axis>span:first-child {text-align:left}
+#years b {font:15px/1.4 var(--mono)}
+#years button.missing {color:var(--muted)}
+.missing span:last-child {grid-column:3/-1;text-align:left;font-size:14px}
+#axis {margin-bottom:8px;color:var(--muted)}
+.scale {position:relative;height:20px}
+.scale b {position:absolute;top:0;font-weight:400;font-size:14px}
+.scale b:first-child {left:0}
+.scale b:nth-child(2) {left:50%;transform:translateX(-50%)}
+.scale b:last-child {right:0}
+.track {height:100%;position:relative}
+.track::before {content:'';position:absolute;top:0;left:50%;border-left:1px solid var(--border);height:100%}
+.track i {position:absolute;height:16px;top:calc(50% - 8px)}
+.better {background:var(--print)}
+.worse {background:var(--comparison-hatch);border:1px solid var(--bar)}
+figcaption,#item-counts,:lang(zh-CN) #item-counts,#leave-note,:lang(zh-CN) #leave-note {
+  font:14px/1.7 var(--sans);color:var(--muted);margin:12px 0
+}
+#result {font-variant-numeric:tabular-nums}
+#result p {margin-top:8px}
+#result dl {gap:7px;margin:16px 0;padding:12px 0;border-block:1px solid var(--rule)}
+#result dd {font:16px/1.6 var(--mono);color:var(--muted)}
+#result .in-use {color:var(--ink)}
+#result .direction {margin-top:20px;color:var(--ink);font-weight:600}
+#result .estimate,.not-ready,#range .interval {font:clamp(35px,3.5vw,48px)/1.3 var(--serif);color:var(--link);margin:3px 0}
+#result .estimate span {font:17px/1.5 var(--sans)}
+#result .not-ready,#range .interval {font-size:clamp(22px,2.1vw,30px);margin:16px 0}
+#repeat {margin-top:0}
+#omissions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}
+#omissions div {border-top:1px solid var(--rule);padding:8px 0}
+#omissions span {font-size:14px;color:var(--muted)}
+#omissions b {display:block;font:21px/1.5 var(--mono)}
+.controls-row {font-size:15px;margin:18px 0;flex-wrap:wrap}
+#check input {accent-color:var(--link)}
+#coverage {margin:0;padding:0;list-style:none}
+#coverage li {display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-top:1px solid var(--rule)}
+#coverage li:last-child {border-color:var(--ink);font-weight:650}
+#coverage b {font:16px/1.6 var(--mono)}
+@media(max-width:650px) {
+  #axis,#years button {font-size:14px;gap:7px;grid-template-columns:3em 3.8em minmax(0,1fr) 4.6em;padding:0 3px}
+  .scale b,#years b {font-size:13px}
+  #comparison .choices {gap:2px 15px}
+  #omissions {gap:4px 10px}
+  #omissions b {font-size:17px}
+  #omissions span,.missing span:last-child {font-size:13px}
+  #coverage li {font-size:15px}
+  .playbar {gap:12px}
+}
+@media(max-width:365px) {
+  #axis,#years button {font-size:13px;gap:5px;grid-template-columns:2.8em 3.45em minmax(0,1fr) 4.25em}
+  .scale b {font-size:12px}
+  #omissions {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #omissions span {font-size:14px}
+}
+@media print {
+  .playbar,.choices button[aria-pressed=false] {display:none}
+  .track i {print-color-adjust:exact}
+  #years button {min-height:33px}
+  #coverage {break-inside:avoid}
+}

@@ -12,7 +12,7 @@ public final class Vintages {
 
     public static final String HELP = """
             java -jar filing-audit.jar us-snapshot SIMFIN_CSV_FOLDER
-            java -jar filing-audit.jar us-sec FILING_INDEX.csv COMPANYFACTS_FOLDER
+            java -jar filing-audit.jar us-sec FILING_INDEX.csv COMPANYFACTS_FOLDER [--cash]
             """;
 
     public static int run(String[] args, PrintStream out, PrintStream err) {
@@ -21,8 +21,9 @@ public final class Vintages {
                 out.print(HELP);
             } else if (args.length == 2 && args[0].equals("us-snapshot")) {
                 Snapshot.run(Path.of(args[1]), out);
-            } else if (args.length == 3 && args[0].equals("us-sec")) {
-                SecPanel.run(Path.of(args[1]), Path.of(args[2]), out);
+            } else if ((args.length == 3 || args.length == 4 && args[3].equals("--cash"))
+                    && args[0].equals("us-sec")) {
+                SecPanel.run(Path.of(args[1]), Path.of(args[2]), out, args.length == 4);
             } else {
                 err.print(HELP);
                 return 2;

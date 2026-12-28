@@ -69,6 +69,11 @@ final class CompanyFacts {
     }
 
     static void decode(JsonParser p, String cik, Map<String, Statements> originals) throws IOException {
+        decode(p, cik, originals, Statements.TAGS);
+    }
+
+    private static void decode(JsonParser p, String cik, Map<String, Statements> originals,
+                               Map<String, Statements.Metric> tags) throws IOException {
         var found = new java.util.HashSet<String>();
         p.nextToken();
         fields(p, key -> {
@@ -82,7 +87,7 @@ final class CompanyFacts {
                 case "facts" -> {
                     fields(p, taxonomy -> {
                         if (taxonomy.equals("us-gaap")) fields(p, name -> {
-                            var metric = Statements.TAGS.get(name);
+                            var metric = tags.get(name);
                             if (metric != null) concept(p, metric, originals);
                         });
                     });
@@ -94,7 +99,8 @@ final class CompanyFacts {
         if (found.size() != 2 || p.nextToken() != null) throw new IOException("Invalid Companyfacts envelope");
     }
 
-    static String read(Path folder, String cik, Map<String, Statements> originals) throws IOException {
+    static String read(Path folder, String cik, Map<String, Statements> originals,
+                       Map<String, Statements.Metric> tags) throws IOException {
         String name = "CIK" + cik + ".json";
         Path source = folder.resolve(name);
         var receipt = new HashMap<String, String>();
@@ -120,7 +126,7 @@ final class CompanyFacts {
         try (var in = Files.newInputStream(source, LinkOption.NOFOLLOW_LINKS);
              var stream = new DigestInputStream(in, digest);
              var parser = JSON.createParser(stream)) {
-            decode(parser, cik, originals);
+            decode(parser, cik, originals, tags);
         }
         if (!HexFormat.of().formatHex(digest.digest()).equals(receipt.get("sha256")))
             throw new IOException("Companyfacts checksum mismatch for " + cik);

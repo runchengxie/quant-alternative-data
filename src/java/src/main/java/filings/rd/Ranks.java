@@ -1,8 +1,7 @@
 package filings.rd;
 
+import filings.model.RankRidge;
 import java.util.Arrays;
-import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
 import java.util.function.ToDoubleFunction;
 import java.util.stream.IntStream;
@@ -20,28 +19,11 @@ final class Ranks {
     }
 
     static double[] midranks(double[] values) {
-        Integer[] order = IntStream.range(0, values.length).boxed().toArray(Integer[]::new);
-        Arrays.sort(order, Comparator.comparingDouble(i -> values[i]));
-        double[] result = new double[values.length];
-        for (int first = 0; first < order.length; ) {
-            if (!Double.isFinite(values[order[first]])) throw new IllegalArgumentException("Non-finite rank");
-            int next = first + 1;
-            while (next < order.length && values[order[first]] == values[order[next]]) next++;
-            for (int i = first; i < next; i++) result[order[i]] = (first + next + 1) / 2.0;
-            first = next;
-        }
-        return result;
+        return RankRidge.midranks(values);
     }
 
     double[] centered(ToDoubleFunction<Observation> field) {
-        double[] scaled = rank(field);
-        var stats = new HashMap<String, java.util.DoubleSummaryStatistics>();
-        for (int i = 0; i < scaled.length; i++) {
-            stats.computeIfAbsent(rows.get(i).sector(), k -> new java.util.DoubleSummaryStatistics())
-                    .accept(scaled[i]);
-        }
-        for (int i = 0; i < scaled.length; i++) scaled[i] -= stats.get(rows.get(i).sector()).getAverage();
-        return scaled;
+        return RankRidge.centered(rows, Observation::sector, field);
     }
 
     private static double dot(double[] a, double[] b) {

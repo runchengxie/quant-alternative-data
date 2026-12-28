@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="Do inventories, receivables and payables help forecast operating cash flow? Follow the evidence by year in mainland China and in a much smaller US sample.">
+  <title>Does a cash forecast need all the details? · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="growth-plot.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="cash-forecast.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="cash-forecast.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <div class="rubric" id="rubric"></div>
+  <h1 id="title">Does a cash forecast need all the details?</h1>
+  <p id="answer">In six annual tests in mainland China, the sum of three cash flow adjustments was more useful than the separate amounts.</p>
+  <section>
+    <div class="figure-top"><h2 id="test"></h2><div id="market"></div></div>
+    <p id="target"></p>
+    <div id="comparison"></div>
+    <div class="split">
+      <figure aria-labelledby="test">
+        <div class="playbar">
+          <button id="play"></button>
+          <span id="current"></span>
+          <input type="range" id="scrub" min="2016" max="2024" step="1">
+        </div>
+        <div id="axis"></div>
+        <div id="years" role="group" aria-labelledby="test"></div>
+        <figcaption id="guide"></figcaption>
+      </figure>
+      <aside class="detail" id="result" aria-live="polite" aria-atomic="true"></aside>
+    </div>
+    <p id="reading"></p>
+    <div class="sources" id="links"></div>
+  </section>
+  <section>
+    <h2 id="sensitivity"></h2>
+    <div class="split">
+      <div>
+        <p id="repeat"></p>
+        <div id="omissions"></div>
+        <p id="leave-note"></p>
+      </div>
+      <aside class="detail" id="range"></aside>
+    </div>
+  </section>
+  <section>
+    <div class="figure-top"><h2 id="sample"></h2><div id="sample-market"></div></div>
+    <div class="controls-row">
+      <label><span id="select-label"></span> <select id="select-year"></select></label>
+      <label id="check"><input type="checkbox" id="exclude"> <span id="exclude-label"></span></label>
+    </div>
+    <div class="split">
+      <div>
+        <ol id="coverage"></ol>
+        <p id="item-counts"></p>
+      </div>
+      <aside class="detail" id="history"></aside>
+    </div>
+    <p id="timing"></p>
+    <div id="filings" class="sources"></div>
+  </section>
+  <section>
+    <h2 id="investor"></h2>
+    <p id="interpret"></p>
+    <p id="limits"></p>
+    <div id="methods" class="sources"></div>
+  </section>
+  <nav class="pages"></nav>
+  <noscript><a href="cash-forecast.md">Read the findings and methods</a></noscript>
+</main>
+</body>
+</html>

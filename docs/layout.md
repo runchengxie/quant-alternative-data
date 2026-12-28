@@ -28,6 +28,8 @@ Maintain the page directory in [library.mjs](library.mjs). Add both translations
 
 Start at [Lenovo in 2023](cash.html?company=lenovo&year=2023#en). Switch to [Tagen’s annual change](cash.html?company=tagen&year=2024&view=change#en), expand the table and compare the precision to the [source rows](../artifacts/studies/cash-accounts.csv). Follow the [reproduction steps](cash-accounts.md) whenever the transcription changes.
 
+On [the cash forecast page](cash-forecast.html?market=US&year=2022&test=extra&exclude=1#en), switch years, comparisons and filing exclusions. Check the shared URL restores all three. Only [aggregated operating errors and counts](cash-results.mjs) go to Pages. The [offline checks](cash-forecast.md) require private inputs.
+
 ## Code
 
 Add Python implementations under [src/quant_alternative_data](../src/quant_alternative_data/) and tests under [tests](../tests/).

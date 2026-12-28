@@ -52,6 +52,23 @@ class SecPanelTest {
         assertNull(rows.get(5).values().get(ASSETS));
     }
 
+    @Test void separateCashRunPreservesXbrlSignAndOriginalScope() throws Exception {
+        var index = Files.writeString(dir.resolve("i.csv"), HEADER+ROW);
+        var input = SAMPLE.replace("NetIncomeLoss","IncreaseDecreaseInInventories").replace(":39}",":-39}");
+        put("0000000007", input);
+        var cash = new ByteArrayOutputStream();
+        assertEquals(0,Vintages.run(new String[]{"us-sec",index.toString(),dir.toString(),"--cash"},
+                new PrintStream(cash),System.err));
+        var lines = cash.toString().lines().toList();
+        assertTrue(lines.getFirst().endsWith(",inventory,receivables,payables,conflicts"));
+        assertEquals(12,lines.size());
+        assertTrue(lines.get(6).endsWith(",-39,,,"),lines.get(6));
+        var standard = new ByteArrayOutputStream();
+        SecPanel.run(index,dir,new PrintStream(standard));
+        assertFalse(standard.toString().contains("-39"));
+        assertFalse(standard.toString().contains("inventory"));
+    }
+
     @Test void receiptMismatchNeverLeavesPartialOutput() throws Exception {
         var index = Files.writeString(dir.resolve("i.csv"), HEADER+ROW);
         put("0000000007", SAMPLE);

@@ -1,6 +1,7 @@
 import {topic} from './library.mjs';
 
 const notes={
+  'cash-forecast':['answer','forecastMethods','Both markets use the same test. Their reporting scopes and companies differ. A smaller error does not establish a higher stock return.','两地用同一套检验方法，公司的构成和披露范围不同。预测误差小，不代表股票回报高。'],
   cash:['answer','cashMethods','Each chart uses one company’s reporting currency and fiscal year. A positive adjustment adds to operating cash.','每张图按一家公司的财年和原币种计算。正调整表示这一项增加经营现金流。'],
   discussion:['answer','discussionMethods','We compare the text between two headings. A missed heading leaves a blank. A detected change can come from tables or a template.','只比较两个标题之间的文字。标题没找到，变化值就留空。表格和模板也会影响得分。'],
   sales:['answer','salesMethods','Five annual comparisons. We can test forecasts in just the last three. Every company in the sample has reported R&D data.','五个财年都能比较排名，只有末三年能检查预测。样本仍要求公司有研发数据。'],

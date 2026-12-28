@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Trace a forecast from the report to the error
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=CashForecastTest,SecPanelTest test`. Follow [CashEntry](../src/java/src/main/java/filings/cash/CashEntry.java) for amounts, [CashForecast](../src/java/src/main/java/filings/cash/CashForecast.java) for which rows were available and [RankRidge](../src/java/src/main/java/filings/model/RankRidge.java) for the math. Compare 29 and 30 pairs. Removing one next-year outcome must leave this year’s input ranks unchanged. [Reproduce the independent tests](cash-forecast.md).
+
 ## Follow a payment through two statements
 
 Run `mvn -B -ntp -f src/java/pom.xml -Dtest=CashAccountsTest test`. The [test](../src/java/src/test/java/filings/cash/CashAccountsTest.java) covers negative steps, changes between consecutive reports and unsafe intermediate totals. Follow [CashAccounts](../src/java/src/main/java/filings/cash/CashAccounts.java) from decimal input to an integer number of fen. Compare the result of `java -jar src/java/target/filing-audit.jar cash-accounts artifacts/studies/cash-accounts.csv` with [the published data](cash-accounts.mjs). [See the six years of statements](cash-accounts.md).

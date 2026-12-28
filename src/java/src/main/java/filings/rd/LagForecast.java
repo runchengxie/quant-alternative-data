@@ -1,11 +1,11 @@
 package filings.rd;
 
+import filings.model.RankRidge;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.ToDoubleFunction;
-import java.util.stream.IntStream;
 
 /** Forecast an industry-adjusted, fractional growth rank using only cohorts through t-2. */
 final class LagForecast {
@@ -61,36 +61,7 @@ final class LagForecast {
         }).average().orElseThrow();
     }
 
-    // Independent of Python's normal-equation solver. Append sqrt(n * penalty) times the
-    // identity to the design, zeroes to the target, then solve by a thin QR factorisation.
     static double[] fit(List<Example> train, List<ToDoubleFunction<Example>> fields) {
-        int n = train.size(), k = fields.size();
-        if (n == 0 || k == 0) throw new IllegalArgumentException("Missing training rows or predictors");
-        double[][] columns = new double[k][n+k], upper = new double[k][k];
-        double[] y = new double[n+k], beta = new double[k];
-        for (int i = 0; i < n; i++) {
-            y[i] = train.get(i).target;
-            for (int j = 0; j < k; j++) columns[j][i] = fields.get(j).applyAsDouble(train.get(i));
-        }
-        for (int j = 0; j < k; j++) {
-            double[] col = columns[j];
-            col[n+j] = Math.sqrt(n*.001);
-            for (int i = 0; i < j; i++) {
-                upper[i][j] = dot(columns[i], col);
-                for (int r = 0; r < col.length; r++) col[r] -= upper[i][j]*columns[i][r];
-            }
-            upper[j][j] = Math.sqrt(dot(col, col));
-            for (int r = 0; r < col.length; r++) col[r] /= upper[j][j];
-            beta[j] = dot(col, y);
-        }
-        for (int i = k-1; i >= 0; i--) {
-            for (int j = i+1; j < k; j++) beta[i] -= upper[i][j]*beta[j];
-            beta[i] /= upper[i][i];
-        }
-        return beta;
-    }
-
-    private static double dot(double[] a, double[] b) {
-        return IntStream.range(0, a.length).mapToDouble(i -> a[i]*b[i]).sum();
+        return RankRidge.fit(train, fields, Example::target);
     }
 }

@@ -39,6 +39,22 @@ class UsVintageTests(unittest.TestCase):
         self.assertIsNone(values["revenue"])
         self.assertEqual(conflicts, {"REVENUE"})
 
+    def test_exact_cash_concepts_do_not_import_related_balances(self):
+        fact = dict(concept="us-gaap:IncreaseDecreaseInAccountsPayable", unit="USD", form_type="10-K",
+                    accession="A", fiscal_year=2020, fiscal_period="FY", period_end=date(2020,12,31),
+                    filing_date=date(2021,2,1), period_start=date(2020,1,1), numeric_value=-47)
+        document = {"accession":"A", "filed":"2021-02-01"}
+        broader = fact | dict(concept=fact["concept"]+"AndAccruedLiabilities", numeric_value=88)
+        records = [SimpleNamespace(**f) for f in (fact, fact, broader)]
+        values, conflicts = check.facts_for_year(records, 2020, document, check.CASH_TAGS)
+        self.assertEqual(values, {"payables":Decimal(-47)})
+        self.assertEqual(conflicts, set())
+        self.assertEqual(check.facts_for_year(records, 2020, document), ({},set()))
+        records.append(SimpleNamespace(**(fact|{"numeric_value":48})))
+        values, conflicts = check.facts_for_year(records, 2020, document, check.CASH_TAGS)
+        self.assertIsNone(values["payables"])
+        self.assertEqual(conflicts, {"PAYABLES"})
+
     def test_timezone_and_amendments(self):
         first = dict(accession="a", form="10-K", filed="2021-05-31", accepted="2021-06-01T03:59:59Z", xbrl="1")
         late = first | dict(accepted="2021-06-01T04:00:00Z")

@@ -22,6 +22,8 @@ export const library = {
   cash: ['decade.html', 'Fundamentals', '十年研究', 'cash flow profitability roa 现金流 基本面 盈利 A股'],
   cashCases: ['cash.html','Inventory and operating cash','库存和经营现金流','现金流拆解 存货 应收 应付 营运资金 现金转化 inventory working capital'],
   cashMethods: ['cash-accounts','Sources for cash flow adjustments','核对现金流分项和原页','cash sources 现金流分项 单位 递延所得税'],
+  cashForecast: ['cash-forecast.html','Forecasting next year’s operating cash','预测次年经营现金流','预测现金流 现金流预测 营运资金 加总 合计 存货 应收 应付 拆开 美国 沪深 排名 误差 cash forecast working capital prediction inventory'],
+  forecastMethods: ['cash-forecast','Operating cash forecast methods','复算现金流预测','现金流预测方法 稳健性 样本 日期 训练年 cash forecast methods training regression'],
   exits: ['exits.html','Missing prices','到期缺价','delisting suspension exit quote 涨跌停 停牌 退市 现金选择权 换股 确权 公告 转让'],
   exitMethods: ['exit-evidence','Exit dates and evidence','缺价核对与公告出处','qualifying close 退市整理 复牌'],
   vintage: ['vintages.html','US filings by year','美股年报版本','EdgarTools SEC 10-K 财报 时点 财报数据库 版本'],

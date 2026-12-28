@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 28 December 2026
 
+### Estimating next year’s operating cash
+
+For the [paired comparison](cash-forecast.md) we kept the existing SEC selectors, the mainland statement reader and the rank and ridge routines in `e351265`. The Java QR calculation is now shared with the R&D study. The two earlier R&D commands reproduced the previous results byte for byte. [EdgarTools 6.7.0](https://pypi.org/project/edgartools/6.7.0/) ([MIT](https://github.com/dgunning/edgartools)) independently read the same offline facts. This checks extraction. Caption scope needs a separate review.
+
+We checked [Ridge](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html) (BSD-3-Clause, [1.10.0 release](https://github.com/scikit-learn/scikit-learn/releases/tag/1.10.0)). Replacing an existing solver would still require identical samples and intercept and penalty conventions. Instead, the independent check uses [NumPy SVD](https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html) (BSD-3-Clause, [2.4.6 release](https://pypi.org/project/numpy/2.4.6/)). Compared on the same rows, all three calculations agreed within 1e-10. The reference packages remain optional. No data rights transfer with the software.
+
 ### Reconciling profit and operating cash
 
 The [cash flow cases](cash-accounts.md) need the original signed rows and note pages. We checked [JKP](https://github.com/bkelly-lab/jkp-data) (MIT code, [16 April 2026 update through December 2025](https://github.com/bkelly-lab/jkp-data/discussions/89), underlying data require separate access) and [Open Source Asset Pricing](https://www.openassetpricing.com/code/) (GPL-2.0 predictor code, [October 2026 release](https://www.openassetpricing.com/data/)). Both can help compare empirical factors. Neither replaces checking what each issuer puts in a line. We imported no code or observations. We kept Commons CSV 1.14.1 and Jackson Core 2.21.2 (Apache-2.0) from `aac9769`, the existing [playback control](playback.mjs) and a Decimal check on the same 24 rows. The comparison with the annual registry caught a filing date off by a day for Nintendo in 2022.
