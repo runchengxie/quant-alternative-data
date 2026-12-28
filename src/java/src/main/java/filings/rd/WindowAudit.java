@@ -32,23 +32,7 @@ public final class WindowAudit {
             return args.length == 2 ? 0 : 2;
         }
         try {
-            var samples = new TreeMap<String, List<Observation>>();
-            var seen = new HashSet<List<String>>();
-            var format = CSVFormat.RFC4180.builder().setHeader().setSkipHeaderRecord(true)
-                    .setDuplicateHeaderMode(DuplicateHeaderMode.DISALLOW).get();
-            try (var reader = Files.newBufferedReader(Path.of(args[1])); var csv = format.parse(reader)) {
-                if (!INPUT.equals(csv.getHeaderNames())) throw new IllegalArgumentException("Bad header");
-                for (var row : csv) {
-                    if (!row.isConsistent()) throw new IllegalArgumentException("Missing or extra column");
-                    String market = row.get("market"), year = row.get("year");
-                    if (!market.matches("CN|US") || !year.matches("202[0-4]") ||
-                            !seen.add(List.of(market, year, row.get("symbol")))) {
-                        throw new IllegalArgumentException("Out of scope or duplicate row");
-                    }
-                    samples.computeIfAbsent(market+year, k -> new ArrayList<>()).add(Observation.from(row));
-                }
-            }
-            if (samples.size() != 10) throw new IllegalArgumentException("Expected both markets and five years");
+            var samples = read(Path.of(args[1]));
             var csv = new CSVPrinter(out, CSVFormat.RFC4180);
             csv.printRecord("market", "year", "formed", "n", "single", "raw", "industry", "current",
                     "own", "trend", "ps_single", "ps_industry", "ps_current",
@@ -64,6 +48,27 @@ public final class WindowAudit {
             err.println("R&D audit failed: " + ex.getMessage());
             return 2;
         }
+    }
+
+    static TreeMap<String, List<Observation>> read(Path path) throws IOException {
+        var samples = new TreeMap<String, List<Observation>>();
+        var seen = new HashSet<List<String>>();
+        var format = CSVFormat.RFC4180.builder().setHeader().setSkipHeaderRecord(true)
+                .setDuplicateHeaderMode(DuplicateHeaderMode.DISALLOW).get();
+        try (var reader = Files.newBufferedReader(path); var csv = format.parse(reader)) {
+            if (!INPUT.equals(csv.getHeaderNames())) throw new IllegalArgumentException("Bad header");
+            for (var row : csv) {
+                if (!row.isConsistent()) throw new IllegalArgumentException("Missing or extra column");
+                String market = row.get("market"), year = row.get("year");
+                if (!market.matches("CN|US") || !year.matches("202[0-4]") ||
+                        !seen.add(List.of(market, year, row.get("symbol")))) {
+                    throw new IllegalArgumentException("Out of scope or duplicate row");
+                }
+                samples.computeIfAbsent(market+year, k -> new ArrayList<>()).add(Observation.from(row));
+            }
+        }
+        if (samples.size() != 10) throw new IllegalArgumentException("Expected both markets and five years");
+        return samples;
     }
 
     static List<Observation> eligible(List<Observation> sample) {
@@ -98,12 +103,21 @@ public final class WindowAudit {
 
     record Split(Integer size, Double low, Double high, Integer lostLow, Integer lostHigh) {}
 
-    static Split split(List<Observation> sample, double[] score) {
+    static List<Integer> ordered(List<Observation> sample, double[] score) {
         int n = sample.size()/5;
         var order = IntStream.range(0, sample.size()).boxed()
                 .sorted(Comparator.<Integer>comparingDouble(i -> score[i]).thenComparing(i -> sample.get(i).id()))
                 .toList();
         if (n < 6 || score[order.get(order.size()-n)]-score[order.get(n-1)] <= 1e-8) {
+            return List.of();
+        }
+        return order;
+    }
+
+    static Split split(List<Observation> sample, double[] score) {
+        int n = sample.size()/5;
+        var order = ordered(sample, score);
+        if (order.isEmpty()) {
             return new Split(null, null, null, null, null);
         }
         // No looking ahead when selecting extremes. Do not fill missing outcomes with the next issuer.

@@ -30,7 +30,7 @@ class WindowAuditTest {
     @Test void membershipIsFixedBeforeRemovingMissingOutcomes() {
         var sample = IntStream.range(0, 30)
             .mapToObj(i -> new Observation("x"+i, i<4?"small":"others", 0, i, i, 0,
-                    i==29?null:(double)i, null)).toList();
+                    i==29?null:(double)i, null, 1)).toList();
         assertEquals(26, WindowAudit.eligible(sample).size());
         var split = WindowAudit.split(sample, IntStream.range(0, 30).asDoubleStream().toArray());
         assertEquals(new WindowAudit.Split(6, 2.5, 26., 0, 1), split);

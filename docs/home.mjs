@@ -1,5 +1,5 @@
 import {drawGrowth} from './growth-plot.mjs';
-import {growthState,researchLink,slower} from './growth-model.mjs';
+import {growthState,researchLink,salesLink,slower} from './growth-model.mjs';
 import {industries, mapLink, topic, repo} from './library.mjs';
 import {constellation} from './orbit.mjs';
 import {copy,groups,stories} from './edition.mjs';
@@ -25,6 +25,8 @@ function link(key) {
 
 function chart() {
   const url=researchLink(view,lang);
+  $('follow').textContent=t.follow;
+  $('follow').href=salesLink(view,lang);
   for(const id of ['issue-link','headline']) $(id).href=url;
   drawGrowth($('comparison'),view,lang,next=>{
     view=next;

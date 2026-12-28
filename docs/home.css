@@ -16,6 +16,7 @@ main section,.spread {margin:0;padding:var(--gap) 0;border-top:2px solid var(--i
 .kicker {font-size:12px;text-transform:uppercase;font-weight:650;letter-spacing:.1em;line-height:1.4;color:var(--accent);white-space:pre-wrap}
 :lang(zh-CN) .kicker {font-size:14px;letter-spacing:.06em}
 .lead {align-self:center}
+#follow {display:block;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font:600 15px/1.5 var(--sans)}
 .lead h1 {margin:14px 0 18px}
 #intro {
   font:clamp(19px,1.6vw,23px)/1.45 var(--serif);max-width:36em;text-wrap:pretty;letter-spacing:-.005em

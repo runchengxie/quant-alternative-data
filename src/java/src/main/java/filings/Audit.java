@@ -6,6 +6,7 @@ import filings.exits.ExitAudit;
 import filings.exits.NoticeAudit;
 import filings.us.Vintages;
 import filings.rd.AnnualAudit;
+import filings.rd.SalesAudit;
 import filings.rd.WindowAudit;
 import filings.hk.ReportWindow;
 import java.io.IOException;
@@ -50,6 +51,7 @@ public final class Audit {
         if (args.length > 0 && args[0].equals("cn-exits")) return ExitAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("hk-report-window")) return ReportWindow.run(args, out, err);
         if (args.length > 0 && args[0].equals("rd-annual")) return AnnualAudit.run(args, out, err);
+        if (args.length > 0 && args[0].equals("rd-sales")) return SalesAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("rd-window")) return WindowAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("cn-notices")) return NoticeAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("cn-statements")) return StatementAudit.run(args, out, err);

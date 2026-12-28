@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 28 December 2026
 
+### Separating R&D from sales history
+
+For the [sales comparison](sales-control.md) we kept the same observations and rank regression at `71b80eb`. [Open Source Asset Pricing](https://www.openassetpricing.com/) (data update 28 October 2026) supplies a [research ability predictor](https://github.com/OpenSourceAP/CrossSection/blob/master/Signals/pyCode/Predictors/RDAbility.py) under GPL-2.0. It estimates a different relation between past R&D and sales. [Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded) (Apache-2.0, [0.5.1 on 26 October 2026](https://pypi.org/project/alphalens-reloaded/0.5.1/)) supports quantile and forward return studies. Our outcome is an operating growth rank. We keep companies without that outcome in the original groups.
+
+We used neither project’s code or data. [Java](../src/java/src/main/java/filings/rd/SalesAudit.java) checks the existing Python calculations. An optional [second implementation](../tests/check_rd_sales.py) using pandas 2.3.3 and NumPy 2.4.6 (both BSD-3-Clause) matched all correlations, overlaps and forecast errors on the same file.
+
 ### Dated Japanese and Hong Kong annual reports
 
 For the [case comparison](annual-accounts.md), we retained the earlier ledger at `e612623` and checked which year supplied each number. [EDINET Tools](https://github.com/matthelmer/edinet-tools) (MIT, repository push 13 October 2026) and [edinet2dataset](https://github.com/SakanaAI/edinet2dataset) (Apache-2.0, 6 March 2026) help locate filing metadata and structured facts. They cannot establish whether a narrative investment figure includes content or whether an accounting note covers only administration. Keep the report pages for those distinctions.

@@ -16,6 +16,12 @@ export function researchLink({market,year,stage},lang) {
   if(stage&&stage!=='current') params.set('stage',stage);
   return 'growth.html?'+params+'#'+lang;
 }
+export function salesLink({market,year,basis},lang) {
+  const params=new URLSearchParams({market});
+  if(year) params.set('year',year);
+  if(basis==='own') params.set('basis','own');
+  return 'sales.html?'+params+'#'+lang;
+}
 export function observations(market) {
   const {annual,summary}=results[market];
   const total=key=>annual.reduce((s,r)=>s+r.groups[key],0);

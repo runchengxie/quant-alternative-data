@@ -46,12 +46,12 @@ def corr(rows, x, y, controls=None):
     return correlation(a, b)
 
 
-def legs(rows, controls):
+def legs(rows, controls, signal="stock"):
     """Sort before observing outcomes. ID breaks a tie within a nonconstant score."""
     width = len(rows)//5
     if width < 6:
         return None
-    scores = sorted(zip(residuals(rows, "stock", controls), rows),
+    scores = sorted(zip(residuals(rows, signal, controls), rows),
                     key=lambda s: (s[0], s[1]["symbol"]))
     if scores[-width][0]-scores[width-1][0] <= 1e-8:
         return None

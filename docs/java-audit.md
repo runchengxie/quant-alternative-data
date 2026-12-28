@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Check what the forecast could use
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=SalesAuditTest test`. Follow the [test](../src/java/src/test/java/filings/rd/SalesAuditTest.java) from the current observations to the [training years](../src/java/src/main/java/filings/rd/LagForecast.java). For a 2024 forecast, 2022 is the last training cohort. Change a 2023 outcome in the synthetic input and check whether the 2024 prediction changes. See [the full calculation](sales-control.md) for the historical comparison.
+
 ## Recalculate a ratio and screen a local report index
 
 Follow the [eight-company example](annual-accounts.md) for an exercise with real public filings. In [AnnualAudit](../src/java/src/main/java/filings/rd/AnnualAudit.java), use the exact midpoint to check which component explains more than half the rise in the R&D ratio. A 50/50 split is unresolved. The [unit tests](../src/java/src/test/java/filings/rd/AnnualAuditTest.java) include products that overflow a Java `long`. Try `mvn -B -ntp -f src/java/pom.xml -Dtest=AnnualAuditTest,ReportWindowTest test`.
