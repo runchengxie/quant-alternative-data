@@ -1,6 +1,7 @@
 import {topic} from './library.mjs';
 
 const notes={
+  cash:['answer','cashMethods','Each chart uses one company’s reporting currency and fiscal year. A positive adjustment adds to operating cash.','每张图按一家公司的财年和原币种计算。正调整表示这一项增加经营现金流。'],
   discussion:['answer','discussionMethods','We compare the text between two headings. A missed heading leaves a blank. A detected change can come from tables or a template.','只比较两个标题之间的文字。标题没找到，变化值就留空。表格和模板也会影响得分。'],
   sales:['answer','salesMethods','Five annual comparisons. We can test forecasts in just the last three. Every company in the sample has reported R&D data.','五个财年都能比较排名，只有末三年能检查预测。样本仍要求公司有研发数据。'],
   growth:['answer','rdMethods','Five fiscal years per market. We compare companies within each market. The bars measure sales growth.','每个市场各看五年，分组和排名都在当地完成。柱子表示收入增速，不能拿来估算股票回报。'],

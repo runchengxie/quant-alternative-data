@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="Follow cash flow through inventory, receivables and payables at Lenovo, Nintendo, Tagen Group and Texas Instruments. Six original reports per company.">
+  <title>Does less inventory mean more cash? · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="cash.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="cash.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <div class="rubric" id="rubric"></div>
+  <h1 id="title">Does less inventory mean more cash?</h1>
+  <p id="answer">Follow the inventory, receivables and payables adjustments in 24 annual reports.</p>
+  <div id="firms" role="group"></div>
+  <section>
+    <div class="heading">
+      <h2 id="chart"></h2>
+      <div id="view" role="group"><button id="annual"></button><button id="change"></button></div>
+    </div>
+    <div class="select-time">
+      <button id="play"></button>
+      <div class="ruler">
+        <input type="range" min="2020" max="2025" step="1" id="scrub">
+        <div id="ticks"></div>
+      </div>
+    </div>
+    <div class="split">
+      <figure aria-labelledby="chart">
+        <div id="unit-row"><strong id="asof"></strong><div id="legend"></div></div>
+        <div id="waterfall"></div>
+        <figcaption id="explain"></figcaption>
+      </figure>
+      <aside id="observation" class="detail" aria-live="polite" aria-atomic="true">
+        <h3 id="combined"></h3>
+        <div><span id="sum"></span> <span id="unit"></span></div>
+        <p id="why"></p>
+        <div id="context"></div>
+      </aside>
+    </div>
+    <div id="filings" class="sources"></div>
+    <details id="numbers">
+      <summary id="exact"></summary>
+      <table><caption id="table-unit"></caption><thead id="columns"></thead><tbody id="ledger"></tbody></table>
+    </details>
+    <div class="footnotes">
+      <p id="scope"></p>
+      <p id="residual"></p>
+    </div>
+  </section>
+  <section id="question">
+    <h2 id="use"></h2>
+    <p id="logic"></p>
+    <details id="check-next"><summary id="future"></summary><div id="outcome"></div></details>
+    <p id="limit"></p>
+    <div class="sources" id="research"></div>
+  </section>
+  <nav class="pages"></nav>
+  <noscript><a href="cash-accounts.md">Check the amounts and source reports</a></noscript>
+</main>
+</body>
+</html>

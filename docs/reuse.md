@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 28 December 2026
 
+### Reconciling profit and operating cash
+
+The [cash flow cases](cash-accounts.md) need the original signed rows and note pages. We checked [JKP](https://github.com/bkelly-lab/jkp-data) (MIT code, [16 April 2026 update through December 2025](https://github.com/bkelly-lab/jkp-data/discussions/89), underlying data require separate access) and [Open Source Asset Pricing](https://www.openassetpricing.com/code/) (GPL-2.0 predictor code, [October 2026 release](https://www.openassetpricing.com/data/)). Both can help compare empirical factors. Neither replaces checking what each issuer puts in a line. We imported no code or observations. We kept Commons CSV 1.14.1 and Jackson Core 2.21.2 (Apache-2.0) from `aac9769`, the existing [playback control](playback.mjs) and a Decimal check on the same 24 rows. The comparison with the annual registry caught a filing date off by a day for Nintendo in 2022.
+
 ### Reading the pages that resisted extraction
 
 The [follow-up](statement-recovery.md) kept the `bd6d9a0` layouts and isolated Poppler 26.12.0. [pdfplumber](https://github.com/jsvine/pdfplumber) (MIT, [0.11.11, 21 November 2026](https://pypi.org/project/pdfplumber/0.11.11/)) can help inspect character positions in digital PDFs. It cannot establish group scope from a missing label or read a scan with no text layer. We retained [Commons CSV 1.14.1](https://commons.apache.org/proper/commons-csv/changes.html) (Apache-2.0, 27 July 2025) and compared Java and Python decimal conversions on identical receipts. No extractor changed. The [discussion retries](discussion.md) used the same tool with a longer time limit on two files.

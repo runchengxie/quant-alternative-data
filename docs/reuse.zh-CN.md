@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 28 日
 
+### 从利润算到经营现金流
+
+[四家公司](cash-accounts.zh-CN.md)要保留原报的符号和附注页码。查看了 [JKP](https://github.com/bkelly-lab/jkp-data)（代码 MIT，[2026 年 4 月 16 日宣布数据已更新至 2025 年 12 月](https://github.com/bkelly-lab/jkp-data/discussions/89)，底层数据另需权限）和 [Open Source Asset Pricing](https://www.openassetpricing.com/code/)（指标代码 GPL-2.0，[2026 年 10 月版](https://www.openassetpricing.com/data/)）。两者适合对照因子定义，各公司的科目范围仍需逐页查。未引入其代码或数据。沿用 `aac9769` 的 Commons CSV 1.14.1、Jackson Core 2.21.2（均为 Apache-2.0）和[播放控件](playback.mjs)。用 Decimal 对同一组 24 行复算。与已有年报目录比对时发现任天堂 2022 年的提交日抄早了一天，已按原件更正。
+
 ### 核对程序没读到的原页
 
 [这轮补查](statement-recovery.zh-CN.md)沿用 `bd6d9a0` 的版面文件和隔离运行的 Poppler 26.12.0。[pdfplumber](https://github.com/jsvine/pdfplumber)（MIT，[2026 年 11 月 21 日发布 0.11.11](https://pypi.org/project/pdfplumber/0.11.11/)）可以检查电子版 PDF 的字符位置，无法判定缺失的合并口径，也读不出没有文字层的扫描件。我们继续使用 [Commons CSV 1.14.1](https://commons.apache.org/proper/commons-csv/changes.html)（Apache-2.0，2025 年 7 月 27 日），用同一批回执比较 Java 和 Python 的十进制换算。提取程序没有改动。[两份年报的讨论章节](discussion.zh-CN.md)也只延长了单独复查的时间。

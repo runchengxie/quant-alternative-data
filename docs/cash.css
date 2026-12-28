@@ -1,0 +1,104 @@
+#firms {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px}
+#firms button,#view button,#ticks button {
+  border:none;border-radius:0;padding:9px 0;color:var(--muted);text-align:left;line-height:1.35
+}
+#firms button {display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap;font-size:17px;font-weight:600}
+#firms span {font:13px/1.25 var(--mono)}
+#firms+section {margin:0}
+#firms button:is(:hover,[aria-pressed=true]),#view button:is(:hover,[aria-pressed=true]),#ticks button:is(:hover,[aria-pressed=true]){
+  color:var(--link);box-shadow:inset 0 -3px
+}
+.heading,#view,#unit-row,#legend,.select-time {display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap}
+.heading,#unit-row {justify-content:space-between}
+.heading h2 {margin:0;text-wrap:balance}
+#view button {font-size:15px}
+#view button:disabled {opacity:.5;cursor:default;box-shadow:none}
+.select-time {gap:22px;margin:25px 0 30px;flex-wrap:nowrap}
+#play {font-size:15px;padding:6px 11px;min-width:5em}
+.ruler {flex:1;min-width:0}
+#ticks {display:flex;justify-content:space-between}
+#ticks button {font:15px/1.35 var(--mono);padding:3px 0}
+#scrub {display:block;margin:0 auto;width:calc(100% - 20px);accent-color:var(--link);cursor:ew-resize;height:23px}
+#unit-row,#legend,figcaption,.footnotes p,:lang(zh-CN) .footnotes p,#observation a,#filings div,#limit,:lang(zh-CN) #limit {
+  font:14px/1.7 var(--sans);color:var(--muted)
+}
+figure {margin:0}
+#asof {color:var(--ink);font-weight:600}
+#legend {gap:0 12px}
+#legend b {font-weight:400}
+#legend i {display:inline-block;margin-right:5px;width:11px;height:11px}
+.total i {background:var(--ink)}
+.plus i {background:var(--print)}
+.minus i {background:var(--comparison-hatch);border:1px solid var(--bar)}
+#waterfall {margin:14px 0;font-variant-numeric:tabular-nums}
+.step {display:grid;grid-template-columns:8em minmax(0,1fr) 6.7em;gap:0 14px;align-items:center;min-height:46px}
+.step:last-child {border-block:1px solid var(--border);font-weight:600}
+.step:last-child b {font-weight:600}
+.step b {text-align:right;font:16px/1.4 var(--mono)}
+.step .plot {height:100%;position:relative;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.plot::before {content:'';position:absolute;left:var(--zero);height:100%;border-left:1px solid var(--border)}
+.step:nth-last-child(n+3) .plot::after {
+  content:'';position:absolute;left:var(--end);top:50%;height:100%;border-left:1px dashed var(--border)
+}
+.step i {position:absolute;top:calc(50% - 9px);height:18px;left:var(--left);width:var(--span);z-index:1}
+#observation #sum {font:clamp(33px,3.05vw,44px)/1.4 var(--serif);color:var(--link);font-variant-numeric:lining-nums}
+#observation p,:lang(zh-CN) #observation p {color:var(--ink);font-size:16px}
+#observation a {color:var(--link)}
+#context {display:grid;gap:6px}
+#filings {align-items:normal;flex-direction:column;gap:7px;margin:22px 0}
+#filings div {display:flex;align-items:baseline;gap:3px 18px;flex-wrap:wrap}
+#filings a {font-weight:500}
+details {margin:20px 0}
+main #numbers,main #check-next {padding:12px 0;border-block:1px solid var(--rule)}
+main summary {cursor:pointer;color:var(--link);font-weight:600}
+#ledger th,thead th,td {padding:7px 0 7px 16px;border-bottom:1px solid var(--rule);font-weight:400}
+caption {text-align:left;font-weight:600;margin-bottom:5px}
+table {margin:15px 0;width:100%;border-collapse:collapse;font:15px/1.5 var(--sans);text-align:right}
+th:first-child {text-align:left;padding-left:0!important}
+td {font:15px/1.5 var(--mono)}
+tbody tr:last-child>* {border-bottom:0;font-weight:600!important}
+.footnotes p,:lang(zh-CN) .footnotes p {margin:5px 0;max-width:62em}
+#question {border-top:1px solid var(--ink)}
+#check-next {max-width:730px}
+#outcome p {margin:10px 0;font-size:16px}
+#research {margin-top:18px}
+@media(max-width:910px) {
+  #firms {gap:0 12px}
+  #firms button {font-size:15px}
+  #firms span {display:none}
+}
+@media(max-width:740px) {
+  #firms {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #firms span {display:inline}
+  #firms button {font-size:16px;gap:3px 8px;padding:10px 0}
+  table,thead,tbody,tbody tr,tbody th {display:block}
+  thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #columns {display:block;font-size:0}
+  #columns th {display:inline;padding:0;border:0}
+  tbody tr {padding:10px 0;border-bottom:1px solid var(--rule)}
+  #ledger th {padding:0 0 3px;border:none;font-weight:600}
+  #ledger td {display:flex;justify-content:space-between;padding:2px 0;gap:12px;border:0}
+  td::before {content:attr(data-label);font:14px/1.45 var(--sans);color:var(--muted)}
+  .step {grid-template-columns:6.7em minmax(0,1fr) 7em;gap:0 10px;font-size:15px}
+}
+@media(max-width:520px) {
+  .select-time {gap:9px;margin:15px 0 21px;align-items:start}
+  #firms span {display:none}
+  #ticks button {font-size:13px;min-height:28px}
+  #play {font-size:14px;min-width:0;padding:5px 7px;margin-top:6px}
+  #scrub {width:calc(100% - 16px)}
+  .step {grid-template-columns:minmax(0,1fr) auto;gap:0;min-height:60px;font-size:15px}
+  .step .plot {grid-area:2/1/3/3;height:24px}
+  .step i {height:15px;top:calc(50% - 7.5px)}
+  .step b {font-size:15px}
+  .step:nth-last-child(n+3) .plot::after {height:12px}
+  #chart {font-size:24px}
+  #waterfall {margin-top:8px}
+  #unit-row {align-items:start;gap:2px;flex-direction:column}
+}
+@media print {
+  #firms button[aria-pressed=false],#view button[aria-pressed=false],.select-time {display:none}
+  #firms {display:block}
+  #waterfall {print-color-adjust:exact}
+  main #numbers {break-inside:avoid}
+}

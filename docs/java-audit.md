@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Follow a payment through two statements
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=CashAccountsTest test`. The [test](../src/java/src/test/java/filings/cash/CashAccountsTest.java) covers negative steps, changes between consecutive reports and unsafe intermediate totals. Follow [CashAccounts](../src/java/src/main/java/filings/cash/CashAccounts.java) from decimal input to an integer number of fen. Compare the result of `java -jar src/java/target/filing-audit.jar cash-accounts artifacts/studies/cash-accounts.csv` with [the published data](cash-accounts.mjs). [See the six years of statements](cash-accounts.md).
+
 ## Check what the forecast could use
 
 Run `mvn -B -ntp -f src/java/pom.xml -Dtest=SalesAuditTest test`. Follow the [test](../src/java/src/test/java/filings/rd/SalesAuditTest.java) from the current observations to the [training years](../src/java/src/main/java/filings/rd/LagForecast.java). For a 2024 forecast, 2022 is the last training cohort. Change a 2023 outcome in the synthetic input and check whether the 2024 prediction changes. See [the full calculation](sales-control.md) for the historical comparison.

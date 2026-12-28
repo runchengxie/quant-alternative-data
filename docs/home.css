@@ -36,6 +36,22 @@ main section,.spread {margin:0;padding:var(--gap) 0;border-top:2px solid var(--i
 #notes p {font-size:16px;line-height:1.52;color:var(--muted);text-wrap:pretty}
 :lang(zh-CN) #notes h2 {letter-spacing:0;line-height:1.4;font-size:clamp(20px,1.72vw,27px)}
 :lang(zh-CN) #notes p {line-height:1.75}
+#cash-story {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--gap)}
+#cash-story h2 {font-size:clamp(29px,2.6vw,42px);text-wrap:balance;margin:12px 0;line-height:1.15}
+#cash-title {color:var(--ink)}
+#cash-deck {max-width:34em;font-size:17px}
+#cash-links {margin-top:14px;font-size:15px;gap:2px 18px;font-weight:600}
+#cash-links a {padding:3px 0}
+#cash-caption {font-size:15px;font-weight:600;margin-bottom:10px}
+#cash-adjustments>div {display:grid;grid-template-columns:8em minmax(0,1fr) 5em;gap:0 10px;align-items:center;font-size:15px}
+:lang(zh-CN) #cash-adjustments>div {grid-template-columns:5em minmax(0,1fr) 4em}
+#cash-adjustments>div:last-child {border-top:1px solid var(--rule);font-weight:600}
+#cash-adjustments b {font:15px/1.4 var(--mono);text-align:right}
+#cash-adjustments span+span {position:relative;height:42px}
+#cash-adjustments span+span::before {content:"";position:absolute;left:50%;height:100%;border-left:1px solid var(--border)}
+#cash-adjustments i {position:absolute;top:13px;height:16px}
+#cash-adjustments .in {left:50%;background:var(--print)}
+#cash-adjustments .out {right:50%;background:var(--comparison-hatch);border:1px solid var(--bar)}
 #industry {display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:center}
 #sector,#library-title {font-size:clamp(32px,3.2vw,46px)}
 #sector {margin:12px 0 14px}
@@ -73,7 +89,7 @@ footer {border-top:3px double var(--ink);display:flex;flex-wrap:wrap;margin-top:
   #industry-list {gap:0 14px;font-size:14px}
 }
 @media(max-width:800px) {
-  .spread,#industry {grid-template-columns:minmax(0,1fr)}
+  .spread,#cash-story,#industry {grid-template-columns:minmax(0,1fr)}
   .lead h1,:lang(zh-CN) .lead h1 {font-size:clamp(36px,7.2vw,52px)}
   #intro {max-width:none}
   #notes {border:0;padding:0}
@@ -86,6 +102,8 @@ footer {border-top:3px double var(--ink);display:flex;flex-wrap:wrap;margin-top:
 @media(max-width:560px) {
   #measure {font-size:16px}
   #industry-list {font-size:15px;gap:0 16px}
+  #cash-adjustments>div {grid-template-columns:7.7em minmax(0,1fr) 5.2em;font-size:13px;gap:6px}
+  #cash-adjustments b {font-size:13px}
   #browse {grid-template-columns:minmax(0,1fr)}
   #notes img {float:none;margin:0 auto 14px;height:auto;max-width:85%}
   #comparison figcaption {align-items:start}
@@ -93,7 +111,8 @@ footer {border-top:3px double var(--ink);display:flex;flex-wrap:wrap;margin-top:
   #finder {padding:5px 8px;font-size:14px}
 }
 @media print {
-  .spread,#industry {break-inside:avoid}
+  .spread,#cash-story,#industry {break-inside:avoid}
+  #cash-adjustments {print-color-adjust:exact}
   #directory,#finder,#orb button,footer nav {display:none}
 }
 
