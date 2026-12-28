@@ -6,6 +6,10 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 一次会计变更，为什么会影响两次比较？
+
+运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=InventoryAuditTest test`。在 [InventoryAudit](../src/java/src/main/java/filings/inventory/InventoryAudit.java) 里沿着政策变更前后各查一份年报。改用平均库存时，为什么还要多查一年？用 Python [独立复算 40 份报告](inventory.zh-CN.md)。
+
 ## 先定公司，再看退出价
 
 读 [CashPricesTest](../src/java/src/test/java/filings/cash/CashPricesTest.java)。有个例子里所有退出价都缺，两组仍然各有六家公司。这时有报价公司的平均值该显示什么？运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=CashPricesTest,CashForecastTest test`，再试试[另一套合成检查](cash-prices.zh-CN.md)。

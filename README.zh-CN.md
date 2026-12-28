@@ -2,6 +2,8 @@
 
 [English](README.md) · [打开互动图表](https://runchengxie.com/quant-alternative-data/#zh) · [半导体产业图谱](https://runchengxie.com/quant-alternative-data/industry.html#zh)
 
+库存多了，销售跟得上吗？[日股和港股五家公司](https://runchengxie.com/quant-alternative-data/inventory.html#zh)有 15 次库存金额和天数一起升。次年收入增长了 11 次，其中 8 次毛利率也没降。[看原表和算法](docs/inventory.zh-CN.md)
+
 过去研发花得多，次年收入涨得更快吗？在[沪深 A 股和美股样本](https://runchengxie.com/quant-alternative-data/growth.html#zh)中，选哪一年的收入做分母，会改变结论。可以用[日股和港股八家公司的年报](https://runchengxie.com/quant-alternative-data/spending.html#zh)试算。[查看算法和局限](docs/rd-markets.zh-CN.md)
 
 汇川技术在 2024 年年报里把直线执行器列为开发中。下一份年报写的是验证阶段。客户下单了吗？我们[逐页对照了两份年报](docs/pilot.zh-CN.md)，还没找到能确认订单或客户验收的记录。用这类研发进展预测经营表现或股票收益，效果还有待检验。

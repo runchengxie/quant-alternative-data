@@ -1,6 +1,6 @@
 import {topic} from './library.mjs';
 import {annual,cashLink} from './cash-model.mjs';
-import {companies,issuerName,caseLink,reportsLink} from './rd-companies.mjs';
+import {companies,issuerName,caseLink,reportsLink,manufacturers,inventoryLink} from './rd-companies.mjs';
 import {filings} from './rd-cases.mjs';
 import {annualFilings} from './rd-annual.mjs';
 import {el,choices} from './growth-plot.mjs';
@@ -178,6 +178,8 @@ function show() {
   $('case-note').textContent=view==='history'?
     (company==='netease'&&year<2020?t.prelisting:t.archive):t.companyNote[company];
   $('case-sources').replaceChildren(...references(r));
+  if(manufacturers.includes(company))$('case-sources').append(
+    link(topic('inventory',lang).name+' →',inventoryLink(company,lang,year)));
   if(annual(company,year)) $('case-sources').append(link(topic('cashCases',lang).name+' →',cashLink(company,year,lang)));
   $('rule').textContent=t.weight+' '+(r.stock!=null?t.reading(fmt.rate(r.stock),fmt.rate(r.own)):t.tooShort);
 }

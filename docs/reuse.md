@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 28 December 2026
 
+### Inventory and demand
+
+The [inventory cases](inventory.md) reuse the dated register and issuer checks in `2fc3d92`. Compare [FinanceToolkit’s days calculation](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/ratios/efficiency_model.py) (MIT, [2.4.5 release](https://github.com/JerBouma/FinanceToolkit/releases/tag/v2.4.5)) on identical inputs. For all 33 comparable annual levels, the average of opening and closing inventory divided by current cost times 365 matched the published calculation. We checked the formula, without installing the package. A standard ratio cannot identify a change in revenue recognition. [JKP](https://github.com/bkelly-lab/jkp-data) (MIT code, [December 2025 update](https://github.com/bkelly-lab/jkp-data/discussions/89)) is useful for later broad tests. Its panels cannot replace the selected original filings or issuer notes. No data or code imported.
+
 ### From operating forecasts to price differences
 
 For the [private comparison](cash-prices.md) we reviewed [JKP](https://github.com/bkelly-lab/jkp-data) (MIT code, [December 2025 data update](https://github.com/bkelly-lab/jkp-data/discussions/89)) and [Open Source Asset Pricing](https://www.openassetpricing.com/code/) (GPL-2.0 predictor code, [October 2026 release](https://www.openassetpricing.com/data/)). They document how to compare characteristic sorts. Their universes, timing and prices do not reproduce our same-company experiment. We use neither dataset nor any of their code. Their data have separate terms.

@@ -4,6 +4,9 @@
 
 ### 2026 年 12 月 28 日 UTC
 
+- [x] 核对五家制造企业的[库存和销售](inventory.zh-CN.md)。30 次对照有 27 次未跨越会计口径变更。用[同一批 21 次对照](inventory.html?company=lenovo&year=2024&basis=average#zh)比较两种天数算法。
+- [ ] 查爱德万测试两次库存增加时的订单、出货和存货减值。扩大样本前，请第二位读者复核 40 份原报及政策附注。
+
 - [x] 核算四家公司 [24 份当年合并报表](cash-accounts.zh-CN.md)和 20 组同比变化。[联想截至 2023 年 3 月的一年](cash.html?company=lenovo&year=2023#zh)存货减少，三项合计仍占用 2.28 亿美元。
 - [x] 用沪深 A 股 22,127 条、美股 113 条公司年度记录[检验经营现金流预测](cash-forecast.zh-CN.md)。沪深六年均是合计更准。[美股 2022 年](cash-forecast.html?market=US&year=2022#zh)影响主要比较的方向。样本不足的年份仍可查。
 - [x] [本地价格检查](cash-prices.zh-CN.md)覆盖合计、分项和控制其他因素后三种比较。核对 36 组结果并复现上次分项检查。没有公开收益或股票名单。

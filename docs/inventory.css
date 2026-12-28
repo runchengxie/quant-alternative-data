@@ -1,0 +1,79 @@
+.stock-chart {padding-top:8px}
+.playbar {display:flex;align-items:center;gap:14px;padding:12px 0;margin:8px 0;border-block:1px solid var(--rule)}
+.playbar button {min-width:5em}
+.playbar span {font-weight:600;white-space:nowrap}
+.playbar input {flex:1;min-width:0;accent-color:var(--print);height:28px;cursor:pointer}
+#result dd {text-align:right}
+#result dl {grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:14px}
+#result .sources,.guide,:lang(zh-CN) .guide,#documents p,:lang(zh-CN) #documents p {font:14px/1.7 var(--sans)}
+.guide,#documents p {color:var(--muted)}
+#scope-filter {margin-bottom:15px}
+#gridLegend {margin-top:0}
+table {width:100%;border-collapse:collapse;line-height:1.45;font-size:14px}
+th,td {border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+thead th {font-weight:500;color:var(--muted)}
+#cases {table-layout:fixed;margin:6px 0 15px;text-align:center}
+#cases th {padding:6px 2px}
+#cases tr :first-child:not(button) {width:24%;text-align:left}
+#cases td {padding:3px}
+#cases button {display:block;width:100%;border:0;border-radius:0;min-height:41px;white-space:nowrap;color:var(--ink);padding:6px 0;font:600 17px/1 var(--mono)}
+#cases .build {background:color-mix(in srgb,var(--print) 14%,transparent);box-shadow:inset 0 -3px var(--print)}
+#cases .gap {color:var(--muted);font-weight:400}
+#cases button:is(:hover,[aria-pressed=true]) {outline:1.5px solid currentColor;outline-offset:-1px}
+#chosen {margin:16px 0 5px;font-size:15px;font-variant-numeric:tabular-nums}
+#read {padding:5px 0;border:0;color:var(--link);font:600 15px/1.6 var(--sans)}
+#read:hover {text-decoration:underline}
+.stat {display:inline-grid;margin:10px 8px 10px 0;font-size:14px}
+#compare table {margin-block:6px 12px}
+#compare th {font-weight:400;text-align:left}
+#compare td,#compare thead th+th {white-space:nowrap;text-align:right;padding:5px 2px 5px 5px}
+#compare tr:nth-child(3) :is(th,td) {font-weight:700}
+#compare tr:nth-child(4) th {padding-top:9px}
+#compare tr:nth-child(4) td {padding-top:9px}
+.stat b {display:block;color:var(--accent);font:clamp(21px,1.6vw,26px)/1.5 var(--serif)}
+#bridge {margin:17px 0 8px}
+#bridge>div {display:grid;grid-template-columns:40% minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;font-size:15px}
+#bridge span+span {background:var(--track)}
+#bridge i {display:block;height:17px;background:var(--bar)}
+#bridge>div:nth-child(2) i {background:var(--print)}
+#bridge>div:nth-child(3) i {background:var(--comparison-hatch)}
+#bridge b {display:block;min-width:6.4em;text-align:right}
+.record-title {display:flex;align-items:baseline;justify-content:space-between;gap:6px 24px;flex-wrap:wrap}
+#units,#extra {margin:14px 0}
+#statements :is(th,td) {text-align:right;padding:12px 3px}
+#statements tr th:first-child {text-align:left}
+#statements .current {background:color-mix(in srgb,var(--ink) 5%,transparent)}
+#extra summary {cursor:pointer;color:var(--link)}
+#documents p {margin:.35em 0;overflow-wrap:anywhere}
+@media(max-width:1080px) {
+  #statements tbody {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 6%}
+  #statements thead {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+  #statements tr {display:block;border-top:1px solid var(--ink);padding:7px}
+  #statements :is(td,th) {padding:6px 0}
+  #statements td {display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}
+  #statements td::before {content:attr(data-label);color:var(--muted)}
+  #statements tbody th {display:block;text-align:left}
+}
+@media(max-width:600px) {
+  #statements tbody {grid-template-columns:minmax(0,1fr)}
+  .playbar {gap:10px;font-size:14px}
+  .playbar button {min-width:4em;padding:5px 8px}
+  #cases {font-size:12px}
+  #cases td,#cases th {padding:2px 1px}
+  #cases button {font-size:14px}
+  #cases thead th {font-size:11px}
+  #scope-filter .choices {gap:6px 12px}
+  #bridge>div {grid-template-columns:1fr auto;gap:6px;font-size:14px}
+  #bridge>div>span:first-child {grid-column:1/-1}
+  #bridge i {height:14px}
+}
+@media(max-width:389px) {
+  #cases tr :first-child:not(button) {width:22%;overflow-wrap:anywhere}
+  #cases button {font-size:13px}
+  #cases thead th {font-size:10px}
+}
+@media print {
+  .playbar,#read,#scope-filter button[aria-pressed=false] {display:none}
+  #statements {break-inside:auto}
+  #statements tbody {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
