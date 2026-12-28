@@ -1,6 +1,6 @@
 # 导入公告索引
 
-[English](filings.md)
+[English](filings.md) · [批量下载 SEC 财务数据与错误提醒](sec-batch.zh-CN.md)
 
 在仓库根目录运行。将 RAW 指向输入目录，OUT 指向仓库外新建的任务目录。只传入查询结果页。示例按六位证券代码命名巨潮文件，按发行人分目录保存 SEC 文件。
 

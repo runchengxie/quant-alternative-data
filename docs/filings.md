@@ -1,6 +1,6 @@
 # Import archived filing indexes
 
-[简体中文](filings.zh-CN.md)
+[简体中文](filings.zh-CN.md) · [CompanyFacts downloads and alerts](sec-batch.md)
 
 From the repository root, set RAW to the input directory and OUT to a new task directory outside Git. Supply only archived query pages. The example assumes six-digit CNINFO filenames and one SEC issuer per folder.
 
