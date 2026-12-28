@@ -51,7 +51,7 @@ java -jar src/java/target/filing-audit.jar artifacts/studies/filings.csv "$PDF_R
 
 ## 用 Java 读合并利润表
 
-从 [StatementAudit.java](../src/java/src/main/java/filings/cn/StatementAudit.java) 的版面指纹检查读到 [Heading.java](../src/java/src/main/java/filings/cn/Heading.java) 和 [Layout.java](../src/java/src/main/java/filings/cn/Layout.java)。在 [LayoutTest.java](../src/java/src/test/java/filings/cn/LayoutTest.java) 中互换集团和母公司表头，或把本年金额留空，先判断为什么该拒绝取数，再运行测试。私有输入见[复算指南](statement-recovery.zh-CN.md)。每份年报输出七行，退出码非零时不要使用部分结果。
+从 [StatementAudit.java](../src/java/src/main/java/filings/cn/StatementAudit.java) 的版面指纹检查读到 [Heading.java](../src/java/src/main/java/filings/cn/Heading.java) 和 [Layout.java](../src/java/src/main/java/filings/cn/Layout.java)。在 [LayoutTest.java](../src/java/src/test/java/filings/cn/LayoutTest.java) 中互换集团和母公司表头，或把本年金额留空，先判断为什么该拒绝取数，再运行测试。私有输入见[复算指南](statement-recovery.zh-CN.md)。默认每份年报输出七行。加上 `--revenue-parts` 后，每份另出一行分项核对结果。参照 [RevenuePartsTest.java](../src/java/src/test/java/filings/cn/RevenuePartsTest.java)，试着把本年营业收入挪到上年列，检查 [RevenueParts.java](../src/java/src/main/java/filings/cn/RevenueParts.java) 为什么会拒绝它。两种模式退出码非零时都不要使用部分结果。
 
 ```sh
 mvn -B -ntp -f src/java/pom.xml -Dtest=LayoutTest,StatementAuditTest test

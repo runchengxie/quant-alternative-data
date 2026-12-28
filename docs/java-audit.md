@@ -51,7 +51,7 @@ Read [ExitWindow.java](../src/java/src/main/java/filings/exits/ExitWindow.java) 
 
 ## Read a consolidated income statement
 
-Follow [StatementAudit.java](../src/java/src/main/java/filings/cn/StatementAudit.java) from the layout digest into [Heading.java](../src/java/src/main/java/filings/cn/Heading.java) and [Layout.java](../src/java/src/main/java/filings/cn/Layout.java). In [LayoutTest.java](../src/java/src/test/java/filings/cn/LayoutTest.java), swap the group and parent labels or blank a current-year column. Predict why the amount must be withheld, then run the tests. The [replay guide](statement-recovery.md) explains the private inputs. The reader emits seven rows per filing. Discard partial output on any nonzero exit.
+Follow [StatementAudit.java](../src/java/src/main/java/filings/cn/StatementAudit.java) from the layout digest into [Heading.java](../src/java/src/main/java/filings/cn/Heading.java) and [Layout.java](../src/java/src/main/java/filings/cn/Layout.java). In [LayoutTest.java](../src/java/src/test/java/filings/cn/LayoutTest.java), swap the group and parent labels or blank a current-year column. Predict why the amount must be withheld, then run the tests. The [replay guide](statement-recovery.md) explains the private inputs. The default reader emits seven rows per filing. With `--revenue-parts` it emits one separate result per filing. In [RevenuePartsTest.java](../src/java/src/test/java/filings/cn/RevenuePartsTest.java), move current revenue into the previous year’s column. Trace why [RevenueParts.java](../src/java/src/main/java/filings/cn/RevenueParts.java) rejects it. Discard partial output on any nonzero exit in either mode.
 
 ```sh
 mvn -B -ntp -f src/java/pom.xml -Dtest=LayoutTest,StatementAuditTest test

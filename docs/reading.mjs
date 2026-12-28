@@ -1,5 +1,6 @@
 import {reports, example, articleLink, sourceLink, difference, money, groups, sample, same, table} from './reading-model.mjs';
 import {copy} from './reading-copy.mjs';
+import {comparisons,comparison,change,compareLink} from './comparatives.mjs';
 import {topic} from './library.mjs';
 
 const el=id=>document.getElementById(id);
@@ -8,31 +9,103 @@ const make=(kind,text='')=>{
   node.textContent=text;
   return node;
 };
-const current=example(new URLSearchParams(location.search).get('code'));
 let selected=-1;
 
-function filing(lang,t) {
-  const item=t.topics[current.code];
-  el('series').textContent=t.series;
-  el('folio').textContent=current.code+'   /   '+t.fiscal;
+function versionView(record,lang,t) {
+  const h=t.history,item=h.items[record.id];
+  el('folio').textContent=record.code;
   el('title').textContent=item.title;
   document.title=item.title+' · Filing Atlas';
   el('standfirst').textContent=item.intro;
+  el('years').hidden=false;
+  el('year-label').textContent=h.choose;
+  const select=el('year');
+  select.replaceChildren(...comparisons.map(c=>new Option(h.items[c.id].name,c.id)));
+  select.value=record.id;
+  select.onchange=()=>{
+    history.replaceState(history.state,'',compareLink(comparison(select.value),lang));
+    filing(lang,t);
+  };
+  el('spread').classList.add('paired');
+  el('issuer').textContent=item.name;
+  el('label').textContent=h.heading;
+  el('units').textContent=h.columns[0];
+  el('later').hidden=false;
+  el('later').textContent=h.columns[1];
+  el('entries').replaceChildren(...record.rows.map((row,i)=>{
+    const tr=make('tr'),th=make('th',item.labels[i]);
+    th.scope='row';
+    if(i===record.index) tr.className='focus';
+    tr.append(th,...row.map((amount,column)=>{
+      const td=make('td',money(amount,0,lang));
+      td.dataset.label=h.columns[column];
+      return td;
+    }));
+    return tr;
+  }));
+  el('sources').replaceChildren(...[record.original,record.later].map((doc,i)=>{
+    const date=new Intl.DateTimeFormat(lang==='zh'?'zh-CN':'en-GB',{dateStyle:'medium',timeZone:'UTC'});
+    const page=doc.through?doc.page+'–'+doc.through:doc.page;
+    const link=make('a',h.columns[i]+' · '+date.format(new Date(doc.date))+' · '+h.source(page));
+    link.href=sourceLink(doc);
+    return link;
+  }));
+  el('annotation').textContent=h.difference;
+  el('number').textContent=(change(record)/(lang==='zh'?1e6:1e8)).toLocaleString(lang,
+    {minimumFractionDigits:2,maximumFractionDigits:2});
+  el('scale').textContent=t.small;
+  el('explanation').textContent=item.note;
+  el('comparative-note').textContent=h.intro;
+}
+
+function filing(lang,t) {
+  const params=new URLSearchParams(location.search);
+  const pair=comparison(params.get('compare'));
+  const report=example(params.get('code'));
+  const current=example(report.code,params.get('year'));
+  el('series').textContent=t.series;
   el('cases').setAttribute('aria-label',t.cases);
   el('cases').replaceChildren(...reports.map((report,i)=>{
     const a=make('a');
     a.append(make('span','0'+(i+1)),t.topics[report.code].tab);
     a.href=articleLink(report.code,lang);
-    if(report===current) a.setAttribute('aria-current','page');
+    if(!pair&&report.code===current.code) {
+      a.setAttribute('aria-current','page');
+      a.href=articleLink(current.code,lang,current.year);
+    }
     return a;
   }));
-  el('issuer').textContent=current[lang]+'  /  '+t.fiscal;
+  const link=make('a');
+  link.append(make('span','0'+(reports.length+1)),t.history.tab);
+  link.href=compareLink(pair??comparisons[0],lang);
+  if(pair) link.setAttribute('aria-current','page');
+  el('cases').append(link);
+  if(pair) return versionView(pair,lang,t);
+  const fiscal=t.fiscal(current.year??2024);
+  const item=t.topics[current.code];
+  el('folio').textContent=current.code+'   /   '+fiscal;
+  el('title').textContent=item.title;
+  document.title=item.title+' · Filing Atlas';
+  el('standfirst').textContent=item.intro;
+  el('years').hidden=!report.prior;
+  if(report.prior) {
+    el('year-label').textContent=t.year;
+    const select=el('year');
+    select.replaceChildren(...[report.prior.year,report.year].map(y=>new Option(String(y),String(y))));
+    select.value=String(current.year);
+    select.onchange=()=>{
+      history.replaceState(history.state,'',articleLink(current.code,lang,select.value));
+      filing(lang,t);
+    };
+  }
+  el('issuer').textContent=current[lang]+'  /  '+fiscal;
   el('label').textContent=t.label;
   el('units').textContent=t.units[current.scale===6?1:0];
   el('entries').replaceChildren(...current.entries.map((amount,i)=>{
     const tr=make('tr'),th=make('th',item.labels[i]);
     th.scope='row';
-    if(i&&current.code==='600875') tr.className='part';
+    if(i&&current.entries.length===4) tr.classList.add('part');
+    if(i===1&&current.measure==='line') tr.classList.add('focus');
     tr.append(th,make('td',money(amount,current.scale,lang)));
     return tr;
   }));
@@ -42,10 +115,12 @@ function filing(lang,t) {
     {dateStyle:'medium',timeZone:'UTC'}).format(new Date(current.date));
   el('annotation').textContent=item.annotation;
   const gap=difference(current);
-  el('number').textContent=current.measure==='expense' ? money(gap,6,lang) :
-    (gap/(lang==='zh'?1e10:1e11)).toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2});
-  el('scale').textContent=current.measure==='expense'?t.million:t.billion;
-  el('explanation').textContent=item.note;
+  const line=current.measure==='line';
+  const divisor=line?(lang==='zh'?1e6:1e8):(lang==='zh'?1e10:1e11);
+  el('number').textContent=gap===null?t.blank:current.measure==='expense'?money(gap,6,lang):
+    (gap/divisor).toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2});
+  el('scale').textContent=gap===null?'':line?t.small:current.measure==='expense'?t.million:t.billion;
+  el('explanation').textContent=item.notes?.[current.year]??item.note;
 }
 
 function draw(t) {

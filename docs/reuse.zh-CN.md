@@ -4,6 +4,14 @@
 
 立项、进入新研究阶段、重大方法变更和刷新基准时，复查本地负责人和上游工具，记录依据再决定是否切换。没有新增定时联网任务。数据与模型权利另行核对。
 
+## 2026 年 12 月 28 日
+
+### 营收分项
+
+复查了 [tabula-java](https://github.com/tabulapdf/tabula-java)（MIT，仓库推送日期为 2025 年 3 月 19 日）、[PDFBox](https://github.com/apache/pdfbox)（Apache-2.0，2026 年 12 月 27 日）和 [FinGLM](https://github.com/MetaGLM/FinGLM)（2024 年 5 月 8 日，查阅的仓库元数据未标出统一许可证）。推送日期无法说明具体表格的解析质量或训练数据授权。
+
+Tabula 和 PDFBox 可以另行提取表格单元和位置。FinGLM 提供了处理中文财报的例子。三者都无法替我们判定参考记录对应的原报版本、列和公告日。[分项核对](statement-recovery.zh-CN.md)需要沿用相同的 Poppler 版面，因此保留原有 Java 读法，另出分项结果，用相同 251 份输入复算。未引入新依赖、模型或数据，未比较工具间的准确率。
+
 ## 2026 年 12 月 27 日
 
 ### 核对披露日

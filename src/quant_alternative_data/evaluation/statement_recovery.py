@@ -15,6 +15,7 @@ from ..storage import git_marker
 from .benchmarks.run import sample
 from .benchmarks.score import completed, matches, supplement
 from .income_check import cents, index_income
+from . import revenue_parts
 from .statement_check import FIELDS, load_indexes
 
 
@@ -319,7 +320,15 @@ def run(args):
     if args.visual:
         files["visual"] = args.visual
         readings = visual_rows(args.visual, docs, args.folder, indexes)
-    result = summary(verified_rows(docs, args.folder, args.candidates, indexes), readings, args.details)
+    rows = list(verified_rows(docs, args.folder, args.candidates, indexes))
+    readings = list(readings)
+    result = summary(rows, readings, args.details)
+    if args.parts:
+        if not args.visual:
+            raise ValueError("The component comparison requires the original visual readings")
+        files["parts"] = args.parts
+        result["revenue_parts"] = revenue_parts.assess(
+            args.parts, args.folder, rows, readings, indexes["report"], published)
     result["reference"] = {
         field: Counter(reference(d, field, indexes[table])[0] for d in docs if relevant(d["group"], field))
         for field, (table, _) in COLUMNS.items()
@@ -345,7 +354,17 @@ def page_module(result):
                          "opposite": row.get("opposite_sign", 0) + readings.get("opposite_sign", 0),
                          "unavailable": result["reference"][field].get("no_reference", 0)}
     data = {"revenue": cases, "statements": GROUPS["both"] + GROUPS["statements"], "fields": fields}
-    return "// Reviewed development counts. Rebuild with statement-recovery compare --page.\n" + \
+    options = ""
+    if "revenue_parts" in result:
+        queue = result["revenue_parts"]["queue"]
+        total = cases["total_java"] + cases["total_visual"]
+        if (set(queue) - revenue_parts.SKIPPED - {"confirmed", "reference_check"}
+                or any(type(n) is not int or n < 0 for n in queue.values())
+                or sum(queue.values()) != total):
+            raise ValueError("Incomplete component comparison")
+        data["parts"] = {"checked": total, "confirmed": queue.get("confirmed", 0)}
+        options = " --parts PARTS.csv"
+    return f"// Reviewed development counts. Rebuild with statement-recovery compare{options} --page.\n" + \
            "export const counts = " + json.dumps(data, indent=2, sort_keys=True) + ";"
 
 
@@ -364,6 +383,8 @@ def main():
         else:
             cmd.add_argument("candidates", type=Path, help="Complete Java output CSV")
             cmd.add_argument("--visual", type=Path, help="Separate private page readings for unlocated tables")
+            cmd.add_argument("--parts", type=Path,
+                             help="Second-pass Java revenue components, requires --visual")
             output = cmd.add_mutually_exclusive_group()
             output.add_argument("--details", action="store_true", help="Include private review queue")
             output.add_argument("--page", action="store_true", help="Print reviewed public counts module")

@@ -7,8 +7,10 @@ import {findTopics} from '../docs/library.mjs';
 import {copy} from '../docs/reading-copy.mjs';
 
 test('Only same-field readings enter the 243-case numerator',()=>{
-  assert.deepEqual(groups.map(g=>g[1]),[179,13,47,4]);
-  assert.equal(same,192);
+  assert.deepEqual(groups.map(g=>g[1]),[179,13,4,43,4]);
+  assert.equal(same,196);
+  assert.equal(counts.parts.checked,counts.revenue.total_visual+counts.revenue.total_java);
+  assert.equal(counts.parts.checked,groups[2][1]+groups[3][1]);
   assert.equal(sample,243);
   assert.equal(counts.revenue.total_visual,2);
   assert.equal(counts.revenue.different_date,1);
@@ -28,8 +30,30 @@ test('Totals, group columns and expense signs agree with the original units',()=
   assert.deepEqual(reports.map(sourceLink),[
     'https://static.cninfo.com.cn/finalpage/2025-04-30/1223414665.PDF#page=94',
     'https://static.cninfo.com.cn/finalpage/2025-04-24/1223244113.PDF#page=141',
-    'https://static.cninfo.com.cn/finalpage/2025-03-29/1222948804.PDF#page=123'
+    'https://static.cninfo.com.cn/finalpage/2025-03-29/1222948804.PDF#page=123',
+    'https://static.cninfo.com.cn/finalpage/2025-02-28/1222663037.PDF#page=72'
   ]);
+});
+
+test('Separate originals keep a blank operating revenue line distinct from zero',()=>{
+  const now=example('600816'),then=example('600816','2023');
+  assert.equal(now.year,2024);
+  assert.equal(then.year,2023);
+  assert.equal(example('600816','2022'),now);
+  assert.equal(example('600115','2023'),reports[2]);
+  assert.equal(sourceLink(then),'https://static.cninfo.com.cn/finalpage/2024-04-25/1219800752.PDF#page=77');
+  assert.equal(now.entries[0],now.entries[1]+now.entries[2]+now.entries[3]);
+  assert.equal(then.entries[0],then.entries[2]+then.entries[3]);
+  assert.equal(difference(now),468468468);
+  assert.equal(then.entries[1],null);
+  assert.equal(difference(then),null);
+  for(const lang of ['zh','en']) {
+    assert.equal(money(null,0,lang),copy[lang].blank);
+    assert.equal(money(0,0,lang),'0.00');
+    assert.equal(articleLink(now.code,lang,2023),'reading.html?code=600816&year=2023#'+lang);
+    assert.ok(copy[lang].topics[now.code].notes[then.year]);
+    assert.ok(copy[lang].topics[now.code].notes[now.year]);
+  }
 });
 
 test('Each statement field retains 70 prior failures including unavailable references',()=>{
@@ -45,7 +69,7 @@ test('Each statement field retains 70 prior failures including unavailable refer
 for(const lang of ['zh','en']) {
   test('Reading guide search and labels · '+lang,()=>{
     const t=copy[lang];
-    assert.ok(t.countTitle(same,sample).includes('192'));
+    assert.ok(t.countTitle(same,sample).includes('196'));
     assert.equal(t.columns.length,table[0].length);
     assert.equal(t.legend.length,groups.length);
     assert.equal(t.details.length,groups.length);

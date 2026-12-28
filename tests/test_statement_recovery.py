@@ -72,6 +72,16 @@ class ReferenceTest(unittest.TestCase):
         self.assertNotIn("private", text)
         self.assertEqual(json.loads(text.split(" = ")[1][:-1])["fields"]["rd_expenses"],
                          {"visual": 10, "java": 13, "opposite": 8, "unavailable": 0})
+        result["revenue_parts"] = {"queue": {"confirmed": 4, "other_layout": 43},
+                                   "crosscheck": {"private": 100}}
+        text = audit.page_module(result)
+        self.assertNotIn("private", text)
+        self.assertEqual(json.loads(text.split(" = ")[1][:-1])["parts"],
+                         {"checked": 47, "confirmed": 4})
+        result["revenue_parts"]["queue"]["confirmed"] = 3
+        with self.assertRaises(ValueError):
+            audit.page_module(result)
+        del result["revenue_parts"]
         result["revenue_partition"]["java"] -= 1
         result["revenue_partition"]["unknown"] = 1
         with self.assertRaises(ValueError):
@@ -82,6 +92,7 @@ class ReferenceTest(unittest.TestCase):
                                  "statement-recovery", "compare", "--help"],
                                 check=True, capture_output=True, text=True)
         self.assertIn("--visual", result.stdout)
+        self.assertIn("--parts", result.stdout)
 
 
 class QueueTest(unittest.TestCase):

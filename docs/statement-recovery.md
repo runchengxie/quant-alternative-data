@@ -1,8 +1,8 @@
 # What happened to the 243 revenue gaps?
 
-[简体中文](statement-recovery.zh-CN.md) · [Read three filings](reading.html#en) · [First comparison](parser-benchmark.md) · [Java guide](java-audit.md)
+[简体中文](statement-recovery.zh-CN.md) · [Explore four examples](reading.html#en) · [First comparison](parser-benchmark.md) · [Java guide](java-audit.md)
 
-We found **192 matches** on both consolidated operating revenue and actual announcement date. Java found 179. Reading original pages added 13. For 47 more reports only the separate total operating revenue field matched. The remaining four lack an explicit consolidated heading or a matching date. The original 243 stay in the denominator.
+In **196 of 243 filings**, consolidated operating revenue and the actual announcement date both matched the reference. Java found 179 and direct page readings added 13. Checking the component lines identified four more. Only total operating revenue matched in 43 others. Four still lack an explicit consolidated heading or a matching date.
 
 ## Which figure belongs in a series?
 
@@ -11,6 +11,16 @@ We found **192 matches** on both consolidated operating revenue and actual annou
 - [China Eastern Airlines, FY2024, p. 123](https://static.cninfo.com.cn/finalpage/2025-03-29/1222948804.PDF#page=123) prints R&D expense as (343) in millions of yuan. Preserve the deduction before comparing with a positive expense magnitude. R&D expense excludes other kinds of R&D investment.
 
 The [illustrations](reading-model.mjs) transcribe selected public rows in integer fen. The site restores the source precision for presentation. The separate [counts](statement-counts.mjs) contain no private reference amounts.
+
+## Which four lines could we verify on 28 December 2026 UTC?
+
+We returned to the same 251 layouts. The seven original Java results per report stayed byte for byte identical. A [second Java pass](../src/java/src/main/java/filings/cn/RevenueParts.java) uses the two year columns on the consolidated total to locate the four lines immediately below it. It requires the printed current-year operating revenue, the expected line labels through fees and commissions, and the next cost heading. The printed components must add up. The reader never solves for a missing value. A separate [Python check](../src/quant_alternative_data/evaluation/revenue_parts.py) reopens the pinned layout, verifies the line positions and signed amounts, then matches both revenue figures on **one** type 1 record with the same actual announcement date.
+
+Across 251 layouts, 64 passed both checks. Only four of the 64 came from the 47 with a previously confirmed total alone. See [002010, FY2023, p. 80](https://static.cninfo.com.cn/finalpage/2024-04-23/1219739992.PDF#page=80), [002489, FY2024, p. 65](https://static.cninfo.com.cn/finalpage/2025-04-22/1223185024.PDF#page=65), [600855, FY2024, p. 86](https://static.cninfo.com.cn/finalpage/2025-04-29/1223364118.PDF#page=86) and [600816, FY2024, p. 72](https://static.cninfo.com.cn/finalpage/2025-02-28/1222663037.PDF#page=72). A note number can precede the amount. The last example gives CNY 4,684,684.68 in operating revenue against a total of CNY 310,333,741.81.
+
+The remaining 43 include 39 other layouts and two page readings without a machine-readable total. [000987, p. 106](https://static.cninfo.com.cn/finalpage/2025-04-03/1222992196.PDF#page=106) identifies main business revenue. [600816, FY2023, p. 77](https://static.cninfo.com.cn/finalpage/2024-04-25/1219800752.PDF#page=77) leaves operating revenue blank. We do not substitute a subtotal, infer zero, or compute growth from a blank base. [Switch financial years](reading.html?code=600816&year=2023#en) to check both originals.
+
+The lack of a group heading needs separate review. [600452, p. 120](https://static.cninfo.com.cn/finalpage/2025-04-18/1223129529.PDF#page=120) marks the subsidiary item inapplicable and [601860, p. 32](https://static.cninfo.com.cn/finalpage/2025-04-25/1223278035.PDF#page=32) reports no controlled subsidiaries. [000001, p. 30](https://static.cninfo.com.cn/finalpage/2016-03-10/1202033390.PDF#page=30) addresses major subsidiaries only. The explicit group-heading rule still excludes all three. No reviewer labels or hidden cases entered this pass.
 
 ## What was checked on 26 December 2026 UTC?
 
@@ -57,9 +67,10 @@ python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S
 For the optional visual pass retain a private UTF-8 CSV with columns `sha256,year,field,page,basis,currency,scale,amount,step`. Use the original PDF digest, fiscal year, supported field, one-based physical page, `consolidated,CNY`, unit exponent (0, 3, 4 or 6), signed yuan and display increment in yuan. Each field is eligible only once, only for its original gap and only after `empty_text` or `no_heading`. Verify a page against the PDF before recording it. The validator checks receipt consistency and cannot judge the transcription.
 
 ```sh
-python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S" "$W" "$W/candidates.csv" --visual "$W/visual-v1.csv" --details > "$W/review.json"
-python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S" "$W" "$W/candidates.csv" --visual "$W/visual-v1.csv" --page > "$W/statement-counts.mjs"
+java -jar src/java/target/filing-audit.jar cn-statements "$W/layouts.csv" "$W/layout" --revenue-parts > "$W/parts.csv"
+python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S" "$W" "$W/candidates.csv" --visual "$W/visual-v1.csv" --parts "$W/parts.csv" --details > "$W/review.json"
+python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S" "$W" "$W/candidates.csv" --visual "$W/visual-v1.csv" --parts "$W/parts.csv" --page > "$W/statement-counts.mjs"
 cmp "$W/statement-counts.mjs" docs/statement-counts.mjs
 ```
 
-The reviewed run has 251 receipts and 1,757 field outcomes. SHA-256 prefixes are `923d89be39f6` for the re-extracted manifest, `c1a1fb86ec56` for Java output, `a3b3c7e19c9e` for visual receipts and `aeaf1438f3fb` for the public module. Keep source reports, layouts, reference exports, page readings and review lists private. Only publish reviewed counts and linked examples.
+The reviewed run has 251 receipts and 1,757 field outcomes. SHA-256 prefixes are `923d89be39f6` for the re-extracted manifest, `c1a1fb86ec56` for Java output, `a3b3c7e19c9e` for visual receipts `769761ef592c` for the component receipts and `c4623b376f15` for the public module. Omit `--parts` to reproduce the earlier `aeaf1438f3fb`. Keep source reports, layouts, reference exports, page readings and review lists private. Only publish reviewed counts and linked examples.
