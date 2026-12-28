@@ -59,6 +59,8 @@ COMMANDS = {
     "cn-collect": "collection.cn_collect",
     "fy25-gaps": "collection.fy25_gaps",
     "sec-watch": "collection.sec_watch",
+    "market-queue": "collection.market_queue",
+    "sec-bulk": "collection.sec_bulk",
     "sec-batch": "collection.sec_batch",
     "sec-collect": "collection.sec_collect",
     "sec-window": "collection.sec_window",
