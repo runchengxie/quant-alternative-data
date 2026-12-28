@@ -53,6 +53,8 @@ function cashStory() {
     return a;
   }));
   $('cash-caption').textContent=caption;
+  $('cash-test').textContent=t.accounts.forecast;
+  $('cash-test').href=topic('cashForecast',lang).href;
   const {amounts,unit}=annual('lenovo',2023);
   const changes=[...amounts.slice(1,4),signedTotal(amounts)];
   const range=Math.max(...changes.map(Math.abs));

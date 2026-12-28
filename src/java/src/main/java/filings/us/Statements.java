@@ -9,7 +9,13 @@ import java.util.stream.Collectors;
 
 /** All amounts are unscaled US dollars. Missing and conflicting values never become zero. */
 final class Statements {
-    enum Metric { REVENUE, PROFIT, ASSETS, OCF, RD }
+    enum Metric { REVENUE, PROFIT, ASSETS, OCF, RD, INVENTORY, RECEIVABLES, PAYABLES }
+    // Deltas as filed, before the sign convention of the cash reconciliation.
+    static final Map<String,Metric> CASH_TAGS = Map.of(
+        "IncreaseDecreaseInInventories", Metric.INVENTORY,
+        "IncreaseDecreaseInAccountsReceivable", Metric.RECEIVABLES,
+        "IncreaseDecreaseInAccountsPayable", Metric.PAYABLES
+    );
     static final Map<String,Metric> TAGS = Map.of(
         "RevenueFromContractWithCustomerExcludingAssessedTax", Metric.REVENUE,
         "Revenues", Metric.REVENUE,

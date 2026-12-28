@@ -176,7 +176,7 @@ function render(){
     return item;
   }));
   const related=k=>{const r=topic(k,lang);return link(r.name+(r.external?' ↗':''),r.href)};
-  $('research').replaceChildren(related('cashMethods'),link(t.paper,
+  $('research').replaceChildren(related('cashForecast'),related('cashMethods'),link(t.paper,
     'https://www.gsb.stanford.edu/faculty-research/publications/accruals-prediction-future-cash-flows'));
   document.querySelector('.pages').replaceChildren(...['cash','investing','spending','overview'].map(related));
   refresh();

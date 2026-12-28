@@ -6,6 +6,10 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 从报表读到预测误差
+
+运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=CashForecastTest,SecPanelTest test`。先看 [CashEntry](../src/java/src/main/java/filings/cash/CashEntry.java) 如何处理金额，再看 [CashForecast](../src/java/src/main/java/filings/cash/CashForecast.java) 何时能用哪些记录，最后看 [RankRidge](../src/java/src/main/java/filings/model/RankRidge.java) 怎么计算。试试 29 条和 30 条配对记录的差别。少一个次年结果，当年的输入排名必须保持不变。[独立复算方法](cash-forecast.zh-CN.md)。
+
 ## 跟着两张报表看一笔钱
 
 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=CashAccountsTest test`。[测试](../src/java/src/test/java/filings/cash/CashAccountsTest.java)覆盖负调整、相邻年度之差和超出安全范围的中间值。顺着 [CashAccounts](../src/java/src/main/java/filings/cash/CashAccounts.java) 看一笔人民币如何从小数元变成整数分。把 `java -jar src/java/target/filing-audit.jar cash-accounts artifacts/studies/cash-accounts.csv` 的输出和[网页数据](cash-accounts.mjs)相比。[查六年的原页](cash-accounts.zh-CN.md)。

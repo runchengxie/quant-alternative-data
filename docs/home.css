@@ -42,6 +42,7 @@ main section,.spread {margin:0;padding:var(--gap) 0;border-top:2px solid var(--i
 #cash-deck {max-width:34em;font-size:17px}
 #cash-links {margin-top:14px;font-size:15px;gap:2px 18px;font-weight:600}
 #cash-links a {padding:3px 0}
+#cash-test {display:block;font-size:16px;font-weight:600;line-height:1.55;border-top:1px solid var(--rule);padding-top:12px;margin-top:12px}
 #cash-caption {font-size:15px;font-weight:600;margin-bottom:10px}
 #cash-adjustments>div {display:grid;grid-template-columns:8em minmax(0,1fr) 5em;gap:0 10px;align-items:center;font-size:15px}
 :lang(zh-CN) #cash-adjustments>div {grid-template-columns:5em minmax(0,1fr) 4em}

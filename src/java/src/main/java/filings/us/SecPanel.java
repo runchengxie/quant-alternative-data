@@ -44,6 +44,11 @@ final class SecPanel {
     }
 
     static List<Observation> build(Map<String, Issuer> issuers, Path folder) throws IOException {
+        return build(issuers, folder, Statements.TAGS);
+    }
+
+    private static List<Observation> build(Map<String, Issuer> issuers, Path folder,
+                                           Map<String, Statements.Metric> tags) throws IOException {
         var panel = new ArrayList<Observation>();
         for (var entry : issuers.entrySet()) {
             var issuer = entry.getValue();
@@ -56,7 +61,7 @@ final class SecPanel {
                 if (choice.status().equals("original"))
                     originals.put(choice.filing().accession(), new Statements(choice.filing()));
             }
-            String received = CompanyFacts.read(folder, entry.getKey(), originals);
+            String received = CompanyFacts.read(folder, entry.getKey(), originals, tags);
             chosen.forEach((year, choice) -> {
                 var values = choice.status().equals("original")
                         ? originals.get(choice.filing().accession()) : new Statements(null);
@@ -67,18 +72,29 @@ final class SecPanel {
     }
 
     static void run(Path index, Path folder, PrintStream out) throws IOException {
+        run(index, folder, out, false);
+    }
+
+    static void run(Path index, Path folder, PrintStream out, boolean cash) throws IOException {
         // Finish every input and receipt check before writing any observations.
-        var panel = build(read(index), folder);
+        var panel = build(read(index), folder, cash ? Statements.CASH_TAGS : Statements.TAGS);
         var csv = new CSVPrinter(out, CSVFormat.RFC4180);
-        csv.printRecord("cik", "sic", "audit", "year", "status", "amendments", "accession", "filed",
-                "accepted", "received", "revenue", "profit", "assets", "ocf", "rd", "conflicts");
+        List<Statements.Metric> columns = cash ? List.of(INVENTORY, RECEIVABLES, PAYABLES)
+                : List.of(REVENUE, PROFIT, ASSETS, OCF, RD);
+        var header = new ArrayList<>(List.of("cik", "sic", "audit", "year", "status", "amendments",
+                "accession", "filed", "accepted", "received"));
+        for (var metric : columns) header.add(metric.name().toLowerCase(java.util.Locale.ROOT));
+        header.add("conflicts");
+        csv.printRecord(header);
         for (var r : panel) {
             var filing = r.choice.filing();
             var v = r.values;
-            csv.printRecord(r.cik, r.sector, r.audit, r.year, r.choice.status(), r.choice.amendments(),
-                    filing == null ? "" : filing.accession(), filing == null ? "" : filing.filed(),
-                    filing == null ? "" : filing.accepted(), r.acquired,
-                    v.get(REVENUE), v.get(PROFIT), v.get(ASSETS), v.get(OCF), v.get(RD), v.conflicts());
+            var fields = new ArrayList<Object>(List.of(r.cik, r.sector, r.audit, r.year, r.choice.status(),
+                    r.choice.amendments(), filing == null ? "" : filing.accession(), filing == null ? "" : filing.filed(),
+                    filing == null ? "" : filing.accepted(), r.acquired));
+            for (var metric : columns) fields.add(v.get(metric));
+            fields.add(v.conflicts());
+            csv.printRecord(fields);
         }
         csv.flush();
     }

@@ -19,12 +19,19 @@ CONCEPTS = {
 }
 BY_TAG = {"us-gaap:"+name: k for k, tags in CONCEPTS.items() for name in tags}
 
+# Unmodified XBRL signs. The operating cash study reverses the two asset increases later.
+CASH_TAGS = {
+    "us-gaap:IncreaseDecreaseInInventories": "inventory",
+    "us-gaap:IncreaseDecreaseInAccountsReceivable": "receivables",
+    "us-gaap:IncreaseDecreaseInAccountsPayable": "payables",
+}
 
-def facts_for_year(facts, year, filing):
+
+def facts_for_year(facts, year, filing, by_tag=BY_TAG):
     """Select the amount at the original accession, never a later comparative."""
     found = defaultdict(set)
     for f in facts:
-        key = BY_TAG.get(f.concept)
+        key = by_tag.get(f.concept)
         if not key or f.unit != "USD" or f.form_type != "10-K" or f.accession != filing["accession"]:
             continue
         if f.fiscal_year != year or f.fiscal_period != "FY" or f.period_end != date(year, 12, 31):
@@ -62,7 +69,7 @@ def original(rows, year):
     return "original" if valid[0]["xbrl"] == "1" else "non_xbrl", valid[0], amendments
 
 
-def read_company(folder, cik):
+def read_company(folder, cik, by_tag=BY_TAG):
     from edgar.entity.parser import EntityFactsParser
     name = f"CIK{cik}.json"
     meta = json.loads((folder/(name+".meta")).read_bytes())
@@ -79,12 +86,13 @@ def read_company(folder, cik):
     # Group once per company. The per-year filing window is enforced separately.
     by_accession = defaultdict(list)
     for f in facts.query().by_form_type("10-K").as_of(date(2026, 5, 31)).execute():
-        if f.concept in BY_TAG:
+        if f.concept in by_tag:
             by_accession[f.accession].append(f)
     return by_accession, meta["received_at"]
 
 
-def check(index, folder, panel):
+def check(index, folder, panel, by_tag=BY_TAG):
+    concepts = set(by_tag.values())
     from importlib.metadata import version
     inputs, enrolled, actual = defaultdict(list), {}, {}
     with index.open(encoding="utf-8", newline="") as source:
@@ -104,7 +112,7 @@ def check(index, folder, panel):
         raise ValueError("Changed cohort or missing observations")
     matched = 0
     for cik, (sic, audit) in enrolled.items():
-        company, received = read_company(folder, cik)
+        company, received = read_company(folder, cik, by_tag)
         for year in WINDOW:
             r = actual[cik, year]
             status, document, amendments = original(inputs[cik, year], year)
@@ -118,12 +126,12 @@ def check(index, folder, panel):
                 raise ValueError("Accession mismatch")
             values, conflicts = ({}, set())
             if status == "original":
-                values, conflicts = facts_for_year(company[r["accession"]], year, document)
+                values, conflicts = facts_for_year(company[r["accession"]], year, document, by_tag)
             if set(filter(None, r["conflicts"].split("|"))) != conflicts:
                 raise ValueError(f"Unreconciled conflict for {cik}/{year}")
-            for key in CONCEPTS:
+            for key in concepts:
                 if values.get(key) != (Decimal(r[key]) if r[key] else None):
                     raise ValueError(f"Amount mismatch for {key} at {cik}/{year}")
                 matched += int(bool(r[key]))
-    return dict(edgartools=version("edgartools"), firms=len(enrolled), checks=len(actual)*len(CONCEPTS),
+    return dict(edgartools=version("edgartools"), firms=len(enrolled), checks=len(actual)*len(concepts),
                 populated=matched, observations=len(actual), panel_sha256=hashlib.sha256(panel.read_bytes()).hexdigest())

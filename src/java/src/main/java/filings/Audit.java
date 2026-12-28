@@ -1,6 +1,7 @@
 package filings;
 
 import filings.cash.CashAccounts;
+import filings.cash.CashForecast;
 import filings.cn.StatementAudit;
 import filings.cn.DiscussionAudit;
 import filings.exits.ExitAudit;
@@ -40,6 +41,7 @@ public final class Audit {
             out.println(AnnualAudit.HELP);
             out.println(SalesAudit.HELP);
             out.println(CashAccounts.HELP);
+            out.println(CashForecast.HELP);
             out.println(ReportWindow.HELP);
             out.println(ExitAudit.HELP);
             out.println(NoticeAudit.HELP);
@@ -54,6 +56,7 @@ public final class Audit {
         }
         if (args.length > 0 && args[0].equals("cn-exits")) return ExitAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("hk-report-window")) return ReportWindow.run(args, out, err);
+        if (args.length > 0 && args[0].equals("cash-forecast")) return CashForecast.run(args, out, err);
         if (args.length > 0 && args[0].equals("cash-accounts")) return CashAccounts.run(args, out, err);
         if (args.length > 0 && args[0].equals("rd-annual")) return AnnualAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("rd-sales")) return SalesAudit.run(args, out, err);

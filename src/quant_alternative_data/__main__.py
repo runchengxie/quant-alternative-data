@@ -23,6 +23,7 @@ COMMANDS = {
     "income-check": "evaluation.income_check",
     "decade": "evaluation.decade",
     "rd-markets": "evaluation.rd_comparison",
+    "cash-forecast": "evaluation.cash_forecast",
     "rd-sales": "evaluation.rd_sales",
     "rd-annual": "evaluation.rd_annual",
     "rd-cases": "evaluation.rd_cases",

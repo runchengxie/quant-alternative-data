@@ -53,4 +53,4 @@ node --test tests/cash-accounts.test.mjs
 
 [Java](../src/java/src/main/java/filings/cash/CashAccounts.java)把人民币换算成整数分，其余数值保留原表单位。[Python](../tests/test_cash_accounts.py)用 Decimal 复算，包括联想六年的利息和所得税扣减。计算通过只能说明算术一致，仍需第二位读者对着原报独立核对抄录。
 
-[Barth、Cram 和 Nelson（2001）](https://www.gsb.stanford.edu/faculty-research/publications/accruals-prediction-future-cash-flows)研究了拆开这些科目对预测未来现金流有没有帮助。每年四家公司不足以回答这个问题，也不能据此推断股票收益。另见[研发研究](annual-accounts.zh-CN.md)和[现金流与盈利预测](decade.zh-CN.md)。
+[Barth、Cram 和 Nelson（2001）](https://www.gsb.stanford.edu/faculty-research/publications/accruals-prediction-future-cash-flows)研究了拆开这些科目对预测未来现金流有没有帮助。每年四家公司不足以回答这个问题，也不能据此推断股票收益。我们用更多沪深和美股公司[另做了预测检验](cash-forecast.zh-CN.md)。另见[研发研究](annual-accounts.zh-CN.md)和[现金流与盈利预测](decade.zh-CN.md)。

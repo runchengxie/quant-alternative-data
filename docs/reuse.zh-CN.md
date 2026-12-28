@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 28 日
 
+### 预测次年经营现金流
+
+[同样本预测](cash-forecast.zh-CN.md)沿用 `e351265` 的 SEC 筛选、沪深报表读取、排名和岭回归算法。Java 的 QR 分解现在与研发研究共用，原有两条研发命令复算结果逐字节一致。[EdgarTools 6.7.0](https://pypi.org/project/edgartools/6.7.0/)（[MIT](https://github.com/dgunning/edgartools)）独立读取同一批离线数据，能核对取值，科目范围仍需另查。
+
+查看了 [Ridge](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html)（BSD-3-Clause，[1.10.0 版](https://github.com/scikit-learn/scikit-learn/releases/tag/1.10.0)）。即使替换现有求解器，仍需对齐样本、截距和惩罚项。保留原算法，另用 [NumPy 奇异值分解](https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html)（BSD-3-Clause，[2.4.6 版](https://pypi.org/project/numpy/2.4.6/)）复核。三种算法在同一输入上的差异都在 1e-10 以内。复核库无需装在主程序中，软件许可也不包含数据权限。
+
 ### 从利润算到经营现金流
 
 [四家公司](cash-accounts.zh-CN.md)要保留原报的符号和附注页码。查看了 [JKP](https://github.com/bkelly-lab/jkp-data)（代码 MIT，[2026 年 4 月 16 日宣布数据已更新至 2025 年 12 月](https://github.com/bkelly-lab/jkp-data/discussions/89)，底层数据另需权限）和 [Open Source Asset Pricing](https://www.openassetpricing.com/code/)（指标代码 GPL-2.0，[2026 年 10 月版](https://www.openassetpricing.com/data/)）。两者适合对照因子定义，各公司的科目范围仍需逐页查。未引入其代码或数据。沿用 `aac9769` 的 Commons CSV 1.14.1、Jackson Core 2.21.2（均为 Apache-2.0）和[播放控件](playback.mjs)。用 Decimal 对同一组 24 行复算。与已有年报目录比对时发现任天堂 2022 年的提交日抄早了一天，已按原件更正。

@@ -28,6 +28,8 @@
 
 从[联想 2023 年](cash.html?company=lenovo&year=2023#zh)进入。切到[天健集团的同比变化](cash.html?company=tagen&year=2024&view=change#zh)，展开明细，核对金额精度与[原始记录](../artifacts/studies/cash-accounts.csv)。更正抄录后按[说明复算](cash-accounts.zh-CN.md)。
 
+在[经营现金流预测页](cash-forecast.html?market=US&year=2022&test=extra&exclude=1#zh)切换年份、比较方法和共同申报筛选。检查分享链接能否还原这几项。网页只放[汇总误差和记录数](cash-results.mjs)。[离线复算](cash-forecast.zh-CN.md)需要私有输入。
+
 ## 代码
 
 Python 新功能放在 [src/quant_alternative_data](../src/quant_alternative_data/)，测试放在 [tests](../tests/)。
