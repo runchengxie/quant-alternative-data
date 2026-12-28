@@ -6,6 +6,7 @@
 
 - [x] 核对五家制造企业的[库存和销售](inventory.zh-CN.md)。30 次对照有 27 次未跨越会计口径变更。用[同一批 21 次对照](inventory.html?company=lenovo&year=2024&basis=average#zh)比较两种天数算法。
 - [x] [核对库存构成、订单和减值](inventory-mix.zh-CN.md)。爱德万测试在 2022 年 3 月后未列订单金额，未找到连续的出货台数。
+- [x] 将 40 份报告整理成 [48 条可在 Research Desk 审阅的摘要](annual-evidence.zh-CN.md)，保留版本出处、页码和 3 次未披露记录。48 条都缺可核验的收取时间，均不入历史样本。
 - [ ] 请第二位读者复核 40 份原报及政策附注。另查美股和 A 股能否配齐相同字段，再检验新样本。
 
 - [x] 核算四家公司 [24 份当年合并报表](cash-accounts.zh-CN.md)和 20 组同比变化。[联想截至 2023 年 3 月的一年](cash.html?company=lenovo&year=2023#zh)存货减少，三项合计仍占用 2.28 亿美元。

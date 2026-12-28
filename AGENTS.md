@@ -18,7 +18,7 @@ From the checkout root run the applicable checks and report the revision, result
 - Python 3.11+ with time zone data and DuckDB: `python -B -m unittest`. Check command help and run `python -B -m src.quant_alternative_data holdout draw` for protocol or layout changes. A relocation must preserve the entire draw.
 - Java 21 and Maven: `mvn -B -ntp -f src/java/pom.xml clean verify` for audit or registry changes.
 - Graph: `node tests/galaxy.test.mjs && node tests/panel.test.mjs`. For changes to Pages check links in both languages and verify the deployed revision.
-- For [Research Desk exchanges](docs/event-study.md), set `RESEARCH_DESK_CHECKOUT` to a trusted checkout with its dependencies installed and run `python -B -m unittest tests.desk_handoff`. Both synthetic checks must pass. Record both revisions in the PR. This repository owns filing receipts, calendar alignment and sample selection. Research Desk owns claim versions and editorial review.
+- For [Research Desk exchanges](docs/event-study.md), set `RESEARCH_DESK_CHECKOUT` to a trusted checkout with its dependencies installed and run `python -B -m unittest tests.desk_handoff`. The synthetic checks and the reviewed [annual report handoff](docs/annual-evidence.md) must pass. Record both revisions in the PR. This repository owns filing receipts, reviewed annual facts, calendar alignment and sample selection. Research Desk owns claim versions and editorial review. Never treat report dates or summary exports as receipt times.
 
 ## Research reuse review
 

@@ -39,7 +39,9 @@ Collection remains separate. [SEC access](https://www.sec.gov/search-filings/edg
 
 ## Check both directions offline
 
-Run `RESEARCH_DESK_CHECKOUT="$RESEARCH_DESK_CHECKOUT" python3 -B -m unittest tests.desk_handoff` from this repository. Both checks use temporary synthetic files. One expects two of five IDs to qualify, including the disputed second version. The other sends a [reviewed catalog](filings.md) back to the workbench. Either security finds the same filing once. Missing publication time excludes it at a cutoff.
+Run `RESEARCH_DESK_CHECKOUT="$RESEARCH_DESK_CHECKOUT" python3 -B -m unittest tests.desk_handoff` from this repository. All three tests use temporary stores. One synthetic case admits two of five IDs, including the disputed second version. Another sends a [reviewed catalog](filings.md) back to the workbench. Either security finds the same filing once. Missing publication time excludes it at a cutoff.
+
+The third test imports [48 summaries of 40 annual reports](annual-evidence.md) twice, checks the private and research history digests and verifies two independent issuer rosters. All 48 lack observation times. Both synthetic calendars yield zero samples.
 
 ## What was available at the first open?
 

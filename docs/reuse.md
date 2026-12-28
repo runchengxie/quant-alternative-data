@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 28 December 2026
 
+### Annual report evidence
+
+The [handoff](annual-evidence.md) reuses the dated register and inventory reconciliation from `cd6e558`. The [xBRL-JSON recommendation](https://specifications.xbrl.org/release-history-open-information-model-xbrl-json.html) (19 April 2023) keeps reporting periods and units explicit. [Arelle 2.49.0](https://github.com/Arelle/Arelle/releases/tag/2.49.0) (17 December 2026, [Apache-2.0 package](https://github.com/Arelle/Arelle/blob/2.49.0/pyproject.toml)) handles structured filings. The checked figures here refer to specific PDF editions and include a change in disclosure scope. An XBRL processor would require additional inputs and cannot supply missing receipt times. We kept the current page references and the existing Research Desk contract. No new dependency, copied text or right to redistribute reports.
+
 ### Inventory notes
 
 The [breakdowns](inventory-mix.md) retain the dated accounts in `c629eb4`. We checked [edinet-tools](https://github.com/matthelmer/edinet-tools) (MIT code, 0.9.0 migration notes on amounts and currency). Standard fields alone cannot explain why orders disappear or reconcile Hong Kong disclosures. We kept the page references and used no third-party code or dataset.

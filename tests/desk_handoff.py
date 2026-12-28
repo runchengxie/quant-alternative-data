@@ -46,6 +46,50 @@ class Handoff(TestCase):
         path = self.desk / "packages/editorial-workbench/scripts" / (script + ".ts")
         return json.loads(subprocess.check_output(["node", path, *args], cwd=self.desk))
 
+    def test_annual_summaries_can_be_reviewed_but_never_fill_an_unobserved_session(self):
+        def command(*args):
+            return json.loads(subprocess.check_output(
+                [sys.executable, "-B", "-m", "src.quant_alternative_data", *args], cwd=ROOT))
+
+        def desk(*args):
+            return self.desk_cli("company-events", "--store", self.folder / "annual.sqlite", *args)
+
+        packet = self.write("batch.json", command("annual-evidence"))
+        self.assertEqual(desk("--import", packet), dict(inserted=48, duplicates=0))
+        self.assertEqual(desk("--import", packet), dict(inserted=0, duplicates=48))
+        self.assertEqual(len(desk("--issuer", "HK.00992")["results"]), 8)
+        self.assertEqual(len(desk("--kind", "orders_omitted")["results"]), 3)
+        self.assertEqual(desk("--as-of", "2030-01-01T00:00:00Z")["results"], [])
+        private = desk("--export-review")
+        self.assertEqual(private["schema"], "company-events.review.v1")
+        history = desk("--export-history")
+        self.assertEqual(private["history_sha256"], history["manifest"]["sha256"])
+        self.assertNotIn("https://", json.dumps(history))
+        self.assertNotIn('"excerpt"', json.dumps(history))
+        path = self.write("annual-history.json", history)
+
+        # Independent roster and synthetic clock. No claim about real sessions.
+        expected = {"JP": [], "HK": []}
+        for issuer in ("JP.7974", "JP.8035", "JP.6857", "HK.00992", "HK.01810"):
+            for year in range(2018, 2026):
+                close = "12-31" if issuer == "HK.01810" else "03-31"
+                prefix = f"annual.{issuer}.{year}-{close}."
+                expected[issuer[:2]].append(prefix + "inventory")
+                if issuer == "JP.6857":
+                    expected["JP"].append(prefix + "orders")
+        self.assertCountEqual([c["id"] for c in private["claims"]], expected["JP"] + expected["HK"])
+        for market, ids in expected.items():
+            calendar = self.write(market + ".json", dict(
+                market="fixture-" + market, opens=[OPEN, NEXT], calendar_start="2026-02-01T00:00:00Z",
+                expected=ids))
+            lock = self.write(market + "-lock.json", command("event-study", path, calendar, "--freeze"))
+            result = command("event-study", path, calendar, "--lock", lock, "--as-of", END)
+            self.assertTrue(result["lock_verified"])
+            self.assertEqual(result["missing"], [])
+            self.assertCountEqual(result["missing_times"], [[key, 1] for key in ids])
+            self.assertEqual(result["samples"], [])
+            self.assertEqual(result["coverage"], 0)
+
     def test_selected_page_to_one_document(self):
         index, review = prepare(self.folder)
         for published in (None, SEEN):

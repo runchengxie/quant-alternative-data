@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 28 日
 
+### 年报证据
+
+[年报摘要](annual-evidence.zh-CN.md)沿用 `cd6e558` 的带日期原报登记和存货核对程序。[xBRL-JSON 规范](https://specifications.xbrl.org/release-history-open-information-model-xbrl-json.html)（2023 年 4 月 19 日）显式区分报告期间和单位。[Arelle 2.49.0](https://github.com/Arelle/Arelle/releases/tag/2.49.0)（2026 年 12 月 17 日发布，[软件包标注 Apache-2.0](https://github.com/Arelle/Arelle/blob/2.49.0/pyproject.toml)）可处理结构化披露。这批数字依赖特定 PDF 版本和页码，且有停止列报的情况。使用 XBRL 解析器还需另备结构化文件，也无法补足收取时间。保留现有页码和 Research Desk 接口，未引入依赖或复制原文。软件许可不包含报告再分发权。
+
 ### 存货附注
 
 [分项研究](inventory-mix.zh-CN.md)沿用 `c629eb4` 中带日期的原报。检查了 [edinet-tools](https://github.com/matthelmer/edinet-tools)（代码采用 MIT 许可，0.9.0 迁移说明列出金额与币种变化）。只取标准字段无法解释公司为何停止列报订单，也不能核对香港披露。保留原页索引，未引入外部代码或数据集。

@@ -31,6 +31,8 @@
 
 ## 核对附注
 
+可将[年报摘要导入 Research Desk](annual-evidence.zh-CN.md)，按页核对期末存货和订单披露。库存和订单都不能证明交付台数。
+
 [分项表](../artifacts/studies/inventory-notes.csv)沿用[原报登记](inventory.zh-CN.md)的货币、单位和从 1 开始的 PDF 页码。东京电子直接用报表三项，成品含商品。任天堂分项与总额相差一至两百万日元。联想将原材料和在产品合列，备件单列。2019 年联想减值栏印有横杠，之后未核实的单项费用留空。
 
 小米按扣减值准备前的分项比较，总额只扣一次准备余额。[2018 年报第 269 页](https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2021/07/27/4-59-41/2018%20AR.pdf#page=269)给出期初准备 668,142 千元。能核对的七年都满足期初加计提减售出转出等于期末。另两份分项取自公司全年业绩公告，[2021 年第 43 页](https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2022/03/31/1-55-53/ANNUAL%20RESULTS%20ANNOUNCEMENT%20FOR%20THE%20YEAR%20ENDED%20DECEMBER%2031%2C%202021.pdf#page=43)（2022 年 3 月 22 日，费用见第 40 页，转出留空）和 [2022 年第 38 页](https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2023/03/24/7-36-47/HKEX-EPS_20230324_10644396_0.PDF#page=38)（2023 年 3 月 24 日，元换算为千元）。其余公司当年减值费用也不重复从余额扣除。

@@ -39,7 +39,9 @@ event-study.v1 按发布、观察和生效时间的最晚值，取严格晚于�
 
 ## 双向离线验证
 
-在本仓库执行 `RESEARCH_DESK_CHECKOUT="$RESEARCH_DESK_CHECKOUT" python3 -B -m unittest tests.desk_handoff`。两项测试都用临时合成文件。第一项预期五个编号中两条入样，其中一条是带反证的第 2 版。第二项把[已核对的公告目录](filings.zh-CN.md)送回工作台，用任一代码均能查到同一份公告。发布时间未知时，按历史截止时间查询应为零。
+在本仓库执行 `RESEARCH_DESK_CHECKOUT="$RESEARCH_DESK_CHECKOUT" python3 -B -m unittest tests.desk_handoff`。三项测试都使用临时库。一个合成用例预期五个编号中两条入样，其中一条是带反证的第 2 版。另一项把[已核对的公告目录](filings.zh-CN.md)送回工作台，用任一代码均能查到同一份公告。发布时间未知时，按历史截止时间查询应为零。
+
+第三项将 [40 份年报的 48 条摘要](annual-evidence.zh-CN.md)重复导入，核对本地审阅和研究导出的历史摘要，按独立列出的两组名单复查。48 条都缺观察时间，两套模拟日历下均为零样本。
 
 ## 发布后的第一次开盘能用几条？
 

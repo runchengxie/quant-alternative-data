@@ -31,6 +31,8 @@ The [2022 report, p. 30](https://www.advantest.com/document/ja/investors/ir-libr
 
 ## Check the notes
 
+To compare individual balances and order disclosures by source page, [open the annual summaries in Research Desk](annual-evidence.md). Inventory and orders cannot establish how many units were delivered.
+
 The [ledger](../artifacts/studies/inventory-notes.csv) follows the [original register](inventory.md) for currencies, units and one-based PDF pages. Tokyo Electron supplies three lines directly, with merchandise in finished goods. Nintendo retains a JPY 1–2 million rounding gap. Lenovo combines materials and work in progress and separates service parts. Its 2019 expense shows a dash. Subsequent unverified standalone amounts remain blank.
 
 Xiaomi reports gross categories. Deduct the closing allowance once from the total. [2018, p. 269](https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2021/07/27/4-59-41/2018%20AR.pdf#page=269) supplies the opening RMB 668,142 thousand. In seven years opening plus provision less transfers on sale equals closing. Two breakdowns use annual results announcements, [2021, p. 43](https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2022/03/31/1-55-53/ANNUAL%20RESULTS%20ANNOUNCEMENT%20FOR%20THE%20YEAR%20ENDED%20DECEMBER%2031%2C%202021.pdf#page=43) (22 March 2022, expense on p. 40, transfer unavailable) and [2022, p. 38](https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2023/03/24/7-36-47/HKEX-EPS_20230324_10644396_0.PDF#page=38) (24 March 2023, yuan converted to thousands). Annual expenses elsewhere are never deducted again from balances.

@@ -116,10 +116,11 @@ def review(details, business, original):
     return result
 
 
-def load():
+def load(original=None):
+    """Reconcile against the caller's checked register or read it once here."""
     with INVENTORY_NOTES.open(encoding="utf8", newline="") as source, ADVANTEST_ORDERS.open(
             encoding="utf8", newline="") as sales:
-        return review(source, sales, inventory.load())
+        return review(source, sales, inventory.load() if original is None else original)
 
 
 def summary(data):

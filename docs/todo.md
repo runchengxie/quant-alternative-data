@@ -6,6 +6,7 @@
 
 - [x] [Compare inventory and sales](inventory.md) for five manufacturers. Of 30 potential comparisons, 27 survive accounting changes. [Compare both measures on the same 21 cases](inventory.html?company=lenovo&year=2024&basis=average#en).
 - [x] [Trace inventory categories, orders and write-downs](inventory-mix.md). Advantest omits orders after March 2022. No continuous shipment count was found.
+- [x] [Open the 40 reports in Research Desk](annual-evidence.md) as 48 page-linked summaries. Keep the three omissions explicit. All 48 lack verified receipt times and stay out of historical samples.
 - [ ] Have a second reader verify the 40 reports and transitions. Check field coverage for a separate US and mainland replication before scoring new cases.
 
 - [x] Trace [24 original group cash flow statements](cash-accounts.md) and 20 annual changes at four companies. [Lenovo’s 2023 adjustments](cash.html?company=lenovo&year=2023#en) absorbed USD 228 million even though inventories fell.
