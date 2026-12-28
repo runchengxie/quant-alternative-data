@@ -14,9 +14,9 @@ export function studyLink(year,lang) {
 }
 
 export const groups=[
-  ['investing','spending','cash','rd','pilot','changes','network','cases'],
+  ['investing','sales','spending','cash','rd','pilot','changes','network','cases'],
   ['issue','vintage','exits','coverage','reading','discussion','international','earnings','releases','markets','universe','evidence'],
-  ['rdMethods','methods','exitMethods','discussionMethods','vintageMethods','dateReview','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
+  ['rdMethods','salesMethods','methods','exitMethods','discussionMethods','vintageMethods','dateReview','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
 ];
 
 export const copy={
@@ -25,6 +25,7 @@ export const copy={
     section:'Mainland China   /   United States',
     headline:['Does R&D ', 'buy growth?'],
     intro:(a,b)=>`After adjusting for industry and current R&D as a share of sales, the group with higher three-year scores had slower median sales growth the following year. That happened in ${a===5?'all five':a} years in mainland China and ${b} of five in our US sample. Using each year’s own sales nearly erased the rank correlation.`,
+    follow:'Next study   /   Is the R&D signal really about sales? →',
     notes:'Research notes',
     cash:['China   /   Profit forecasts','Forecasting profits with cash flow',
       (gain,n)=>'Adding a cash measure reduced mean absolute error in next year’s profit rank by '+gain+' percentage points over '+n+' years. This was an exploratory test.'],
@@ -46,6 +47,7 @@ export const copy={
     title:'财报与投资研究',feature:'投资研究　02　↗',section:'沪深 A 股　/　美股',
     headline:['研发投入多，','增长就快吗？'],
     intro:(a,b)=>`扣除行业和当年研发费用率的影响后，三年研发指标较高的一组，次年收入增速的中位数反而更低。2020 至 2024 财年，沪深 A 股${a===5?'年年如此':'有 '+a+' 年如此'}，美股样本中有 ${b} 年出现了这一现象。改用各年的收入做分母后，两地的排名相关性都接近零。`,
+    follow:'接着读　/　研发指标反映的是收入放缓吗？ →',
     notes:'研究短文',
     cash:['沪深 A 股　/　盈利预测','现金流能让盈利预测准多少？',
       (gain,n)=>'加入现金指标后，模型对次年盈利排名的平均绝对误差降低了 '+gain+' 个百分点。这项探索性检验覆盖 '+n+' 年。'],

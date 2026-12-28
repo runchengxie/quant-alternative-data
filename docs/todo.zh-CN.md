@@ -4,6 +4,8 @@
 
 ### 2026 年 12 月 28 日 UTC
 
+- [x] 在两地各五年的原样本里[单独考虑收入变化](sales-control.zh-CN.md)，用相同公司检验 2022 至 2024 年的四种预测。在过去收入和当年研发费用率之外加入原三年指标，两地的平均误差都略有增加。可[逐年核对](sales.html?market=US&year=2024#zh)。
+
 - [x] 用 Java 和 Python 复算[八家公司 64 份当年报告](annual-accounts.zh-CN.md)，分别保留当年披露、后来列出的比较数和两种计算顺序。增加[港股本地标题核对](java-audit.zh-CN.md)。
 - [ ] 另请读者独立核对抄录页，尤其是[卡普空同一页的两笔金额](spending.html?company=capcom&year=2022#zh)。索引匹配后，还要核对合并沿革和结账日变更，才能连续使用。
 

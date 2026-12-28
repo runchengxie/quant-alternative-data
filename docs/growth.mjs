@@ -1,5 +1,5 @@
 import {topic} from './library.mjs';
-import {format, growthState, markets, observations, researchLink, selected, stages} from './growth-model.mjs';
+import {format, growthState, markets, observations, researchLink, salesLink, selected, stages} from './growth-model.mjs';
 import {chartLabels, drawGrowth, el} from './growth-plot.mjs';
 import {caseLink} from './rd-companies.mjs';
 import {text} from './growth-copy.mjs';
@@ -62,6 +62,8 @@ function ranks() {
 }
 
 function display() {
+  $('sales-link').href=salesLink(state,lang);
+  $('sales-link').textContent=t.checkSales;
   drawGrowth($('groups'),state,lang,update);
   sample();
   ranks();

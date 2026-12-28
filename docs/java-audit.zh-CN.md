@@ -6,6 +6,10 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 练习给预测划定时间范围
+
+运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=SalesAuditTest test`。从[测试](../src/java/src/test/java/filings/rd/SalesAuditTest.java)读到[训练年份的选择](../src/java/src/main/java/filings/rd/LagForecast.java)。用 2024 年的资料做预测时，最后一批训练样本的基准年是 2022 年。可以在合成数据里改动一条 2023 年的结果，检查 2024 年的预测会不会变。历史样本见[复算说明](sales-control.zh-CN.md)。
+
 ## 复算研发占比，核对本地年报目录
 
 [八家公司案例](annual-accounts.zh-CN.md)可用真实公开报表练习。[AnnualAudit](../src/java/src/main/java/filings/rd/AnnualAudit.java)用两个比值的精确中点判断哪一项解释了超过一半的涨幅。刚好各占一半时不作判断。[单元测试](../src/java/src/test/java/filings/rd/AnnualAuditTest.java)还放入了乘积会超出 Java `long` 范围的例子。运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=AnnualAuditTest,ReportWindowTest test` 即可。

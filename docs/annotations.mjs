@@ -2,6 +2,7 @@ import {topic} from './library.mjs';
 
 const notes={
   discussion:['answer','discussionMethods','We compare the text between two headings. A missed heading leaves a blank. A detected change can come from tables or a template.','只比较两个标题之间的文字。标题没找到，变化值就留空。表格和模板也会影响得分。'],
+  sales:['answer','salesMethods','Five annual comparisons. We can test forecasts in just the last three. Every company in the sample has reported R&D data.','五个财年都能比较排名，只有末三年能检查预测。样本仍要求公司有研发数据。'],
   growth:['answer','rdMethods','Five fiscal years per market. We compare companies within each market. The bars measure sales growth.','每个市场各看五年，分组和排名都在当地完成。柱子表示收入增速，不能拿来估算股票回报。'],
   spending:['answer','rdMethods','Eight selected companies. Compare figures published that year with later tables. The next year’s sales are shown only in hindsight.','只看选定的八家公司。可在当年报告和历史对照之间切换。次年收入仅供回看。'],
   vintages:['answer','vintageMethods','The comparison fixes 185 issuers. The separate SEC study includes one additional issuer.','两种来源对照时固定 185 家公司。单看 SEC 申报时多一家。'],

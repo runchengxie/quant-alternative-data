@@ -4,6 +4,8 @@
 
 ### 28 Dec 2026 UTC
 
+- [x] [Separate sales history from R&D](sales-control.md) on the original five annual samples in each market. Check four forecasts on the same companies in 2022–24. Adding the original three-year measure to sales history and current R&D raised average error in both samples. [Inspect one year](sales.html?market=US&year=2024#en).
+
 - [x] Checked [64 dated reports from eight companies](annual-accounts.md) with Java and Python. Kept the original sources, later comparisons and both orders of calculation separate. Added a [local Hong Kong title check](java-audit.md).
 - [ ] Verify the transcribed pages independently, including [Capcom’s simultaneous definitions](spending.html?company=capcom&year=2022#en). Check merger histories and changed fiscal ends before turning an index match into a time series.
 

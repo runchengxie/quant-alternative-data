@@ -16,6 +16,8 @@
 
 首页使用已核对的[分组汇总](rd-results.mjs)、[当年报告](rd-annual.mjs)、[历史对照](rd-cases.mjs)和[预测汇总](decade-data.js)。[复算研发比较](rd-markets.zh-CN.md)后运行 `node --test tests/rd-markets.test.mjs tests/rd-annual.test.mjs`。更换主文时核对 [edition.mjs](edition.mjs) 的表述、样本范围和刊期。执行器插图只作示意，不对应公司的实际产品设计。本站支持跟随系统、浅色和深色模式。为避免图表文字被二次改色遮住，页面[请求 Dark Reader 跳过改色](https://github.com/darkreader/darkreader/blob/main/CONTRIBUTING.md#disabling-dark-reader-on-your-site)。
 
+从[美股 2024 年的研究](growth.html?market=US&year=2024#zh)进入[收入对照](sales.html?market=US&year=2024#zh)。切换算法时，市场和年份保持不变。选前两年可查看没有预测的原因。按[复算说明](sales-control.zh-CN.md)核对结果，再运行 `node --test tests/rd-sales.test.mjs`。
+
 在[管理层讨论](discussion.html?code=601998#zh)里切换抽查样本和全库，查看每年有多少对可比。按公司代码找原件，检查两份年报里讨论的起止位置。用[复算命令](discussion.zh-CN.md)核对汇总，再运行 `node --test tests/discussion.test.mjs`。
 
 从[读年报](reading.html#zh)进入，或搜索[东方电气](reading.html?code=600875#zh)。核对[各行金额](reading-model.mjs)时查看所链接的原页，按[复查步骤](statement-recovery.zh-CN.md)重算[汇总](statement-counts.mjs)。[跨年对照](reading.html?compare=002567#zh)取自[公开比较数](comparatives.mjs)，检查两份公告日期和报表期间。

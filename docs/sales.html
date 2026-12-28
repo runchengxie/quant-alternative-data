@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="How much do past R&amp;D expenses tell us once we know the path of sales? Compare Chinese and US companies, then check three years of forecasts.">
+  <title>R&amp;D or slowing sales? · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="growth-plot.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="sales.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="sales.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <div class="rubric" id="rubric"></div>
+  <h1 id="title">R&amp;D or slowing sales?</h1>
+  <p id="answer">This exercise asks whether past R&amp;D adds information after accounting for the company’s sales history.</p>
+  <section>
+    <div class="figure-top"><h2 id="test"></h2><div id="market"></div></div>
+    <p id="question"></p>
+    <div class="split">
+      <figure aria-labelledby="test">
+        <div id="basis"></div>
+        <div class="key" id="key"></div>
+        <div id="lines" role="group" aria-labelledby="test"></div>
+        <figcaption id="guide"></figcaption>
+      </figure>
+      <aside id="read" class="detail" aria-live="polite"></aside>
+    </div>
+    <p id="mechanism"></p>
+    <div class="sources"><a id="comparison"></a><a id="example"></a></div>
+  </section>
+  <section>
+    <h2 id="predict"></h2>
+    <p id="process"></p>
+    <div class="split">
+      <div>
+        <div id="forecast-market"></div>
+        <div id="models"></div>
+        <div id="forecast"></div>
+        <p id="rounding"></p>
+      </div>
+      <aside class="detail" id="gain" aria-live="polite"></aside>
+    </div>
+    <p id="evaluation"></p>
+  </section>
+  <section>
+    <h2 id="overlap"></h2>
+    <p id="construction"></p>
+    <div class="split">
+      <figure aria-labelledby="overlap">
+        <h3 id="cohort"></h3>
+        <div id="common"></div>
+        <figcaption id="units"></figcaption>
+      </figure>
+      <aside class="detail" id="other" aria-live="polite"></aside>
+    </div>
+    <p id="screen"></p>
+  </section>
+  <section>
+    <h2 id="pricing"></h2>
+    <p id="price"></p>
+    <p id="limits"></p>
+    <div class="sources" id="sources"></div>
+  </section>
+  <nav class="pages"></nav>
+  <noscript><a href="sales-control.md">Read the data and methods</a></noscript>
+</main>
+</body>
+</html>

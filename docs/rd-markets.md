@@ -31,6 +31,10 @@ Let D be R&D expense and S be sales. Subscripts count years back. Compare (D + 0
 - For the chart, use only information required at formation. Remove industries with fewer than five firms. Sort on the primary R&D residual, breaking ties by security identifier. Take the top and bottom fifths, rounding down, with at least six firms each. Keep the places of firms with missing future sales. Take the median among those observed, then average those five annual medians. High and low averaged 3.92% and 7.59% in China and 6.91% and 12.55% in the US. Differences use unrounded numbers. The order reversed in the [2022 US sample](growth.html?market=US&year=2022#en). The two medians were 11.56% and 10.54%. Across all 82 comparable firms that year, including the middle groups, the primary rank correlation was slightly negative (−0.014).
 - For correlations, screen industries again and rerank firms with observed outcomes, including the middle three fifths. Dropping one year at a time gives primary means of −0.091 to −0.071 in China and −0.161 to −0.103 in the US. The [original A-share study](decade.md) used a longer list of controls and yielded −0.034. The [eight-year US comparison](us-vintages.md) also includes earlier fiscal years.
 
+### Does the sales denominator matter?
+
+In the [follow-up](sales-control.md), accounting for sales history weakened the average association between the original three-year measure and next-year growth from −0.079 to −0.015 in mainland China and from −0.132 to −0.030 in the US sample. [In 2024](sales.html?market=US&year=2024#en) the US estimate changed sign. Only 77 companies qualified that year.
+
 ## How much could already be in the price?
 
 All 16,295 mainland observations had positive trailing price-to-sales ratios at the end of the following May. After industry adjustment, average rank correlations with that multiple were +0.406 for current R&D intensity and +0.428 for the three-year measure. Further adjusting the latter for current intensity left +0.146. These estimates measure ordering. They cannot tell us a percentage premium. Both ratios use sales, measured over different periods.

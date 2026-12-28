@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 28 日
 
+### 从研发指标里分出收入变化
+
+[这次对照](sales-control.zh-CN.md)沿用 `71b80eb` 的样本和排名回归。[Open Source Asset Pricing](https://www.openassetpricing.com/) 在 2026 年 10 月 28 日更新数据。它的[研发能力指标](https://github.com/OpenSourceAP/CrossSection/blob/master/Signals/pyCode/Predictors/RDAbility.py)采用 GPL-2.0 许可，估算过去的研发与收入之间的另一种关系。[Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded)（Apache-2.0，[2026 年 10 月 26 日发布 0.5.1](https://pypi.org/project/alphalens-reloaded/0.5.1/)）可用于分组和检验未来收益。本次观察收入增速排名，分组时保留缺次年收入的公司。
+
+没有引入上述项目的代码或数据。[Java](../src/java/src/main/java/filings/rd/SalesAudit.java) 独立核对原有 Python 计算。另用 pandas 2.3.3 和 NumPy 2.4.6（均为 BSD-3-Clause）对同一份文件[复算](../tests/check_rd_sales.py)，相关系数、分组重合数和预测误差都一致。
+
 ### 日股与港股的当年报告
 
 [案例对照](annual-accounts.zh-CN.md)保留 `e612623` 的原表，逐项核实数字来自哪一年。[EDINET Tools](https://github.com/matthelmer/edinet-tools)（MIT，仓库推送于 2026 年 10 月 13 日）和 [edinet2dataset](https://github.com/SakanaAI/edinet2dataset)（Apache-2.0，2026 年 3 月 6 日）适合定位申报信息和结构化字段。研发投入是否含内容开发、报表附注是否仅含管理费用，还要回到报告正文核对。
