@@ -2,6 +2,8 @@
 
 [English](README.md) · [打开互动图表](https://runchengxie.com/quant-alternative-data/#zh) · [半导体产业图谱](https://runchengxie.com/quant-alternative-data/industry.html#zh)
 
+过去研发花得多，次年收入涨得更快吗？在[沪深 A 股和美股样本](https://runchengxie.com/quant-alternative-data/growth.html#zh)中，选哪一年的收入做分母，会改变结论。可以用[日股和港股八家公司的年报](https://runchengxie.com/quant-alternative-data/spending.html#zh)试算。[查看算法和局限](docs/rd-markets.zh-CN.md)
+
 汇川技术在 2024 年年报里把直线执行器列为开发中。下一份年报写的是验证阶段。客户下单了吗？我们[逐页对照了两份年报](docs/pilot.zh-CN.md)，还没找到能确认订单或客户验收的记录。用这类研发进展预测经营表现或股票收益，效果还有待检验。
 
 [十年基本面研究](https://runchengxie.com/quant-alternative-data/decade.html#zh)单独检验了现金流指标。我们用经营现金流减去净利润，再除以期末总资产。加入这个指标后，模型预测次年盈利排名的平均绝对误差在六个年度里降低了 0.105 个百分点。

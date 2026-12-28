@@ -1,0 +1,51 @@
+.growth-chart {margin:0;font-variant-numeric:tabular-nums}
+.figure-top,.growth-chart figcaption,.growth-legend,.choices {
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px
+}
+.figure-top,.growth-chart figcaption {justify-content:space-between}
+.figure-top h2 {font:650 17px/1.45 var(--sans);letter-spacing:0;margin:0}
+.choices {gap:4px 18px}
+.choices button {
+  border:none;border-radius:0;font:600 14px/1.25 var(--sans);
+  padding:7px 0;color:var(--muted);min-height:36px
+}
+.choices button[aria-pressed=true],.choices button:hover {
+  color:var(--link);box-shadow:inset 0 -2px
+}
+.growth-legend {margin:10px 0 23px;font:14px/1.55 var(--sans)}
+.growth-legend strong,.growth-legend b {color:var(--ink);font-weight:600}
+.growth-legend span {display:flex;align-items:center;gap:6px;color:var(--muted)}
+.growth-legend span::before {content:"";display:block;height:12px;width:11px}
+.growth-legend .high::before,.growth-plot .high {background:var(--print)}
+.growth-legend .low::before,.growth-plot .low {background:var(--comparison-hatch)}
+.growth-plot {position:relative;margin:0 0 10px 41px;--labels:35px}
+.ygrid {position:absolute;inset:0 0 var(--labels);pointer-events:none}
+.ygrid>span {position:absolute;left:0;right:0;height:1px;background:var(--rule)}
+.ygrid .zero {background:var(--border)}
+.ygrid b {position:absolute;right:calc(100% + 9px);top:0;transform:translateY(-50%);color:var(--muted);font:13px var(--sans)}
+.periods {display:flex;position:relative}
+.periods button {
+  flex:1;display:flex;flex-direction:column;padding:0;border:0;min-width:0;min-height:0;border-radius:0
+}
+.periods button:last-child {margin-left:2.5%;border-left:1px dashed var(--border)}
+.periods button:hover,.periods button[aria-pressed=true] {background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.periods button:focus-visible {z-index:2;outline-offset:0}
+.pair {position:relative;display:block;width:100%;height:clamp(190px,15vw,234px)}
+.pair i {display:block;position:absolute;width:28%;max-width:44px;right:52%}
+.pair .low {left:52%;right:auto}
+.pair .absent {background:none;bottom:0;font:14px var(--sans)}
+.periods .year {height:var(--labels);font:14px/var(--labels) var(--sans);color:var(--muted);width:100%}
+.periods button[aria-pressed=true] .year {color:var(--accent);font-weight:700;box-shadow:inset 0 -2px}
+.growth-chart figcaption {font:14px/1.55 var(--sans);color:var(--muted);gap:8px}
+.growth-chart figcaption a {font-size:15px;font-weight:600}
+@media(max-width:590px) {
+  .growth-plot {margin-left:36px}
+  .growth-legend {gap:2px 12px;margin-bottom:18px}
+  .growth-legend strong {flex-basis:100%}
+  .ygrid b,.periods .year {font-size:12px}
+  .growth-legend span {font-size:13px}
+}
+@media print {
+  .growth-chart {break-inside:avoid;print-color-adjust:exact}
+  .growth-chart .choices button[aria-pressed=false] {display:none}
+}

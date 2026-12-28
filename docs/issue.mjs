@@ -1,4 +1,3 @@
-import {issueYear} from './annotations.mjs';
 import {series,cohort} from './edition.mjs';
 import {issue,leaf} from './issue-model.mjs';
 
@@ -33,7 +32,6 @@ const buttons=series.map(({year},i)=>{
 function render(){
   const lang=location.hash==='#zh'?'zh':'en';
   const {t,year,period,original,caption,articles}=issue(lang,selected);
-  issueYear(year);
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
   document.title=t.edition+' · Filing Atlas';
   renderAppearance(lang);

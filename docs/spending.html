@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="Read eight companies’ accounts from Japan and Hong Kong. Compare sales with expensed R&amp;D and inspect the same year under two definitions.">
+  <title>Inside eight R&amp;D budgets · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="growth-plot.css">
+  <link rel="stylesheet" href="research.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="spending.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <div class="rubric" id="rubric"></div>
+  <h1 id="title">Inside eight R&amp;D budgets</h1>
+  <p id="answer">Read eight companies’ accounts from Japan and Hong Kong. Compare sales with expensed R&amp;D and inspect the same year under two definitions.</p>
+  <div id="selector"></div>
+  <section class="case">
+    <div class="case-heading"><h2 id="issuer"></h2><span id="code"></span></div>
+    <div class="split">
+      <figure id="history">
+        <h3 id="ratio"></h3>
+        <div id="annual" role="group" aria-labelledby="ratio"></div>
+        <figcaption id="scope"></figcaption>
+      </figure>
+      <aside class="detail" id="figures" aria-live="polite"></aside>
+    </div>
+    <p id="case-note"></p>
+    <div id="case-sources" class="sources"></div>
+  </section>
+  <section>
+    <h2 id="compare"></h2>
+    <p id="recast"></p>
+    <div class="versions" id="versions"></div>
+    <p id="counting"></p>
+  </section>
+  <section>
+    <h2 id="research"></h2>
+    <p id="rule"></p>
+    <p id="caveats"></p>
+    <div id="references" class="sources"></div>
+  </section>
+  <nav class="pages"></nav>
+  <noscript><a href="rd-markets.md">Read the research note and methods</a></noscript>
+</main>
+</body>
+</html>

@@ -1,14 +1,14 @@
-import {issueYear} from './annotations.mjs';
+import {drawGrowth} from './growth-plot.mjs';
+import {growthState,researchLink,slower} from './growth-model.mjs';
 import {industries, mapLink, topic, repo} from './library.mjs';
 import {constellation} from './orbit.mjs';
-import {cohort,copy,featureYear,groups,series,stories,studyLink} from './edition.mjs';
+import {copy,groups,stories} from './edition.mjs';
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const libraryView=params.get('view')==='library';
 const show=constellation($('globe'));
-const feature=series.find(row=>row.year===featureYear);
-let year=featureYear,lang,t;
+let view=growthState(params),lang,t;
 let index=Math.max(0,industries.findIndex(s=>s.id===params.get('sector')));
 
 function element(tag,text) {
@@ -23,69 +23,25 @@ function link(key) {
   return a;
 }
 
-function selectYear(row) {
-  year=row.year;
-  issueYear(year);
-  $('issue-link').href='issue.html?year='+year+'#'+lang;
-  $('issue-link').textContent=topic('issue',lang).name+'　01　↗';
-  $('legend').replaceChildren(element('strong',t.year(year)),...row.values.map((n,i)=>{
-    const item=element('span',t.keys[i]);
-    item.append(element('b',n??t.shortMissing));
-    return item;
-  }));
-  for (const button of $('periods').children) {
-    button.setAttribute('aria-pressed',String(Number(button.value)===year));
-  }
-  $('read-study').href=studyLink(year,lang);
-  $('read-study').textContent=t.read(year);
-  $('instruction').textContent=t.instruction;
-}
-
 function chart() {
-  $('measure').textContent=t.measure;
-  $('unit').textContent=t.unit(cohort);
-  const percent=n=>100*n/cohort+'%';
-  $('scale').replaceChildren(...[0,50,100,150,cohort].map(n=>{
-    const tick=element('span');
-    tick.append(element('b',n));
-    tick.style.bottom=percent(n);
-    return tick;
-  }));
-  $('periods').replaceChildren(...series.map(({year:y,values},i)=>{
-    const button=element('button');
-    button.type='button';
-    button.value=y;
-    button.setAttribute('aria-label',[t.year(y),...values.map((v,j)=>t.keys[j]+' '+(v??t.missing))].join(', '));
-    const bars=element('span');
-    bars.setAttribute('aria-hidden','true');
-    for (const v of values) {
-      const mark=element('i');
-      if (v==null) mark.className='missing';
-      else mark.style.height=percent(v);
-      bars.append(mark);
-    }
-    const label=element('span');
-    label.append(element('span',String(y).slice(0,2)),String(y).slice(2));
-    button.append(bars,label);
-    button.onclick=()=>selectYear(series[i]);
-    button.onkeydown=e=>{
-      const target={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:series.length-1}[e.key];
-      if(target===undefined) return;
-      e.preventDefault();
-      if(!series[target]) return;
-      $('periods').children[target].focus();
-      selectYear(series[target]);
-    };
-    return button;
-  }));
-  selectYear(series.find(row=>row.year===year));
+  const url=researchLink(view,lang);
+  for(const id of ['issue-link','headline']) $(id).href=url;
+  drawGrowth($('comparison'),view,lang,next=>{
+    view=next;
+    const active=new URL(location.href);
+    active.searchParams.set('market',view.market);
+    if(view.year) active.searchParams.set('year',view.year);
+    else active.searchParams.delete('year');
+    history.replaceState(null,'',active);
+    chart();
+  },url);
 }
 
 function frontPage() {
   $('section').textContent=t.section;
-  $('headline').textContent=t.headline;
-  $('headline').href=studyLink(featureYear,lang);
-  $('intro').textContent=t.intro(cohort,feature.values[1]);
+  $('issue-link').textContent=t.feature;
+  $('headline').replaceChildren(...t.headline.map(part=>element('span',part)));
+  $('intro').textContent=t.intro(slower('CN'),slower('US'));
   chart();
   $('notes').setAttribute('aria-label',t.notes);
   $('notes').replaceChildren(...stories(lang,decadeData[0].summary).map(story=>{

@@ -1,6 +1,8 @@
 import {topic} from './library.mjs';
 
 const notes={
+  growth:['answer','rdMethods','Five fiscal years per market. We compare companies within each market. The bars measure sales growth.','每个市场各看五年，分组和排名都在当地完成。柱子表示收入增速，不能拿来估算股票回报。'],
+  spending:['answer','rdMethods','Eight handpicked companies. Later comparative figures may differ from the original release.','只看选定的八家公司。后来年报的比较栏可能改过旧数字，不能当作当年的投资信息。'],
   vintages:['answer','vintageMethods','The comparison fixes 185 issuers. The separate SEC study includes one additional issuer.','两种来源对照时固定 185 家公司。单看 SEC 申报时多一家。'],
   decade:['answer','methods','Ten years of structured financials do not imply ten complete years of original PDFs.','十年研究使用结构化财务数据。年报原件仍有年份缺失。'],
   exits:['answer','exitMethods','An exchange notice can explain a missing quote. Settlement proceeds require separate evidence.','公告能解释为什么没有报价。股东实际收到多少钱，还需另查。'],
