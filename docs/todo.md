@@ -4,6 +4,9 @@
 
 ### 28 Dec 2026 UTC
 
+- [x] Check annual assets from paired SEC snapshots and separate [private queues by evidence type](market-queue.md).
+- [ ] Reconcile shared accessions, review remaining A-share versions and confirm issuer links for Hong Kong and Japan before expanding the study.
+
 - [x] Add a [bounded SEC CompanyFacts downloader and local alerts](sec-batch.md). Keep denials and rate limits out of automatic retries.
 - [ ] Check accession, reporting period and unit coverage before admitting additional ten-year samples to research.
 

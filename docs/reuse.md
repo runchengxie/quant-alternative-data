@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 28 December 2026
 
+### Scaling from a pilot to multiple markets
+
+For [coverage checks](market-queue.md), use the [SEC bulk pair](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) for broad scans. Keep the bounded downloader for individual gaps. On 102 saved inputs [EdgarTools 6.7.0](https://pypi.org/project/edgartools/6.7.0/) (MIT, [local storage](https://github.com/dgunning/edgartools/blob/main/docs/guides/local-storage.md)) agreed with the Java comparison across 5,610 field slots including blanks, 4,485 populated. This check covers the pilot only. Retain the accession and receipt checks. No new runtime dependency.
+
+Use [curl 8.24.0](https://curl.se/changes.html) ([license](https://curl.se/docs/copyright.html)) for simple file transfers, tested on the English EDINET directory. Set [retry](https://curl.se/docs/manpage.html) to zero because automatic retries can repeat a 429. [edinet-tools](https://github.com/matthelmer/edinet-tools) (MIT, 0.9.0 migration notes) needs an API key for the filing workflow. Use public directories and company archives until access is available. [cninf_reports](https://github.com/xfeng2020/cninf_reports) (MIT, README reviewed, no release confirmed) retains summaries. Keep original-version selection and blind exclusions locally. No third-party data redistribution.
+
 ### Annual report evidence
 
 The [handoff](annual-evidence.md) reuses the dated register and inventory reconciliation from `cd6e558`. The [xBRL-JSON recommendation](https://specifications.xbrl.org/release-history-open-information-model-xbrl-json.html) (19 April 2023) keeps reporting periods and units explicit. [Arelle 2.49.0](https://github.com/Arelle/Arelle/releases/tag/2.49.0) (17 December 2026, [Apache-2.0 package](https://github.com/Arelle/Arelle/blob/2.49.0/pyproject.toml)) handles structured filings. The checked figures here refer to specific PDF editions and include a change in disclosure scope. An XBRL processor would require additional inputs and cannot supply missing receipt times. We kept the current page references and the existing Research Desk contract. No new dependency, copied text or right to redistribute reports.

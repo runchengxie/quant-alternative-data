@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+body{background:#f6f3eb;color:#232623;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1040px;margin:0 auto;padding:32px 5vw 54px}
+header,section{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{border-bottom:2px solid;padding-bottom:12px;flex-wrap:wrap;column-gap:18px;row-gap:4px}
+em,h1,h2{font-family:Georgia,"Noto Serif CJK SC",serif}
+em{font-size:28px;font-weight:bold}
+span,dt{font-size:13px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:32px 0 12px}
+h2{margin:0 0 4px;font-size:25px}
+p{color:#525954;margin:0 0 28px}
+section{padding:22px 0;border-top:1px solid #aaa89f;break-inside:avoid}
+section>div:first-child{flex:4}
+section>div+div{flex:5}
+section p{margin:4px 0 0;font-size:14px}
+dl,aside{display:flex;margin:0}
+aside{height:15px;margin-bottom:14px}
+dl div{flex:1}
+dd{margin:0;font:22px/1.6 Georgia,serif;font-variant-numeric:tabular-nums}
+b{display:inline-block;width:9px;height:9px;margin-right:5px}
+.s0{background:#1f625a}
+.s1{background:repeating-linear-gradient(-45deg,#576d80 0 1.5px,#dde3e4 1.5px 4px)}
+.s2{background:#bb7c24}
+.s3{background:#b43825}
+@media(max-width:760px){section{display:block}aside{margin:16px 0 10px}}
+@media(max-width:410px){dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
+@media print{body{background:white}main{padding:0}aside,b{print-color-adjust:exact}}
