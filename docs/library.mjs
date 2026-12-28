@@ -1,5 +1,7 @@
 import {notices, noticeLink, terms as noticeTerms} from './notice-model.mjs';
 import {reports as readings, articleLink} from './reading-model.mjs';
+import {comparisons,compareLink} from './comparatives.mjs';
+import {copy as readingText} from './reading-copy.mjs';
 import * as semiconductor from './galaxy-model.mjs';
 import {network, sectors} from './sector-reports.mjs';
 
@@ -70,6 +72,11 @@ export function findTopics(query, lang) {
   for(const r of notices) {
     entries.push({name:r.issuer+' · '+r.symbol, group:lang==='zh'?'退市公告':'Delisting documents',
       terms:noticeTerms(r),href:noticeLink(r,lang)});
+  }
+  for (const r of comparisons) {
+    const title=l=>readingText[l].history.items[r.id].name;
+    entries.push({name:title(lang)+' · '+r.code,group:readingText[lang].history.tab,
+      terms:[title('en'),title('zh'),r.code],href:compareLink(r,lang)});
   }
   for (const r of readings) {
     entries.push({name:r[lang]+' · '+r.code, group:topic('reading',lang).name,

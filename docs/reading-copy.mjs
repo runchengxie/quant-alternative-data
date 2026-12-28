@@ -1,6 +1,26 @@
 export const copy = {
   en:{
-    series:'China   /   Reading the accounts', cases:'Choose a filing', fiscal:'FY2024', date:'Filed',
+    history:{
+      tab:'Later versions',choose:'Company and period',heading:'Selected lines · CNY',columns:['Original','Later comparative'],
+      source:n=>'PDF, '+n+' ↗',
+      difference:'Increase in operating revenue',intro:'Figures refer to the same period. The second column became public later.',
+      items:{
+        '002567':{name:'Tangrenshen · FY2020',title:'Same sales period, different revenue',
+          intro:'In its next annual report, Tangrenshen showed a higher operating revenue figure for 2020. The total stayed the same.',
+          labels:['Total operating revenue','Operating revenue','Premiums earned'],
+          note:'The difference equals the premiums shown separately in the original. The later column leaves premiums blank. Both versions matter when reconstructing what was known at the time.'},
+        '002567-9m':{name:'Tangrenshen · Jan–Sep 2021',title:'Did it happen in the quarterly reports too?',
+          intro:'The first nine months of 2021 show the same pattern. Compare the year-to-date column in the third-quarter report with the prior period in the next one.',
+          labels:['Total operating revenue','Operating revenue','Premiums earned'],
+          note:'Again the increase matches premiums to the cent. The two filings establish the amounts. We found no explanation from the company for the change in presentation.'},
+        '000785':{name:'Easyhome · FY2020',title:'Where did the extra revenue appear?',
+          intro:'In the next annual report, Easyhome increased its 2020 comparative. Two lines in the notes explain the whole change.',
+          labels:['Operating revenue','Leasing and management','Other activities'],
+          note:'Leasing and management rose by CNY 20.92 million and other activities by CNY 8.03 million. The companies Easyhome acquired reported more than that for the same period. We cannot tell how much revenue the group eliminated on consolidation.'}
+      }
+    },
+    series:'China   /   Reading the accounts', cases:'Choose a filing', fiscal:y=>'FY'+y, date:'Filed',
+    year:'Fiscal year',blank:'Blank',small:'million CNY',
     page:n=>'Original PDF, p. '+n+' ↗', label:'Selected lines', units:['CNY','CNY million'],
     million:'million CNY', billion:'billion CNY',
     topics:{
@@ -16,16 +36,25 @@ export const copy = {
       '600115':{tab:'Expense signs',title:'Why the brackets matter',
         intro:'China Eastern Airlines reports in millions of yuan. In the group column, the brackets around 343 show an expense deducted from income.',
         labels:['Operating revenue','R&D expense'],annotation:'Deduction as printed',
-        note:'An expense database may store the magnitude as a positive number. Preserve the sign in the filing, and explain any conversion in a separate field. This line cannot tell us total R&D investment.'}
+        note:'An expense database may store the magnitude as a positive number. Preserve the sign in the filing, and explain any conversion in a separate field. This line cannot tell us total R&D investment.'},
+      '600816':{tab:'Blank lines',title:'Can we calculate revenue growth?',
+        intro:'In J-Yuan Trust’s accounts, the line below total operating revenue has a figure in 2024 and a blank in 2023. Switch years to compare the original filings.',
+        labels:['Total operating revenue','Operating revenue','Interest income','Fee and commission income'],
+        annotation:'Operating revenue',
+        notes:{
+          2024:'Interest and fees make up almost all of the total. The line labelled operating revenue accounts for just 1.5%. Using the total as a substitute would change what we measure.',
+          2023:'Interest and fees already add up to the total. The filing leaves the operating revenue line blank. We keep it missing and leave the 2024 growth rate for this line unreported.'
+        }},
     },
     countTitle:(matched,n)=>matched+' of '+n+' revenue gaps matched on a second look',
     population:'An earlier review of 1,894 single-version annual reports left these revenue figures unresolved. A match needs the same amount to the cent and the same actual announcement date on a single consolidated statement record.',
     caption:'One mark per filing, grouped by outcome.',
-    legend:['Java reader','Direct page reading','Only total revenue matched','Still open'],
+    legend:['First Java reading','Direct page reading','Component lines checked','Only the total matched','Still open'],
     details:[
       'The Java reader checked fiscal year, units and the consolidated column before recording an amount. It had no access to the reference figures.',
       'We read the original pages when text was missing or garbled. OCR helped locate pages. No OCR number entered the check.',
-      '45 matches came from the reader and two from direct page readings. Total operating revenue stays separate from operating revenue.',
+      'We revisited 47 filings where only the total matched. In four, Java also found a distinct operating revenue line. Both amounts matched the same consolidated record.',
+      'Of the 47 filings, 43 still have only a confirmed total. Even when two database fields agree, we require a separate line in the filing.',
       'Three filings lacked an explicit consolidated income heading. One had a different actual announcement date. All four remain in the denominator.'
     ],
     guide:'Choose an outcome above to see how we checked it.',
@@ -38,7 +67,27 @@ export const copy = {
     coverage:'Sample coverage →',method:'Methods & reproduction ↗',baseline:'First comparison ↗'
   },
   zh:{
-    series:'A 股　/　读年报', cases:'选择年报案例', fiscal:'2024 财年', date:'公告日',
+    history:{
+      tab:'跨年对照',choose:'公司与期间',heading:'报表科目（元）',columns:['原报','次年比较数'],
+      source:n=>'第 '+n+' 页 ↗',
+      difference:'营业收入增加了',intro:'两列对应同一期间。右列到次年才公开。',
+      items:{
+        '002567':{name:'唐人神 · 2020 全年',title:'同一年的营收，为什么多了 1,318 万元？',
+          intro:'唐人神在次年年报里调高了 2020 年的营业收入，营业总收入却一分没变。',
+          labels:['营业总收入','营业收入','已赚保费'],
+          note:'增加的金额正好等于原报单列的已赚保费。次年再列示这段期间时，保费一栏留空。还原当时能看到的数据，要保留两个版本各自的公告日。'},
+        '002567-9m':{name:'唐人神 · 2021 年前三季度',title:'季报里也有同样的现象吗？',
+          intro:'再看唐人神 2021 年前三季度的累计数。拿当年三季报和次年三季报对照，仍然是营业收入变了，总额没变。',
+          labels:['营业总收入','营业收入','已赚保费'],
+          note:'增加的金额又一次和原报单列的已赚保费对上了，精确到分。两份原件能核实金额，暂未找到公司对列报变化的解释。'},
+        '000785':{name:'居然之家 · 2020 全年',title:'多出的 2,895 万元来自哪些业务？',
+          intro:'居然之家在次年年报中调高了 2020 年的营业收入。按附注里的业务分类对照，差额全部落在两行。',
+          labels:['营业收入','租赁及管理','其他业务分项'],
+          note:'租赁及管理增加约 2,092 万元，其他业务分项增加约 803 万元。两项合计仍低于收购附注列出的被合并方比较期收入，暂时无法确定合并抵销的金额。'}
+      }
+    },
+    series:'A 股　/　读年报', cases:'选择年报案例', fiscal:y=>y+' 财年', date:'公告日',
+    year:'财年',blank:'原表留空',small:'万元',
     page:n=>'年报原件，第 '+n+' 页 ↗', label:'利润表节选',units:['人民币元','人民币百万元'],
     million:'百万元', billion:'亿元',
     topics:{
@@ -53,16 +102,24 @@ export const copy = {
       '600115':{tab:'费用的正负号',title:'括号里的 343 是什么意思？',
         intro:'中国东航用百万元列报。合并利润表里，研发费用一行的 343 带着括号，表示这 3.43 亿元要从收入中扣除。',
         labels:['营业收入（合并）','研发费用（合并）'],annotation:'按原表列示的扣减额',
-        note:'有的数据库用正数记录费用大小。核对时先保留报表上的符号，需要换算就另设一列。利润表中的研发费用也不能代表全部研发投入。'}
+        note:'有的数据库用正数记录费用大小。核对时先保留报表上的符号，需要换算就另设一列。利润表中的研发费用也不能代表全部研发投入。'},
+      '600816':{tab:'上年留空',title:'今年的营收增速算得出来吗？',
+        intro:'建元信托的营业总收入下面，还有一行营业收入。2024 年这里有数字，2023 年却空着。切换财年，看看两份年报各自怎么写。',
+        labels:['营业总收入','营业收入','利息收入','手续费及佣金收入'],annotation:'营业收入',
+        notes:{
+          2024:'利息、手续费及佣金占了大头。单列的营业收入只占营业总收入的 1.5%。如果拿总额代替这一行，算出来的增速就换了口径。',
+          2023:'利息、手续费及佣金加起来，正好等于营业总收入。原表把营业收入这一格空了出来。我们保留空值，因此不计算这一行的 2024 年同比增速。'
+        }},
     },
     countTitle:(matched,n)=>n+' 份待查年报，有 '+matched+' 份对上了营业收入',
     population:'上次核对 1,894 份单版本年报时，这批营业收入仍有疑问。我们要求金额精确到分，原件公告日期也要和同一条结构化合并报表记录的实际公告日一致。',
     caption:'每格代表一份年报，按核对结果分组。',
-    legend:['Java 提取相符','查看原页后相符','只对上营业总收入','仍待核对'],
+    legend:['Java 首次提取相符','查看原页后相符','再查分项后相符','只对上营业总收入','仍待核对'],
     details:[
       'Java 先读财年、计量单位和合并列，再记录金额。提取时看不到参考数据。',
       '这些报表没有可用文字或出现乱码。我们直接看原页核对金额，OCR 只用来找页码。',
-      '程序提取了 45 份，查原页又找到 2 份。营业总收入单列，营业收入仍留空。',
+      '之前有 47 份只对上了营业总收入。Java 再查分项，找到了其中 4 份单列的营业收入。两行金额都与同一条合并报表记录相符。',
+      '这 47 份中还有 43 份只核实了总额。即使数据库把两项填成同一个数，也要有原件上单列的营业收入才能确认。',
       '3 份利润表的表头没有明确写出合并口径。另有 1 份实际公告日期不符。4 份都保留在分母里。'
     ],
     guide:'点选上方任一分类，查看核对依据。',

@@ -4,6 +4,14 @@
 
 Check local owners and upstream options at intake, new research stages, significant method changes and benchmark refreshes. Record evidence and alternatives before switching tools. No scheduled network job is needed. Verify data and model rights separately.
 
+## 28 December 2026
+
+### Reading revenue components
+
+Rechecked [tabula-java](https://github.com/tabulapdf/tabula-java) (MIT, repository push 19 March 2025), [PDFBox](https://github.com/apache/pdfbox) (Apache-2.0, 27 December 2026) and [FinGLM](https://github.com/MetaGLM/FinGLM) (8 May 2024, no repository-wide license identified in the metadata reviewed). A push date says little about the reliability of a particular table or rights to training inputs.
+
+Tabula and PDFBox offer alternative cell and position extraction. FinGLM offers examples of working with Chinese financial reports. None establishes which original, column and public date apply to the reference record. The [component comparison](statement-recovery.md) needs the exact existing Poppler layouts. Keep the original Java reader, check a separate component output and compare the same 251 files. No new library, model, data or claim of comparative accuracy.
+
 ## 27 December 2026
 
 ### Comparing filing dates

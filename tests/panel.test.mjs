@@ -114,7 +114,7 @@ for (const lang of ['en','zh']) {
     assert.ok(n.reviewLink.textContent.length>5);
     assert.ok(!n.sampleNote.textContent.includes('{'));
     assert.equal(n.reading.href,'reading.html#'+lang);
-    for(const count of [179,13,47]) assert.ok(n.secondNote.textContent.includes(count));
+    for(const count of [196,179,13,43]) assert.ok(n.secondNote.textContent.includes(count));
     assert.deepEqual(n.totals.children.slice(0,3).map(b=>b.children[0].textContent),['11,458','2,987','11,455']);
     assert.match(n.totals.children[3].children[0].textContent,/GiB$/);
     assert.equal(n.decade.href,'decade.html#'+lang);

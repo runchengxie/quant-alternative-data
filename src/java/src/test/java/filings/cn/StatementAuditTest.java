@@ -40,6 +40,23 @@ class StatementAuditTest {
     }
 
     @Test
+    void revenueReviewKeepsOneRowPerReceiptEvenWithoutATotal() throws Exception {
+        var source = Files.writeString(folder.resolve("source.csv"),
+                HEADER + fixture(PAGE.getBytes(StandardCharsets.UTF_8)));
+        var args = new String[] {"cn-statements", source.toString(), folder.toString(),
+                "--revenue-parts"};
+        assertEquals(0, StatementAudit.run(args, new PrintStream(bytes), new PrintStream(errors)));
+        var csv = bytes.toString(StandardCharsets.UTF_8).lines().toList();
+        assertEquals(2, csv.size());
+        assertEquals(12, csv.get(1).split(",", -1).length);
+        assertTrue(csv.get(1).endsWith(",no_total,,,,,,,,,"));
+        Files.writeString(folder.resolve(ID + ".txt"), "changed");
+        assertEquals(1, StatementAudit.run(args, new PrintStream(bytes), new PrintStream(errors)));
+        args[3] = "--unknown";
+        assertEquals(2, StatementAudit.run(args, new PrintStream(bytes), new PrintStream(errors)));
+    }
+
+    @Test
     void returnsCompleteOrderedRowsWithSourceCoordinates() throws Exception {
         assertEquals(0, run(HEADER + fixture(PAGE.getBytes(StandardCharsets.UTF_8))));
         var rows = bytes.toString(StandardCharsets.UTF_8).lines().toList();

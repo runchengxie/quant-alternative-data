@@ -1,4 +1,4 @@
-// Reviewed development counts. Rebuild with statement-recovery compare --page.
+// Reviewed development counts. Rebuild with statement-recovery compare --parts PARTS.csv --page.
 export const counts = {
   "fields": {
     "net_profit": {
@@ -31,6 +31,10 @@ export const counts = {
       "unavailable": 0,
       "visual": 0
     }
+  },
+  "parts": {
+    "checked": 47,
+    "confirmed": 4
   },
   "revenue": {
     "different_date": 1,

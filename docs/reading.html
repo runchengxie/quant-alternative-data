@@ -16,16 +16,18 @@
     <h1 id="title">Two revenue lines in one filing</h1>
     <p id="standfirst"></p>
     <nav id="cases"></nav>
-    <div class="spread">
+    <div class="spread" id="spread">
       <div class="ledger">
+        <label id="years" hidden><span id="year-label"></span><select id="year"></select></label>
         <table>
           <caption id="issuer"></caption>
-          <thead><tr><th scope="col" id="label"></th><th scope="col" id="units"></th></tr></thead>
+          <thead><tr><th scope="col" id="label"></th><th scope="col" id="units"></th><th scope="col" id="later" hidden></th></tr></thead>
           <tbody id="entries"></tbody>
         </table>
-        <div class="source"><a id="filing"></a><span id="as-of"></span></div>
+        <div class="source" id="sources"><a id="filing"></a><span id="as-of"></span></div>
+        <p id="comparative-note"></p>
       </div>
-      <aside>
+      <aside aria-live="polite">
         <div class="rubric" id="annotation"></div>
         <div class="amount"><span id="number"></span> <span id="scale"></span></div>
         <p id="explanation"></p>

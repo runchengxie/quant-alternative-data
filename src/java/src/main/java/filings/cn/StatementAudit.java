@@ -24,7 +24,10 @@ public final class StatementAudit {
     private StatementAudit() {}
 
     public static final String HELP =
-            "java -jar filing-audit.jar cn-statements MANIFEST.csv LAYOUT_DIR";
+            "java -jar filing-audit.jar cn-statements MANIFEST.csv LAYOUT_DIR [--revenue-parts]";
+    private static final List<String> FIELDS = List.of(
+            "sha256", "layout_sha256", "field", "status", "page", "line",
+            "heading_page", "columns", "scale", "amount", "step");
     private static final List<String> HEADER =
             List.of("code", "year", "group", "sha256", "layout_sha256", "pages");
     private static final CSVFormat INPUT =
@@ -59,25 +62,15 @@ public final class StatementAudit {
         return text;
     }
 
-    static void verify(Path manifest, Path folder, PrintStream out) throws IOException {
+    private static void verify(Path manifest, Path folder, PrintStream out, boolean parts)
+            throws IOException {
         if (!Files.isDirectory(folder, LinkOption.NOFOLLOW_LINKS)
                 || !Files.isRegularFile(manifest, LinkOption.NOFOLLOW_LINKS))
             throw new IllegalArgumentException("Missing or linked source");
         var ids = new HashSet<String>();
         var years = new HashSet<String>();
         var csv = new CSVPrinter(out, CSVFormat.RFC4180);
-        csv.printRecord(
-                "sha256",
-                "layout_sha256",
-                "field",
-                "status",
-                "page",
-                "line",
-                "heading_page",
-                "columns",
-                "scale",
-                "amount",
-                "step");
+        csv.printRecord(parts ? RevenueParts.HEADER : FIELDS);
         try (var in = Files.newBufferedReader(manifest);
                 var records = INPUT.parse(in)) {
             if (!records.getHeaderNames().equals(HEADER))
@@ -97,6 +90,11 @@ public final class StatementAudit {
                     throw new IllegalArgumentException("Invalid or duplicate receipt");
                 String text = layout(folder, id, layoutId, Integer.parseInt(record.get("pages")));
                 var results = Layout.extract(text, Integer.parseInt(fiscal));
+                if (parts) {
+                    var total = results.get(Layout.Field.total_revenue).fact();
+                    RevenueParts.check(text, total).print(csv, id, layoutId, total);
+                    continue;
+                }
                 for (var field : Layout.Field.values()) {
                     var result = results.get(field);
                     var f = result.fact();
@@ -129,12 +127,13 @@ public final class StatementAudit {
             out.println(HELP);
             return 0;
         }
-        if (args.length != 3) {
+        boolean parts = args.length == 4 && args[3].equals("--revenue-parts");
+        if (args.length != 3 && !parts) {
             err.println(HELP);
             return 2;
         }
         try {
-            verify(Path.of(args[1]), Path.of(args[2]), out);
+            verify(Path.of(args[1]), Path.of(args[2]), out, parts);
             return 0;
         } catch (IOException | UncheckedIOException | IllegalArgumentException e) {
             err.println(

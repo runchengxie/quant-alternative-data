@@ -68,7 +68,7 @@ final class Layout {
         return null;
     }
 
-    private static BigDecimal value(String cell) {
+    static BigDecimal value(String cell) {
         if (MISSING.matcher(cell).matches()) return null;
         boolean brackets = cell.startsWith("(") && cell.endsWith(")");
         boolean signed = cell.startsWith("-") || cell.startsWith("+");

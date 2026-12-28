@@ -2,6 +2,11 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
+### 28 Dec 2026 UTC
+
+- [x] Replayed the 251 filings and rechecked all 47 where only the total matched. [Four more operating revenue lines matched](statement-recovery.md), bringing the total to 196 of 243. Compare [two annual originals](reading.html?code=600816#en) and [three pairs of reporting vintages](reading.html?compare=002567#en).
+- [ ] Check the 43 total-only filings, three unlabelled scopes and one date conflict independently. Inspect 109 further line items in 28 reports. The reason for the presentation change at 002567 and the eliminations at 000785 remain open.
+
 ### 27 Dec 2026 UTC
 
 - [x] [Checked filing dates](filing-review.md) for 5,383 original candidates, traced seven transfer codes and recovered one incomplete file. Replayed 5,459 queries and 2,787 earlier gaps. Compare the [quarterly correction](coverage.html?code=000926#en).
@@ -33,7 +38,6 @@
 - [x] Checked both filings for seven revenue differences. Added playback and year scrubbing.
 - [x] Reconciled the two bases for 002567 and quantified the residual for 000785. Highlight annual graph changes and link prior sources.
 - [x] [Rechecked 251 reports](statement-recovery.md) in groups of 62, 181 and eight on the 045a9a6 baseline. Of 243 revenue gaps, 179 matched via Java, 13 more on direct inspection. [Compare three original pages](reading.html#en). No backfill.
-- [ ] Independently review the 47 total-only cases, three unlabelled scopes, one date conflict and open statement lines. Seek issuer rationale for 002567 and consolidation details for 000785.
 - [x] [Industry reports](x1.md) extend the 4c5b78d baseline to FY2020–25. Of 78 verified pages, 75 support 458 annual observations and three give context. NetworkX reproduced all 115 directed pairs. [Java and Poppler](java-audit.md) found all selected labels. Manual selection preserves coverage gaps.
 - [ ] Independently review passages and aliases. FY2025 covers five of 16 issuers. Check sources and access terms before filling the other 11 gaps.
 
