@@ -4,6 +4,8 @@
 
 ### 28 Dec 2026 UTC
 
+- [x] Verified the [four original schedules](exit-evidence.md) and distinguished [Yihua’s two dates](exits.html?notice=600978#en). Three of six announced starts came after the original observation.
+
 - [x] Replayed the 251 filings and rechecked all 47 where only the total matched. [Four more operating revenue lines matched](statement-recovery.md), bringing the total to 196 of 243. Compare [two annual originals](reading.html?code=600816#en) and [three pairs of reporting vintages](reading.html?compare=002567#en).
 - [ ] Check the 43 total-only filings, three unlabelled scopes and one date conflict independently. Inspect 109 further line items in 28 reports. The reason for the presentation change at 002567 and the eliminations at 000785 remain open.
 
@@ -28,7 +30,7 @@
 - [x] [US filing dates](us-vintages.md) checked with Java and EdgarTools for 191 issuers, with 186 in the primary study and 185 in the matched comparison. Independently reproduced 54 correlation pairs. [Change the year](vintages.html#en).
 - [x] [Missing exits](exit-evidence.md) replayed 18,326 original assignments. All 176 distinct gaps have dated evidence. [Explore dates](exits.html#en).
 - [x] The [notice directory](exits.html?notice=600747#en) covers 61 companies. Java and Python agree on dates and coverage. Seven main documents appeared later than the relevant exit. The 55 board codes only identify securities.
-- [ ] Trace the first transfer terms for the four later records. Verify actual distributions, successor shares, historical trading calendars, eligibility and liquidity. Keep the conflicting Huaye dates.
+- [ ] Seek the first schedules for the other 49 board codes. Verify actual distributions, successor shares, historical trading calendars, eligibility and liquidity. Keep the conflicting Huaye dates.
 - [ ] Check original documents and historical US membership and industries. Build a historical HK universe with peers. Freeze market-specific holdouts and stop rules before further tests. No signal or portfolio release.
 - [x] Completed 10,000 distinct originals, 5,483 index queries and [coverage counts](research-panel.md). Of 5,459 FY2025 queries, 287 were held, 5,096 eligible and 76 unresolved. Follow-up paused at 1,456 of 5,096 after three incomplete HTTP 200 transfers.
 - [x] Rechecked [11,457 originals](research-panel.md) with the Java auditor at 7cd6fd2. DuckDB and Python agreed on all four run lengths. FY2021–25 coverage rose from 263 to 811 codes. No code spans a [full decade](coverage.html?span=10#en).

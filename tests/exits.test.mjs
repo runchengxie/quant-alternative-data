@@ -44,8 +44,12 @@ test('The public index separates a new trading venue from exchange and cash term
   assert.equal(notices.length,select(null,null).causes[2]);
   assert.equal(new Set(notices.map(x=>x.symbol)).size,61);
   assert.equal(matches('', 'registration').length,49);
-  assert.equal(matches('', 'transfer_notice').length,2);
-  assert.equal(matches('', 'board_record').length,4);
+  assert.equal(matches('', 'transfer_notice').length,6);
+  assert.equal(matches('', 'board_record').length,0);
+  assert.equal(lookup('400099').announced_start,'20211208');
+  assert.equal(lookup('600687').announced_start,'20210830');
+  assert.equal(lookup('600242').announced_start,'20230818');
+  assert.equal(lookup('400191').announced_start,'20230908');
   assert.equal(matches('', 'exchange').length,5);
   assert.equal(matches('', 'election').length,1);
   for(const r of notices) {

@@ -13,7 +13,7 @@ FIELDS = ("symbol","delisted","form","successor","shares_per_old","cash_option_c
 DOMAINS = {
     "static.cninfo.com.cn", "static.sse.com.cn", "www.sse.com.cn", "www.citics.com", "www.cs.ecitic.com",
     "www.95579.com", "www.tfzq.com", "www.essence.com.cn", "www.ccnew.com", "epaper.stcn.com",
-    "finance.sina.com.cn", "pdf.dfcfw.com", "pccz.court.gov.cn",
+    "finance.sina.com.cn", "pdf.dfcfw.com", "pccz.court.gov.cn", "www.neeq.com.cn",
 }
 LISTED = re.compile(r"(?:6[0-9]{5}\.SH|[03][0-9]{5}\.SZ)")
 BOARD = {"registration", "transfer_notice", "board_record"}
@@ -35,6 +35,13 @@ def validate(row):
         if (ref.scheme != "https" or ref.netloc not in DOMAINS or not ref.path.strip("/")
                 or re.search(r"[\s\\]", url)):
             raise ValueError("Unrecognized document")
+        if ref.netloc == "www.neeq.com.cn":
+            day = row["source_date"]
+            legacy = rf"/uploads/1/file/public/{day[:6]}/{day}[0-9]{{6}}_[a-z0-9]+\.pdf"
+            current = rf"/disclosure/{day[:4]}/{day[:4]}-{day[4:6]}-{day[6:]}/[0-9]+_[0-9]+\.pdf"
+            if (url != row["source"] or kind != "transfer_notice" or ref.query
+                    or ref.fragment != "page=1" or not re.fullmatch(f"{legacy}|{current}", ref.path)):
+                raise ValueError("Unverified board notice or publication date")
     other, start = row["alternate_delisted"], row["announced_start"]
     if (other == row["delisted"] or ((other or kind=="board_record") and not row["context"])
             or bool(start) != (kind=="transfer_notice")

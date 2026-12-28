@@ -15,6 +15,13 @@ const labels={
     registration:'The notice describes how to register the shares after delisting. A board code alone says nothing about when a particular holder could sell.',
     transfer_notice:'The document gives a scheduled start. It does not tell us whether a shareholder placed an order or found a buyer.',
     board_record:'A later record identifies the same company under a new code. It cannot tell us when the shares first became transferable.',
+    calendar:'Later disclosure',
+    schedules:{
+      '400097':'The original exit was June 1, 2021. Transfers could start 90 days later, with auctions on Mondays, Wednesdays and Fridays. This gives no price at the original exit.',
+      '400099':'The schedule states December 8, 190 days after June 1, 2021. A later report lists board entry on December 18. The company reported trading on December 17. The later date cannot identify the first trade.',
+      '400172':'The initial schedule allowed three auctions a week. A subsequent notice changed the frequency to once per week from September 4, 2023. Check later changes before assuming any order could trade.',
+      '400191':'The initial notice scheduled an auction every weekday. The trading calendar, eligibility and available volume on June 3, 2024 still need checking.'
+    },
     disputed:'The two documents differ by a day. Both dates precede the June 2020 observation. We kept the original date and flagged the discrepancy.',
     delayed:'The corrected notice put the first transfer 18 days after June 1, 2020. A later quote would answer a different question.',
     separation:'Documents may appear after the event. Dates follow China Standard Time (UTC+8).',
@@ -35,6 +42,13 @@ const labels={
     registration:'公告说明怎样把股票登记到退市板块。拿到代码后，持有人何时能卖、是否有人愿意接手，还需要其他记录。',
     transfer_notice:'公告列出了开始转让的日期。仅凭公告无法判断股东有没有下单，能否找到买家。',
     board_record:'后续文件能把原公司和新代码对上。仅凭这份文件，无法判断股份从哪天起可以转让。',
+    calendar:'后续公告',
+    schedules:{
+      '400097':'原定观察日是 2021 年 6 月 1 日。公告列出的开始转让日晚了 90 天，初期每周一、三、五集合竞价。原定日期仍然缺价。',
+      '400099':'转让公告写明 12 月 8 日开始，比 2021 年 6 月 1 日晚 190 天。后来的报告把进入板块时间列为 12 月 18 日，但公司已披露 12 月 17 日有交易，不能把 18 日当作首次成交日。',
+      '400172':'初期每周集合竞价三次。后续公告明确从 2023 年 9 月 4 日起改为每周一次。判断以后能否成交，还要逐期查转让安排。',
+      '400191':'公告安排周一至周五每天集合竞价一次。2024 年 6 月 3 日能否卖出，还需核对当时的交易日历、持股资格和成交量。'
+    },
     disputed:'两份公告的退市日期差了一天，都早于 2020 年 6 月的观察日。研究沿用证券主表日期，保留分歧。',
     delayed:'更正公告把开始转让日列在 2020 年 6 月 19 日，比原定观察日 6 月 1 日晚了 18 天。后来的报价不能填回当天。',
     separation:'文件可能在事后发布。日期均为北京时间（UTC+8）。',
@@ -74,10 +88,14 @@ function read(r,lang,t) {
   if(r.successor) add(t.swap,r.shares_per_old+' · '+r.successor);
   if(r.cash_option_cny) add(t.cash,'CNY '+r.cash_option_cny);
   add(t.date,date(r.source_date));
-  const note=r.alternate_delisted ? t.disputed : r.symbol==='600747.SH' ? t.delayed : t[r.form];
+  const note=t.schedules[r.board_code]??(r.alternate_delisted ? t.disputed : r.symbol==='600747.SH' ? t.delayed : t[r.form]);
+  const later={
+    '400099':'https://www.neeq.com.cn/disclosure/2021/2021-12-22/1640160938_287499.pdf#page=1',
+    '400172':'https://www.neeq.com.cn/disclosure/2023/2023-08-31/1693470769_511418.pdf#page=1'
+  };
   const refs=el('div','');
   refs.className='references';
-  for(const [src,label] of [[r.source,t.source],[r.context,t.more]]) {
+  for(const [src,label] of [[r.source,t.source],[r.context,t.more],[later[r.board_code],t.calendar]]) {
     if(!src) continue;
     const link=el('a',label+' ↗');
     link.href=src;
@@ -104,7 +122,8 @@ function showDocument() {
 export function directory(lang) {
   const t=labels[lang], filter=$('filter'), kind=$('kind'), list=$('issuers');
   const last=kind.value;
-  kind.replaceChildren(new Option(t.all,''),...Object.entries(t.forms).map(([k,v])=>new Option(v,k)));
+  kind.replaceChildren(new Option(t.all,''),...Object.entries(t.forms)
+    .filter(([key])=>matches('',key).length).map(([k,v])=>new Option(v,k)));
   kind.value=last;
   $('lookup-label').textContent=t.find;
   $('type-label').textContent=t.type;
