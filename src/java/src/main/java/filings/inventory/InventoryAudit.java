@@ -29,11 +29,11 @@ public final class InventoryAudit {
             + "outcome,growth,margin_change,days_fell,prior_basis_days,prior_basis_margin";
     private static final List<String> FIRMS = List.of("nintendo","electron","advantest","lenovo","xiaomi");
 
-    private static void require(boolean ok) {
+    static void require(boolean ok) {
         if (!ok) throw new IllegalArgumentException("Check fields, sequence and accounting scope");
     }
 
-    private static List<CSVRecord> read(Path path, String columns) throws IOException {
+    static List<CSVRecord> read(Path path, String columns) throws IOException {
         var format = CSVFormat.RFC4180.builder().setHeader().setSkipHeaderRecord(true)
                 .setDuplicateHeaderMode(DuplicateHeaderMode.DISALLOW).get();
         try (var reader = Files.newBufferedReader(path); var parser = format.parse(reader)) {
@@ -44,7 +44,7 @@ public final class InventoryAudit {
         }
     }
 
-    private static long positive(String raw) {
+    static long positive(String raw) {
         require(raw.matches("[1-9][0-9]{0,14}"));
         return Long.parseLong(raw);
     }
@@ -55,7 +55,7 @@ public final class InventoryAudit {
         return Long.valueOf(raw);
     }
 
-    private record Key(String id, LocalDate end) {
+    record Key(String id, LocalDate end) {
         Key(CSVRecord row) {
             this(row.get("id"),LocalDate.parse(row.get("end")));
             require(end.toString().equals(row.get("end")));
@@ -117,18 +117,22 @@ public final class InventoryAudit {
         }
     }
 
-    private record Report(Key key, Figures figures, boolean seam, Figures priorBasis) {
+    record Components(long finished, long work, long materials) {}
+    record Report(Key key, Figures figures, boolean seam, Figures priorBasis, Components components) {
         static Report parse(Key key, CSVRecord row, Change change) {
             long sales = positive(row.get("sales")), cost = positive(row.get("cost"));
             var stock = row.get("inventory");
             long total = 0;
-            boolean components = key.id().equals("electron");
-            require(components==stock.isEmpty());
-            for (String field : List.of("finished","work","materials")) {
-                if (components) total += positive(row.get(field));
-                else require(row.get(field).isEmpty());
+            Components components = null;
+            if (key.id().equals("electron")) {
+                require(stock.isEmpty());
+                components = new Components(positive(row.get("finished")),
+                        positive(row.get("work")), positive(row.get("materials")));
+                total = components.finished()+components.work()+components.materials();
+            } else {
+                for (String field : List.of("finished","work","materials")) require(row.get(field).isEmpty());
+                total = positive(stock);
             }
-            if (!components) total = positive(stock);
             positive(row.get("income_page"));
             positive(row.get("inventory_page"));
             boolean japan = FIRMS.indexOf(key.id())<3;
@@ -139,11 +143,11 @@ public final class InventoryAudit {
             if (seam && change.cost()!=null) {
                 prior = new Figures(total-change.inventory(),cost-change.cost(),sales-change.sales());
             }
-            return new Report(key,new Figures(total,cost,sales),seam,prior);
+            return new Report(key,new Figures(total,cost,sales),seam,prior,components);
         }
     }
 
-    private static List<Report> load(Path input, Path policy) throws IOException {
+    static List<Report> load(Path input, Path policy) throws IOException {
         Map<Key,Change> changes = new HashMap<>();
         for (var row : read(policy,CHANGES)) require(changes.put(new Key(row),Change.parse(row))==null);
         require(changes.size()==4);
@@ -161,6 +165,14 @@ public final class InventoryAudit {
         return result;
     }
 
+    static Boolean averageUp(List<Report> reports, int i) {
+        if (i%8<2 || reports.get(i).seam() || reports.get(i-1).seam()) return null;
+        var t = reports.get(i).figures();
+        var prior = reports.get(i-1).figures();
+        var older = reports.get(i-2).figures();
+        return t.compare(t.stock()+prior.stock(),prior,prior.stock()+older.stock())>0;
+    }
+
     private static void write(List<Report> reports, PrintStream out) throws IOException {
         var csv = new CSVPrinter(out,CSVFormat.RFC4180);
         csv.printRecord((Object[])RESULTS.split(","));
@@ -172,11 +184,7 @@ public final class InventoryAudit {
             var next = index==7 || reports.get(i+1).seam() ? null : reports.get(i+1).figures();
             var status = index==0 ? "first" : index==7 ? "pending"
                     : prior==null || next==null ? "policy" : "paired";
-            Boolean averageUp = null;
-            if (prior!=null && index>=2 && !reports.get(i-1).seam()) {
-                var older = reports.get(i-2).figures();
-                averageUp = t.compare(t.stock()+prior.stock(),prior,prior.stock()+older.stock())>0;
-            }
+            Boolean averageUp = averageUp(reports,i);
             csv.printRecord(r.key().id(),r.key().end(),t.stock(),t.days(),
                     prior==null ? null : 182.5*(t.stock()+prior.stock())/t.cost(),t.margin(),status,
                     prior==null ? null : t.group(prior),averageUp,

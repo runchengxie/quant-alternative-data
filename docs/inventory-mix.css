@@ -1,0 +1,75 @@
+.selectors {display:flex;align-items:center;gap:12px;padding:8px 0 18px;flex-wrap:wrap}
+.selectors button {min-width:5em}
+.selectors select {max-width:100%}
+.selectors output {font-weight:600}
+.selectors input {flex:1;min-width:130px;accent-color:var(--print);height:32px;cursor:pointer}
+#result dl {font-size:14px}
+#result strong,#result a {display:block;margin:10px 0}
+figure {margin:0}
+#changes,#annualTotal {font:600 15px/1.6 var(--sans);border-block:1px solid var(--rule);padding:9px 0}
+#annualTotal {display:flex;justify-content:space-between}
+#bars>div {display:grid;grid-template-columns:minmax(0,1.2fr) 2fr auto;align-items:center;gap:12px;font-size:15px}
+#bars>div>span+span {height:43px;position:relative}
+#bars>div>span+span::after {content:"";position:absolute;left:50%;height:100%;border-left:1px solid var(--border)}
+#bars i {position:absolute;height:15px;top:14px}
+#bars .rise {left:50%;background:var(--print)}
+#bars .fall {right:50%;background:var(--comparison-hatch)}
+#bars b {min-width:11ch;text-align:right}
+.muted,:lang(zh-CN) .muted {color:var(--muted);font:14px/1.75 var(--sans)}
+#ledger {max-width:770px;margin:14px 0}
+#source {margin:12px 0}
+#source span {font-weight:400;color:var(--muted)}
+table {width:100%;border-collapse:collapse;font:15px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+th,td {text-align:right;padding:10px 0 10px 10px;border-bottom:1px solid var(--rule)}
+th:first-child {text-align:left;padding-left:0}
+th {font-weight:500}
+thead th {font-size:14px;color:var(--muted)}
+td {white-space:nowrap}
+#ledger tbody tr:last-child :is(th,td),#bridge tbody tr:nth-child(3) :is(th,td) {font-weight:700}
+.current {color:var(--link);background:color-mix(in srgb,var(--ink) 5%,transparent);font-weight:600}
+#counts thead th {width:26%}
+#counts thead th:first-child {width:48%}
+#counts tbody th {padding-block:0}
+#counts button,#read,#backlog button,#examples button {background:transparent;border:0;border-radius:0;color:var(--link);padding:6px 0;text-align:left}
+#counts button {width:100%;min-height:42px}
+#counts [aria-pressed=true] {box-shadow:inset 3px 0 var(--print);padding-left:9px;font-weight:650}
+#counts button:hover,#backlog button:hover,#read:hover {text-decoration:underline;text-underline-offset:.22em}
+#examples>div {padding:12px 0 15px;border-top:1px solid var(--rule)}
+#examples h3 {margin-bottom:4px}
+#examples button {font-size:14px;margin-right:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+#examples button:is(:hover,[aria-pressed=true]) {color:var(--link);box-shadow:inset 0 -2px}
+#read {font-weight:600;font-size:15px}
+#orders {margin-top:36px}
+#backlog td:last-child {white-space:normal}
+#backlog td span {display:flex;gap:5px 14px;justify-content:flex-end;flex-wrap:wrap}
+#backlog a {white-space:nowrap}
+@media(max-width:900px){
+  #backlog tbody {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 6%}
+  #backlog thead {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+  #backlog tr {display:block;border-top:1px solid var(--ink);padding:5px 0}
+  #backlog td {display:flex;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;padding:6px 0}
+  #backlog td::before {content:attr(data-label);color:var(--muted)}
+  #backlog tbody th {display:block;padding:2px 0}
+}
+@media(max-width:580px) {
+  .selectors {gap:8px 14px}
+  .selectors input {flex-basis:100%}
+  #bars>div {grid-template-columns:30% minmax(0,1fr) auto;gap:8px;font-size:14px}
+  #bars b {font-size:13px}
+  #bars>div>span+span {height:62px}
+  #bars i {top:23px}
+  td,th,thead th {font-size:14px;padding-left:6px}
+  #backlog tbody {grid-template-columns:minmax(0,1fr)}
+  #counts thead th {font-size:13px}
+  #bridge,#ledger,#counts {overflow-wrap:anywhere}
+  #examples button {min-height:40px}
+}
+@media(max-width:375px){
+  #ledger :is(td,th),#bridge :is(td,th) {font-size:12px}
+  #bars>div {grid-template-columns:32% minmax(0,1fr) auto;gap:6px;font-size:13px;overflow-wrap:anywhere}
+  #bars b {font-size:12px}
+}
+@media print {
+  #scrub,#read,#play {display:none}
+  #backlog {break-inside:auto}
+}

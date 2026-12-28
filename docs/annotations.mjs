@@ -1,6 +1,7 @@
 import {topic} from './library.mjs';
 
 const notes={
+  'inventory-mix':['answer','mixMethods','Five manufacturers. Compare changes within one company at a time. We chose the breakdown after seeing the sales outcomes.','五家制造企业各自与上一年比较。先看过收入结果，再拆库存分项，结论有待另取样本检验。'],
   inventory:['answer','inventoryMethods','Five selected companies, fiscal years ending in 2018–25. When the report appeared, the following year had already begun.','选取五家公司的 40 份年报，财年结束于 2018 至 2025 年。年报发布时，下一财年已经开始。'],
   'cash-forecast':['answer','forecastMethods','Both markets use the same test. Their reporting scopes and companies differ. A smaller error does not establish a higher stock return.','两地用同一套检验方法，公司的构成和披露范围不同。预测误差小，不代表股票回报高。'],
   cash:['answer','cashMethods','Each chart uses one company’s reporting currency and fiscal year. A positive adjustment adds to operating cash.','每张图按一家公司的财年和原币种计算。正调整表示这一项增加经营现金流。'],

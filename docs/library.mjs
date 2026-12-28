@@ -18,6 +18,8 @@ export const library = {
   overview: ['index.html', 'Overview', '首页', 'home'],
   investing: ['growth.html','Investment research','投资研究','研发 成长 估值 增长 历史投入 交易信号 中美 A股 美股 投资逻辑 signal valuation growth innovation'],
   inventory: ['inventory.html','Inventory, sales and gross margin','库存、销售与毛利率','存货 备货 库存天数 收入 毛利率 日股 港股 Japan Hong Kong inventory days costs sales margin'],
+  mix: ['inventory-mix.html','What filled the warehouse?','仓库里多的是零件，还是成品？','库存构成 存货减值 成品 原材料 备货 供货 爱德万测试 在手订单 inventory mix orders backlog'],
+  mixMethods: ['inventory-mix','Inventory notes and orders','存货分项和订单原页','库存构成复算 分部 费用 write-down inventory change'],
   inventoryMethods: ['inventory','Inventory sources and calculations','存货出处和算法','存货口径 会计政策 期初期末 平均库存 inventory turnover policy'],
   spending: ['spending.html','Japan and Hong Kong R&D','日股与港股的研发账','日股 港股 日本 香港 研发投入 财报比较 Japan HK casebook'],
   issue: ['issue.html','The filing dates issue','财报版本专题','研究专题 封面 目录 版本 旧年报里的新日期 annual report magazine old filing'],

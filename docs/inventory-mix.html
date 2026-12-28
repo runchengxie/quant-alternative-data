@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="Five manufacturers. Was the increase in inventory mostly components or finished goods? Trace the financial notes, then test what happens when the definition changes.">
+  <title>What filled the warehouse? · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="inventory-mix.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="inventory-mix.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <div class="rubric" id="rubric"></div>
+  <h1 id="title">What filled the warehouse?</h1>
+  <p id="answer">Advantest’s inventory rose in 2024 even as the value of finished goods fell. Raw materials and work in progress explain the increase.</p>
+  <section>
+    <h2 id="chart"></h2>
+    <div class="selectors">
+      <select id="firm"></select><button id="play"></button><output id="current" for="scrub"></output>
+      <input type="range" min="2018" max="2025" id="scrub" step="1">
+    </div>
+    <div class="split">
+      <figure aria-labelledby="changes">
+        <figcaption id="changes"></figcaption>
+        <div id="bars"></div>
+        <div id="annualTotal"></div>
+        <p id="scope" class="muted"></p>
+      </figure>
+      <aside class="detail" id="result" aria-live="polite"></aside>
+    </div>
+    <table id="ledger" aria-labelledby="changes"></table>
+    <div id="source" class="sources"></div>
+  </section>
+  <section>
+    <h2 id="test"></h2>
+    <p id="question"></p>
+    <div class="split">
+      <div>
+        <table id="counts" aria-labelledby="test"></table>
+        <p id="rule" class="muted"></p>
+        <div id="examples"></div>
+        <button id="read"></button>
+      </div>
+      <aside class="detail"><h3 id="contrast"></h3><p id="sensitivity"></p><p id="uncertainty"></p></aside>
+    </div>
+  </section>
+  <section>
+    <h2 id="business"></h2>
+    <p id="engine"></p>
+    <div class="split">
+      <div><table id="bridge" aria-labelledby="business"></table><p class="muted" id="explain"></p></div>
+      <aside class="detail"><h3 id="management"></h3><p id="history"></p><div class="sources" id="discussion"></div></aside>
+    </div>
+    <h2 id="orders"></h2>
+    <p id="orderNote"></p>
+    <table id="backlog" aria-labelledby="orders"></table>
+    <p class="muted" id="quantities"></p>
+    <div id="methods" class="sources"></div>
+  </section>
+  <nav class="pages"></nav>
+  <noscript><a href="https://github.com/runchengxie/quant-alternative-data/blob/main/docs/inventory-mix.md">Sources and tables</a></noscript>
+</main>
+</body>
+</html>

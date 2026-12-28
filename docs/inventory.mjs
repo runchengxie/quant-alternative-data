@@ -215,6 +215,7 @@ function set(patch) {
     row.classList.toggle('current',inventory[state.id].rows[i].reportYear===state.year);
   });
   $('issuer').firstElementChild.href=caseLink(state.id,lang,state.year);
+  $('inside').href='inventory-mix.html?company='+state.id+'&year='+state.year+'#'+lang;
 }
 
 function render() {
@@ -240,7 +241,8 @@ function render() {
   $('records').setAttribute('aria-label',t.select);
   $('records').replaceChildren(...firms.map(id=>new Option(name(id),id)));
   $('records').onchange=e=>{playback.pause();set({id:e.target.value})};
-  $('methods').replaceChildren(related('inventoryMethods'),
+  $('inside').textContent=topic('mix',lang).name+' →';
+  $('methods').replaceChildren(related('mixMethods'),related('inventoryMethods'),
     link(t.more,'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=295247'));
   document.querySelector('.pages').replaceChildren(...['cashCases','spending','investing','overview'].map(related));
   bridge();

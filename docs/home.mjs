@@ -52,6 +52,9 @@ function inventoryStory() {
   $('headline').replaceChildren(...cover.headline.map(part=>element('span',part)));
   $('intro').textContent=cover.examples[stock.id]?.[1]??cover.intro;
   $('comparison').className='stock-chart';
+  $('newer').hidden=false;
+  $('newer').textContent=topic('mix',lang).name+' →';
+  $('newer').href='inventory-mix.html?company='+stock.id+'&year='+stock.year+'#'+lang;
   $('follow').textContent=cover.previous;
   $('follow').href='index.html?story=growth#'+lang;
   for(const id of ['issue-link','headline'])$(id).href=detailLink(stock,lang);
