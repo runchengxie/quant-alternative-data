@@ -1,3 +1,6 @@
+import {copy as editions} from './inventory-copy.mjs';
+import {view as inventoryView,detailLink,sync} from './inventory-model.mjs';
+import {drawPlot} from './inventory-plot.mjs';
 import {drawGrowth} from './growth-plot.mjs';
 import {growthState,researchLink,salesLink,slower} from './growth-model.mjs';
 import {industries, mapLink, topic, repo} from './library.mjs';
@@ -7,6 +10,8 @@ import {annual,cashLink,companyYear,formatAmount,issuerName,names,signedTotal} f
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
+const earlier=params.get('story')==='growth'||params.has('market')||params.has('year')&&!params.has('company');
+const stock=inventoryView(params);
 const libraryView=params.get('view')==='library';
 const show=constellation($('globe'));
 let view=growthState(params),lang,t;
@@ -40,6 +45,26 @@ function chart() {
   },url);
 }
 
+function inventoryStory() {
+  const cover=editions[lang];
+  $('section').textContent=cover.markets;
+  $('issue-link').textContent=cover.issue;
+  $('headline').replaceChildren(...cover.headline.map(part=>element('span',part)));
+  $('intro').textContent=cover.examples[stock.id]?.[1]??cover.intro;
+  $('comparison').className='stock-chart';
+  $('follow').textContent=cover.previous;
+  $('follow').href='index.html?story=growth#'+lang;
+  for(const id of ['issue-link','headline'])$(id).href=detailLink(stock,lang);
+  drawPlot($('comparison'),stock,lang,(change,focus)=>{
+    Object.assign(stock,change);
+    const active=new URL(location.href);
+    sync(active.searchParams,stock);
+    history.replaceState(null,'',active);
+    inventoryStory();
+    $('comparison').querySelector(focus).focus({preventScroll:true});
+  },true);
+}
+
 function cashStory() {
   const {series,title,deck,caption,labels,firms}=t.accounts;
   $('cash-series').textContent=series;
@@ -69,13 +94,21 @@ function cashStory() {
   }));
 }
 
-function frontPage() {
-  cashStory();
+function growthStory() {
+  $('newer').hidden=false;
+  $('newer').textContent=editions[lang].latest;
+  $('newer').href=topic('inventory',lang).href;
   $('section').textContent=t.section;
   $('issue-link').textContent=t.feature;
   $('headline').replaceChildren(...t.headline.map(part=>element('span',part)));
   $('intro').textContent=t.intro(slower('CN'),slower('US'));
   chart();
+}
+
+function frontPage() {
+  cashStory();
+  if(earlier)growthStory();
+  else inventoryStory();
   $('notes').setAttribute('aria-label',t.notes);
   $('notes').replaceChildren(...stories(lang,decadeData[0].summary).map(story=>{
     const a=element('a'),section=element('div',story.section);

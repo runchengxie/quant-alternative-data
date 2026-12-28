@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 28 日
 
+### 存货和需求
+
+[库存研究](inventory.zh-CN.md)沿用 `2fc3d92` 的当年报告登记表和主体校验。参考 [FinanceToolkit 的库存天数公式](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/ratios/efficiency_model.py)（MIT，[2.4.5 发布记录](https://github.com/JerBouma/FinanceToolkit/releases/tag/v2.4.5)），在相同输入上用期初期末平均库存除以当年销售成本再乘 365，33 个可算的年度值全部相符。仅核对公式，未安装软件。通用比率无法识别收入确认变更。[JKP](https://github.com/bkelly-lab/jkp-data)（代码 MIT，[数据更新至 2025 年 12 月](https://github.com/bkelly-lab/jkp-data/discussions/89)）可供以后扩大样本时参考，核查这些公司仍需要当年原报与附注。没有引入外部代码或数据集。
+
 ### 从经营预测到价格差异
 
 [私有价格比较](cash-prices.zh-CN.md)复查了 [JKP](https://github.com/bkelly-lab/jkp-data)（代码 MIT，[数据更新至 2025 年 12 月](https://github.com/bkelly-lab/jkp-data/discussions/89)）和 [Open Source Asset Pricing](https://www.openassetpricing.com/code/)（预测代码 GPL-2.0，[2026 年 10 月版](https://www.openassetpricing.com/data/)）。这些项目提供按特征分组比较的做法，样本、时点和价格与本站的同公司比较不同。未引入其代码或数据。数据条款另计。

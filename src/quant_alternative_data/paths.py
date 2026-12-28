@@ -3,6 +3,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ARTIFACTS = ROOT / "artifacts"
+INVENTORY = ARTIFACTS / "studies" / "inventory.csv"
+INVENTORY_CHANGES = ARTIFACTS / "studies" / "inventory-changes.csv"
 CASH_FINGERPRINTS = ARTIFACTS / "studies" / "cash-fingerprints.json"
 CASH_ACCOUNTS = ARTIFACTS / "studies" / "cash-accounts.csv"
 RD_ANNUAL = ARTIFACTS / "studies" / "rd-annual.csv"

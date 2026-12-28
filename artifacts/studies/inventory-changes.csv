@@ -1,0 +1,5 @@
+id,end,page,transition,inventory,finished,work,sales,cost
+nintendo,2022-03-31,52,minor,,,,,
+electron,2022-03-31,85,break,,-135496,16906,195058,88084
+advantest,2019-03-31,64,break,-2530,,,,
+lenovo,2019-03-31,191,minor,,,,,

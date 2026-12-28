@@ -9,6 +9,7 @@ export const companies={
   xiaomi:['01810','Xiaomi','小米集团','小米 1810'],
   lenovo:['00992','Lenovo','联想集团','联想 0992']
 };
+export const manufacturers=['nintendo','electron','advantest','lenovo','xiaomi'];
 export function issuerName(id,lang) {
   return companies[id][lang==='zh'?2:1];
 }
@@ -25,6 +26,11 @@ const reports={
 
 export function reportsLink(id,lang) {
   return reports[id]?.[lang==='zh'?1:0];
+}
+
+export function inventoryLink(id,lang,year) {
+  const period=year>=2019&&year<=2024?'&year='+year:'';
+  return 'inventory.html?company='+id+period+'#'+lang;
 }
 
 export function caseLink(id,lang,year,view) {

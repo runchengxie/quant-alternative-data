@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Can one accounting change disrupt two comparisons?
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=InventoryAuditTest test`. In [InventoryAudit](../src/java/src/main/java/filings/inventory/InventoryAudit.java), follow the previous and next reports around a change. Why is one more year needed for average inventory? [Check all 40 reports](inventory.md) independently with Python.
+
 ## Freeze membership before reading an exit quote
 
 Read [CashPricesTest](../src/java/src/test/java/filings/cash/CashPricesTest.java). In one test all exits are missing. Both groups must keep six firms. What should the observed mean show? Run `mvn -B -ntp -f src/java/pom.xml -Dtest=CashPricesTest,CashForecastTest test`, then try [the independent synthetic checks](cash-prices.md).

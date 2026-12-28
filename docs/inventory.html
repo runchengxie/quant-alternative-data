@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="What happened to sales and gross margins when inventory rose? Compare 40 reports from Nintendo, Tokyo Electron, Advantest, Lenovo and Xiaomi.">
+  <title>More inventory. More sales? · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="growth-plot.css">
+  <link rel="stylesheet" href="inventory-plot.css">
+  <link rel="stylesheet" href="inventory.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="inventory.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <div id="rubric" class="rubric"></div>
+  <h1 id="title">More inventory. More sales?</h1>
+  <p id="answer">In 15 cases, inventory rose in both money terms and days of cost. In eight, sales rose the next year and gross margin held up.</p>
+  <section>
+    <h2 id="chart"></h2>
+    <p id="premise"></p>
+    <div class="split">
+      <div>
+        <figure id="comparison" class="stock-chart" aria-labelledby="measure" tabindex="-1"></figure>
+        <div class="playbar"><button id="play"></button><span id="year"></span><input type="range" id="scrub" min="2019" max="2024" step="1"></div>
+      </div>
+      <aside id="result" class="detail" aria-live="polite" aria-atomic="true"></aside>
+    </div>
+    <p id="explain"></p>
+  </section>
+  <section>
+    <h2 id="matrix"></h2>
+    <div id="scope-filter"></div>
+    <div class="split">
+      <div>
+        <p id="gridLegend" class="guide"></p>
+        <table id="cases" aria-labelledby="matrix" aria-describedby="gridLegend symbols"></table>
+        <div id="symbols" class="guide"></div>
+        <div id="chosen" aria-live="polite"></div>
+        <button id="read"></button>
+      </div>
+      <aside id="compare" class="detail"></aside>
+    </div>
+    <p id="note21"></p>
+  </section>
+  <section class="split">
+    <div>
+      <h2 id="policyTitle"></h2>
+      <p id="bridgeText"></p>
+      <figure id="bridge" aria-labelledby="policyTitle"></figure>
+      <div id="estimate" class="guide"></div>
+    </div>
+    <aside class="detail"><h3 id="note"></h3><p id="why"></p><div id="notes" class="sources"></div></aside>
+  </section>
+  <section>
+    <div class="record-title"><h2 id="originals"></h2><select id="records"></select></div>
+    <p id="mix"></p>
+    <div id="units" class="rubric"></div>
+    <table id="statements" aria-labelledby="originals units"></table>
+    <p id="guide" class="guide"></p>
+    <details id="extra"><summary id="detail"></summary><div id="documents"></div></details>
+    <div class="sources" id="issuer"></div>
+  </section>
+  <section>
+    <h2 id="reading"></h2>
+    <p id="limit"></p>
+    <div id="methods" class="sources"></div>
+  </section>
+  <nav class="pages"></nav>
+  <noscript><a href="https://github.com/runchengxie/quant-alternative-data/blob/main/docs/inventory.md">Read the study without JavaScript</a></noscript>
+</main>
+</body>
+</html>

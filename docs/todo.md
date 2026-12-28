@@ -4,6 +4,9 @@
 
 ### 28 Dec 2026 UTC
 
+- [x] [Compare inventory and sales](inventory.md) for five manufacturers. Of 30 potential comparisons, 27 survive accounting changes. [Compare both measures on the same 21 cases](inventory.html?company=lenovo&year=2024&basis=average#en).
+- [ ] Check orders, shipments and inventory write-downs for the two Advantest increases. Have a second reader verify all 40 originals and transition notes before widening the study.
+
 - [x] Trace [24 original group cash flow statements](cash-accounts.md) and 20 annual changes at four companies. [Lenovo’s 2023 adjustments](cash.html?company=lenovo&year=2023#en) absorbed USD 228 million even though inventories fell.
 - [x] [Test operating cash forecasts](cash-forecast.md) on 22,127 mainland and 113 US company-years. The sum beat three separate inputs in each of the six mainland tests. [US 2022](cash-forecast.html?market=US&year=2022#en) changes the sign of the primary comparison. Keep all the years that failed the minimum count visible.
 - [x] Replayed the [private price diagnostic](cash-prices.md) for the sum, separate inputs and a control adjustment. Checked 36 comparisons and reproduced the earlier result. No returns or stock lists published.

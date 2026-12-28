@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Explore the charts](https://runchengxie.com/quant-alternative-data/) · [Semiconductor map](https://runchengxie.com/quant-alternative-data/industry.html#en)
 
+What does a rise in inventory tell us? [Five manufacturers in Japan and Hong Kong](https://runchengxie.com/quant-alternative-data/inventory.html#en) built inventory in 15 cases. Sales rose the following year in 11, but in only eight did gross margin also hold up. [Check the accounts](docs/inventory.md).
+
 Can past R&D tell us who will grow faster? In [China and the US](https://runchengxie.com/quant-alternative-data/growth.html#en), the answer depends on which year’s sales we use. [Eight companies in Japan and Hong Kong](https://runchengxie.com/quant-alternative-data/spending.html#en) show why. [Review the calculation and its limits](docs/rd-markets.md).
 
 Inovance listed its linear actuator as under development in its FY2024 annual report and under validation in the next one. Did a customer place an order? [Compare the two filings](docs/pilot.md). We found no confirmation of orders or customer acceptance. The predictive value of these project milestones for business performance or stock returns remains open.

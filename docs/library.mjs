@@ -4,7 +4,7 @@ import {comparisons,compareLink} from './comparatives.mjs';
 import {copy as readingText} from './reading-copy.mjs';
 import * as semiconductor from './galaxy-model.mjs';
 import {network, sectors} from './sector-reports.mjs';
-import {caseLink,companies,issuerName} from './rd-companies.mjs';
+import {caseLink,companies,issuerName,manufacturers,inventoryLink} from './rd-companies.mjs';
 import {issuers,cashLink,companyYear} from './cash-model.mjs';
 import {pairs as discussions,discussionLink} from './discussion-pages.mjs';
 
@@ -17,6 +17,8 @@ export const industries = [
 export const library = {
   overview: ['index.html', 'Overview', '首页', 'home'],
   investing: ['growth.html','Investment research','投资研究','研发 成长 估值 增长 历史投入 交易信号 中美 A股 美股 投资逻辑 signal valuation growth innovation'],
+  inventory: ['inventory.html','Inventory, sales and gross margin','库存、销售与毛利率','存货 备货 库存天数 收入 毛利率 日股 港股 Japan Hong Kong inventory days costs sales margin'],
+  inventoryMethods: ['inventory','Inventory sources and calculations','存货出处和算法','存货口径 会计政策 期初期末 平均库存 inventory turnover policy'],
   spending: ['spending.html','Japan and Hong Kong R&D','日股与港股的研发账','日股 港股 日本 香港 研发投入 财报比较 Japan HK casebook'],
   issue: ['issue.html','The filing dates issue','财报版本专题','研究专题 封面 目录 版本 旧年报里的新日期 annual report magazine old filing'],
   cash: ['decade.html', 'Fundamentals', '十年研究', 'cash flow profitability roa 现金流 基本面 盈利 A股'],
@@ -80,6 +82,11 @@ export function findTopics(query, lang) {
     entries.push({name:code+' · '+issuerName(id,lang),group:topic('spending',lang).name,
       terms:[code,en,zh,aliases,code.length===4?'Japan 日股 日本':'Hong Kong 港股 香港'],
       href:caseLink(id,lang)});
+    if(manufacturers.includes(id))entries.push({
+      name:code+' · '+issuerName(id,lang),group:topic('inventory',lang).name,
+      terms:[code,en,zh,aliases,'inventory sales margin annual',code.length===4?'Japan 日股 日本':'Hong Kong 港股 香港','库存 存货 收入 毛利率'],
+      href:inventoryLink(id,lang)
+    });
   }
   for (const [code,en,zh] of [
     ['002249','Five years of sales','五年营收'],['300503','Restatement','前期差错更正'],

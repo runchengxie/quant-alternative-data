@@ -1,7 +1,7 @@
 import {player} from './playback.mjs';
 import {topic} from './library.mjs';
 import {articleLink} from './reading-model.mjs';
-import {caseLink} from './rd-companies.mjs';
+import {caseLink,inventoryLink,manufacturers} from './rd-companies.mjs';
 import {annual,dates,cashLink,formatAmount,issuers,names,issuerName,pageList,signedTotal,sourceUrl,staircase,state} from './cash-model.mjs';
 import {text} from './cash-copy.mjs';
 
@@ -92,6 +92,7 @@ function context(row) {
   if(id==='tagen'&&year===2024)slot.append(link(t.caseLink,articleLink('000090',lang)));
   const p=({'tagen2023':28,'tagen2025':24,'nintendo2025':19})[id+year];
   if(p)slot.append(link(t.before+' · '+t.page(p),sourceUrl(row,p)));
+  if(manufacturers.includes(id))slot.append(link(topic('inventory',lang).name+' →',inventoryLink(id,lang,year)));
   if(id==='lenovo'||id==='nintendo')slot.append(link(topic('spending',lang).name+' →',caseLink(id,lang,year)));
 }
 
