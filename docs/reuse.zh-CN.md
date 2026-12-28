@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 28 日
 
+### 日股与港股的当年报告
+
+[案例对照](annual-accounts.zh-CN.md)保留 `e612623` 的原表，逐项核实数字来自哪一年。[EDINET Tools](https://github.com/matthelmer/edinet-tools)（MIT，仓库推送于 2026 年 10 月 13 日）和 [edinet2dataset](https://github.com/SakanaAI/edinet2dataset)（Apache-2.0，2026 年 3 月 6 日）适合定位申报信息和结构化字段。研发投入是否含内容开发、报表附注是否仅含管理费用，还要回到报告正文核对。
+
+[hkex-tools](https://github.com/leofisG/hkex-tools)（2026 年 3 月 3 日推送）和 [HKEx Annual Report Downloader](https://github.com/fatal-cling/HKEx-Annual-Report-Downloader)（2025 年 3 月 25 日）展示了如何按标题和日期查公告。仓库核对时均未确认可复用的许可。未复制代码，未运行下载。[Java 练习](java-audit.zh-CN.md)只给已有本地目录核对候选结账日，另用独立程序在相同输入上复核判断。代码许可不包含私有数据的公开使用权。
+
 ### 同一版面的年报章节复核
 
 保留 `2f26042` 的 Java 实现和隔离的 Poppler 26.12.0 版面。[Python 复核程序](../src/quant_alternative_data/evaluation/discussion_text.py)按字符位置取正文，使用 [Unicode 15.0 文字范围](https://www.unicode.org/Public/15.0.0/ucd/Scripts.txt)和字符串集合。[pdfplumber](https://github.com/jsvine/pdfplumber)（MIT，最近推送日期为 2026 年 11 月 21 日）、[PyMuPDF](https://github.com/pymupdf/PyMuPDF)（AGPL-3.0，2026 年 12 月 27 日）可留作版面位置核对。替换解码器会改变[此次比较](discussion.zh-CN.md)的输入。本轮没加新阅读器，也没有引入上游代码。复查 12 月 27 日记录的三个管理层讨论项目，推送日期和许可情况未变。

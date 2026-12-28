@@ -6,6 +6,24 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 复算研发占比，核对本地年报目录
+
+[八家公司案例](annual-accounts.zh-CN.md)可用真实公开报表练习。[AnnualAudit](../src/java/src/main/java/filings/rd/AnnualAudit.java)用两个比值的精确中点判断哪一项解释了超过一半的涨幅。刚好各占一半时不作判断。[单元测试](../src/java/src/test/java/filings/rd/AnnualAuditTest.java)还放入了乘积会超出 Java `long` 范围的例子。运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=AnnualAuditTest,ReportWindowTest test` 即可。
+
+另一个命令 `hk-report-window` 读取已有的 UTF-8 公告目录，全程不打开公告。每行是一个 JSON 数组，内含五个字符串。下面这条是合成例子。
+
+```json
+["00123","2024-03-31","2024-06-28","示例(00123) - [年報] 二零二三╱二零二四年報","https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062800123_c.pdf"]
+```
+
+```sh
+java -jar src/java/target/filing-audit.jar hk-report-window "$ANNOUNCEMENTS"
+```
+
+依次给出五位代码、候选结账日、公告日期、带括号内代码的标题和中文 PDF 标识。先给每条公告找出唯一的候选月末，保留同一代码和期间的全部竞争记录，提前去掉完全重复的索引行。查找窗口截至结账后第五个自然月的月底。[离线程序](../src/java/src/main/java/filings/hk/ReportWindow.java)核对路径里的两处日期、标题年份、风险字样和同一期间的记录数。历史 HTTP 地址只按字符串处理。输出含行号、期间、判定原因，以及同一代码在 t−2、t−1、t、t+1 四个年度的相同结账月是否都有候选。上面这条例子会标为候选，四年窗口不完整。
+
+[合成测试](../src/java/src/test/java/filings/hk/ReportWindowTest.java)覆盖跨年写法、中文数字、分册、更正和日期歧义。通过初筛无法证明主体、正文、版本、合并范围或交易资格。使用受限的目录时，输入和结果都留在本地。
+
 ## 用两年报表学 Java
 
 先读 [Filing.java](../src/java/src/main/java/filings/us/Filing.java) 里的 record 和时区转换。把测试里的接收时间从 03:59:59 UTC 往后推一秒，观察纽约日期怎样改变入选结果。再读 [CompanyFacts.java](../src/java/src/main/java/filings/us/CompanyFacts.java) 如何用 Jackson 流式读取 JSON，[Statements.java](../src/java/src/main/java/filings/us/Statements.java) 如何用 BigDecimal 区分金额相同与冲突。最后看 [SnapshotTest.java](../src/java/src/test/java/filings/us/SnapshotTest.java) 里次年利润为零的案例。试着把修订日提前一天，先猜有几家公司能配齐两年。

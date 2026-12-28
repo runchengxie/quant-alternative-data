@@ -1,0 +1,58 @@
+#answer {font-variant-numeric:tabular-nums}
+.case-heading {margin-bottom:12px}
+#mode {margin:0 0 22px}
+#mode .choices {column-gap:26px}
+#annual button.missing span {height:1px;background:var(--rule)}
+#figures .later {color:var(--link)}
+#case-sources {gap:6px 20px;overflow-wrap:anywhere}
+#case-sources span {color:var(--muted);font-weight:400;font-size:14px}
+#case-sources span:last-child {flex-basis:100%}
+#attribution {border-top:1px solid var(--rule);margin-top:28px;padding:18px 0 10px}
+#attribution figure {margin:0}
+#rates {margin:0 0 15px;font-variant-numeric:tabular-nums}
+.movement {display:grid;grid-template-columns:6rem minmax(0,1fr) 4.5rem;gap:12px;
+  align-items:center;font:15px/1.5 var(--sans)}
+.movement>span {display:block;position:relative;height:39px}
+.movement>span::before {content:"";position:absolute;left:50%;inset-block:0;width:1px;background:var(--border)}
+.movement i {position:absolute;top:12px;height:15px;background:var(--print)}
+.movement.sales i {background:var(--comparison-hatch)}
+.movement.total i {background:var(--ink);top:16px;height:7px}
+.movement.total {border-top:1px solid var(--rule)}
+.movement b {text-align:right;font-weight:500}
+#arithmetic {font-size:14px;line-height:1.7;color:var(--muted)}
+#interpretation>div {color:var(--ink)}
+#interpretation a {display:block;margin:14px 0 0;font-weight:600}
+#lenovo table {table-layout:fixed;max-width:730px;border-collapse:collapse;width:100%;font:16px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+#lenovo th,#lenovo td {border-bottom:1px solid var(--rule);padding:13px 8px;text-align:right}
+#lenovo th:first-child {text-align:left;padding-left:0;width:44%;font-weight:500}
+#lenovo thead th {font-size:14px;font-weight:400;color:var(--muted)}
+#lenovo td span {color:var(--muted);font-size:13px;margin-right:11px}
+#lenovo tbody tr:last-child {background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.versions {grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4%}
+.versions>div {display:flex;flex-direction:column}
+.versions a {margin-top:auto}
+@media(max-width:800px) {
+  .versions {grid-template-columns:1fr;gap:7px}
+  .versions h3 {margin-bottom:0}
+  .versions .difference {margin-top:5px}
+}
+@media(max-width:670px) {
+  #lenovo table {font-size:15px}
+  #lenovo td,#lenovo th {padding:11px 3px}
+  #lenovo th:first-child {width:40%;overflow-wrap:anywhere}
+  #lenovo td span {display:block;margin:0 0 4px}
+}
+@media(max-width:520px) {
+  #mode .choices {gap:0 16px}
+  .movement {grid-template-columns:4.8rem minmax(0,1fr) 3.65rem;font-size:14px;gap:6px}
+  #answer,:lang(zh-CN) #answer {font-size:17px}
+  #title span {max-width:100%}
+}
+@media print {
+  #mode button[aria-pressed=false],#order button[aria-pressed=false] {display:none}
+  #rates,#lenovo {break-inside:avoid;print-color-adjust:exact}
+}
+@media (forced-colors:active) {
+  .movement i,#annual button i {background:CanvasText;forced-color-adjust:none}
+  #annual button[aria-pressed=true],.choices button[aria-pressed=true] {outline:2px solid Highlight}
+}

@@ -6,6 +6,24 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Recalculate a ratio and screen a local report index
+
+Follow the [eight-company example](annual-accounts.md) for an exercise with real public filings. In [AnnualAudit](../src/java/src/main/java/filings/rd/AnnualAudit.java), use the exact midpoint to check which component explains more than half the rise in the R&D ratio. A 50/50 split is unresolved. The [unit tests](../src/java/src/test/java/filings/rd/AnnualAuditTest.java) include products that overflow a Java `long`. Try `mvn -B -ntp -f src/java/pom.xml -Dtest=AnnualAuditTest,ReportWindowTest test`.
+
+The separate `hk-report-window` command reads an existing UTF-8 file of candidate announcements. It never opens an announcement. Use one JSON array of five strings per line. The following record is synthetic.
+
+```json
+["00123","2024-03-31","2024-06-28","示例(00123) - [年報] 二零二三╱二零二四年報","https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062800123_c.pdf"]
+```
+
+```sh
+java -jar src/java/target/filing-audit.jar hk-report-window "$ANNOUNCEMENTS"
+```
+
+Supply the five-digit code, candidate fiscal close, publication day, title including a parenthesised code and Chinese PDF identifier. Prepare one unique month-end candidate per announcement, keeping every rival entry for that code and period. Remove exact duplicate index rows before running. The candidate window ends at the close of the fifth following calendar month. The [offline reader](../src/java/src/main/java/filings/hk/ReportWindow.java) checks both path dates, title year, scope warnings and multiplicity. It accepts historical HTTP identifiers only as data. The output names the line, period, reason and whether the code has candidates for the same closing month in years t−2, t−1, t and t+1. The example is a candidate without a complete window.
+
+Use the [synthetic tests](../src/java/src/test/java/filings/hk/ReportWindowTest.java) for fiscal ranges, Chinese numerals, split documents, corrections and ambiguous dates. A pass cannot verify the issuer, content, filing vintage, reporting perimeter or trading eligibility. Keep restricted index inputs and outputs private.
+
 ## Learn Java with two years of filings
 
 Start with records and time zones in [Filing.java](../src/java/src/main/java/filings/us/Filing.java). Move the acceptance time one second past 03:59:59 UTC in the cutoff test and check the New York date. Follow the Jackson stream in [CompanyFacts.java](../src/java/src/main/java/filings/us/CompanyFacts.java) into the BigDecimal comparisons in [Statements.java](../src/java/src/main/java/filings/us/Statements.java). In [SnapshotTest.java](../src/java/src/test/java/filings/us/SnapshotTest.java), next-year profit is zero. Move the revision date back one day and predict how many pairs survive.

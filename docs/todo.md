@@ -4,6 +4,9 @@
 
 ### 28 Dec 2026 UTC
 
+- [x] Checked [64 dated reports from eight companies](annual-accounts.md) with Java and Python. Kept the original sources, later comparisons and both orders of calculation separate. Added a [local Hong Kong title check](java-audit.md).
+- [ ] Verify the transcribed pages independently, including [Capcom’s simultaneous definitions](spending.html?company=capcom&year=2022#en). Check merger histories and changed fiscal ends before turning an index match into a time series.
+
 - [x] [Replayed all 11,457 discussion records](discussion.md). Reproduced 120 existing matches in 125 pilot pairs. Checked 174 other pairs (135 comparable) and both headings in the [first 18 pairs](discussion.html?code=002736#en). Keep 2021 missing under the original rule.
 - [ ] Obtain a second reading of the 18 pairs. Review digit masking, changed section scope, ambiguous boundaries and the two timeouts separately. Require fresh validation before changing the rule.
 
@@ -155,7 +158,7 @@ These are candidates. Record permissions, historical versions, coverage dates, g
 | Task | Candidate sources and fields | First test |
 |---|---|---|
 | R1 Hiring and exports | LinkedIn aggregates, BOSS Zhipin, Zhaopin, 51job, Liepin and annual workforce disclosures. Track new posts, posting survival, education, experience, pay, technical and sales shares, overseas locations and languages | Do overseas sales and support openings predict foreign revenue? Separate expansion from evergreen and duplicate listings |
-| R1 Technology networks | CNIPA, PatSnap and incoPat. Track applications, publication, grants and legal status. Deduplicate families and measure stock, grant rates, international reach, diversity, citations and joint applications | Scale by R&D or market cap and test technology shifts against commercialization. Compare grant rates at equal application ages |
+| R1 Technology networks | CNIPA and licensed patent databases. Track applications, publication, grants and legal status. Deduplicate families and measure stock, grant rates, international reach, diversity, citations and joint applications | Scale by R&D or market cap and test technology shifts against commercialization. Compare grant rates at equal application ages |
 | R2–R3 Consumers and attention | Licensed aggregate card spending, app stores, industry panels, Zhihu, financial and government news, public WeChat articles, search and social topics. Link brands, firms, securities and themes. Track unique authors, posts, likes, complaints and persistence | Test engagement against visits before sales. Separate promotions, controversy, reposts and organic demand |
 | R4–R5 Orders and plants | China Government Procurement, public resource exchanges, supply-chain and competitor disclosures, infrared temperature, night lights and authorized aggregate plant telecom and traffic activity | Check deliveries against awards relative to sales, repeat orders and activity. Control for weather, neighboring firms and seasonality |
 | R6 Culture | Glassdoor, Kanzhun, Maimai, Jobui, public executive histories and workforce mix. Use authorized aggregates with minimum sample sizes | Compare management and pay satisfaction with staff stability. Check selection bias by role and region |

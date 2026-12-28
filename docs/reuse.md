@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 28 December 2026
 
+### Dated Japanese and Hong Kong annual reports
+
+For the [case comparison](annual-accounts.md), we retained the earlier ledger at `e612623` and checked which year supplied each number. [EDINET Tools](https://github.com/matthelmer/edinet-tools) (MIT, repository push 13 October 2026) and [edinet2dataset](https://github.com/SakanaAI/edinet2dataset) (Apache-2.0, 6 March 2026) help locate filing metadata and structured facts. They cannot establish whether a narrative investment figure includes content or whether an accounting note covers only administration. Keep the report pages for those distinctions.
+
+[hkex-tools](https://github.com/leofisG/hkex-tools) (push 3 March 2026) and [HKEx Annual Report Downloader](https://github.com/fatal-cling/HKEx-Annual-Report-Downloader) (25 March 2025) illustrate title and date searches. Neither had a confirmed reuse license in the repository check. We took no code and launched no download. The [Java exercise](java-audit.md) screens a local index against candidate fiscal ends. Rechecked its decisions on identical input with a separate reader. No license for code confers a right to publish private data.
+
 ### Checking management discussions on identical layouts
 
 We kept the Java implementation from `2f26042` and the same isolated Poppler 26.12.0 layouts. The [Python check](../src/quant_alternative_data/evaluation/discussion_text.py) uses character positions, [Unicode 15.0 script ranges](https://www.unicode.org/Public/15.0.0/ucd/Scripts.txt) and string sets. [pdfplumber](https://github.com/jsvine/pdfplumber) (MIT, last pushed 21 November 2026) and [PyMuPDF](https://github.com/pymupdf/PyMuPDF) (AGPL-3.0, 27 December 2026) could check page geometry later. A different decoder would change the input to the [current comparison](discussion.md). We did not add a reader or copy upstream code. Rechecked the three discussion repositories recorded on 27 December. Push dates and licenses were unchanged.

@@ -45,13 +45,13 @@ This is a follow-up after seeing earlier findings. On 28 December 2026, at base 
 
 ## Eight examples from Japan and Hong Kong
 
-The [source index](../artifacts/studies/rd-disclosures.csv) records fiscal ends in 2018–25, source years, units and originals. Dates refer to exchange publication in Hong Kong, filing for Japanese securities reports and the [integrated report release](https://www.tel.com/news/sustainability/2026/20260915_001.html) for Tokyo Electron. Unverified dates stay blank. Costs are positive magnitudes even when expenses carry a negative sign. We use consistent units within a firm and do not translate currencies.
+Use [Lenovo’s accounts](spending.html?company=lenovo&year=2024#en) to see why the denominator matters. R&D expense fell 7.64% in the year to March 2024. Sales fell 8.21%, lifting the ratio by 0.022 percentage points. At [Nintendo](spending.html?company=nintendo&year=2025#en) the next March, R&D rose 4.38% while sales fell 30.32%. Lower sales account for 3.585 to 3.743 of the 4.104 percentage point increase, depending on which amount changes first.
 
-- [Nintendo](spending.html?company=nintendo&year=2025#en) reports combined administrative and manufacturing R&D in note 3 to the consolidated accounts. First hold sales at the prior year's level, then substitute this year's sales. Higher spending added about 0.36 percentage points to the ratio and lower sales added 3.74. The order of substitution affects the split.
-- [Capcom](spending.html?company=capcom&year=2022#en) reported ¥1,877 million of administrative R&D in June 2022. The June 2023 comparison included manufacturing and showed ¥29,862 million for the same year. Sales were ¥110,054 million in both. The chart links both filings and keeps periods of different scope apart.
-- Tokyo Electron and Advantest use issuer histories. Lenovo and all four Japanese companies close in March. Tencent, Xiaomi and NetEase close in December. We use net revenues for NetEase. Some history predates Hong Kong listings. Recognition varies and some firms may capitalise other development spending. We do not rank markets from these examples.
+The [annual register](../artifacts/studies/rd-annual.csv) uses 64 dated, public company filings. See [scope, equations and offline reproduction](annual-accounts.md). [Capcom](spending.html?company=capcom&year=2022#en) already disclosed both ¥1,877 million of administrative R&D and group investment of ¥29,862 million in the same 2022 filing. Only the group figures support the ten-year comparison through 2025.
 
-Older archives help locate issuers and check dates. We lack complete comparable histories as known at the time for both markets. The published examples use public originals and support no conclusions about local returns.
+The [earlier source index](../artifacts/studies/rd-disclosures.csv) covers 2018–25. It includes later comparatives, issuer histories and the [integrated report](https://www.tel.com/news/sustainability/2026/20260915_001.html) for Tokyo Electron. See these separately under [historical comparison](spending.html?company=electron&year=2021&view=history#en). Unverified dates stay blank.
+
+The private archives help locate issuers and check dates. We still lack representative, comparable histories as known at the time. Eight selected companies cannot tell us how the two markets performed.
 
 ## Reproduce offline
 
