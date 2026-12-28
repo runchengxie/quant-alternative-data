@@ -16,6 +16,8 @@ On the [coverage page](coverage.html?span=5#en), choose [ten years](coverage.htm
 
 The edition uses [verified summaries](rd-results.mjs), [filing references](rd-cases.mjs) and [forecast summaries](decade-data.js). [Reproduce the R&D checks](rd-markets.md) and run `node --test tests/rd-markets.test.mjs`. Check the wording in [edition.mjs](edition.mjs), coverage and masthead date when changing the feature. The actuator drawing illustrates the category without reproducing a company design. Pages provide system, light and dark modes. They [request that Dark Reader skip recolouring](https://github.com/darkreader/darkreader/blob/main/CONTRIBUTING.md#disabling-dark-reader-on-your-site) because a second pass can obscure chart labels.
 
+Switch between the sample and the archive in [management discussions](discussion.html?code=601998#en). Search by stock code to check the start and end of each discussion in both filings. [Recalculate the aggregates](discussion.md) and run `node --test tests/discussion.test.mjs`.
+
 Open [Reading a filing](reading.html#en) or search for [Dongfang Electric](reading.html?code=600875#en). Verify each [reported line](reading-model.mjs) against the linked page and reproduce the [counts](statement-counts.mjs) via the [second comparison](statement-recovery.md). The [paired filings](reading.html?compare=002567#en) use [public comparative rows](comparatives.mjs). Check both filing dates and the selected reporting period.
 
 Search for [Dalian Dafu](exits.html?notice=600747#en) by either 600747 or 400078. The [notice directory](exit-notices.mjs) comes from reviewed public documents alone. Generate it with [the offline commands](exit-evidence.md). Keep the date chart independent from the notice filters.

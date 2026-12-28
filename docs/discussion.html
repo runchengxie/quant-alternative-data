@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="Do annual reports change when companies update the numbers? Compare the same filings twice and check where the report template changed.">
+  <title>Reading changes in annual reports · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="growth-plot.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="discussion.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="discussion.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button type="button" id="switch">中文</button></div>
+</header>
+<main>
+  <div class="rubric" id="rubric"></div>
+  <h1 id="title">Does a new set of numbers change the story?</h1>
+  <p id="answer">Compare the words of two consecutive management discussions with and without the digits. Check the effect of a new reporting template.</p>
+  <section>
+    <h2 id="heading"></h2>
+    <p id="guide"></p>
+    <div class="split">
+      <figure id="coverage" aria-labelledby="heading">
+        <div id="switcher"></div>
+        <div id="years" role="group" aria-labelledby="heading"></div>
+        <figcaption id="denominator"></figcaption>
+      </figure>
+      <aside id="missing" class="detail" aria-live="polite"></aside>
+    </div>
+  </section>
+  <section>
+    <h2 id="attribution"></h2>
+    <p id="measure"></p>
+    <div class="split">
+      <div id="estimates" aria-live="polite"></div>
+      <aside class="detail" id="rank"></aside>
+    </div>
+    <p id="limits"></p>
+  </section>
+  <section>
+    <h2 id="review"></h2>
+    <p id="check"></p>
+    <div id="cases"></div>
+    <div id="evidence" aria-live="polite"></div>
+    <p id="reading"></p>
+    <div class="sources"><a id="method"></a><a id="further" href="https://www.nber.org/papers/w25084"></a></div>
+  </section>
+  <nav class="pages"></nav>
+  <noscript><a href="discussion.md">Read the methods and results</a></noscript>
+</main>
+</body>
+</html>

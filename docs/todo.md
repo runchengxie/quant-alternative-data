@@ -4,6 +4,9 @@
 
 ### 28 Dec 2026 UTC
 
+- [x] [Replayed all 11,457 discussion records](discussion.md). Reproduced 120 existing matches in 125 pilot pairs. Checked 174 other pairs (135 comparable) and both headings in the [first 18 pairs](discussion.html?code=002736#en). Keep 2021 missing under the original rule.
+- [ ] Obtain a second reading of the 18 pairs. Review digit masking, changed section scope, ambiguous boundaries and the two timeouts separately. Require fresh validation before changing the rule.
+
 - [x] [Compare R&D, sales growth and mainland valuations](rd-markets.md). Java and Python agree for all ten market-years. The sign depends on the denominator. Read the [Japan and Hong Kong cases](spending.html#en) including two scopes for one Capcom fiscal year. The front page now opens the investment question. Earlier date and exit evidence remain under data checks.
 - [ ] Reconstruct membership, first filings and comparable R&D definitions for Japan and Hong Kong. Check the rights for each input separately. Keep the eight cases outside any statistical claim.
 - [ ] Reserve FY2026–30 and subsequent operating outcomes. Freeze separate protocols before looking. Document executable exits and check independent data before any claim about returns.
@@ -19,7 +22,7 @@
 - [x] [Reconcile filings and study samples](archive-review.md). Rechecked 5,096 announcements and 2,783 early gaps. Matched 53 suspension days by prior code. Added Java inventory checks and Python missing-exit stress tests.
 - [x] [Freeze 174 pairs for the A7 check](discussion.md). Added resumable local extraction, Java section checks and a second calculation with digits masked.
 - [ ] Resolve the 78 version or issuer reviews, including one archived file. Separate transfer-board obligations by date. Verify bulk access terms before restarting.
-- [ ] Compare the A7 results to the previous 125 pairs. Recalculate 174 pairs, inspect the first 18 selected pairs and record failures.
+- [x] Compared the 125 pilot pairs and replayed the 174 selected pairs. [Results and failure reasons](discussion.md) include all 18 page checks.
 
 - [x] [Audited the timing](event-study.md) of 20 releases by ten US semiconductor companies. Six releases have complete times and verified originals. None was usable from this archive by the first open after publication.
 - [x] Article contents preserve the language. Printing pauses the industry timeline and keeps method links.

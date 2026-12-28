@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 28 日
 
+### 同一版面的年报章节复核
+
+保留 `2f26042` 的 Java 实现和隔离的 Poppler 26.12.0 版面。[Python 复核程序](../src/quant_alternative_data/evaluation/discussion_text.py)按字符位置取正文，使用 [Unicode 15.0 文字范围](https://www.unicode.org/Public/15.0.0/ucd/Scripts.txt)和字符串集合。[pdfplumber](https://github.com/jsvine/pdfplumber)（MIT，最近推送日期为 2026 年 11 月 21 日）、[PyMuPDF](https://github.com/pymupdf/PyMuPDF)（AGPL-3.0，2026 年 12 月 27 日）可留作版面位置核对。替换解码器会改变[此次比较](discussion.zh-CN.md)的输入。本轮没加新阅读器，也没有引入上游代码。复查 12 月 27 日记录的三个管理层讨论项目，推送日期和许可情况未变。
+
 ### 跨市场研发研究
 
 [Sparkline 的国际研究](https://www.sparklinecapital.com/post/international-intangible-value)发表于 2024 年 4 月 16 日。我们据此提出一个[只看研发费用的问题](rd-markets.zh-CN.md)，没有引入外部组合、代码和权重。沿用本项目 `1b9a51f` 的沪深样本和 SEC 原始申报，保留缺失结果。海外市场项目的价格记录无法还原更早的财报版本。[Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded)（Apache-2.0，12 月 23 日）可做分组诊断，但要先核对未来收益清洗是否会改变入选名单和缺价处理。本轮保留已有配对检验和 Java 独立计算。[EdgarTools](https://github.com/dgunning/edgartools)（MIT，12 月 27 日）可用于下一轮同一申报的复核，本轮不更新样本。

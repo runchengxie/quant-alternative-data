@@ -15,8 +15,8 @@ export function studyLink(year,lang) {
 
 export const groups=[
   ['investing','spending','cash','rd','pilot','changes','network','cases'],
-  ['issue','vintage','exits','coverage','reading','international','earnings','releases','markets','universe','evidence'],
-  ['rdMethods','methods','exitMethods','vintageMethods','dateReview','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
+  ['issue','vintage','exits','coverage','reading','discussion','international','earnings','releases','markets','universe','evidence'],
+  ['rdMethods','methods','exitMethods','discussionMethods','vintageMethods','dateReview','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
 ];
 
 export const copy={

@@ -1,6 +1,7 @@
 import {topic} from './library.mjs';
 
 const notes={
+  discussion:['answer','discussionMethods','We compare the text between two headings. A missed heading leaves a blank. A detected change can come from tables or a template.','只比较两个标题之间的文字。标题没找到，变化值就留空。表格和模板也会影响得分。'],
   growth:['answer','rdMethods','Five fiscal years per market. We compare companies within each market. The bars measure sales growth.','每个市场各看五年，分组和排名都在当地完成。柱子表示收入增速，不能拿来估算股票回报。'],
   spending:['answer','rdMethods','Eight handpicked companies. Later comparative figures may differ from the original release.','只看选定的八家公司。后来年报的比较栏可能改过旧数字，不能当作当年的投资信息。'],
   vintages:['answer','vintageMethods','The comparison fixes 185 issuers. The separate SEC study includes one additional issuer.','两种来源对照时固定 185 家公司。单看 SEC 申报时多一家。'],

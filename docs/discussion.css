@@ -1,0 +1,43 @@
+#coverage {margin:0}
+#switcher,#cases {margin:0 0 1.25em}
+#denominator,.grid-caption {margin-top:15px;color:var(--muted);font:14px/1.65 var(--sans)}
+#years button,.level {
+  width:100%;display:grid;grid-template-columns:90px minmax(0,1fr) 118px;
+  align-items:center;gap:14px;padding:10px 6px;font:15px/1.45 var(--sans);
+  font-variant-numeric:tabular-nums;text-align:left;border:none;border-bottom:1px solid var(--rule);border-radius:0
+}
+#years button[aria-pressed=true],#years button:hover {
+  background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--link)
+}
+#years button[aria-pressed=true] {box-shadow:inset 2px 0 var(--print);font-weight:650}
+#years span,.level span {text-align:right}
+#years i,.level i {display:block;height:15px;background:var(--track);overflow:hidden}
+#years b,.level b {display:block;height:100%;background:var(--comparison-hatch)}
+#years button[aria-pressed=true] b,.level.raw b {background:var(--print)}
+#rank {margin-top:0}
+#estimates h3 {margin-bottom:12px}
+.level {grid-template-columns:160px minmax(0,1fr) 60px}
+#cases {display:flex;gap:12px 24px;align-items:baseline;flex-wrap:wrap}
+#cases label {display:inline-flex;gap:8px;align-items:baseline;max-width:100%}
+#cases select {min-width:0;max-width:100%;font-size:16px}
+#cases .choices {flex:1;gap:6px 16px}
+#cases button {max-width:100%;text-align:left}
+#evidence {display:grid;grid-template-columns:1fr 1fr;gap:24px 5%}
+#evidence .detail {margin:0;min-width:0;overflow-wrap:anywhere}
+#evidence a {display:block;font-size:15px;line-height:1.65;margin:9px 0}
+#evidence time {display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
+@media (max-width:660px) {
+  #cases {display:block}
+  #cases label {margin-bottom:10px}
+  #evidence {grid-template-columns:1fr}
+  #years button,.level {grid-template-columns:66px minmax(0,1fr) 98px;gap:7px;padding:10px 4px;font-size:14px}
+  .level {grid-template-columns:117px minmax(0,1fr) 46px}
+}
+@media print {
+  #years button,.level,#evidence .detail {break-inside:avoid}
+  #cases .choices button[aria-pressed=false] {display:none}
+}
+#coverage .choices {gap:4px 16px}
+#title span {max-width:100%}
+#missing .summary {display:block;margin:8px 0;font:600 19px/1.5 var(--serif)}
+#rank[hidden] {display:none}
