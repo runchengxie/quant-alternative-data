@@ -2,13 +2,29 @@
 
 [English](event-study.md) · [待办](todo.zh-CN.md)
 
-从 [Research Desk](https://github.com/runchengxie/research-desk/blob/main/docs/company-events.zh-CN.md) 带 --history 导出完整历史，不设截止时间或其他过滤。运行 `python3 -B -m src.quant_alternative_data event-study history.json calendar.json`，输入和结果保留在本地。模拟日历示例为 `{"market":"SSE","expected":["demo-01"],"calendar_start":"2026-02-01T00:00:00Z","opens":["2026-02-03T09:30:00+08:00"]}`。研究时需提供对应交易所和研究区间的完整授权日历。程序无法区分漏填的交易日与假日。
+使用 [Research Desk 的完整导出](https://github.com/runchengxie/research-desk/blob/main/docs/company-events.zh-CN.md)，先确认库内所有版本均获准用于本项研究。输入和结果都留在本地。将 RUN 指向仓库外的新目录，STORE 指向事件库，RESEARCH_DESK_CHECKOUT 指向已安装依赖的可信工作台目录，使用 Node 24.22.2 或更高版本。将日历保存在 RUN，在本仓库执行下列命令。
+
+```sh
+script="$RESEARCH_DESK_CHECKOUT/packages/editorial-workbench/scripts/company-events.ts"
+(umask 077 && set -C && node "$script" --store "$STORE" --export-history > "$RUN/history.json")
+python3 -B -m src.quant_alternative_data event-study "$RUN/history.json" "$RUN/calendar.json" --as-of 2026-02-03T01:30:01Z
+```
+
+模拟日历 `{"market":"SSE","expected":["demo-01"],"calendar_start":"2026-02-01T00:00:00Z","opens":["2026-02-03T09:30:00+08:00"]}` 配合工作台示例得到一条样本。需独立确定预期编号。研究时请提供对应市场和区间的完整授权日历，程序无法区分漏填的交易日与假日。
+
+程序先核对整份 `company-events.history.v1` 的范围、版本连续性、行数、每个编号的末版、内容摘要和时间，再选择预期编号。请另存报告中的 `history_sha256`。冻结样本时，可将该摘要写入日历的同名字段。换用另一份内部一致的快照也会被拒绝。来源和缺失材料须另查回执，清单无法识别从未入库的更正。
+
+即使不加筛选条件，`--history` 查询结果也缺少清单。仅在复查旧版、无截止时间的 `company-events.result.v1` 时加 `--legacy-history`。结果使用 `event-study.legacy.v1` 和 `legacy_samples`，没有已核实的摘要，不能评分或用于绑定摘要的样本。正式研究请从获准使用的事件库重新导出。
 
 event-study.v1 按发布、观察和生效时间的最晚值，取严格晚于它的首次开盘。同次开盘前有多次更正时只取最后可用版本。覆盖率按预期编号中至少有一个对齐样本的比例计算。缺失编号、时间缺失、修订次数、日末代理和日历外记录单列。分析前检查 delay_seconds 和 disputed。日末代理不入样，旧导出另存以复查删除。
 
 核查覆盖率后再用 `--forecasts predictions.json`。数组每行含 id、version、sha256，带时区的 trained、forecast、outcome 和有限数值 actual、baseline、augmented。预测在训练后，不能早于观察，必须早于开盘，结果晚于开盘。MAE 降幅为正仅说明所给配对的绝对误差变小。冻结模型、结果、样本选择和日历须另核。合成测试不能证明投资效果、行业覆盖或十年历史。
 
 采集独立维护。[SEC](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) 要求标识和总量限速，已有单客户端一秒间隔不能协调多台机器。[巨潮](https://www.cninfo.com.cn/) 索引工具遇到拒绝访问或 Retry-After 时停止。未确认通用批量采集或再分发许可。仅使用获准保存的数据。
+
+## 双向离线验证
+
+在本仓库执行 `RESEARCH_DESK_CHECKOUT="$RESEARCH_DESK_CHECKOUT" python3 -B -m unittest tests.desk_handoff`。两项测试都用临时合成文件。第一项预期五个编号中两条入样，其中一条是带反证的第 2 版。第二项把[已核对的公告目录](filings.zh-CN.md)送回工作台，用任一代码均能查到同一份公告。发布时间未知时，按历史截止时间查询应为零。
 
 ## 发布后的第一次开盘能用几条？
 

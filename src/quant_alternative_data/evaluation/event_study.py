@@ -8,6 +8,8 @@ from math import isfinite
 from pathlib import Path
 from statistics import mean
 
+from ..processing.desk import read_json, verify_history
+
 
 def instant(value):
     dt = datetime.fromisoformat(value)
@@ -38,54 +40,46 @@ def session_calendar(panel):
     return set(expected), start, opens
 
 
-def audit(history, panel, as_of=None):
-    if history["schema"] != "company-events.result.v1" or history["as_of"] is not None:
-        raise ValueError("use an unfiltered --history export")
+def audit(history, panel, as_of=None, *, legacy_history=False):
+    inventory, digest = verify_history(history, legacy_history)
+    if "history_sha256" in panel and (digest is None or panel["history_sha256"] != digest):
+        raise ValueError("history does not match the frozen panel")
     expected, start, opens = session_calendar(panel)
     cutoff = instant(as_of) if as_of is not None else None
-    versions, missing_times, proxies, excluded = {}, [], [], []
+    versions = {k: n for k, n in inventory.items() if k in expected}
+    missing_times, proxies, excluded = [], [], []
     latest, last_effective = {}, {}
     later, superseded, selected = [], [], {}
     for row in history["results"]:
         key, version = row["id"], row["version"]
-        if key not in expected:
-            continue
-        if type(version) is not int or version != versions.get(key, 0) + 1:
-            raise ValueError("incomplete or duplicate history")
-        versions[key] = version
         evidence = row["evidence"]
-        if not evidence:
-            raise ValueError("no evidence")
-        if row["effective"] is not None:
-            effective = instant(row["effective"])
+        effective = instant(row["effective"]) if row["effective"] is not None else None
+        dates = [effective]
+        if effective is not None:
             if key in last_effective and effective < last_effective[key]:
                 raise ValueError("decreasing effective time")
             last_effective[key] = effective
         for e in evidence:
             published, seen = e["published"], e["first_seen"]
-            if published is not None:
-                if e["publication_precision"] not in {
-                    "timestamp",
-                    "sec_acceptance",
-                    "date_end_proxy",
-                }:
-                    raise ValueError("unknown publication precision")
-                if seen is not None and instant(seen) < instant(published):
-                    raise ValueError("receipt predates release")
-        dates = [row["effective"]] + [
-            e[k] for e in evidence for k in ("published", "first_seen")
-        ]
+            release = instant(published) if published is not None else None
+            receipt = instant(seen) if seen is not None else None
+            if release is not None and receipt is not None and receipt < release:
+                raise ValueError("receipt predates release")
+            dates.extend([release, receipt])
         if None in dates:
             if row["available"] is not None:
                 raise ValueError("incomplete observation marked available")
-            missing_times.append([key, version])
+            if key in expected:
+                missing_times.append([key, version])
             continue
-        at = max(map(instant, dates))
+        at = max(dates)
         if not row["available"] or instant(row["available"]) != at:
             raise ValueError("availability mismatch")
         if key in latest and at <= latest[key]:
             raise ValueError("non-increasing availability")
         latest[key] = at
+        if key not in expected:
+            continue
         if cutoff is not None and at >= cutoff:
             later.append([key, version])
             continue
@@ -118,8 +112,9 @@ def audit(history, panel, as_of=None):
                 pending.append([key, sample["version"]])
                 del selected[key, i]
     usable = {key for key, _ in selected}
-    return dict(
-        schema="event-study.v1",
+    report = dict(
+        schema="event-study.legacy.v1" if legacy_history else "event-study.v1",
+        history_sha256=digest,
         market=panel["market"],
         as_of=as_of,
         after_cutoff=later,
@@ -132,12 +127,15 @@ def audit(history, panel, as_of=None):
         missing_times=missing_times,
         proxies=proxies,
         outside_calendar=excluded,
-        samples=list(selected.values()),
     )
+    report["legacy_samples" if legacy_history else "samples"] = list(selected.values())
+    return report
 
 
 def compare(report, forecasts):
     """Compare supplied frozen forecasts on the same unique outcomes."""
+    if report.get("schema") != "event-study.v1" or not report.get("history_sha256"):
+        raise ValueError("scoring requires a verified history")
     eligible = {(s["id"], s["version"]): s for s in report["samples"]}
     seen, gains = set(), []
     for row in forecasts:
@@ -178,14 +176,24 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("history", type=Path)
     p.add_argument("calendar", type=Path)
-    p.add_argument("--forecasts", type=Path)
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--forecasts", type=Path)
+    mode.add_argument("--legacy-history", action="store_true",
+                      help="inspect an unverified v1 query only, without scoring")
     p.add_argument("--as-of", help="exclusive cutoff for elapsed opens and outcomes")
     args = p.parse_args()
-    report = audit(
-        json.loads(args.history.read_text()),
-        json.loads(args.calendar.read_text()),
-        as_of=args.as_of,
-    )
-    if args.forecasts:
-        report["holdout"] = compare(report, json.loads(args.forecasts.read_text()))
-    print(json.dumps(report, allow_nan=False))
+    try:
+        report = audit(
+            read_json(args.history),
+            read_json(args.calendar),
+            as_of=args.as_of,
+            legacy_history=args.legacy_history,
+        )
+        if args.forecasts:
+            report["holdout"] = compare(report, read_json(args.forecasts))
+        data = json.dumps(report, allow_nan=False)
+    except (ValueError, TypeError, KeyError, OSError, OverflowError):
+        # Parser errors may include private paths, IDs and source values.
+        p.error("Check --export-history, manifest, calendar, cutoff and forecasts. "
+                "Inspect prior queries with --legacy-history. See docs/event-study.md")
+    print(data)

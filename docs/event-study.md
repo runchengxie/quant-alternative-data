@@ -2,13 +2,29 @@
 
 [简体中文](event-study.zh-CN.md) · [Backlog](todo.md)
 
-Use a complete local [Research Desk](https://github.com/runchengxie/research-desk/blob/main/docs/company-events.md) export with --history and no cutoff or filters. Run `python3 -B -m src.quant_alternative_data event-study history.json calendar.json`. Keep inputs and results private. The smallest synthetic calendar is `{"market":"SSE","expected":["demo-01"],"calendar_start":"2026-02-01T00:00:00Z","opens":["2026-02-03T09:30:00+08:00"]}`. Supply a complete, licensed exchange schedule for the market and research interval. Gaps in the supplied schedule cannot be distinguished from holidays.
+Use [Research Desk’s complete export](https://github.com/runchengxie/research-desk/blob/main/docs/company-events.md) from a store approved for this study. Keep inputs and results private. Set RUN to a new directory outside Git, STORE to the ledger and RESEARCH_DESK_CHECKOUT to the trusted checkout with Node 24.22.2+ and dependencies installed. From this repository run the following commands with a calendar saved in RUN.
+
+```sh
+script="$RESEARCH_DESK_CHECKOUT/packages/editorial-workbench/scripts/company-events.ts"
+(umask 077 && set -C && node "$script" --store "$STORE" --export-history > "$RUN/history.json")
+python3 -B -m src.quant_alternative_data event-study "$RUN/history.json" "$RUN/calendar.json" --as-of 2026-02-03T01:30:01Z
+```
+
+The synthetic calendar `{"market":"SSE","expected":["demo-01"],"calendar_start":"2026-02-01T00:00:00Z","opens":["2026-02-03T09:30:00+08:00"]}` yields one sample with the ledger example. Set expected IDs independently. Supply a complete, licensed exchange schedule for the market and interval. The audit cannot distinguish gaps from holidays.
+
+The audit checks the entire `company-events.history.v1` snapshot before selecting expected IDs. It verifies the full scope, contiguous versions, row count, last version per ID, payload digest and timing. Save the report’s `history_sha256` separately. To freeze a panel, set `history_sha256` in its calendar to that digest. This also rejects a different internally consistent snapshot. Confirm provenance and missing material against independent receipts. A manifest cannot detect a correction never entered in the ledger.
+
+Even an unfiltered `--history` query lacks this manifest. For a prior `company-events.result.v1` file with no cutoff, use `--legacy-history` only for inspection. The output is `event-study.legacy.v1` with `legacy_samples` and no verified digest. It cannot be scored or used with a pinned panel. Regenerate the export from the approved ledger for research.
 
 The event-study.v1 report uses the latest of publication, observation and effective times and the first strictly later open. Multiple corrections before that open collapse to the last available version. Coverage is the fraction of expected IDs with at least one aligned sample. Report missing IDs, missing times, revisions, publication proxies and out-of-calendar cases separately. Inspect delay_seconds and disputed before analysis. Date-end proxies never qualify. Retain prior exports to audit deletions.
 
 Only after the coverage review, add `--forecasts predictions.json`. Supply a JSON array with id, version, sha256, trained, forecast, outcome (three offset timestamps), actual, baseline and augmented (finite numbers). Forecast after training and observation, before the open, with outcomes after the open. Positive MAE reduction means smaller absolute errors on the supplied pairs. Verify frozen models, outcomes, sample selection and calendar independently. Synthetic checks establish no investment result, industry coverage or ten-year history.
 
 Collection remains separate. [SEC access](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) requires identification and aggregate rate control. The existing per-client one-second spacing cannot coordinate machines. The [CNINFO](https://www.cninfo.com.cn/) index reader stops on refusals and Retry-After. No general harvesting or redistribution license was confirmed. Use authorized saved data only.
+
+## Check both directions offline
+
+Run `RESEARCH_DESK_CHECKOUT="$RESEARCH_DESK_CHECKOUT" python3 -B -m unittest tests.desk_handoff` from this repository. Both checks use temporary synthetic files. One expects two of five IDs to qualify, including the disputed second version. The other sends a [reviewed catalog](filings.md) back to the workbench. Either security finds the same filing once. Missing publication time excludes it at a cutoff.
 
 ## What was available at the first open?
 

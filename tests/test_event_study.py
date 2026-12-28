@@ -1,3 +1,5 @@
+from hashlib import sha256
+import json
 from unittest import TestCase
 
 from src.quant_alternative_data.evaluation.event_study import audit, compare
@@ -10,7 +12,7 @@ PANEL = dict(
     opens=[FIRST, LATER],
     calendar_start="2026-01-01T00:00:00Z",
 )
-SOURCE = dict(publication_precision="timestamp", published=FIRST, first_seen=FIRST)
+SOURCE = dict(publication_precision="timestamp", published=FIRST, first_seen=FIRST, source_sha256=None)
 ROW = dict(
     id="a",
     version=1,
@@ -21,10 +23,25 @@ ROW = dict(
     disputed_fields=[],
     evidence=[SOURCE],
 )
-HISTORY = dict(
-    schema="company-events.result.v1",
-    as_of=None,
-    results=[
+
+def export(rows):
+    heads = {r["id"]: r["version"] for r in rows}
+    data = json.dumps(rows, separators=(",", ":"), sort_keys=True).encode()
+    return dict(
+        schema="company-events.history.v1",
+        scope="all_versions",
+        as_of=None,
+        manifest=dict(
+            heads=[[k, v] for k, v in sorted(heads.items())],
+            row_count=len(rows),
+            sha256=sha256(data).hexdigest(),
+        ),
+        results=rows,
+    )
+
+
+HISTORY = export(
+    [
         ROW,
         dict(
             ROW,
@@ -106,9 +123,9 @@ class Study(TestCase):
             dict(ROW, version=True),
         ):
             with self.assertRaises(ValueError):
-                audit(dict(HISTORY, results=[bad]), PANEL)
+                audit(export([bad]), PANEL)
         with self.assertRaises(ValueError):
-            audit(dict(HISTORY, results=[ROW, dict(ROW, version=2)]), PANEL)
+            audit(export([ROW, dict(ROW, version=2)]), PANEL)
         with self.assertRaises(ValueError):
             audit(HISTORY, dict(PANEL, expected="abcd"))
 
@@ -121,10 +138,87 @@ class Study(TestCase):
             effective="2026-01-03T00:00:00Z",
             available="2026-01-03T00:00:00Z",
         )
-        history = dict(HISTORY, results=[ROW, corrected])
+        history = export([ROW, corrected])
         report = audit(history, PANEL)
         self.assertEqual(report["samples"], [])
         self.assertEqual(report["proxies"], [["a", 2]])
         self.assertEqual(report["superseded"], [["a", 1]])
         prior = audit(history, PANEL, as_of="2026-01-02T03:00:00Z")
         self.assertEqual(prior["pending_open"], [["a", 1]])
+
+    def test_queries_cannot_certify_a_missing_final_correction(self):
+        partial = dict(schema="company-events.result.v1", as_of=None, results=[ROW])
+        for query in (partial, dict(partial, results=HISTORY["results"])):
+            with self.assertRaisesRegex(ValueError, "--export-history"):
+                audit(query, PANEL)
+        preview = audit(partial, PANEL, legacy_history=True)
+        self.assertEqual(preview["schema"], "event-study.legacy.v1")
+        self.assertIsNone(preview["history_sha256"])
+        self.assertNotIn("samples", preview)
+        self.assertEqual(preview["legacy_samples"][0]["version"], 1)
+        with self.assertRaises(ValueError):
+            compare(preview, [])
+        for invalid in (dict(partial, as_of=LATER), HISTORY):
+            with self.assertRaises(ValueError):
+                audit(invalid, PANEL, legacy_history=True)
+
+    def test_integrity_covers_the_entire_store_before_panel_selection(self):
+        rows = HISTORY["results"]
+        manifest = HISTORY["manifest"]
+        report = audit(HISTORY, PANEL)
+        self.assertEqual(report["history_sha256"], manifest["sha256"])
+        truncated = export([ROW] + rows[2:])
+        truncated["manifest"]["heads"] = manifest["heads"]
+        for bad in (
+            dict(HISTORY, as_of=FIRST), dict(HISTORY, scope="filtered"),
+            dict(HISTORY, query="old"), dict(HISTORY, manifest=None),
+            dict(HISTORY, manifest=dict(manifest, row_count=3)),
+            dict(HISTORY, manifest=dict(manifest, heads=[["a", 2]])),
+            dict(HISTORY, manifest=dict(manifest, sha256="a" * 64)),
+            dict(HISTORY, results=[ROW] + rows[2:]),
+            dict(HISTORY, results=[dict(ROW, disputed_fields=["kind"])] + rows[1:]),
+            truncated, export([ROW, ROW]), export([rows[1]]), export([rows[2], ROW]),
+            export([ROW, dict(ROW, id="outside", version=2)]),
+            export([ROW, dict(ROW, id="outside", available=None)]),
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                audit(bad, PANEL)
+        # Extra valid claims are verified but stay outside every panel count.
+        extra = export(rows + [dict(ROW, id="outside", effective=None, available=None)])
+        self.assertEqual(audit(extra, PANEL), dict(report, history_sha256=extra["manifest"]["sha256"]))
+
+    def test_frozen_panel_rejects_an_older_valid_store_and_unverified_history(self):
+        panel = dict(PANEL, history_sha256=HISTORY["manifest"]["sha256"])
+        self.assertEqual(audit(HISTORY, panel), audit(HISTORY, PANEL))
+        with self.assertRaises(ValueError):
+            audit(export([ROW]), panel)
+        with self.assertRaises(ValueError):
+            audit(dict(schema="company-events.result.v1", as_of=None, results=[ROW]),
+                  panel, legacy_history=True)
+
+    def test_projection_fields_are_checked_even_with_a_matching_digest(self):
+        for change in (
+            {"id": "with spaces"}, {"issuer": ""}, {"sha256": "not-a-hash"},
+            {"disputed_fields": ["fiction"]}, {"disputed_fields": ["kind", "kind"]},
+            {"note": "private"}, {"evidence": []}, {"evidence": [dict(SOURCE, quote="private")]},
+            {"evidence": [dict(SOURCE, source_sha256="bad")]},
+            {"evidence": [dict(SOURCE, published=None)], "available": None},
+            {"evidence": [dict(SOURCE, first_seen="unknown", published=None,
+                               publication_precision="unknown")],
+             "available": None},
+            {"effective": "2026-01-02T09:30:00.0009+08:00"},
+            {"effective": "2026-01-02T09:30:00"},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                audit(export([dict(ROW, **change)]), PANEL)
+
+    def test_unknown_publication_and_missing_observation_remain_distinct_from_absence(self):
+        unknown = dict(SOURCE, published=None, publication_precision="unknown")
+        rows = [
+            dict(ROW, available=None, evidence=[unknown]),
+            dict(ROW, id="b", available=None, evidence=[dict(SOURCE, first_seen=None)]),
+        ]
+        report = audit(export(rows), PANEL)
+        self.assertEqual(report["missing"], ["c", "d"])
+        self.assertEqual(report["missing_times"], [["a", 1], ["b", 1]])
+        self.assertEqual(report["samples"], [])
