@@ -57,6 +57,14 @@ class GapTests(unittest.TestCase):
             result = gaps.assess(JOB, [page(record(), item)], {}, set())
             self.assertEqual(result["status"], expected)
 
+    def test_competing_filename_stops_collection(self):
+        duplicate = record(2, "_20260428_195531")
+        for documents in ([record(), duplicate], [duplicate, record()]):
+            result = gaps.assess(JOB, [page(*documents)], {}, set())
+            self.assertEqual(result["status"], "unclear_title")
+            self.assertNotIn("adjunct_path", result)
+            self.assertEqual(len(result["versions"]), 2)
+
     def test_page_integrity(self):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp).resolve()/"000001"

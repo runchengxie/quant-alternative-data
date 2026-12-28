@@ -27,7 +27,12 @@ for(const lang of ['zh','en']) {
       assert.equal(findTopics(q,lang)[0].href,'galaxy.html?sector=chips&company=300666#'+lang);
     }
     assert.equal(findTopics('300503',lang)[0].href,'coverage.html?code=300503#'+lang);
-    assert.equal(findTopics('11457',lang)[0].href,'coverage.html#'+lang);
+    for (const q of ['000926','福星股份','Hubei Fuxing']) {
+      assert.equal(findTopics(q,lang)[0].href,'coverage.html?code=000926#'+lang);
+    }
+    for(const count of ['11457','11458'])
+      assert.equal(findTopics(count,lang)[0].href,'coverage.html#'+lang);
+    assert.equal(findTopics('301396',lang)[0].key,'dateReview');
     assert.equal(findTopics('R&D',lang)[0].key,'rd');
     assert.equal(findTopics('现金流',lang)[0].key,'cash');
     assert.deepEqual(findTopics('<img src=x>',lang),[]);

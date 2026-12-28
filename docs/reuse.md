@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 27 December 2026
 
+### Comparing filing dates
+
+[AKShare](https://github.com/akfamily/akshare) (MIT, last push 26 December 2026 UTC) lists [reporting calendars](https://github.com/akfamily/akshare/actions/runs/29806805624). Scheduled dates cannot prove receipt or version. We kept this project's saved index pages and `cn_versions` classifier. [The offline review](filing-review.md) replays `fy25-gaps` on the same 5,459 queries. [DuckDB](https://github.com/duckdb/duckdb) (MIT, last push 24 December 2026 UTC) already supports the local statement and listing joins in the archive study. No new API or dependency.
+
 ### Comparing annual discussions
 
 [Lazy Prices](https://www.nber.org/papers/w25084) (September 2018) and [a study of A-share disclosures](https://onlinelibrary.wiley.com/doi/10.1111/acfi.13076) (13 March 2023) motivate a [text comparison](discussion.md). Our headings, trigrams and coverage differ. We do not transfer their estimates. [lazy-prices](https://github.com/iqueipopg/lazy-prices) (MIT, last push 19 September 2026 UTC) uses US filings. Two mainland extraction projects, [Xingyixxxx](https://github.com/Xingyixxxx/Annual-report-to-MDA-txt) and [ayananerv](https://github.com/ayananerv/Annual-report-to-MDA-txt), had pushes on 29 January and 25 March 2026 UTC respectively. No license was detected for either. We imported no code or models. Retain this project's isolated Poppler reader and Java statement layout checks for comparison on the same PDFs. Keep ambiguous pages local for review.
@@ -87,7 +91,7 @@ Run `node tests/home.test.mjs` to compare nodes, disclosures and destinations ac
 
 ### US annual filing comparisons
 
-GitHub showed these repositories unarchived on December 26 UTC. Reused the project SEC submissions archive and the international operating measures. The licensed SimFin snapshot remains local.
+GitHub showed these repositories unarchived on December 26 UTC. Reused the project SEC submissions archive and the international operating measures. The licensed US financial snapshot remains local.
 
 | Project | License · last push | Decision and next check |
 |---|---|---|

@@ -4,9 +4,10 @@
 
 ### 27 Dec 2026 UTC
 
+- [x] [Checked filing dates](filing-review.md) for 5,383 original candidates, traced seven transfer codes and recovered one incomplete file. Replayed 5,459 queries and 2,787 earlier gaps. Compare the [quarterly correction](coverage.html?code=000926#en).
 - [x] [Reconcile filings and study samples](archive-review.md). Rechecked 5,096 announcements and 2,783 early gaps. Matched 53 suspension days by prior code. Added Java inventory checks and Python missing-exit stress tests.
 - [x] [Freeze 174 pairs for the A7 check](discussion.md). Added resumable local extraction, Java section checks and a second calculation with digits masked.
-- [ ] Verify reporting obligations by exchange, the 76 pending records and one unresolved transfer. Keep collection paused pending verification of bulk access terms.
+- [ ] Resolve the 78 version or issuer reviews, including one archived file. Separate transfer-board obligations by date. Verify bulk access terms before restarting.
 - [ ] Compare the A7 results to the previous 125 pairs. Recalculate 174 pairs, inspect the first 18 selected pairs and record failures.
 
 - [x] [Audited the timing](event-study.md) of 20 releases by ten US semiconductor companies. Six releases have complete times and verified originals. None was usable from this archive by the first open after publication.
@@ -26,8 +27,8 @@
 - [ ] Check original documents and historical US membership and industries. Build a historical HK universe with peers. Freeze market-specific holdouts and stop rules before further tests. No signal or portfolio release.
 - [x] Completed 10,000 distinct originals, 5,483 index queries and [coverage counts](research-panel.md). Of 5,459 FY2025 queries, 287 were held, 5,096 eligible and 76 unresolved. Follow-up paused at 1,456 of 5,096 after three incomplete HTTP 200 transfers.
 - [x] Rechecked [11,457 originals](research-panel.md) with the Java auditor at 7cd6fd2. DuckDB and Python agreed on all four run lengths. FY2021–25 coverage rose from 263 to 811 codes. No code spans a [full decade](coverage.html?span=10#en).
-- [ ] Reconcile 2,783 earlier code-year gaps among 658 earlier listings. Check identifier changes, revisions and filing obligations. Include past delistings separately and retain unknowns.
-- [ ] Review access terms and incomplete files before any restart. Reuse verified originals, keep a single throttled worker and stop on refusal. Verified all 1,456 follow-up receipts. X1 already holds KFMI. This leaves 3,639 planned originals after deduplication.
+- [ ] Verify 659 earlier listings against the original documents and code changes. Review the 63 cases without any matching actual date. Include past delistings separately and retain unknowns.
+- [ ] Keep bulk collection paused. Of 3,638 absent originals from the initial plan, 3,637 pass the new screen. Reuse verified files, throttle one worker and stop on refusal.
 - [x] Finished 1,894 [statement checks](parser-benchmark.md) at `6da5090`.
 - [x] Checked both filings for seven revenue differences. Added playback and year scrubbing.
 - [x] Reconciled the two bases for 002567 and quantified the residual for 000785. Highlight annual graph changes and link prior sources.

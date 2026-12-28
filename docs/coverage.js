@@ -1,23 +1,31 @@
 const copy = {
   en: {
-    home:'Research', industry:'Chip industry cases', desk:'A SHARES　/　ANNUAL REPORTS', date:'26 DEC 2026 UTC',
-    title:'Five years of reports for 548 more stocks',
-    lead:'We added 1,457 annual reports for FY2025. We now have five consecutive reports for 811 stock codes, up from 263. No code has a complete set for FY2016–25.',
+    home:'Research', industry:'Chip industry cases', desk:'A SHARES　/　ANNUAL REPORTS', date:'27 DEC 2026 UTC',
+    reviewLink:'Checking Beijing’s one-day difference ↗',
+    cashTitle:'Which quarter generated more cash?',
+    cashUnit:'Hubei Fuxing · 000926 · FY2025 operating cash flow in CNY',
+    cashChange:'June reversed the ranking',
+    cashWhy:'The correction reduced Q1 cash flow by CNY {shift} and raised Q2 by the same amount. Backdating it to May would reverse the ranking investors saw then.',
+    cashSum:'Both reports show a first-half total of CNY {half}. Each bar splits it between Q1 and Q2.',
+    cashLabels:['29 Apr 2026 · Original','13 Jun 2026 · Revised','Q1','Q2'],
+    cashNotice:'Correction notice · pp. 1–2 ↗',
+    title:'Five years of reports for {more} more stocks',
+    lead:'We added {added} annual reports for FY2025. We now have five consecutive reports for {current} stock codes, up from {before}. No code has a complete set for FY2016–25.',
     totals:['distinct PDFs','stock codes','code-years','in PDFs'],
     note:'Three code-years have two files each. Each counts once in the chart. A change of stock code can break a run. We have no estimate of total market coverage.',
     decade:'How we used structured financial data for a ten-year study →',
     chart:'Coverage by fiscal year', options:['One year','Two years','Five years','Revenue scan','Ten years'],
-    gapTitle:'Reports held and missing for the 658 earlier listings',
+    gapTitle:'Reports held and missing for the {early} earlier listings',
     legend:['First 10,000 PDFs','Added in FY2025','First 10,000 PDFs only','On file','Missing','Shorter history','Already complete','Newly complete'],
     columns:['FY','Total','Added','On file','Missing','Found','All','In run'],
     notes:[
       'The first count includes new and previous complete runs. The last counts all stocks with a report that year. A dash means too few years have elapsed. Zero means none qualified.',
-      'The archive starts in FY2015. FY2024 is the first possible ten-year endpoint. Each year in the second chart covers the same 658 stocks.',
+      'The archive starts in FY2015. FY2024 is the first possible ten-year endpoint. Each year in the second chart covers the same {early} stocks.',
       'The scan covered only the first 10,000 PDFs. It excluded the six reports with multiple versions. The supplement has no comparable scan.'
     ],
     sides:['What did we add?','Why no full decade?','Reading revenue'],
-    samples:['The supplement includes 1,456 downloads and a report we already had in the industry files. Each stock appears in just one group.',
-      'Of the 811 stocks with FY2021–25 reports, 153 listed after 2016. The other 658 lack 2,783 earlier code-years in this archive.',
+    samples:['One of the added reports came from the industry archive. The last recovery was Infogem (300085). Each code appears in just one group.',
+      'Of the {current} stocks with FY2021–25 reports, {later} listed after 2016. The other {early} lack {gaps} earlier code-years in this archive.',
       'The first scan returned 4,677 candidates. A match here still needs a check against the original statement.'],
     labelsAdded:['New to the archive','Earlier reports, no FY2024','Now two to four years','Now five years or more'],
     labelsGaps:['Missing three years','Missing four years','Missing all five'],
@@ -42,22 +50,30 @@ const copy = {
     methods:'Methods, limitations and reproduction ↗'
   },
   zh: {
-    home:'研究首页', industry:'半导体案例', desk:'A 股　/　年报档案', date:'2026 年 12 月 26 日 UTC',
-    title:'又有 548 只股票集齐了五年年报',
-    lead:'补入 1,457 份 2025 财年年报后，能连续查阅 2021 至 2025 财年原件的股票从 263 只增加到 811 只。按同一代码往前查到 2016 年，还没有一只集齐十年。',
+    home:'研究首页', industry:'半导体案例', desk:'A 股　/　年报档案', date:'2026 年 12 月 27 日 UTC',
+    reviewLink:'北交所的两列日期相差一天，怎么核对？ ↗',
+    cashTitle:'哪一季的经营现金流更高？',
+    cashUnit:'福星股份 · 000926 · 2025 年经营活动现金流量净额（元）',
+    cashChange:'更正后，二季度反超',
+    cashWhy:'一季度调低了 {shift} 元，二季度恰好调高了同样的金额。回看 5 月当时能读到的年报，两个季度的高低顺序正好相反。',
+    cashSum:'两版年报的上半年合计都是 {half} 元。每条横线显示两个季度各占多少。',
+    cashLabels:['2026 年 4 月 29 日 · 原版','2026 年 6 月 13 日 · 更正后','一季度','二季度'],
+    cashNotice:'看更正公告第 1 至 2 页 ↗',
+    title:'又有 {more} 只股票集齐了五年年报',
+    lead:'补入 {added} 份 2025 财年年报后，能连续查阅 2021 至 2025 财年原件的股票从 {before} 只增加到 {current} 只。按同一代码往前查到 2016 年，还没有一只集齐十年。',
     totals:['去重原件','证券代码','代码与财年组合','原件大小'],
     note:'有 3 个代码在同一财年各有两份文件，图中各算一次。公司换码可能使记录中断。这批样本无法估算全市场覆盖率。',
     decade:'十年研究用的是结构化财务数据，查看研究方法 →',
     chart:'各财年覆盖情况', options:['单年','连续两年','连续五年','营收初筛','连续十年'],
-    gapTitle:'2016 年底前已上市的 658 只股票，早期年报缺在哪年？',
+    gapTitle:'2016 年底前已上市的 {early} 只股票，早期年报缺在哪年？',
     legend:['首批 10,000 份','2025 财年补录','仅首批 10,000 份','已有','缺少','未集齐','首批已集齐','补录后集齐'],
     columns:['财年','合计','新增','已有','缺少','候选','当年','集齐'],
     notes:['当年指有该财年原件的代码数。集齐指其中连续年数达标的代码数，新增已包含在内。横杠表示档案年份不足，0 表示查过但没有配齐。',
-      '档案始于 2015 财年，到 2023 财年还不足十年。第二张图逐年核对同一批 658 只股票。',
+      '档案始于 2015 财年，到 2023 财年还不足十年。第二张图逐年核对同一批 {early} 只股票。',
       '本次初筛只覆盖首批 10,000 份，单列 6 份多版本文件。补录的原件还没有做同口径检查。'],
     sides:['补录后能追踪几年？','十年还缺多少？','哪些营收可核对？'],
-    samples:['新下载了 1,456 份，另有 1 份已收录在产业关系研究中。按补录后的情况，每个代码只算一次。',
-      '有五年原件的 811 只股票中，153 只在 2016 年后上市。其余 658 只在 2016 至 2020 财年合计缺 2,783 份年报。',
+    samples:['江丰电子的年报来自产业研究存档。最近补回的是银之杰（300085）。下表每个代码只算一次。',
+      '有五年原件的 {current} 只股票中，{later} 只在 2016 年后上市。其余 {early} 只在 2016 至 2020 财年合计缺 {gaps} 份年报。',
       '首轮提取找到 4,677 份营收候选。读出数字后，还要回到年报原文核对。'],
     labelsAdded:['首次进入这批档案','有早年原件，缺 2024 年','连续两至四年','连续五年或更久'],
     labelsGaps:['缺三年','缺四年','五年都缺'],
@@ -143,6 +159,39 @@ function renderExamples(lang) {
     show();
   };
   show();
+}
+
+// 000926, FY2025. Integer fen from the two annual reports, confirmed by notice 2026-024.
+function drawCash(lang,t) {
+  const rows=[
+    ['2026-04-29/1225245158.PDF#page=9',57510639607,10848632586],
+    ['2026-06-13/1225367351.PDF#page=8',27460924701,40898347492]
+  ];
+  const money=fen=>(fen/100).toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2});
+  const root='https://static.cninfo.com.cn/finalpage/';
+  el('cashNotice').href=root+'2026-06-13/1225367349.PDF#page=1';
+  el('cashSum').textContent=t.cashSum.replace('{half}',money(rows[0][1]+rows[0][2]));
+  el('cashWhy').textContent=t.cashWhy.replace('{shift}',money(rows[0][1]-rows[1][1]));
+  el('cashBars').replaceChildren(...rows.map(([path,q1,q2],i)=>{
+    const row=document.createElement('div'), link=document.createElement('a');
+    link.href=root+path;
+    link.textContent=t.cashLabels[i]+' ↗';
+    const bar=document.createElement('i');
+    bar.setAttribute('aria-hidden','true');
+    row.append(link,bar);
+    for(const [j,value] of [q1,q2].entries()) {
+      const part=document.createElement('b'), amount=document.createElement('span');
+      const label=document.createElement('small'), number=document.createElement('data');
+      part.style.width=100*value/(q1+q2)+'%';
+      label.textContent=t.cashLabels[2+j];
+      number.value=(value/100).toFixed(2);
+      number.textContent=money(value);
+      amount.append(label,' ',number);
+      bar.append(part);
+      row.append(amount);
+    }
+    return row;
+  }));
 }
 
 const windows = ['1','2','5','revenue','10'];
@@ -267,8 +316,21 @@ function drawCoverage(lang,t) {
   update();
 }
 
+function coverageText(lang) {
+  const {base,updated,added,cohort}=archiveGrowth;
+  const numbers={
+    before:base.years.at(-1).five, current:updated.years.at(-1).five, more:added.long,
+    added:updated.files-base.files, early:cohort.early, later:cohort.later,
+    gaps:cohort.missing.reduce((total,n)=>total+n,0)
+  };
+  const fill=s=>s.replace(/\{([a-z]+)\}/g,(_,key)=>numbers[key].toLocaleString(lang));
+  const t=copy[lang];
+  return {...t,title:fill(t.title),lead:fill(t.lead),gapTitle:fill(t.gapTitle),
+    notes:t.notes.map(fill),samples:t.samples.map(fill)};
+}
+
 function render() {
-  const zh = location.hash === '#zh', lang = zh ? 'zh' : 'en', t = copy[lang];
+  const zh = location.hash === '#zh', lang = zh ? 'zh' : 'en', t = coverageText(lang);
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
   renderAppearance(lang);
   renderExamples(lang);
@@ -280,6 +342,8 @@ function render() {
   el('industry').href = 'industry.html#' + lang;
   el('methods').href = 'https://github.com/runchengxie/quant-alternative-data/blob/main/docs/research-panel' +
     (zh ? '.zh-CN' : '') + '.md';
+  el('reviewLink').href=el('methods').href.replace('research-panel','filing-review');
+  drawCash(lang,t);
   drawCoverage(lang,t);
   el('verification').textContent=zh?'五项财务数据与外部记录相符吗？':'How often did five fields agree with the reference?';
   el('verificationNote').textContent=zh?'单独抽取 1,894 份单版本年报，与 2026 年 11 月 21 日的结构化数据快照比较。下图统计金额及实际公告日都相符的份数，分母包括解析失败和缺失。数据源一致不能证明读数正确。':'Separate sample of 1,894 single-version reports against the 21 Nov 2026 structured data snapshot. Counts require both amount and actual announcement date to agree. Missing and failed reads stay in the denominator. Agreement does not establish accuracy.';
@@ -302,9 +366,9 @@ function render() {
 window.onhashchange = render;
 render();
 const code=new URLSearchParams(location.search).get('code');
-if (readerText.en.cases.some(item=>item.startsWith(code+' '))) {
+if (code==='000926'||readerText.en.cases.some(item=>item.startsWith(code+' '))) {
   // Restore the selected report after the browser restores the previous scroll offset.
   window.addEventListener('pageshow',event=>{
-    if(!event.persisted) window.requestAnimationFrame(()=>el('exampleTable').scrollIntoView());
+    if(!event.persisted) window.requestAnimationFrame(()=>el(code==='000926'?'cashRevision':'exampleTable').scrollIntoView());
   },{once:true});
 }

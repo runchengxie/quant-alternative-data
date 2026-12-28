@@ -5,6 +5,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ARTIFACTS = ROOT / "artifacts"
 DELISTING_TERMS = ARTIFACTS / "studies" / "delisting-terms.csv"
 LISTING_SUSPENSIONS = ARTIFACTS / "studies" / "listing-suspensions.csv"
+LATE_INDEX = ARTIFACTS / "studies" / "cn-late-index.csv"
 DEVELOPMENT_INDEX = ARTIFACTS / "studies/filings.csv"
 
 _LEGACY_EXAMPLES = {

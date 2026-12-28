@@ -113,7 +113,42 @@ def _page_rows(pages):
     return rows, metadata
 
 
+def title_hint(title, short_name=None):
+    """Find a possible filing year for review only. Never grant a clean title here."""
+    s = "".join(unicodedata.normalize("NFKC", title).split())
+    if isinstance(short_name, str):
+        name = "".join(unicodedata.normalize("NFKC", short_name).split())
+        # A verified issuer prefix such as 空港股份 contains the string 港股.
+        # An actual market label after the prefix still excludes the document.
+        if len(name) > 3 and name.endswith("港股份"):
+            s = s.removeprefix(name)
+    report = re.search(r"年度报告|年报", s)
+    if "半年" in s or not report:
+        return None, "other"
+    # An update date after the title does not move the report to another fiscal year.
+    prefix = s[:report.start()].translate(DIGITS)
+    years = re.findall(r"(?<![0-9])20[0-9]{2}(?![0-9])", prefix)
+    if not years and re.search(r"[0-9]{5,}年?$", prefix):
+        return None, "other"
+    year = int(years[-1]) if years else None
+    if "摘要" in s:
+        return year, "summary" if year else "other"
+    if OTHER.search(s):
+        return None, "other"
+    return year, "year" if year else "undated"
+
+
 def _page_title(title, code, name):
+    result = _strict_page_title(title, code, name)
+    if result is not None:
+        return result
+    # Filenames with a time or edition suffix can conceal a competing full report.
+    # Retain the row for comparison. A loose match can only block a selection.
+    year, role = title_hint(title, name)
+    return (year, "unclear") if role == "year" else None
+
+
+def _strict_page_title(title, code, name):
     """Accept only literal source prefixes and a narrow filename-style report suffix."""
     found = read_title(title)
     text = _normalize(title)
