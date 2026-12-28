@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 28 December 2026
 
+### Inventory notes
+
+The [breakdowns](inventory-mix.md) retain the dated accounts in `c629eb4`. We checked [edinet-tools](https://github.com/matthelmer/edinet-tools) (MIT code, 0.9.0 migration notes on amounts and currency). Standard fields alone cannot explain why orders disappear or reconcile Hong Kong disclosures. We kept the page references and used no third-party code or dataset.
+
 ### Inventory and demand
 
 The [inventory cases](inventory.md) reuse the dated register and issuer checks in `2fc3d92`. Compare [FinanceToolkit’s days calculation](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/ratios/efficiency_model.py) (MIT, [2.4.5 release](https://github.com/JerBouma/FinanceToolkit/releases/tag/v2.4.5)) on identical inputs. For all 33 comparable annual levels, the average of opening and closing inventory divided by current cost times 365 matched the published calculation. We checked the formula, without installing the package. A standard ratio cannot identify a change in revenue recognition. [JKP](https://github.com/bkelly-lab/jkp-data) (MIT code, [December 2025 update](https://github.com/bkelly-lab/jkp-data/discussions/89)) is useful for later broad tests. Its panels cannot replace the selected original filings or issuer notes. No data or code imported.

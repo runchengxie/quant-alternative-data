@@ -68,7 +68,7 @@ export const copy={
       nintendo:'At March 2025, inventory reached 390 days of costs. A ratio above 365 is possible. The study ends there, so the following year is not scored.'
     },
     reading:'What can an investor learn?',
-    limit:'Higher inventory alone cannot distinguish demand from a backlog of unsold goods. A change in product mix can move margins even with unchanged prices. The next check is to read orders, shipments and inventory write-downs in the same reports. We have not tested returns here.',
+    limit:'Higher inventory alone cannot distinguish demand from a backlog of unsold goods. A change in product mix can move margins even with unchanged prices. The companion study checks inventory categories, orders and write-downs. We have not tested returns here.',
     more:'Inventory research by Thomas and Zhang (2002) ↗',basisNote:'The input year is the calendar year in which the fiscal year ends. The outcome is a comparison in hindsight, not a full year of trading after the filing.',
     p16:'Xiaomi, p. 16 ↗'
   },
@@ -140,7 +140,7 @@ export const copy={
       nintendo:'截至 2025 年 3 月，任天堂的库存相当于 390 天的销售成本。这个比值可以超过 365 天。研究到这一年为止，不评价下一年。'
     },
     reading:'这对投资判断有什么用？',
-    limit:'只看库存增加，分不清订单旺还是货难卖。即使一件货都没降价，产品组合变了，毛利率也会变。接下来要在同一批年报中核对订单、出货量和存货减值。这组案例还没有检验股票回报。',
+    limit:'只看库存增加，分不清订单旺还是货难卖。即使一件货都没降价，产品组合变了，毛利率也会变。另一篇研究拆开库存，核对了订单和存货减值。这组案例还没有检验股票回报。',
     more:'Thomas 和 Zhang 的存货研究（2002 年）↗',basisNote:'年份按财年结束日标注。次年业绩只用于回顾。年报发布时，下一财年已经开始。',
     p16:'小米，第 16 页 ↗'
   }

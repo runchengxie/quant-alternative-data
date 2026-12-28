@@ -14,9 +14,9 @@ export function studyLink(year,lang) {
 }
 
 export const groups=[
-  ['inventory','investing','sales','cashForecast','cashCases','spending','cash','rd','pilot','changes','network','cases'],
+  ['inventory','mix','investing','sales','cashForecast','cashCases','spending','cash','rd','pilot','changes','network','cases'],
   ['issue','vintage','exits','coverage','reading','discussion','international','earnings','releases','markets','universe','evidence'],
-  ['inventoryMethods','rdMethods','salesMethods','cashMethods','forecastMethods','methods','exitMethods','discussionMethods','vintageMethods','dateReview','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
+  ['inventoryMethods','mixMethods','rdMethods','salesMethods','cashMethods','forecastMethods','methods','exitMethods','discussionMethods','vintageMethods','dateReview','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
 ];
 
 export const copy={

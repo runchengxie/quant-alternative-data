@@ -26,6 +26,7 @@ COMMANDS = {
     "cash-forecast": "evaluation.cash_forecast",
     "rd-sales": "evaluation.rd_sales",
     "inventory": "evaluation.inventory",
+    "inventory-mix": "evaluation.inventory_mix",
     "rd-annual": "evaluation.rd_annual",
     "rd-cases": "evaluation.rd_cases",
     "exit-evidence": "evaluation.exit_evidence",

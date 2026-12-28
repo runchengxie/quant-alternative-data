@@ -10,7 +10,7 @@
 
 [首页](index.html#zh)展示研究和行业入口。[研发跟踪](projects.html#zh)保留原来的 100 份开发样本。按 `/` 或 `Ctrl/⌘ + K` 查中英文名称或股票代码，图谱链接会保留行业、选中的主体和财年。用方向键旋转三维预览。图谱的下拉菜单列出所有节点。搜索范围限于已收录主题和主体，不查年报全文。
 
-从[首页](index.html#zh)进入[库存与销售](inventory.html?company=advantest&year=2023#zh)。切换公司和指标，查看跳过的年份，再在同一批记录上比较两种算法。[核对原表和页面模块](inventory.zh-CN.md)，运行 `node tests/inventory.test.mjs`。带市场参数的旧链接仍打开[上一期](index.html?story=growth#zh)。
+从[首页](index.html#zh)进入[库存与销售](inventory.html?company=advantest&year=2023#zh)。切换公司和指标，查看跳过的年份，再在同一批记录上比较两种算法。[核对原表和页面模块](inventory.zh-CN.md)，运行 `node tests/inventory.test.mjs`。进入[分项页](inventory-mix.html#zh)，用 `node tests/inventory-mix.test.mjs` 核对四种筛选条件。带市场参数的旧链接仍打开[上一期](index.html?story=growth#zh)。
 
 在[研发研究封面](index.html?story=growth#zh)选择市场，点选财年或用方向键、Home 和 End 切换。图表下方的链接会打开相应年份的[收入增速对照](growth.html?market=US&year=2022#zh)。点选算法可以比较两地结果。[八家公司](spending.html?company=capcom&year=2022#zh)可查[两种计算顺序](annual-accounts.zh-CN.md)。核对网易[上市前的缺口](spending.html?company=netease&year=2019#zh)和[历史对照](spending.html?company=netease&year=2019&view=history#zh)。在数据核对部分可以找到[美股披露日期专题](issue.html?year=2020#zh)和[停牌与退市核查](exits.html#zh)。[美股披露日期对照](vintages.html?year=2020#zh)固定的 185 家公司取自 186 家 SEC 样本，快照可能含后续修订，横杠表示缺数据。进入[全部主题](index.html?view=library#zh)可先看目录。搜索[直线执行器](projects.html?project=actuator#zh)等项目名可直达对应项目。
 

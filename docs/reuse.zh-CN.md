@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 28 日
 
+### 存货附注
+
+[分项研究](inventory-mix.zh-CN.md)沿用 `c629eb4` 中带日期的原报。检查了 [edinet-tools](https://github.com/matthelmer/edinet-tools)（代码采用 MIT 许可，0.9.0 迁移说明列出金额与币种变化）。只取标准字段无法解释公司为何停止列报订单，也不能核对香港披露。保留原页索引，未引入外部代码或数据集。
+
 ### 存货和需求
 
 [库存研究](inventory.zh-CN.md)沿用 `2fc3d92` 的当年报告登记表和主体校验。参考 [FinanceToolkit 的库存天数公式](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/ratios/efficiency_model.py)（MIT，[2.4.5 发布记录](https://github.com/JerBouma/FinanceToolkit/releases/tag/v2.4.5)），在相同输入上用期初期末平均库存除以当年销售成本再乘 365，33 个可算的年度值全部相符。仅核对公式，未安装软件。通用比率无法识别收入确认变更。[JKP](https://github.com/bkelly-lab/jkp-data)（代码 MIT，[数据更新至 2025 年 12 月](https://github.com/bkelly-lab/jkp-data/discussions/89)）可供以后扩大样本时参考，核查这些公司仍需要当年原报与附注。没有引入外部代码或数据集。

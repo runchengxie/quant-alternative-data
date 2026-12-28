@@ -204,14 +204,14 @@ def summary(data):
     return result
 
 
-def verify(data, source):
-    rows = records(source, ",".join(("id", "end", *RESULTS)))
+def verify(data, source, results=RESULTS):
+    rows = records(source, ",".join(("id", "end", *results)))
     for name, book in data.items():
         for r in book["rows"]:
             audit = next(rows, None)
             if not audit or (audit["id"], audit["end"]) != (name, r["end"]):
                 raise ValueError("Missing or misplaced audit result")
-            for k in RESULTS:
+            for k in results:
                 value, printed = r.get(k), audit[k]
                 if isinstance(value, float):
                     ok = isclose(float(printed), value, rel_tol=0, abs_tol=1e-10)
