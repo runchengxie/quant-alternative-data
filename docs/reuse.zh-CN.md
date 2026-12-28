@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 28 日
 
+### 从经营预测到价格差异
+
+[私有价格比较](cash-prices.zh-CN.md)复查了 [JKP](https://github.com/bkelly-lab/jkp-data)（代码 MIT，[数据更新至 2025 年 12 月](https://github.com/bkelly-lab/jkp-data/discussions/89)）和 [Open Source Asset Pricing](https://www.openassetpricing.com/code/)（预测代码 GPL-2.0，[2026 年 10 月版](https://www.openassetpricing.com/data/)）。这些项目提供按特征分组比较的做法，样本、时点和价格与本站的同公司比较不同。未引入其代码或数据。数据条款另计。
+
+复用 `44aef97` 的 Java 排名和预测程序、原沪深价格及四次计费假设。在同一批入组公司上用 [NumPy 最小二乘](https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html)（BSD-3-Clause，[2.4.6 版](https://pypi.org/project/numpy/2.4.6/)）核对无惩罚的回归。所有年度和原分项结果都通过检查，经营预测原输出逐字节相同。主程序没有新增依赖。
+
 ### 预测次年经营现金流
 
 [同样本预测](cash-forecast.zh-CN.md)沿用 `e351265` 的 SEC 筛选、沪深报表读取、排名和岭回归算法。Java 的 QR 分解现在与研发研究共用，原有两条研发命令复算结果逐字节一致。[EdgarTools 6.7.0](https://pypi.org/project/edgartools/6.7.0/)（[MIT](https://github.com/dgunning/edgartools)）独立读取同一批离线数据，能核对取值，科目范围仍需另查。

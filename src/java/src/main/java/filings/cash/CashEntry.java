@@ -8,7 +8,7 @@ import org.apache.commons.csv.CSVRecord;
 /** One formation candidate. Amounts use integer thousandths of the reporting currency. */
 record CashEntry(String market, int year, String symbol, String industry, boolean shared, String stage,
                  Long operating, Long profit, Long assets, Long inventory, Long receivables, Long payables,
-                 Long nextOperating, Long nextAssets) {
+                 Long nextOperating, Long nextAssets, Double threeMonth, Double twelveMonth) {
     static final List<String> HEADER = List.of("market","year","symbol","industry","shared","stage","published",
             "ocf","profit","assets","inventory","receivables","payables","next_date","next_ocf",
             "next_assets","three_month","twelve_month");
@@ -27,7 +27,8 @@ record CashEntry(String market, int year, String symbol, String industry, boolea
                     default -> throw new IllegalArgumentException("Invalid accession flag");
                 }, record.get("stage"), amount(record,"ocf"), amount(record,"profit"), amount(record,"assets"),
                 amount(record,"inventory"), amount(record,"receivables"), amount(record,"payables"),
-                amount(record,"next_ocf"), amount(record,"next_assets"));
+                amount(record,"next_ocf"), amount(record,"next_assets"),
+                price(record,"three_month"), price(record,"twelve_month"));
         check(r.inWindow(record.get("published"),year) == r.hasBase(), "Bad formation date");
         check(r.inWindow(record.get("next_date"),year+1) == r.hasNext(), "Bad next-year date");
         return r;
@@ -48,6 +49,14 @@ record CashEntry(String market, int year, String symbol, String industry, boolea
         if (!stage.equals("reported") && !(market.equals("US") && stage.equals("incomplete")))
             check(inventory==null && receivables==null && payables==null, "Unusable signed items");
         check(nextAssets==null ? nextOperating==null : nextAssets>0 && nextOperating!=null, "Incomplete outcome");
+    }
+
+    private static Double price(CSVRecord record, String key) {
+        var field = record.get(key);
+        if (field.isEmpty()) return null;
+        double value = Double.parseDouble(field);
+        check(record.get("market").equals("CN") && Double.isFinite(value) && value>=-1, "Invalid price change");
+        return value;
     }
 
     private static Long amount(CSVRecord r, String key) {

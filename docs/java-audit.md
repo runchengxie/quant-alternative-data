@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Freeze membership before reading an exit quote
+
+Read [CashPricesTest](../src/java/src/test/java/filings/cash/CashPricesTest.java). In one test all exits are missing. Both groups must keep six firms. What should the observed mean show? Run `mvn -B -ntp -f src/java/pom.xml -Dtest=CashPricesTest,CashForecastTest test`, then try [the independent synthetic checks](cash-prices.md).
+
 ## Trace a forecast from the report to the error
 
 Run `mvn -B -ntp -f src/java/pom.xml -Dtest=CashForecastTest,SecPanelTest test`. Follow [CashEntry](../src/java/src/main/java/filings/cash/CashEntry.java) for amounts, [CashForecast](../src/java/src/main/java/filings/cash/CashForecast.java) for which rows were available and [RankRidge](../src/java/src/main/java/filings/model/RankRidge.java) for the math. Compare 29 and 30 pairs. Removing one next-year outcome must leave this year’s input ranks unchanged. [Reproduce the independent tests](cash-forecast.md).

@@ -26,10 +26,10 @@ public final class CashForecast {
     private static final String HEADER = "market,year,universe,dated,reported,inventory,receivables,payables,"
             + "all_three,complete,formed,observed,paired,train_end,train_years,train_n,base,total,split";
 
-    private record Example(double cash, double profit, double sum, double stock, double due, double owed,
-                           double outcome) {}
+    record Example(CashEntry entry, double cash, double profit, double sum, double stock, double due,
+                   double owed, Double outcome) {}
 
-    private enum Model {
+    enum Model {
         BASE(List.of(Example::cash, Example::profit)),
         SUM(List.of(Example::cash, Example::profit, Example::sum)),
         SEPARATE(List.of(Example::cash, Example::profit, Example::stock, Example::due, Example::owed));
@@ -37,15 +37,25 @@ public final class CashForecast {
         final List<ToDoubleFunction<Example>> fields;
         Model(List<ToDoubleFunction<Example>> fields) { this.fields = fields; }
 
+        double[] coefficients(List<Example> history) {
+            return RankRidge.fit(history, fields, Example::outcome);
+        }
+
+        double predict(double[] beta, Example row) {
+            double y = 0;
+            for (int i=0; i<beta.length; i++) y += beta[i]*fields.get(i).applyAsDouble(row);
+            return y;
+        }
+
         double error(List<Example> history, List<Example> test) {
-            var beta = RankRidge.fit(history, fields, Example::outcome);
-            return test.stream().mapToDouble(row -> {
-                double y = 0;
-                for (int i=0; i<beta.length; i++) y += beta[i]*fields.get(i).applyAsDouble(row);
-                return Math.abs(y-row.outcome());
-            }).average().orElseThrow();
+            var beta = coefficients(history);
+            return test.stream().mapToDouble(row -> Math.abs(predict(beta,row)-row.outcome()))
+                    .average().orElseThrow();
         }
     }
+
+    record Window(int year, List<CashEntry> entrants, List<Example> formed, List<Example> paired,
+                  Integer last, int years, List<Example> history) {}
 
     private static List<CashEntry> screened(List<CashEntry> rows, Predicate<CashEntry> screen) {
         var candidates = rows.stream().filter(screen).toList();
@@ -61,7 +71,6 @@ public final class CashForecast {
     }
 
     private static List<Example> examples(List<CashEntry> formed, List<CashEntry> paired) {
-        if (paired.size()<30) return List.of();
         // Do not let an unobserved next year change how this year's statements are ranked.
         double[] cash = ranks(formed,CashEntry::cashRankInput);
         double[] profit = ranks(formed,CashEntry::profitRankInput);
@@ -70,48 +79,61 @@ public final class CashForecast {
         double[] due = ranks(formed,CashEntry::receivablesRankInput);
         double[] owed = ranks(formed,CashEntry::payablesRankInput);
         double[] target = ranks(paired,CashEntry::outcome);
-        var index = new HashMap<String,Integer>();
-        for (int i=0; i<formed.size(); i++) index.put(formed.get(i).symbol(),i);
+        var outcomes = new HashMap<String,Double>();
+        for (int j=0; j<paired.size(); j++) outcomes.put(paired.get(j).symbol(),target[j]);
         var result = new ArrayList<Example>();
-        for (int j=0; j<paired.size(); j++) {
-            int i = index.get(paired.get(j).symbol());
-            result.add(new Example(cash[i],profit[i],sum[i],stock[i],due[i],owed[i],target[j]));
+        for (int i=0; i<formed.size(); i++) {
+            CashEntry entry = formed.get(i);
+            result.add(new Example(entry,cash[i],profit[i],sum[i],stock[i],due[i],owed[i],outcomes.get(entry.symbol())));
+        }
+        return result;
+    }
+
+    static List<Window> windows(List<CashEntry> rows) {
+        var result = new ArrayList<Window>();
+        var cohorts = new TreeMap<Integer,List<Example>>();
+        for (int year = 2016; year<=2024; year++) {
+            int y = year;
+            var entrants = rows.stream().filter(r -> r.year()==y).toList();
+            if (entrants.isEmpty()) throw new IllegalArgumentException("Missing annual input");
+            var complete = screened(entrants,CashEntry::complete);
+            var formed = examples(complete,screened(complete,CashEntry::hasNext));
+            var paired = formed.stream().filter(r -> r.outcome()!=null).toList();
+            var eligible = cohorts.headMap(year-2,true);
+            var history = eligible.values().stream().flatMap(List::stream).toList();
+            result.add(new Window(year,entrants,formed,paired,eligible.isEmpty() ? null : eligible.lastKey(),
+                    eligible.size(),history));
+            if (paired.size()>=30) cohorts.put(year,paired);
         }
         return result;
     }
 
     private static List<List<Object>> series(String market, List<CashEntry> rows) {
         var result = new ArrayList<List<Object>>();
-        var cohorts = new TreeMap<Integer,List<Example>>();
-        for (int year = 2016; year<=2024; year++) {
-            int y = year;
-            var entrants = rows.stream().filter(r -> r.year()==y).toList();
-            if (entrants.isEmpty()) throw new IllegalArgumentException("Missing annual input");
-            var formed = screened(entrants,CashEntry::complete);
-            var paired = screened(formed,CashEntry::hasNext);
-            var test = examples(formed,paired);
-            var eligible = cohorts.headMap(year-2,true);
-            var history = eligible.values().stream().flatMap(List::stream).toList();
-            var out = new ArrayList<Object>(List.of(market,year,entrants.size()));
+        for (var window : windows(rows)) {
+            var entrants = window.entrants();
+            var out = new ArrayList<Object>(List.of(market,window.year(),entrants.size()));
             List<Predicate<CashEntry>> checks = List.of(CashEntry::dated, CashEntry::reported,
                     r -> r.inventory()!=null, r -> r.receivables()!=null, r -> r.payables()!=null,
                     CashEntry::allThree, CashEntry::complete);
             for (var filter : checks) out.add(entrants.stream().filter(filter).count());
-            out.add(formed.size());
-            out.add(formed.stream().filter(CashEntry::hasNext).count());
-            out.add(paired.size());
-            out.add(eligible.isEmpty() ? null : eligible.lastKey());
-            out.add(eligible.size());
-            out.add(history.size());
+            out.add(window.formed().size());
+            out.add(window.formed().stream().filter(r -> r.entry().hasNext()).count());
+            out.add(window.paired().size());
+            out.add(window.last());
+            out.add(window.years());
+            out.add(window.history().size());
             for (var model : Model.values())
-                out.add(eligible.size()>=2 && !test.isEmpty() ? model.error(history,test) : null);
+                out.add(window.years()>=2 && window.paired().size()>=30
+                        ? model.error(window.history(),window.paired()) : null);
             result.add(out);
-            if (!test.isEmpty()) cohorts.put(year,test);
         }
         return result;
     }
 
-    private static List<List<Object>> evaluate(Path path) throws IOException {
+    record Samples(List<CashEntry> cn, List<CashEntry> us) {}
+
+    static Samples read(Path path) throws IOException {
         var format = CSVFormat.RFC4180.builder().setHeader().setSkipHeaderRecord(true)
                 .setDuplicateHeaderMode(DuplicateHeaderMode.DISALLOW).get();
         var keys = new HashSet<String>();
@@ -128,9 +150,14 @@ public final class CashForecast {
                 (row.market().equals("CN") ? cn : us).add(row);
             }
         }
-        var all = series("CN",cn);
-        all.addAll(series("US",us));
-        all.addAll(series("US_distinct",us.stream().filter(r -> !r.shared()).toList()));
+        return new Samples(cn,us);
+    }
+
+    private static List<List<Object>> evaluate(Path path) throws IOException {
+        var samples = read(path);
+        var all = series("CN",samples.cn());
+        all.addAll(series("US",samples.us()));
+        all.addAll(series("US_distinct",samples.us().stream().filter(r -> !r.shared()).toList()));
         return all;
     }
 

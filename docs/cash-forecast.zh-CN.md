@@ -107,4 +107,4 @@ python -B tests/check_cash_forecast.py "$INPUT" --stress "$RUN/stress/price-chec
 
 [Java](../src/java/src/main/java/filings/cash/CashForecast.java) 用 QR 分解，[Python](../src/quant_alternative_data/evaluation/cash_forecast.py) 解正规方程。[独立复算](../tests/check_cash_forecast.py)用奇异值分解。计数和缺失位置要完全相同，误差率之差不超过 `1e-10`。[独立的沪深报表核对](../tests/check_cash_sources.py)覆盖 29,546 条候选记录的 14 个字段。EdgarTools 在剔除公司前核对 191 家公司十一年共 6,303 格数据，其中 3,374 格有值。
 
-可选的私有文件仅检查从起点改为分项法时，预测变化与价格的关系。按当时预测的变化分组，取两端各五分之一，假设往返共收四次费用、每次 25 个基点，另测缺失退出价的影响。这里没有模拟实际成交和组合收益。
+可选的私有文件仅检查从起点改为分项法时，预测变化与价格的关系。按当时预测的变化分组，取两端各五分之一，假设往返共收四次费用、每次 25 个基点，另测缺失退出价的影响。这里没有模拟实际成交和组合收益。[后续本地核对](cash-prices.zh-CN.md)另查合计法，并检查控制当期公司特征后有何不同。
