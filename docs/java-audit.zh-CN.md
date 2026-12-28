@@ -6,6 +6,10 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 跟着两张报表看一笔钱
+
+运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=CashAccountsTest test`。[测试](../src/java/src/test/java/filings/cash/CashAccountsTest.java)覆盖负调整、相邻年度之差和超出安全范围的中间值。顺着 [CashAccounts](../src/java/src/main/java/filings/cash/CashAccounts.java) 看一笔人民币如何从小数元变成整数分。把 `java -jar src/java/target/filing-audit.jar cash-accounts artifacts/studies/cash-accounts.csv` 的输出和[网页数据](cash-accounts.mjs)相比。[查六年的原页](cash-accounts.zh-CN.md)。
+
 ## 练习给预测划定时间范围
 
 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=SalesAuditTest test`。从[测试](../src/java/src/test/java/filings/rd/SalesAuditTest.java)读到[训练年份的选择](../src/java/src/main/java/filings/rd/LagForecast.java)。用 2024 年的资料做预测时，最后一批训练样本的基准年是 2022 年。可以在合成数据里改动一条 2023 年的结果，检查 2024 年的预测会不会变。历史样本见[复算说明](sales-control.zh-CN.md)。

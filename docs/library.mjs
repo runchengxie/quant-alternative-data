@@ -5,6 +5,7 @@ import {copy as readingText} from './reading-copy.mjs';
 import * as semiconductor from './galaxy-model.mjs';
 import {network, sectors} from './sector-reports.mjs';
 import {caseLink,companies,issuerName} from './rd-companies.mjs';
+import {issuers,cashLink,companyYear} from './cash-model.mjs';
 import {pairs as discussions,discussionLink} from './discussion-pages.mjs';
 
 // One directory serves navigation, the homepage, search and the interactive graph.
@@ -19,6 +20,8 @@ export const library = {
   spending: ['spending.html','Japan and Hong Kong R&D','日股与港股的研发账','日股 港股 日本 香港 研发投入 财报比较 Japan HK casebook'],
   issue: ['issue.html','The filing dates issue','财报版本专题','研究专题 封面 目录 版本 旧年报里的新日期 annual report magazine old filing'],
   cash: ['decade.html', 'Fundamentals', '十年研究', 'cash flow profitability roa 现金流 基本面 盈利 A股'],
+  cashCases: ['cash.html','Inventory and operating cash','库存和经营现金流','现金流拆解 存货 应收 应付 营运资金 现金转化 inventory working capital'],
+  cashMethods: ['cash-accounts','Sources for cash flow adjustments','核对现金流分项和原页','cash sources 现金流分项 单位 递延所得税'],
   exits: ['exits.html','Missing prices','到期缺价','delisting suspension exit quote 涨跌停 停牌 退市 现金选择权 换股 确权 公告 转让'],
   exitMethods: ['exit-evidence','Exit dates and evidence','缺价核对与公告出处','qualifying close 退市整理 复牌'],
   vintage: ['vintages.html','US filings by year','美股年报版本','EdgarTools SEC 10-K 财报 时点 财报数据库 版本'],
@@ -99,6 +102,11 @@ export function findTopics(query, lang) {
   for (const r of readings) {
     entries.push({name:r[lang]+' · '+r.code, group:topic('reading',lang).name,
       terms:[r.zh,r.en,r.code],href:articleLink(r.code,lang)});
+  }
+  for (const [id,[code,en,zh,aliases]] of Object.entries(issuers)){
+    entries.push({name:(lang==='zh'?zh:en)+' · '+code,group:topic('cashCases',lang).name,
+      terms:[code,en,zh,aliases,'cash flow inventory 现金流 库存 存货 应收 应付'],
+      href:cashLink(id,companyYear[id],lang)});
   }
   for (const [id,en,zh] of [['motor','Frameless motor','高功率密度无框电机'],
     ['actuator','Linear actuator','直线执行器'],['reducer','Micro planetary reducer','微型行星减速器']]) {

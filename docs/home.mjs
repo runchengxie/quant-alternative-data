@@ -3,6 +3,7 @@ import {growthState,researchLink,salesLink,slower} from './growth-model.mjs';
 import {industries, mapLink, topic, repo} from './library.mjs';
 import {constellation} from './orbit.mjs';
 import {copy,groups,stories} from './edition.mjs';
+import {annual,cashLink,companyYear,formatAmount,issuerName,names,signedTotal} from './cash-model.mjs';
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
@@ -39,7 +40,35 @@ function chart() {
   },url);
 }
 
+function cashStory() {
+  const {series,title,deck,caption,labels,firms}=t.accounts;
+  $('cash-series').textContent=series;
+  $('cash-title').textContent=title;
+  $('cash-title').href=cashLink('lenovo',2023,lang);
+  $('cash-deck').textContent=deck;
+  $('cash-links').setAttribute('aria-label',firms);
+  $('cash-links').replaceChildren(...names.map(id=>{
+    const a=element('a',issuerName(id,lang)+' →');
+    a.href=cashLink(id,companyYear[id],lang);
+    return a;
+  }));
+  $('cash-caption').textContent=caption;
+  const {amounts,unit}=annual('lenovo',2023);
+  const changes=[...amounts.slice(1,4),signedTotal(amounts)];
+  const range=Math.max(...changes.map(Math.abs));
+  $('cash-adjustments').replaceChildren(...changes.map((value,i)=>{
+    const row=element('div'),axis=element('span'),bar=element('i');
+    axis.setAttribute('aria-hidden','true');
+    bar.className=value<0?'out':'in';
+    bar.style.width=Math.abs(value)*50/range+'%';
+    axis.append(bar);
+    row.append(element('span',labels[i]),axis,element('b',formatAmount(value,unit,lang,false,true)));
+    return row;
+  }));
+}
+
 function frontPage() {
+  cashStory();
   $('section').textContent=t.section;
   $('issue-link').textContent=t.feature;
   $('headline').replaceChildren(...t.headline.map(part=>element('span',part)));
@@ -125,6 +154,7 @@ function render() {
 }
 if (libraryView) {
   document.querySelector('.spread').remove();
+  $('cash-story').remove();
   $('industry').before($('directory'));
   const title=element('h1');
   title.id='library-title';

@@ -26,6 +26,8 @@
 
 页面和研究目录由 [library.mjs](library.mjs) 维护。新增入口时补齐两种语言、检查链接，并运行 `node --test tests/*.test.mjs`。生成本地研究报告时继续使用独立页面，不加载站点搜索。
 
+从[联想 2023 年](cash.html?company=lenovo&year=2023#zh)进入。切到[天健集团的同比变化](cash.html?company=tagen&year=2024&view=change#zh)，展开明细，核对金额精度与[原始记录](../artifacts/studies/cash-accounts.csv)。更正抄录后按[说明复算](cash-accounts.zh-CN.md)。
+
 ## 代码
 
 Python 新功能放在 [src/quant_alternative_data](../src/quant_alternative_data/)，测试放在 [tests](../tests/)。

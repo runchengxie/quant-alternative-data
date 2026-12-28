@@ -26,6 +26,8 @@ Search for [Dalian Dafu](exits.html?notice=600747#en) by either 600747 or 400078
 
 Maintain the page directory in [library.mjs](library.mjs). Add both translations, check links and run `node --test tests/*.test.mjs`. Private reports remain standalone without site search.
 
+Start at [Lenovo in 2023](cash.html?company=lenovo&year=2023#en). Switch to [Tagen’s annual change](cash.html?company=tagen&year=2024&view=change#en), expand the table and compare the precision to the [source rows](../artifacts/studies/cash-accounts.csv). Follow the [reproduction steps](cash-accounts.md) whenever the transcription changes.
+
 ## Code
 
 Add Python implementations under [src/quant_alternative_data](../src/quant_alternative_data/) and tests under [tests](../tests/).

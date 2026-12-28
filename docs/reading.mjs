@@ -2,6 +2,7 @@ import {reports, example, articleLink, sourceLink, difference, money, groups, sa
 import {copy} from './reading-copy.mjs';
 import {comparisons,comparison,change,compareLink} from './comparatives.mjs';
 import {topic} from './library.mjs';
+import {cashLink} from './cash-model.mjs';
 
 const el=id=>document.getElementById(id);
 const make=(kind,text='')=>{
@@ -114,7 +115,9 @@ function filing(lang,t) {
   if(current.notePage) {
     const note=make('a',t.page(current.notePage));
     note.href=sourceLink({...current,page:current.notePage});
-    el('comparative-note').replaceChildren(note);
+    const study=make('a',t.cashLink);
+    study.href=cashLink('tagen',2024,lang,true);
+    el('comparative-note').replaceChildren(note,make('br'),study);
   }
   el('as-of').textContent=t.date+'  '+new Intl.DateTimeFormat(lang==='zh'?'zh-CN':'en-GB',
     {dateStyle:'medium',timeZone:'UTC'}).format(new Date(current.date));

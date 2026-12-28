@@ -14,9 +14,9 @@ export function studyLink(year,lang) {
 }
 
 export const groups=[
-  ['investing','sales','spending','cash','rd','pilot','changes','network','cases'],
+  ['investing','sales','cashCases','spending','cash','rd','pilot','changes','network','cases'],
   ['issue','vintage','exits','coverage','reading','discussion','international','earnings','releases','markets','universe','evidence'],
-  ['rdMethods','salesMethods','methods','exitMethods','discussionMethods','vintageMethods','dateReview','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
+  ['rdMethods','salesMethods','cashMethods','methods','exitMethods','discussionMethods','vintageMethods','dateReview','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
 ];
 
 export const copy={
@@ -27,6 +27,14 @@ export const copy={
     intro:(a,b)=>`After adjusting for industry and current R&D as a share of sales, the group with higher three-year scores had slower median sales growth the following year. That happened in ${a===5?'all five':a} years in mainland China and ${b} of five in our US sample. Using each year’s own sales nearly erased the rank correlation.`,
     follow:'Next study   /   Is the R&D signal really about sales? →',
     notes:'Research notes',
+    accounts:{
+      series:'Company accounts   /   Four markets, 2020–25',
+      title:'Does less inventory mean more cash?',
+      deck:'Lower inventories and receivables added almost $6.6 billion to Lenovo’s operating cash. Falling payables and related items more than offset both gains. Trace all three adjustments in the annual reports.',
+      firms:'Read the cash flow statements',
+      caption:'Lenovo · Year to March 2023 · USD million',
+      labels:['Inventory','Receivables etc.','Payables etc.','Combined']
+    },
     cash:['China   /   Profit forecasts','Forecasting profits with cash flow',
       (gain,n)=>'Adding a cash measure reduced mean absolute error in next year’s profit rank by '+gain+' percentage points over '+n+' years. This was an exploratory test.'],
     spending:['Japan & Hong Kong   /   Company accounts','Lenovo spent less on R&D. Its ratio rose.',
@@ -49,6 +57,14 @@ export const copy={
     intro:(a,b)=>`扣除行业和当年研发费用率的影响后，三年研发指标较高的一组，次年收入增速的中位数反而更低。2020 至 2024 财年，沪深 A 股${a===5?'年年如此':'有 '+a+' 年如此'}，美股样本中有 ${b} 年出现了这一现象。改用各年的收入做分母后，两地的排名相关性都接近零。`,
     follow:'接着读　/　研发指标反映的是收入放缓吗？ →',
     notes:'研究短文',
+    accounts:{
+      series:'读财报　/　四地公司，2020 至 2025 年',
+      title:'库存少了，现金就多了吗？',
+      deck:'联想的存货和应收等项目减少，释放了近 66 亿美元。但应付等项目也在减少。三项合起来，反倒占用了 2.28 亿美元。',
+      firms:'查看各公司的现金流',
+      caption:'联想集团 · 截至 2023 年 3 月的一年 · 亿美元',
+      labels:['存货','应收等','应付等','三项合计']
+    },
     cash:['沪深 A 股　/　盈利预测','现金流能让盈利预测准多少？',
       (gain,n)=>'加入现金指标后，模型对次年盈利排名的平均绝对误差降低了 '+gain+' 个百分点。这项探索性检验覆盖 '+n+' 年。'],
     spending:['日本与香港　/　公司对照','联想少花了研发费，占比却升了',
