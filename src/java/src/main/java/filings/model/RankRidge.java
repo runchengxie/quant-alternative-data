@@ -40,6 +40,17 @@ public final class RankRidge {
     // Independent of Python's normal-equation solver. Append sqrt(n * penalty) times the
     // identity to the design, zeroes to the target, then solve by a thin QR factorisation.
     public static <T> double[] fit(List<T> train, List<ToDoubleFunction<T>> fields, ToDoubleFunction<T> target) {
+        return solve(train, fields, target, .001);
+    }
+
+    /** Remove linear exposure to concurrent controls. The caller supplies the intercept column. */
+    public static <T> double[] leastSquares(List<T> rows, List<ToDoubleFunction<T>> fields,
+                                             ToDoubleFunction<T> target) {
+        return solve(rows, fields, target, 0);
+    }
+
+    private static <T> double[] solve(List<T> train, List<ToDoubleFunction<T>> fields,
+                                      ToDoubleFunction<T> target, double penalty) {
         int n = train.size(), k = fields.size();
         if (n == 0 || k == 0) throw new IllegalArgumentException("Missing training rows or predictors");
         double[][] columns = new double[k][n+k], upper = new double[k][k];
@@ -50,12 +61,14 @@ public final class RankRidge {
         }
         for (int j = 0; j < k; j++) {
             double[] col = columns[j];
-            col[n+j] = Math.sqrt(n*.001);
+            col[n+j] = Math.sqrt(n*penalty);
             for (int i = 0; i < j; i++) {
                 upper[i][j] = dot(columns[i], col);
                 for (int r = 0; r < col.length; r++) col[r] -= upper[i][j]*columns[i][r];
             }
             upper[j][j] = Math.sqrt(dot(col, col));
+            if (!(upper[j][j] > 1e-12 * Math.sqrt(n)) || !Double.isFinite(upper[j][j]))
+                throw new IllegalArgumentException("Linearly dependent or invalid predictors");
             for (int r = 0; r < col.length; r++) col[r] /= upper[j][j];
             beta[j] = dot(col, y);
         }

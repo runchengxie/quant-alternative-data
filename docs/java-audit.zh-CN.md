@@ -6,6 +6,10 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 先定公司，再看退出价
+
+读 [CashPricesTest](../src/java/src/test/java/filings/cash/CashPricesTest.java)。有个例子里所有退出价都缺，两组仍然各有六家公司。这时有报价公司的平均值该显示什么？运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=CashPricesTest,CashForecastTest test`，再试试[另一套合成检查](cash-prices.zh-CN.md)。
+
 ## 从报表读到预测误差
 
 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=CashForecastTest,SecPanelTest test`。先看 [CashEntry](../src/java/src/main/java/filings/cash/CashEntry.java) 如何处理金额，再看 [CashForecast](../src/java/src/main/java/filings/cash/CashForecast.java) 何时能用哪些记录，最后看 [RankRidge](../src/java/src/main/java/filings/model/RankRidge.java) 怎么计算。试试 29 条和 30 条配对记录的差别。少一个次年结果，当年的输入排名必须保持不变。[独立复算方法](cash-forecast.zh-CN.md)。

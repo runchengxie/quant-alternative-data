@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 28 December 2026
 
+### From operating forecasts to price differences
+
+For the [private comparison](cash-prices.md) we reviewed [JKP](https://github.com/bkelly-lab/jkp-data) (MIT code, [December 2025 data update](https://github.com/bkelly-lab/jkp-data/discussions/89)) and [Open Source Asset Pricing](https://www.openassetpricing.com/code/) (GPL-2.0 predictor code, [October 2026 release](https://www.openassetpricing.com/data/)). They document how to compare characteristic sorts. Their universes, timing and prices do not reproduce our same-company experiment. We use neither dataset nor any of their code. Their data have separate terms.
+
+Reused the Java rank and forecast code at `44aef97`, the same mainland price observations and four assumed charges. Checked the unpenalized projection with [NumPy least squares](https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html) (BSD-3-Clause, [2.4.6](https://pypi.org/project/numpy/2.4.6/)) on identical formation groups. All annual checks passed, including the earlier splits and a byte comparison of the operating study. No new runtime dependency.
+
 ### Estimating next year’s operating cash
 
 For the [paired comparison](cash-forecast.md) we kept the existing SEC selectors, the mainland statement reader and the rank and ridge routines in `e351265`. The Java QR calculation is now shared with the R&D study. The two earlier R&D commands reproduced the previous results byte for byte. [EdgarTools 6.7.0](https://pypi.org/project/edgartools/6.7.0/) ([MIT](https://github.com/dgunning/edgartools)) independently read the same offline facts. This checks extraction. Caption scope needs a separate review.

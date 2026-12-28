@@ -6,6 +6,8 @@
 
 - [x] Trace [24 original group cash flow statements](cash-accounts.md) and 20 annual changes at four companies. [Lenovo’s 2023 adjustments](cash.html?company=lenovo&year=2023#en) absorbed USD 228 million even though inventories fell.
 - [x] [Test operating cash forecasts](cash-forecast.md) on 22,127 mainland and 113 US company-years. The sum beat three separate inputs in each of the six mainland tests. [US 2022](cash-forecast.html?market=US&year=2022#en) changes the sign of the primary comparison. Keep all the years that failed the minimum count visible.
+- [x] Replayed the [private price diagnostic](cash-prices.md) for the sum, separate inputs and a control adjustment. Checked 36 comparisons and reproduced the earlier result. No returns or stock lists published.
+
 - [ ] Have another reader check the four sets of signed rows and dates directly. Check which combined US captions could support a comparable measure without relabeling the first test.
 
 - [x] [Separate sales history from R&D](sales-control.md) on the original five annual samples in each market. Check four forecasts on the same companies in 2022–24. Adding the original three-year measure to sales history and current R&D raised average error in both samples. [Inspect one year](sales.html?market=US&year=2024#en).
