@@ -31,7 +31,28 @@ class NoticeTests(unittest.TestCase):
         for r in rows:
             self.assertFalse(set(r) & {"entry","side","target","initial","study","original","proceeds"})
         self.assertEqual(sum(bool(r.get("board_code")) for r in rows), 55)
-        self.assertEqual(sum(r["form"]=="board_record" for r in rows), 4)
+        self.assertFalse(any(r["form"]=="board_record" for r in rows))
+        self.assertEqual(sum(r["form"]=="transfer_notice" for r in rows), 6)
+
+    def test_original_board_notices_separate_issue_date_from_start(self):
+        expected = {
+            "400097": ("600687.SH","20210826","20210830"),
+            "400099": ("600978.SH","20211206","20211208"),
+            "400172": ("600242.SH","20230816","20230818"),
+            "400191": ("600393.SH","20230906","20230908"),
+        }
+        board = {r["board_code"]: r for r in self.rows}
+        for code, info in expected.items():
+            row = board[code]
+            self.assertEqual((row["symbol"],row["source_date"],row["announced_start"]),info)
+            self.assertTrue(row["source"].startswith("https://www.neeq.com.cn/"))
+            self.assertEqual(row["form"],"transfer_notice")
+            self.assertTrue(row["context"])
+            self.assertFalse(row["alternate_delisted"])
+            with self.assertRaises(ValueError):
+                self.read([row|dict(source_date="20210911")])
+            with self.assertRaises(ValueError):
+                self.read([row|dict(source=row["source"].replace("neeq.com.cn/","neeq.com.cn.evil/"))])
 
     def test_unsafe_or_incomplete_records_do_not_enter_site(self):
         a = next(r for r in self.rows if r["symbol"]=="600240.SH")
@@ -46,7 +67,8 @@ class NoticeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.read([a, second])
         with self.assertRaises(ValueError):
-            self.read([next(r for r in self.rows if r["form"]=="board_record")|dict(context="")])
+            self.read([next(r for r in self.rows if r["form"]=="registration")|dict(
+                form="board_record",context="",alternate_delisted="")])
 
     def test_later_document_or_start_does_not_fill_price(self):
         row = next(r for r in self.rows if r["symbol"]=="600747.SH")

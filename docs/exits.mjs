@@ -19,7 +19,7 @@ const labels={
     boundary:'The original window stops at 20 sessions. Longer searches describe coverage only. Follow-up ends at the first valid quote, delisting, 252 sessions or December 2, 2026, whichever comes first. No later prices replace the original observations.',
     listing:'What happens after delisting?',
     jump:'Look up the 61 delistings ↓',
-    notice:'Five companies arranged share exchanges. One offered cash to eligible shareholders. We found transfer board codes for the other 55. In seven cases the main source appeared after the scheduled exit. Search all years below.',
+    notice:'Five companies arranged share exchanges. One offered cash to eligible shareholders. We found transfer board codes for the other 55. Six primary documents postdate the scheduled exit. Of six announced starts, three came too late. Search all years below.',
     limits:'A quoted price cannot prove a trade could have filled. We have no verified individual settlement amounts. This is a check of evidence, not a track record.'
   },
   zh:{
@@ -37,7 +37,7 @@ const labels={
     boundary:'原检查窗口止于 20 个交易日。更长时间只查有无报价。找到报价、股票退市、满 252 个交易日或到 2026 年 12 月 2 日时停止，以最早发生的为准。后来的价格不填回原日期。',
     listing:'退市以后，股份怎么处理？',
     jump:'查 61 家公司的退市公告 ↓',
-    notice:'5 家安排了换股，1 家提供现金选择权。其余 55 家都查到了退市板块代码。我们引用的主要文件中，有 7 份在原定到期日之后才发布。下方可以查所有年份。',
+    notice:'5 家安排了换股，1 家提供现金选择权。其余 55 家都查到了退市板块代码。6 份主要文件晚于原定到期日。查到开始转让日的 6 家中，3 家在到期日之后才开始转让。下方可以查所有年份。',
     limits:'有报价也可能无法按该价格成交。缺少投资者实际交割记录，无法据此确认回收金额。图表只说明数据覆盖情况。'
   }
 };
