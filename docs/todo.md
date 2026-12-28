@@ -4,6 +4,9 @@
 
 ### 28 Dec 2026 UTC
 
+- [x] Add a [bounded SEC CompanyFacts downloader and local alerts](sec-batch.md). Keep denials and rate limits out of automatic retries.
+- [ ] Check accession, reporting period and unit coverage before admitting additional ten-year samples to research.
+
 - [x] [Compare inventory and sales](inventory.md) for five manufacturers. Of 30 potential comparisons, 27 survive accounting changes. [Compare both measures on the same 21 cases](inventory.html?company=lenovo&year=2024&basis=average#en).
 - [x] [Trace inventory categories, orders and write-downs](inventory-mix.md). Advantest omits orders after March 2022. No continuous shipment count was found.
 - [x] [Open the 40 reports in Research Desk](annual-evidence.md) as 48 page-linked summaries. Keep the three omissions explicit. All 48 lack verified receipt times and stay out of historical samples.
