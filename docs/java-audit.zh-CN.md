@@ -4,6 +4,8 @@
 
 这个离线工具能核对巨潮 PDF 指纹，也能按原始申报编号提取美股年报数字。第一次练习直接跑测试就行，不用下载年报。
 
+想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
+
 ## 用两年报表学 Java
 
 先读 [Filing.java](../src/java/src/main/java/filings/us/Filing.java) 里的 record 和时区转换。把测试里的接收时间从 03:59:59 UTC 往后推一秒，观察纽约日期怎样改变入选结果。再读 [CompanyFacts.java](../src/java/src/main/java/filings/us/CompanyFacts.java) 如何用 Jackson 流式读取 JSON，[Statements.java](../src/java/src/main/java/filings/us/Statements.java) 如何用 BigDecimal 区分金额相同与冲突。最后看 [SnapshotTest.java](../src/java/src/test/java/filings/us/SnapshotTest.java) 里次年利润为零的案例。试着把修订日提前一天，先猜有几家公司能配齐两年。

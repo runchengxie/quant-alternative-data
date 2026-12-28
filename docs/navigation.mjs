@@ -1,12 +1,12 @@
-import {annotate,issueYear} from './annotations.mjs';
+import {annotate} from './annotations.mjs';
 import {topic, findTopics} from './library.mjs';
 
 const labels = {
-  en:{contents:'On this page',print:'Print / Save PDF',compact:['Home','Issue','Study','Map','Data','Index'],section:'Annual report research', title:'Main navigation', skip:'Skip to content', search:'Search',
+  en:{contents:'On this page',print:'Print / Save PDF',compact:['Home','Research','Study','Map','Data','Index'],section:'Annual report research', title:'Main navigation', skip:'Skip to content', search:'Search',
     hint:'Company, ticker, industry or topic', empty:'No matches. Try a company name or a shorter phrase.',
     close:'Close', library:'All topics', pages:'Pages', papers:'Notes', more:'Related pages',
     menu:'Navigation menu', popular:'Quick links', results:'Matches'},
-  zh:{contents:'本页目录',print:'打印或保存 PDF',compact:['首页','专题','十年','图谱','数据','目录'],section:'财报与产业研究', title:'主导航', skip:'跳到正文',  search:'搜索', hint:'搜索公司、股票代码、行业或主题',
+  zh:{contents:'本页目录',print:'打印或保存 PDF',compact:['首页','投资','十年','图谱','数据','目录'],section:'财报与产业研究', title:'主导航', skip:'跳到正文',  search:'搜索', hint:'搜索公司、股票代码、行业或主题',
     empty:'没有找到结果，试试公司简称或更短的关键词。',close:'关闭', library:'全部主题',
     pages:'互动页面', papers:'研究文档',more:'相关页面',menu:'导航菜单',popular:'常用入口',results:'匹配结果'}
 };
@@ -23,7 +23,7 @@ document.body.prepend(skip, bar);
 bar.className='atlas-nav';
 bar.innerHTML=`
 <div class="atlas-row">
-  <div class="issue"><span id="atlas-section"></span><time datetime="2026-12-26" id="atlas-date"></time></div>
+  <div class="issue"><span id="atlas-section"></span><time datetime="2026-12-28" id="atlas-date"></time></div>
   <a class="brand" href="index.html">Filing <i>Atlas</i></a>
   <nav id="atlas-sections"></nav>
   <div class="atlas-actions">
@@ -76,10 +76,10 @@ function draw() {
     a.append(label,compact);
   };
   const directoryView=(home || location.pathname.endsWith('/index.html')) && new URLSearchParams(location.search).get('view')==='library';
-  nav.replaceChildren(...['overview','issue','cash','network','coverage'].map((key,i)=>{
+  nav.replaceChildren(...['overview','investing','cash','network','coverage'].map((key,i)=>{
     const a=document.createElement('a'), page=topic(key,lang);
     a.href=page.href;
-    if(key==='issue')a.id='atlas-issue';
+    if(key==='investing'&&location.pathname.endsWith('/spending.html'))a.setAttribute('aria-current','true');
     sectionLabel(a,page.name,i);
     if ((new URL(a.href).pathname===location.pathname || home && key==='overview') && !directoryView) a.setAttribute('aria-current','page');
     return a;
@@ -98,8 +98,6 @@ function draw() {
   nav.append(all);
   annotate(lang);
   editionTools();
-  const year=new URLSearchParams(location.search).get('year');
-  if(year && location.pathname.endsWith('/vintages.html'))issueYear(year);
   related?.setAttribute('aria-label',t.more);
   menu.setAttribute('aria-label',t.menu);
   trigger.setAttribute('aria-label',t.search);

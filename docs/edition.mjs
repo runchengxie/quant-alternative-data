@@ -1,5 +1,5 @@
 import {years} from './vintage-data.mjs';
-import {select} from './exit-model.mjs';
+import {caseLink} from './rd-companies.mjs';
 import {topic} from './library.mjs';
 
 // Compare one fixed cohort, not the larger SEC-only totals in the next two fields.
@@ -14,26 +14,22 @@ export function studyLink(year,lang) {
 }
 
 export const groups=[
-  ['issue','cash','rd','exits','pilot','changes','network','cases'],
-  ['coverage','reading','vintage','international','earnings','releases','markets','universe','evidence'],
-  ['methods','exitMethods','vintageMethods','dateReview','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
+  ['investing','spending','cash','rd','pilot','changes','network','cases'],
+  ['issue','vintage','exits','coverage','reading','international','earnings','releases','markets','universe','evidence'],
+  ['rdMethods','methods','exitMethods','vintageMethods','dateReview','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
 ];
 
 export const copy={
   en:{
-    title:'Annual report research', section:'United States   /   Reporting dates',
-    headline:'A new date on an old filing',
-    intro:(n,original)=>'We tried to pair cash measures for FY2020 with earnings a year later. Screening both publication and revision dates in the financial database left us with zero matches among '+n+' US companies. Original SEC filings gave us '+original+'.',
-    measure:'Companies with both years of data',unit:n=>'Out of '+n,
-    keys:['Database · latest','SEC originals','Database · both dates'],
-    year:y=>'FY'+y, missing:'Unavailable', shortMissing:'—',
-    instruction:'Choose a fiscal year. * The database lacks FY2025 earnings for the FY2024 pairs.',
-    read:y=>'Read the FY'+y+' comparison →',
+    title:'Investment research from annual reports',feature:'Investment study   02   ↗',
+    section:'Mainland China   /   United States',
+    headline:['Does R&D ', 'buy growth?'],
+    intro:(a,b)=>`After adjusting for industry and current R&D as a share of sales, the group with higher three-year scores had slower median sales growth the following year. That happened in ${a===5?'all five':a} years in mainland China and ${b} of five in our US sample. Using each year’s own sales nearly erased the rank correlation.`,
     notes:'Research notes',
     cash:['China   /   Profit forecasts','Forecasting profits with cash flow',
       (gain,n)=>'Adding a cash measure reduced mean absolute error in next year’s profit rank by '+gain+' percentage points over '+n+' years. This was an exploratory test.'],
-    exits:['China   /   Market data','When a price goes missing',
-      (a,b)=>'Trading halts explained all '+a.total+' gaps in June 2018. In June 2025, '+b.causes[2]+' of '+b.total+' gaps were stocks that had already delisted.'],
+    spending:['Japan & Hong Kong   /   Company accounts','Why Nintendo’s R&D share jumped',
+      'R&D rose by 4% in the year to March 2025. Sales fell by 30%. See which change mattered more and compare seven other companies.'],
     pilot:['Company file   /   Inovance','From development to validation',
       'Inovance moved a linear actuator into validation. We found no confirmed order in either annual report.'],
     network:'Industry research',sector:'Who supplies whom?',
@@ -42,24 +38,19 @@ export const copy={
     full:'Explore the network →',cases:'Chip industry cases →',
     previous:'Previous industry',next:'Next industry',
     help:(n,m)=>n+' reports · '+m+' links · Drag to rotate or select a company',
-    groups:['Company research','Markets & evidence','Methods & project'],
+    groups:['Investment research','Data checks & sources','Methods & project'],
     library:'Research library',search:'Search the library',
     disclaimer:'Historical research. The results do not establish tradable returns.',top:'Home ↑'
   },
   zh:{
-    title:'财报研究',section:'美股研究　/　披露日期',
-    headline:'旧年报里的新日期',
-    intro:(n,original)=>'我们选了 '+n+' 家美股公司，对照 2020 财年的现金指标和次年盈利。按数据库记录的发布日期和修订日筛选，一家也配不齐。回查 SEC 原始申报，能配齐 '+original+' 家。',
-    measure:'能配齐两年数据的公司',unit:n=>'共 '+n+' 家',
-    keys:['数据库最新快照','SEC 原始申报','数据库限制发布和修订日期'],
-    year:y=>y+' 财年',missing:'暂无数据',shortMissing:'—',
-    instruction:'点选财年查看。* 这批数据库快照缺少 2025 财年的盈利数据。',
-    read:y=>'查看 '+y+' 财年对照 →',
+    title:'财报与投资研究',feature:'投资研究　02　↗',section:'沪深 A 股　/　美股',
+    headline:['研发投入多，','增长就快吗？'],
+    intro:(a,b)=>`扣除行业和当年研发费用率的影响后，三年研发指标较高的一组，次年收入增速的中位数反而更低。2020 至 2024 财年，沪深 A 股${a===5?'年年如此':'有 '+a+' 年如此'}，美股样本中有 ${b} 年出现了这一现象。改用各年的收入做分母后，两地的排名相关性都接近零。`,
     notes:'研究短文',
     cash:['沪深 A 股　/　盈利预测','现金流能让盈利预测准多少？',
       (gain,n)=>'加入现金指标后，模型对次年盈利排名的平均绝对误差降低了 '+gain+' 个百分点。这项探索性检验覆盖 '+n+' 年。'],
-    exits:['沪深 A 股　/　行情核对','停牌和退市留下的空白',
-      (a,b)=>'2018 年 6 月的 '+a.total+' 次缺价全是因为停牌。到了 2025 年 6 月，'+b.total+' 次缺价里有 '+b.causes[2]+' 次是因为股票已经退市。'],
+    spending:['日本与香港　/　公司对照','任天堂的研发费涨了多少？',
+      '截至 2025 年 3 月的一年里，任天堂研发费增加了 4%，收入却少了 30%。看这两笔账怎样改变了研发费用率。'],
     pilot:['公司档案　/　汇川技术','直线执行器进入验证阶段',
       '汇川技术在 2024 年报里把它列为开发项目。一年后进了验证阶段，仍未见客户下单的记录。'],
     network:'产业研究',sector:'谁在给谁供货？',
@@ -68,7 +59,7 @@ export const copy={
     full:'打开完整图谱 →',cases:'读半导体案例 →',
     previous:'上一个行业',next:'下一个行业',
     help:(n,m)=>n+' 份年报 · '+m+' 条关系 · 拖动旋转，点公司名查原文',
-    groups:['公司研究','市场与数据','方法与项目'],
+    groups:['投资与公司研究','数据核对与来源','方法与项目'],
     library:'研究目录',search:'搜索研究目录',
     disclaimer:'研究使用事后取得的历史数据，现有结果不能证明实际交易收益。',top:'回到首页 ↑'
   }
@@ -76,12 +67,11 @@ export const copy={
 export function stories(lang,summary) {
   const t=copy[lang];
   const gain=new Intl.NumberFormat(lang,{minimumFractionDigits:3,maximumFractionDigits:3}).format(summary.gain*100);
-  return ['pilot','cash','exits'].map(key=>{
+  return ['pilot','cash','spending'].map(key=>{
     const [section,title,body]=t[key];
-    const text=key==='cash'?body(gain,summary.windows):
-      key==='exits'?body(select(20180601),select(20250603)):body;
-    const page=topic(key,lang);
-    const url=key==='pilot'?page.href.replace('#','?project=actuator#'):page.href;
+    const text=key==='cash'?body(gain,summary.windows):body;
+    const url=key==='pilot'?topic(key,lang).href.replace('#','?project=actuator#'):
+      key==='spending'?caseLink('nintendo',lang,2025):topic(key,lang).href;
     return {key,section,title,text,url};
   });
 }

@@ -4,6 +4,8 @@
 
 This offline tool verifies CNINFO PDF hashes and extracts US annual facts by original accession. The tests create temporary data. You can start without any filings.
 
+To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
+
 ## Learn Java with two years of filings
 
 Start with records and time zones in [Filing.java](../src/java/src/main/java/filings/us/Filing.java). Move the acceptance time one second past 03:59:59 UTC in the cutoff test and check the New York date. Follow the Jackson stream in [CompanyFacts.java](../src/java/src/main/java/filings/us/CompanyFacts.java) into the BigDecimal comparisons in [Statements.java](../src/java/src/main/java/filings/us/Statements.java). In [SnapshotTest.java](../src/java/src/test/java/filings/us/SnapshotTest.java), next-year profit is zero. Move the revision date back one day and predict how many pairs survive.

@@ -4,6 +4,7 @@ import {comparisons,compareLink} from './comparatives.mjs';
 import {copy as readingText} from './reading-copy.mjs';
 import * as semiconductor from './galaxy-model.mjs';
 import {network, sectors} from './sector-reports.mjs';
+import {caseLink,companies,issuerName} from './rd-companies.mjs';
 
 // One directory serves navigation, the homepage, search and the interactive graph.
 export const industries = [
@@ -12,8 +13,10 @@ export const industries = [
 ];
 
 export const library = {
-  issue: ['issue.html','Special issue','研究专题','专题 封面 目录 版本 annual report magazine'],
   overview: ['index.html', 'Overview', '首页', 'home'],
+  investing: ['growth.html','Investment research','投资研究','研发 成长 估值 增长 历史投入 交易信号 中美 A股 美股 投资逻辑 signal valuation growth innovation'],
+  spending: ['spending.html','Japan and Hong Kong R&D','日股与港股的研发账','日股 港股 日本 香港 研发投入 财报比较 Japan HK casebook'],
+  issue: ['issue.html','The filing dates issue','财报版本专题','研究专题 封面 目录 版本 旧年报里的新日期 annual report magazine old filing'],
   cash: ['decade.html', 'Fundamentals', '十年研究', 'cash flow profitability roa 现金流 基本面 盈利 A股'],
   exits: ['exits.html','Missing prices','到期缺价','delisting suspension exit quote 涨跌停 停牌 退市 现金选择权 换股 确权 公告 转让'],
   exitMethods: ['exit-evidence','Exit dates and evidence','缺价核对与公告出处','qualifying close 退市整理 复牌'],
@@ -31,6 +34,7 @@ export const library = {
   releases: ['event-study','Earnings at the first open','业绩公告在首次开盘时的可用性','R3 event study release timing clocks NASDAQ 半导体 首次开盘 时点 回执'],
   earnings: ['us1','US earnings releases', '美股业绩公告', 'Intel AMD 美股 英特尔'],
   methods: ['decade','Fundamental tests', '基本面研究方法', 'cash ROA 研发 预测 因子 经营结果 controls'],
+  rdMethods: ['rd-markets','R&D comparison methods','研发与增长的检验方法','annual expenses rank correlation 无形资产 研发费用率 口径 投资检验'],
   universe: ['universe','Historical universes', '历史股票池', 'A股 上市 退市 universe'],
   filings: ['filings','Filing index', '公告索引', 'SEC 巨潮 cninfo XBRL'],
   reading: ['reading.html','Reading a filing','读年报','Operating revenue total 营业总收入 营业收入 合并 费用 正负号 括号'],
@@ -62,6 +66,11 @@ export function mapLink(id, lang, name) {
 const clean=s=>s.toLowerCase().normalize('NFKC').replace(/[\s.&·-]+/g,'');
 export function findTopics(query, lang) {
   const entries = Object.keys(library).map(key=>topic(key,lang));
+  for(const [id,[code,en,zh,aliases]] of Object.entries(companies)) {
+    entries.push({name:code+' · '+issuerName(id,lang),group:topic('spending',lang).name,
+      terms:[code,en,zh,aliases,code.length===4?'Japan 日股 日本':'Hong Kong 港股 香港'],
+      href:caseLink(id,lang)});
+  }
   for (const [code,en,zh] of [
     ['002249','Five years of sales','五年营收'],['300503','Restatement','前期差错更正'],
     ['000926','Hubei Fuxing · Quarterly cash correction','福星股份 · 季度现金流更正']

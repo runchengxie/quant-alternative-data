@@ -4,6 +4,10 @@
 
 ### 28 Dec 2026 UTC
 
+- [x] [Compare R&D, sales growth and mainland valuations](rd-markets.md). Java and Python agree for all ten market-years. The sign depends on the denominator. Read the [Japan and Hong Kong cases](spending.html#en) including two scopes for one Capcom fiscal year. The front page now opens the investment question. Earlier date and exit evidence remain under data checks.
+- [ ] Reconstruct membership, first filings and comparable R&D definitions for Japan and Hong Kong. Check the rights for each input separately. Keep the eight cases outside any statistical claim.
+- [ ] Reserve FY2026–30 and subsequent operating outcomes. Freeze separate protocols before looking. Document executable exits and check independent data before any claim about returns.
+
 - [x] Verified the [four original schedules](exit-evidence.md) and distinguished [Yihua’s two dates](exits.html?notice=600978#en). Three of six announced starts came after the original observation.
 
 - [x] Replayed the 251 filings and rechecked all 47 where only the total matched. [Four more operating revenue lines matched](statement-recovery.md), bringing the total to 196 of 243. Compare [two annual originals](reading.html?code=600816#en) and [three pairs of reporting vintages](reading.html?compare=002567#en).

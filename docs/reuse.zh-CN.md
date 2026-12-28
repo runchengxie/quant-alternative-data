@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 28 日
 
+### 跨市场研发研究
+
+[Sparkline 的国际研究](https://www.sparklinecapital.com/post/international-intangible-value)发表于 2024 年 4 月 16 日。我们据此提出一个[只看研发费用的问题](rd-markets.zh-CN.md)，没有引入外部组合、代码和权重。沿用本项目 `1b9a51f` 的沪深样本和 SEC 原始申报，保留缺失结果。海外市场项目的价格记录无法还原更早的财报版本。[Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded)（Apache-2.0，12 月 23 日）可做分组诊断，但要先核对未来收益清洗是否会改变入选名单和缺价处理。本轮保留已有配对检验和 Java 独立计算。[EdgarTools](https://github.com/dgunning/edgartools)（MIT，12 月 27 日）可用于下一轮同一申报的复核，本轮不更新样本。
+
+日本可在同一批申报上对照 [edinet2dataset](https://github.com/SakanaAI/edinet2dataset)（Apache-2.0，3 月 6 日）和 [dataset-edinet](https://github.com/queria-io/dataset-edinet)（MIT，12 月 27 日）。接入前需查明是否计入制造费用、比较年度和提交日。香港的 [hkex-tools](https://github.com/leofisG/hkex-tools)（3 月 3 日）未查到许可证，不复制。括号内是 12 月 28 日查到的 2026 年仓库推送日期。代码许可不代表数据使用权。八个案例均回查发行人原件。
+
 ### 营收分项
 
 复查了 [tabula-java](https://github.com/tabulapdf/tabula-java)（MIT，仓库推送日期为 2025 年 3 月 19 日）、[PDFBox](https://github.com/apache/pdfbox)（Apache-2.0，2026 年 12 月 27 日）和 [FinGLM](https://github.com/MetaGLM/FinGLM)（2024 年 5 月 8 日，查阅的仓库元数据未标出统一许可证）。推送日期无法说明具体表格的解析质量或训练数据授权。

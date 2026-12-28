@@ -39,8 +39,12 @@ for(const lang of ['zh','en']) {
     assert.ok(notes.every(n=>n.url.endsWith('#'+lang)&&n.title&&n.section));
     assert.equal(notes.find(n=>n.key==='pilot').url,'projects.html?project=actuator#'+lang);
     assert.match(notes.find(n=>n.key==='cash').text,/0\.105/);
-    for(const count of [51,26,37]) assert.ok(notes.find(n=>n.key==='exits').text.includes(count));
-    assert.ok(copy[lang].intro(cohort,114).includes(114));
+    assert.equal(notes.find(n=>n.key==='spending').url,'spending.html?company=nintendo&year=2025#'+lang);
+    assert.equal(notes.some(n=>n.key==='exits'||n.key==='vintage'),false);
+    assert.ok(groups[1].includes('exits')&&groups[1].includes('vintage'));
+    const comparison=copy[lang].intro(5,4);
+    assert.match(comparison,lang==='zh'?/沪深 A 股年年如此.*美股样本中有 4 年/:/all five years.*4 of five/);
+    assert.match(copy[lang].intro(3,2),lang==='zh'?/有 3 年如此.*有 2 年/:/3 years.*2 of five/);
     for(const {year} of series) assert.equal(studyLink(year,lang),'vintages.html?year='+year+'#'+lang);
     for(const query of ['直线执行器','linear actuator']) {
       assert.equal(findTopics(query,lang)[0]?.href,'projects.html?project=actuator#'+lang);
@@ -54,6 +58,7 @@ test('The special issue keeps the same annual cohort, source and localized links
   for(const lang of ['en','zh']){
     assert.equal(issue(lang,1999).year,featureYear);
     assert.equal(findTopics('研究专题',lang)[0].href,'issue.html#'+lang);
+    assert.equal(findTopics('投资研究',lang)[0].href,'growth.html#'+lang);
     for(const {year,values} of series){
       const view=issue(lang,year);
       assert.equal(view.year,year);

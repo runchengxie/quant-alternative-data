@@ -10,11 +10,11 @@
 
 [首页](index.html#zh)展示研究和行业入口。[研发跟踪](projects.html#zh)保留原来的 100 份开发样本。按 `/` 或 `Ctrl/⌘ + K` 查中英文名称或股票代码，图谱链接会保留行业、选中的主体和财年。用方向键旋转三维预览。图谱的下拉菜单列出所有节点。搜索范围限于已收录主题和主体，不查年报全文。
 
-在[首页](index.html#zh)点选财年，或用方向键、Home 和 End 切换。图表下方的链接会打开[美股逐年对照](vintages.html?year=2020#zh)的相应年份。图中固定的 185 家公司取自 186 家 SEC 样本，快照可能含后续修订，横杠表示缺数据。进入[全部主题](index.html?view=library#zh)可先看目录。搜索[直线执行器](projects.html?project=actuator#zh)等项目名可直达对应项目。
+在[首页](index.html#zh)选择市场，点选财年或用方向键、Home 和 End 切换。图表下方的链接会打开相应年份的[收入增速对照](growth.html?market=US&year=2022#zh)。点选算法可以比较两地结果。[八家公司](spending.html?company=capcom&year=2022#zh)可查报表原页。在数据核对部分可以找到[美股披露日期专题](issue.html?year=2020#zh)和[停牌与退市核查](exits.html#zh)。[美股披露日期对照](vintages.html?year=2020#zh)固定的 185 家公司取自 186 家 SEC 样本，快照可能含后续修订，横杠表示缺数据。进入[全部主题](index.html?view=library#zh)可先看目录。搜索[直线执行器](projects.html?project=actuator#zh)等项目名可直达对应项目。
 
 在[数据覆盖](coverage.html?span=5#zh)选择[连续十年](coverage.html?span=10#zh)，查看同一批代码缺哪些早期原件。打开[营收初筛](coverage.html?span=revenue#zh)或直接查[300503](coverage.html?code=300503#zh)的更正明细。搜[福星股份](coverage.html?code=000926#zh)可对照两版年报的季度现金流。按[复算步骤](research-panel.zh-CN.md)核对[页面统计](coverage-data.js)，不要发布原始清单。
 
-首页使用已公开的[美股配对数量](vintage-data.mjs)、[预测汇总](decade-data.js)和[缺价统计](exit-counts.mjs)。更换主文时核对 [edition.mjs](edition.mjs) 的表述、样本范围和刊期。执行器插图只作示意，不对应公司的实际产品设计。本站支持跟随系统、浅色和深色模式。为避免图表文字被二次改色遮住，页面[请求 Dark Reader 跳过改色](https://github.com/darkreader/darkreader/blob/main/CONTRIBUTING.md#disabling-dark-reader-on-your-site)。
+首页使用已核对的[分组汇总](rd-results.mjs)、[财报出处](rd-cases.mjs)和[预测汇总](decade-data.js)。[复算研发比较](rd-markets.zh-CN.md)后运行 `node --test tests/rd-markets.test.mjs`。更换主文时核对 [edition.mjs](edition.mjs) 的表述、样本范围和刊期。执行器插图只作示意，不对应公司的实际产品设计。本站支持跟随系统、浅色和深色模式。为避免图表文字被二次改色遮住，页面[请求 Dark Reader 跳过改色](https://github.com/darkreader/darkreader/blob/main/CONTRIBUTING.md#disabling-dark-reader-on-your-site)。
 
 从[读年报](reading.html#zh)进入，或搜索[东方电气](reading.html?code=600875#zh)。核对[各行金额](reading-model.mjs)时查看所链接的原页，按[复查步骤](statement-recovery.zh-CN.md)重算[汇总](statement-counts.mjs)。[跨年对照](reading.html?compare=002567#zh)取自[公开比较数](comparatives.mjs)，检查两份公告日期和报表期间。
 
