@@ -5,7 +5,7 @@ main{width:min(990px,100% - 2 * var(--gutter));padding:clamp(30px,5vw,58px) 0 56
 #folio{font:14px/1.5 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
 h1{margin:16px 0;font-size:clamp(36px,5vw,64px);max-width:none}
 #standfirst{margin:12px 0 30px;font-size:clamp(18px,1.6vw,21px);max-width:44em;text-wrap:balance}
-#cases{border-block:1px solid var(--border);gap:clamp(20px,4vw,52px)}
+#cases{border-block:1px solid var(--border);gap:0 12px;justify-content:space-between}
 #cases a{display:inline-flex;gap:9px;align-items:baseline;color:var(--muted);padding:12px 0;position:relative;text-decoration:none;font-size:15px}
 #cases a span{font:italic 18px/1 var(--serif)}
 #cases a[aria-current],#cases a:hover{color:var(--link)}
@@ -55,11 +55,14 @@ figcaption{margin-top:12px}
 #legend b{font:normal 20px/1.2 var(--mono);text-align:right}
 #diagnostic{font-size:15px;margin-top:13px}
 #limit,#rd{font-size:15px;color:var(--muted)}
+.round{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+#review-note{border-left:2px solid var(--link);padding-left:14px}
 #checks table{max-width:790px;margin:18px 0}
 #checks th:not(:first-child){padding-left:12px}
 #checks td{font-family:var(--mono)}
 footer{border-top:1px solid var(--ink);padding-top:24px}
 @media(max-width:940px){
+  #cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
   .spread.paired{grid-template-columns:100%;gap:24px}
   .paired aside{border:0;padding:0}
   .paired .ledger td{font-size:15px}
@@ -67,7 +70,7 @@ footer{border-top:1px solid var(--ink);padding-top:24px}
 @media(max-width:740px){
   .spread,.review{grid-template-columns:100%;gap:24px;margin:26px 0 34px}
   aside{border:0;padding:0}#sheet{max-width:460px}.review figure{max-width:460px}
-  #cases{justify-content:space-between;gap:8px}#cases a{gap:4px;font-size:14px}
+  #cases a{gap:4px;font-size:14px}
   #cases a span{font-size:15px}
 }
 @media(max-width:590px){
@@ -85,7 +88,6 @@ footer{border-top:1px solid var(--ink);padding-top:24px}
   main{width:calc(100% - 36px)}
   #cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
   #cases a span{display:none}
-  #cases a:last-child{grid-column:1/-1}
   .dateline,.source,.rubric,figcaption,thead th{font-size:13px}
   table,.ledger tbody td{font-size:14px}
   .ledger tr.part th{padding-left:.6em}

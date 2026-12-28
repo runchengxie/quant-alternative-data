@@ -13,7 +13,9 @@ export const reports = [
   {code:'600816', en:'J-Yuan Trust', zh:'建元信托', page:72, date:'2025-02-28', id:'1222663037',
     scale:0, year:2024, measure:'line', entries:[31033374181,468468468,3251487742,27313417971],
     prior:{year:2023, page:77, date:'2024-04-25', id:'1219800752',
-      entries:[33423413092,null,2906585183,30516827909]}}
+      entries:[33423413092,null,2906585183,30516827909]}},
+  {code:'000090', en:'Tagen Group', zh:'天健集团', page:91, notePage:177, date:'2025-04-22', id:'1223189112',
+    scale:0, measure:'difference', entries:[2209685747311,2095661952826,114023794485]}
 ];
 export const articleLink=(code,lang,year)=>'reading.html?code='+code+(year?'&year='+year:'')+'#'+lang;
 export const sourceLink=doc=>'https://static.cninfo.com.cn/finalpage/'+doc.date+'/'+doc.id+'.PDF#page='+doc.page;
@@ -42,7 +44,18 @@ export const groups=[
 ];
 export const sample=groups.reduce((n,[,v])=>n+v,0);
 export const same=r.java+r.visual+parts.confirmed;
-export const table=['net_profit','rd_expenses','total_assets','total_liabilities','ocf_net'].map(key=>{
+export const beforeTable=['net_profit','rd_expenses','total_assets','total_liabilities','ocf_net'].map(key=>{
   const {java,visual,opposite,unavailable}=counts.fields[key];
   return [key,java,visual,opposite,unavailable,counts.statements-java-visual-opposite-unavailable];
 });
+export const table=beforeTable.map(([key,java,visual,opposite,unavailable,open])=>{
+  const {same}=counts.followUp.fields[key];
+  return [key,java,visual+same,opposite,unavailable,open-same];
+});
+export const followUp={documents:counts.followUp.documents,total:0,same:0,scope:0,caption:0};
+for(const {same,scope,caption} of Object.values(counts.followUp.fields)) {
+  followUp.total+=same+scope+caption;
+  followUp.same+=same;
+  followUp.scope+=scope;
+  followUp.caption+=caption;
+}

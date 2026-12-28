@@ -1,4 +1,4 @@
-import {reports, example, articleLink, sourceLink, difference, money, groups, sample, same, table} from './reading-model.mjs';
+import {reports, example, articleLink, sourceLink, difference, money, groups, sample, same, table, beforeTable, followUp} from './reading-model.mjs';
 import {copy} from './reading-copy.mjs';
 import {comparisons,comparison,change,compareLink} from './comparatives.mjs';
 import {topic} from './library.mjs';
@@ -9,7 +9,7 @@ const make=(kind,text='')=>{
   node.textContent=text;
   return node;
 };
-let selected=-1;
+let selected=-1,afterCheck=true;
 
 function versionView(record,lang,t) {
   const h=t.history,item=h.items[record.id];
@@ -99,7 +99,7 @@ function filing(lang,t) {
     };
   }
   el('issuer').textContent=current[lang]+'  /  '+fiscal;
-  el('label').textContent=t.label;
+  el('label').textContent=item.label??t.label;
   el('units').textContent=t.units[current.scale===6?1:0];
   el('entries').replaceChildren(...current.entries.map((amount,i)=>{
     const tr=make('tr'),th=make('th',item.labels[i]);
@@ -111,6 +111,11 @@ function filing(lang,t) {
   }));
   el('filing').href=sourceLink(current);
   el('filing').textContent=t.page(current.page);
+  if(current.notePage) {
+    const note=make('a',t.page(current.notePage));
+    note.href=sourceLink({...current,page:current.notePage});
+    el('comparative-note').replaceChildren(note);
+  }
   el('as-of').textContent=t.date+'  '+new Intl.DateTimeFormat(lang==='zh'?'zh-CN':'en-GB',
     {dateStyle:'medium',timeZone:'UTC'}).format(new Date(current.date));
   el('annotation').textContent=item.annotation;
@@ -151,6 +156,17 @@ function draw(t) {
   el('limit').textContent=t.limit;
 }
 
+function updateTable(t) {
+  el('review-note').textContent=(afterCheck?t.review:t.pending)(followUp);
+  const rows=afterCheck?table:beforeTable;
+  el('other-fields').replaceChildren(...rows.map(([key,...values])=>{
+    const row=make('tr'),name=make('th',t.fields[key]);
+    name.scope='row';
+    row.append(name,...values.map(v=>make('td',String(v))));
+    return row;
+  }));
+}
+
 function rest(lang,t) {
   el('other-title').textContent=t.otherTitle;
   el('failed').textContent=t.failed;
@@ -159,12 +175,17 @@ function rest(lang,t) {
     th.scope='col';
     return th;
   }));
-  el('other-fields').replaceChildren(...table.map(([key,...values])=>{
-    const row=make('tr'),name=make('th',t.fields[key]);
-    name.scope='row';
-    row.append(name,...values.map(v=>make('td',String(v))));
-    return row;
-  }));
+  el('round-label').textContent=t.roundLabel;
+  const round=el('round');
+  round.replaceChildren(...t.rounds.map((name,i)=>new Option(name,String(i))));
+  round.value=afterCheck?'1':'0';
+  round.onchange=()=>{
+    afterCheck=round.value==='1';
+    updateTable(t);
+  };
+  updateTable(t);
+  el('conflict').href=articleLink('000090',lang);
+  el('conflict').textContent=t.conflict;
   el('rd').textContent=t.rd;
   for(const [id,key] of [['coverage','coverage'],['method','recovery'],['baseline','parse']]) {
     el(id).href=topic(key,lang).href;

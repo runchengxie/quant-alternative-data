@@ -1,6 +1,6 @@
 # What happened to the 243 revenue gaps?
 
-[简体中文](statement-recovery.zh-CN.md) · [Explore four examples](reading.html#en) · [First comparison](parser-benchmark.md) · [Java guide](java-audit.md)
+[简体中文](statement-recovery.zh-CN.md) · [Read the original pages](reading.html#en) · [First comparison](parser-benchmark.md) · [Java guide](java-audit.md)
 
 In **196 of 243 filings**, consolidated operating revenue and the actual announcement date both matched the reference. Java found 179 and direct page readings added 13. Checking the component lines identified four more. Only total operating revenue matched in 43 others. Four still lack an explicit consolidated heading or a matching date.
 
@@ -42,7 +42,21 @@ The last three income statements without explicit group headings are [600452 p. 
 | Liabilities | 46 | 0 | 0 | 0 | 24 |
 | Net cash from operations | 42 | 0 | 0 | 0 | 28 |
 
-Each row totals 70. The eight R&D sign differences include five automatic readings. There were 36 comparable R&D reference amounts. Missing expenses stay missing. We read selected lines on the income statements only. Other unresolved entries include scan-only tables, unstated units and wrapped rows. The next check requires independent page review, especially of units on continuation pages and standalone statements.
+Each row totals 70. The eight R&D sign differences include five automatic readings. There were 36 comparable R&D reference amounts. Missing expenses stay missing. The first visual review covered only selected income statement lines.
+
+## What did another look at 28 reports settle?
+
+We recorded all 109 open fields with a reference in the five rows above. The queue contained 98 missing headings, seven missing rows and four empty text results. On 28 December 2026 UTC we recorded the printed amounts and page references before seeing the comparison amounts. Of the 109, **75 matched** in both amount and date. The revenue counts did not change.
+
+| Item | Open before | New matches | Unclear scope | Conflicting heading | Open now |
+|---|---:|---:|---:|---:|---:|
+| Net profit | 26 | 19 | 7 | 0 | 7 |
+| R&D expense | 5 | 0 | 5 | 0 | 5 |
+| Assets | 26 | 19 | 7 | 0 | 7 |
+| Liabilities | 24 | 17 | 7 | 0 | 7 |
+| Net cash from operations | 28 | 20 | 7 | 1 | 8 |
+
+For example, [Bank of Beijing, pp. 176–177](https://static.cninfo.com.cn/finalpage/2025-04-15/1223096760.PDF#page=176) shows why we record the page with the units separately. Seven filings leave group scope unclear for 33 entries. In [Tagen Group’s FY2024 report, p. 91](https://static.cninfo.com.cn/finalpage/2025-04-22/1223189112.PDF#page=91), cash inflows less outflows agree with the net amount on [p. 177](https://static.cninfo.com.cn/finalpage/2025-04-22/1223189112.PDF#page=177). Page 91 carries an income statement heading. We [show the calculation](reading.html?code=000090#en) and withhold the match. Two programs checked the same readings. A second reader still needs to verify the pages.
 
 ## Matching rules and limits
 
@@ -68,9 +82,15 @@ For the optional visual pass retain a private UTF-8 CSV with columns `sha256,yea
 
 ```sh
 java -jar src/java/target/filing-audit.jar cn-statements "$W/layouts.csv" "$W/layout" --revenue-parts > "$W/parts.csv"
-python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S" "$W" "$W/candidates.csv" --visual "$W/visual-v1.csv" --parts "$W/parts.csv" --details > "$W/review.json"
-python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S" "$W" "$W/candidates.csv" --visual "$W/visual-v1.csv" --parts "$W/parts.csv" --page > "$W/statement-counts.mjs"
+```
+
+For the follow-up, freeze a separate private `readings.csv` with header `sha256,year,field,prior,status,heading_page,value_page,unit_page,currency,scale,displayed`. Keep one entry per pending report and field with the original Java status. For `scope`, leave everything after the heading page blank. For `consolidated` and `caption`, give the three physical page numbers, CNY, the power of ten and the signed number **in the printed unit**. Use a decimal point, keep trailing zeros and omit grouping marks. A value may be up to two pages past the heading. A unit may appear from the heading through one page after the value. [Java](../src/java/src/main/java/filings/cn/PageReadings.java) withholds amounts for both unresolved statuses. [Python](../src/quant_alternative_data/evaluation/statement_pages.py) re-creates the exact set of eligible fields and verifies amounts and precision before checking the reference. Only the pinned follow-up inputs can build this public module.
+
+```sh
+java -jar src/java/target/filing-audit.jar cn-statements "$W/layouts.csv" "$W/layout" --page-readings "$W/readings.csv" > "$W/page-check.csv"
+python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S" "$W" "$W/candidates.csv" --visual "$W/visual-v1.csv" --parts "$W/parts.csv" --check-pages "$W/readings.csv" "$W/page-check.csv" --details > "$W/review.json"
+python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S" "$W" "$W/candidates.csv" --visual "$W/visual-v1.csv" --parts "$W/parts.csv" --check-pages "$W/readings.csv" "$W/page-check.csv" --page > "$W/statement-counts.mjs"
 cmp "$W/statement-counts.mjs" docs/statement-counts.mjs
 ```
 
-The reviewed run has 251 receipts and 1,757 field outcomes. SHA-256 prefixes are `923d89be39f6` for the re-extracted manifest, `c1a1fb86ec56` for Java output, `a3b3c7e19c9e` for visual receipts `769761ef592c` for the component receipts and `c4623b376f15` for the public module. Omit `--parts` to reproduce the earlier `aeaf1438f3fb`. Keep source reports, layouts, reference exports, page readings and review lists private. Only publish reviewed counts and linked examples.
+The reviewed run has 251 receipts and 1,757 field outcomes. SHA-256 prefixes are `923d89be39f6` for the re-extracted manifest, `c1a1fb86ec56` for Java output, `a3b3c7e19c9e` for the first readings, `769761ef592c` for the components, `6a648c18eb47` for the follow-up, `31ec9d0ef8f6` for its Java check and `2ec456bc17e2` for the public module. Omit `--check-pages` and its arguments to reproduce `c4623b376f15`. Also omit `--parts` and its argument to reproduce `aeaf1438f3fb`. Keep source reports, layouts, reference exports, page readings and review lists private. Only publish reviewed counts and linked examples.

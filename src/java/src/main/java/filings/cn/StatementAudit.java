@@ -24,13 +24,14 @@ public final class StatementAudit {
     private StatementAudit() {}
 
     public static final String HELP =
-            "java -jar filing-audit.jar cn-statements MANIFEST.csv LAYOUT_DIR [--revenue-parts]";
+            "java -jar filing-audit.jar cn-statements MANIFEST.csv LAYOUT_DIR "
+                    + "[--revenue-parts | --page-readings READINGS.csv]";
     private static final List<String> FIELDS = List.of(
             "sha256", "layout_sha256", "field", "status", "page", "line",
             "heading_page", "columns", "scale", "amount", "step");
     private static final List<String> HEADER =
             List.of("code", "year", "group", "sha256", "layout_sha256", "pages");
-    private static final CSVFormat INPUT =
+    static final CSVFormat INPUT =
             CSVFormat.RFC4180
                     .builder()
                     .setHeader()
@@ -62,7 +63,7 @@ public final class StatementAudit {
         return text;
     }
 
-    private static void verify(Path manifest, Path folder, PrintStream out, boolean parts)
+    private static void verify(Path manifest, Path folder, PrintStream out, boolean parts, PageReadings readings)
             throws IOException {
         if (!Files.isDirectory(folder, LinkOption.NOFOLLOW_LINKS)
                 || !Files.isRegularFile(manifest, LinkOption.NOFOLLOW_LINKS))
@@ -70,7 +71,7 @@ public final class StatementAudit {
         var ids = new HashSet<String>();
         var years = new HashSet<String>();
         var csv = new CSVPrinter(out, CSVFormat.RFC4180);
-        csv.printRecord(parts ? RevenueParts.HEADER : FIELDS);
+        if (readings == null) csv.printRecord(parts ? RevenueParts.HEADER : FIELDS);
         try (var in = Files.newBufferedReader(manifest);
                 var records = INPUT.parse(in)) {
             if (!records.getHeaderNames().equals(HEADER))
@@ -88,8 +89,13 @@ public final class StatementAudit {
                         || !ids.add(id)
                         || !years.add(code + fiscal))
                     throw new IllegalArgumentException("Invalid or duplicate receipt");
-                String text = layout(folder, id, layoutId, Integer.parseInt(record.get("pages")));
+                int pages = Integer.parseInt(record.get("pages"));
+                String text = layout(folder, id, layoutId, pages);
                 var results = Layout.extract(text, Integer.parseInt(fiscal));
+                if (readings != null) {
+                    readings.check(id, fiscal, record.get("group"), pages, results);
+                    continue;
+                }
                 if (parts) {
                     var total = results.get(Layout.Field.total_revenue).fact();
                     RevenueParts.check(text, total).print(csv, id, layoutId, total);
@@ -118,6 +124,7 @@ public final class StatementAudit {
             }
         }
         if (ids.isEmpty()) throw new IllegalArgumentException("Empty manifest");
+        if (readings != null) readings.print(csv);
         csv.flush();
         if (out.checkError()) throw new IOException("Output failure");
     }
@@ -128,12 +135,14 @@ public final class StatementAudit {
             return 0;
         }
         boolean parts = args.length == 4 && args[3].equals("--revenue-parts");
-        if (args.length != 3 && !parts) {
+        boolean readings = args.length == 5 && args[3].equals("--page-readings");
+        if (args.length != 3 && !parts && !readings) {
             err.println(HELP);
             return 2;
         }
         try {
-            verify(Path.of(args[1]), Path.of(args[2]), out, parts);
+            verify(Path.of(args[1]), Path.of(args[2]), out, parts,
+                    readings ? new PageReadings(Path.of(args[4])) : null);
             return 0;
         } catch (IOException | UncheckedIOException | IllegalArgumentException e) {
             err.println(

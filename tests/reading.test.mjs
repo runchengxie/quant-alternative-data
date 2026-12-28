@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {counts} from '../docs/statement-counts.mjs';
-import {example,reports,difference,sourceLink,articleLink,money,groups,sample,same,table} from '../docs/reading-model.mjs';
+import {example,reports,difference,sourceLink,articleLink,money,groups,sample,same,table,beforeTable,followUp} from '../docs/reading-model.mjs';
 import {findTopics} from '../docs/library.mjs';
 import {copy} from '../docs/reading-copy.mjs';
 
@@ -31,8 +31,29 @@ test('Totals, group columns and expense signs agree with the original units',()=
     'https://static.cninfo.com.cn/finalpage/2025-04-30/1223414665.PDF#page=94',
     'https://static.cninfo.com.cn/finalpage/2025-04-24/1223244113.PDF#page=141',
     'https://static.cninfo.com.cn/finalpage/2025-03-29/1222948804.PDF#page=123',
-    'https://static.cninfo.com.cn/finalpage/2025-02-28/1222663037.PDF#page=72'
+    'https://static.cninfo.com.cn/finalpage/2025-02-28/1222663037.PDF#page=72',
+    'https://static.cninfo.com.cn/finalpage/2025-04-22/1223189112.PDF#page=91'
   ]);
+});
+
+test('A caption conflict stays open when the printed lines reconcile',()=>{
+  const doc=example('000090');
+  assert.equal(difference(doc),114023794485);
+  assert.equal(difference(doc),doc.entries[2]);
+  assert.equal(sourceLink({...doc,page:doc.notePage}),'https://static.cninfo.com.cn/finalpage/2025-04-22/1223189112.PDF#page=177');
+  for(const lang of ['en','zh']) assert.ok(copy[lang].topics[doc.code].label);
+  assert.equal(counts.followUp.fields.ocf_net.caption,1);
+});
+
+test('Page readings move only previously open cells on the same 70 filings',()=>{
+  assert.deepEqual(followUp,{documents:28,total:109,same:75,scope:33,caption:1});
+  assert.deepEqual(beforeTable.map(r=>r[5]),[26,5,26,24,28]);
+  assert.deepEqual(table.map(r=>r[5]),[7,5,7,7,8]);
+  for(const [i,[key,java,visual,opposite,missing,open]] of table.entries()){
+    const check=counts.followUp.fields[key];
+    assert.equal(open,check.scope+check.caption);
+    assert.deepEqual(beforeTable[i],[key,java,visual-check.same,opposite,missing,open+check.same]);
+  }
 });
 
 test('Separate originals keep a blank operating revenue line distinct from zero',()=>{

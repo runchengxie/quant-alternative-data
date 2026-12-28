@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 28 日
 
+### 核对程序没读到的原页
+
+[这轮补查](statement-recovery.zh-CN.md)沿用 `bd6d9a0` 的版面文件和隔离运行的 Poppler 26.12.0。[pdfplumber](https://github.com/jsvine/pdfplumber)（MIT，[2026 年 11 月 21 日发布 0.11.11](https://pypi.org/project/pdfplumber/0.11.11/)）可以检查电子版 PDF 的字符位置，无法判定缺失的合并口径，也读不出没有文字层的扫描件。我们继续使用 [Commons CSV 1.14.1](https://commons.apache.org/proper/commons-csv/changes.html)（Apache-2.0，2025 年 7 月 27 日），用同一批回执比较 Java 和 Python 的十进制换算。提取程序没有改动。[两份年报的讨论章节](discussion.zh-CN.md)也只延长了单独复查的时间。
+
 ### 从研发指标里分出收入变化
 
 [这次对照](sales-control.zh-CN.md)沿用 `71b80eb` 的样本和排名回归。[Open Source Asset Pricing](https://www.openassetpricing.com/) 在 2026 年 10 月 28 日更新数据。它的[研发能力指标](https://github.com/OpenSourceAP/CrossSection/blob/master/Signals/pyCode/Predictors/RDAbility.py)采用 GPL-2.0 许可，估算过去的研发与收入之间的另一种关系。[Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded)（Apache-2.0，[2026 年 10 月 26 日发布 0.5.1](https://pypi.org/project/alphalens-reloaded/0.5.1/)）可用于分组和检验未来收益。本次观察收入增速排名，分组时保留缺次年收入的公司。
