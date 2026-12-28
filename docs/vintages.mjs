@@ -132,7 +132,7 @@ function render() {
   for (const key of ['status','title','answer','cohort','legend','why','scope','approach','relationship','limits']) {
     get(key).textContent=t[key];
   }
-  for (const [id,key] of [['methods','vintageMethods'],['compare','cash'],['replicate','java']]) {
+  for (const [id,key] of [['atlas-issue','issue'],['methods','vintageMethods'],['compare','cash'],['replicate','java']]) {
     const item=topic(key,lang);
     get(id).href=item.href;
     get(id).textContent=item.name+(item.external?' ↗':' →');

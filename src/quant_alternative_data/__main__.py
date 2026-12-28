@@ -22,6 +22,8 @@ COMMANDS = {
     "parser-benchmark": "evaluation.benchmarks.cli",
     "income-check": "evaluation.income_check",
     "decade": "evaluation.decade",
+    "rd-markets": "evaluation.rd_comparison",
+    "rd-cases": "evaluation.rd_cases",
     "exit-evidence": "evaluation.exit_evidence",
     "decade-report": "evaluation.decade_report",
     "decade-sensitivity": "evaluation.decade_sensitivity",

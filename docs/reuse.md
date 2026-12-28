@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 28 December 2026
 
+### R&D across markets
+
+[Sparkline’s international study](https://www.sparklinecapital.com/post/international-intangible-value) (16 April 2024) motivates a [separate test of expensed R&D](rd-markets.md). We used no external portfolio, code or weights. This project owns the existing mainland and US samples as of `1b9a51f`. The overseas market project’s price history cannot establish earlier filing vintages. Keep the same original SEC records and mainland rows, including missing outcomes. [Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded) (Apache-2.0, push on 23 December) offers quantile diagnostics, but its forward-return cleaning needs a separate check against our fixed membership and missing exits. Keep the paired tests and independent Java calculation. [EdgarTools](https://github.com/dgunning/edgartools) (MIT, 27 December) remains useful for a future filing comparison. Do not refresh the sample here.
+
+For Japan, [edinet2dataset](https://github.com/SakanaAI/edinet2dataset) (Apache-2.0, 6 March) and [dataset-edinet](https://github.com/queria-io/dataset-edinet) (MIT, 27 December) are candidates for a later comparison on identical filings. Check manufacturing and administrative R&D, comparative years and filing dates before adoption. For Hong Kong, [hkex-tools](https://github.com/leofisG/hkex-tools) (3 March) had no identified license. Do not copy it. These are repository push dates in 2026, checked on 28 December. None of the repositories grants rights to all underlying data. Use issuer reports for these eight examples.
+
 ### Reading revenue components
 
 Rechecked [tabula-java](https://github.com/tabulapdf/tabula-java) (MIT, repository push 19 March 2025), [PDFBox](https://github.com/apache/pdfbox) (Apache-2.0, 27 December 2026) and [FinGLM](https://github.com/MetaGLM/FinGLM) (8 May 2024, no repository-wide license identified in the metadata reviewed). A push date says little about the reliability of a particular table or rights to training inputs.

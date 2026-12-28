@@ -1,0 +1,17 @@
+// Search terms and URL IDs are independent of any prices or accounting data.
+export const companies={
+  nintendo:['7974','Nintendo','任天堂','Nintendo Switch'],
+  capcom:['9697','Capcom','卡普空','卡普康 カプコン'],
+  electron:['8035','Tokyo Electron','东京电子','東京エレクトロン TEL'],
+  advantest:['6857','Advantest','爱德万测试','愛德萬測試 アドバンテスト'],
+  tencent:['00700','Tencent','腾讯控股','腾讯 0700 WeChat'],
+  netease:['09999','NetEase','网易','9999'],
+  xiaomi:['01810','Xiaomi','小米集团','小米 1810'],
+  lenovo:['00992','Lenovo','联想集团','联想 0992']
+};
+export function issuerName(id,lang) {
+  return companies[id][lang==='zh'?2:1];
+}
+export function caseLink(id,lang,year) {
+  return 'spending.html?company='+id+(year?'&year='+year:'')+'#'+lang;
+}
