@@ -1,6 +1,6 @@
 # 原来缺营业收入的 243 份年报，查到了多少？
 
-[English](statement-recovery.md) · [读四个案例](reading.html#zh) · [首次对照](parser-benchmark.zh-CN.md) · [Java 指南](java-audit.zh-CN.md)
+[English](statement-recovery.md) · [查原报案例](reading.html#zh) · [首次对照](parser-benchmark.zh-CN.md) · [Java 指南](java-audit.zh-CN.md)
 
 243 份中，196 份的合并营业收入和实际公告日都与参考记录一致。Java 首次读出 179 份，查看原页又找到 13 份，再查分项核实了 4 份。还有 43 份只对上营业总收入，4 份的合并口径或公告日期仍有疑问。
 
@@ -42,13 +42,27 @@ Java 在 62 份和 181 份中分别核对上 40 份和 139 份营业收入，另
 | 总负债 | 46 | 0 | 0 | 0 | 24 |
 | 经营现金流净额 | 42 | 0 | 0 | 0 | 28 |
 
-每行合计 70 份。8 份研发费用符号相反，其中 5 份由程序读取。参考数据中有 36 条可比的研发费用，缺值仍留空。这次目视核对只检查利润表中的指定行。待查项包括扫描表格、没有注明单位的续表和跨行金额。后续需要独立核对原页，特别是续表单位和单体报表。
+每行合计 70 份。8 份研发费用符号相反，其中 5 份由程序读取。参考数据中有 36 条可比的研发费用，缺值仍留空。第一轮目视核对只检查了利润表里的指定行。
+
+## 再翻 28 份年报，确认了哪些数字？
+
+上表五行共有 109 项有参考数、原报仍待读。其中 98 项没定位到表头，7 项没找到对应行，4 项没有可用文字。2026 年 12 月 28 日 UTC，我们先看原页记录金额和页码，再调出参考金额逐条比对。75 项的金额和公告日都吻合。营业收入统计不变。
+
+| 项目 | 原待查 | 新增相符 | 合并口径未明 | 表头冲突 | 仍待查 |
+|---|---:|---:|---:|---:|---:|
+| 合并净利润 | 26 | 19 | 7 | 0 | 7 |
+| 研发费用 | 5 | 0 | 5 | 0 | 5 |
+| 总资产 | 26 | 19 | 7 | 0 | 7 |
+| 总负债 | 24 | 17 | 7 | 0 | 7 |
+| 经营现金流净额 | 28 | 20 | 7 | 1 | 8 |
+
+[北京银行年报第 176 至 177 页](https://static.cninfo.com.cn/finalpage/2025-04-15/1223096760.PDF#page=176)把金额和计量单位分开排在两页，因此要分开记录页码。还有 7 份年报的 33 项没写明合并口径。[天健集团 2024 年报第 91 页](https://static.cninfo.com.cn/finalpage/2025-04-22/1223189112.PDF#page=91)所列的经营现金流入减去流出，正好等于[第 177 页](https://static.cninfo.com.cn/finalpage/2025-04-22/1223189112.PDF#page=177)的净额。第 91 页的表头却写着利润表。我们[展示计算过程](reading.html?code=000090#zh)，保留待查。两个程序核对的是同一批读数，原页仍需第二位读者独立复核。
 
 ## 匹配条件和局限
 
 Java 21 的[表头检查](../src/java/src/main/java/filings/cn/Heading.java)限定年度合并表。[读取程序](../src/java/src/main/java/filings/cn/Layout.java)核对集团列的位置、人民币单位、符号和附注编号。银行营业收入单独成段时，只有该段同时出现利息净收入、手续费及佣金净收入，且小计后紧接营业支出，才取小计。金额或精度有冲突就保留疑问。遇到新表头要重新确认单位。缺值有原因。每个候选都记录 PDF 物理页码、所在行的起始行号、表头页码、列数、单位指数、人民币元金额和显示精度。
 
-离线核对复用[前次实验](parser-benchmark.zh-CN.md)里的 2026 年 11 月 21 日 Tushare 快照。严格匹配要求同一证券和 12 月末财年，类型 1 合并表按分比较无金额冲突，且同一条记录的 `f_ann_date` 等于巨潮原件网址日期。类型 4 比较数和类型 5 调整前版本不能替代。日期不同、单位舍入、版本冲突和费用反号都单独保留。相符不能证明独立准确率，也不能证明披露时已经可以交易。
+离线核对复用[前次实验](parser-benchmark.zh-CN.md)里的 2026 年 11 月 21 日财报快照。严格匹配要求同一证券和 12 月末财年，类型 1 合并表按分比较无金额冲突，且同一条记录的 `f_ann_date` 等于巨潮原件网址日期。类型 4 比较数和类型 5 调整前版本不能替代。日期不同、单位舍入、版本冲突和费用反号都单独保留。相符不能证明独立准确率，也不能证明披露时已经可以交易。
 
 ### 在 Linux 私有归档上复算
 
@@ -68,9 +82,15 @@ python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S
 
 ```sh
 java -jar src/java/target/filing-audit.jar cn-statements "$W/layouts.csv" "$W/layout" --revenue-parts > "$W/parts.csv"
-python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S" "$W" "$W/candidates.csv" --visual "$W/visual-v1.csv" --parts "$W/parts.csv" --details > "$W/review.json"
-python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S" "$W" "$W/candidates.csv" --visual "$W/visual-v1.csv" --parts "$W/parts.csv" --page > "$W/statement-counts.mjs"
+```
+
+补查前另外固定私有文件 `readings.csv`，表头为 `sha256,year,field,prior,status,heading_page,value_page,unit_page,currency,scale,displayed`。每份年报每个待查字段一行，原样记录上次 Java 读取状态。`scope` 只填到表头页。遇到 `consolidated` 和 `caption`，填写表头、金额和单位的物理页码，再写 CNY、单位指数与原表所列单位下的有符号数值。保留小数点和末尾零，去掉千分位。金额最远可在表头后两页，单位可出现在表头页至金额页的下一页之间。[Java](../src/java/src/main/java/filings/cn/PageReadings.java) 对口径不明和表头冲突两类都不输出金额。[Python](../src/quant_alternative_data/evaluation/statement_pages.py) 重新确定全部待查字段，核验金额和精度后才与参考数比较。补查版本的网页只接受核验过指纹的输入。
+
+```sh
+java -jar src/java/target/filing-audit.jar cn-statements "$W/layouts.csv" "$W/layout" --page-readings "$W/readings.csv" > "$W/page-check.csv"
+python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S" "$W" "$W/candidates.csv" --visual "$W/visual-v1.csv" --parts "$W/parts.csv" --check-pages "$W/readings.csv" "$W/page-check.csv" --details > "$W/review.json"
+python -B -m src.quant_alternative_data statement-recovery compare "$Q" "$R" "$S" "$W" "$W/candidates.csv" --visual "$W/visual-v1.csv" --parts "$W/parts.csv" --check-pages "$W/readings.csv" "$W/page-check.csv" --page > "$W/statement-counts.mjs"
 cmp "$W/statement-counts.mjs" docs/statement-counts.mjs
 ```
 
-本次有 251 份回执、1,757 条字段结果。复提取清单的 SHA-256 前缀为 `923d89be39f6`，Java 输出为 `c1a1fb86ec56`，目视回执为 `a3b3c7e19c9e`，分项回执为 `769761ef592c`，公开模块为 `c4623b376f15`。省去 `--parts` 可复现上一版 `aeaf1438f3fb`。原件、版面文件、参考数据、目视回执和待查清单放在私有目录。公开内容只含核对后的汇总和链接到原页的例子。
+本次有 251 份回执、1,757 条字段结果。复提取清单的 SHA-256 前缀为 `923d89be39f6`，Java 输出为 `c1a1fb86ec56`，目视回执为 `a3b3c7e19c9e`，分项回执为 `769761ef592c`，补查记录为 `6a648c18eb47`，Java 核验为 `31ec9d0ef8f6`，公开模块为 `2ec456bc17e2`。省去 `--check-pages` 及其参数可复现 `c4623b376f15`，再省去 `--parts` 及其参数可复现 `aeaf1438f3fb`。原件、版面文件、参考数据、目视回执和待查清单放在私有目录。公开内容只含核对后的汇总和链接到原页的例子。

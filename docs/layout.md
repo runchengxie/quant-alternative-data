@@ -20,7 +20,7 @@ From the [US comparison for 2024](growth.html?market=US&year=2024#en), open [sal
 
 Switch between the sample and the archive in [management discussions](discussion.html?code=601998#en). Search by stock code to check the start and end of each discussion in both filings. [Recalculate the aggregates](discussion.md) and run `node --test tests/discussion.test.mjs`.
 
-Open [Reading a filing](reading.html#en) or search for [Dongfang Electric](reading.html?code=600875#en). Verify each [reported line](reading-model.mjs) against the linked page and reproduce the [counts](statement-counts.mjs) via the [second comparison](statement-recovery.md). The [paired filings](reading.html?compare=002567#en) use [public comparative rows](comparatives.mjs). Check both filing dates and the selected reporting period.
+Open [Reading a filing](reading.html#en) or search for [Dongfang Electric](reading.html?code=600875#en). Verify each [reported line](reading-model.mjs) against the linked page and reproduce the [counts](statement-counts.mjs) via the [second comparison](statement-recovery.md). The [paired filings](reading.html?compare=002567#en) use [public comparative rows](comparatives.mjs). Check both filing dates and the selected reporting period. Open [Tagen Group](reading.html?code=000090#en), compare pages 91 and 177, switch between checks and change the language. The five rows still cover 70 filings each. Open items fall from 109 to 34.
 
 Search for [Dalian Dafu](exits.html?notice=600747#en) by either 600747 or 400078. The [notice directory](exit-notices.mjs) comes from reviewed public documents alone. Generate it with [the offline commands](exit-evidence.md). Keep the date chart independent from the notice filters.
 

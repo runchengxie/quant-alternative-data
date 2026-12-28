@@ -15,7 +15,7 @@ from ..storage import git_marker
 from .benchmarks.run import sample
 from .benchmarks.score import completed, matches, supplement
 from .income_check import cents, index_income
-from . import revenue_parts
+from . import revenue_parts, statement_pages
 from .statement_check import FIELDS, load_indexes
 
 
@@ -334,6 +334,28 @@ def run(args):
         for field, (table, _) in COLUMNS.items()
     }
     result["fingerprints"] = {key: sha256(p.read_bytes()).hexdigest() for key, p in files.items()}
+    if args.check_pages:
+        if not args.visual:
+            raise ValueError("The follow-up requires the original visual readings")
+        paths = dict(zip(("readings", "page_check"), args.check_pages, strict=True))
+        if any(not path.is_file() or path.is_symlink() for path in paths.values()):
+            raise ValueError("Missing or linked follow-up")
+        payload = {key: path.read_bytes() for key, path in paths.items()}
+        result["fingerprints"].update({key: sha256(data).hexdigest() for key, data in payload.items()})
+        with files["manifest"].open(newline="") as source:
+            pages = {r["sha256"]: int(r["pages"]) for r in csv.DictReader(source)}
+
+        def available(doc, field):
+            return reference(doc, field, indexes[FIELDS[field][0]])[0] != "no_reference"
+
+        def reconcile(doc, field, amount, step):
+            return compare(doc, field, amount, step, indexes[FIELDS[field][0]])
+
+        expected = statement_pages.pending(rows, readings, pages, available)
+        follow = statement_pages.reconcile(payload["readings"], payload["page_check"], expected, reconcile)
+        if not args.details:
+            del follow["review"]
+        result["follow_up"] = follow
     return result
 
 
@@ -364,6 +386,12 @@ def page_module(result):
             raise ValueError("Incomplete component comparison")
         data["parts"] = {"checked": total, "confirmed": queue.get("confirmed", 0)}
         options = " --parts PARTS.csv"
+    if "follow_up" in result:
+        if "parts" not in data:
+            raise ValueError("Publishing the follow-up requires --parts")
+        remaining = {k: data["statements"] - sum(v.values()) for k, v in fields.items()}
+        data["followUp"] = statement_pages.public_counts(result["follow_up"], result["fingerprints"], remaining)
+        options += " --check-pages READINGS.csv CHECK.csv"
     return f"// Reviewed development counts. Rebuild with statement-recovery compare{options} --page.\n" + \
            "export const counts = " + json.dumps(data, indent=2, sort_keys=True) + ";"
 
@@ -385,6 +413,8 @@ def main():
             cmd.add_argument("--visual", type=Path, help="Separate private page readings for unlocated tables")
             cmd.add_argument("--parts", type=Path,
                              help="Second-pass Java revenue components, requires --visual")
+            cmd.add_argument("--check-pages", nargs=2, type=Path, metavar=("READINGS", "CHECK"),
+                             help="Separate follow-up readings and their Java check, requires --visual and also --parts with --page")
             output = cmd.add_mutually_exclusive_group()
             output.add_argument("--details", action="store_true", help="Include private review queue")
             output.add_argument("--page", action="store_true", help="Print reviewed public counts module")

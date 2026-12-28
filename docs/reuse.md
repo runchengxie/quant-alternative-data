@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 28 December 2026
 
+### Reading the pages that resisted extraction
+
+The [follow-up](statement-recovery.md) kept the `bd6d9a0` layouts and isolated Poppler 26.12.0. [pdfplumber](https://github.com/jsvine/pdfplumber) (MIT, [0.11.11, 21 November 2026](https://pypi.org/project/pdfplumber/0.11.11/)) can help inspect character positions in digital PDFs. It cannot establish group scope from a missing label or read a scan with no text layer. We retained [Commons CSV 1.14.1](https://commons.apache.org/proper/commons-csv/changes.html) (Apache-2.0, 27 July 2025) and compared Java and Python decimal conversions on identical receipts. No extractor changed. The [discussion retries](discussion.md) used the same tool with a longer time limit on two files.
+
 ### Separating R&D from sales history
 
 For the [sales comparison](sales-control.md) we kept the same observations and rank regression at `71b80eb`. [Open Source Asset Pricing](https://www.openassetpricing.com/) (data update 28 October 2026) supplies a [research ability predictor](https://github.com/OpenSourceAP/CrossSection/blob/master/Signals/pyCode/Predictors/RDAbility.py) under GPL-2.0. It estimates a different relation between past R&D and sales. [Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded) (Apache-2.0, [0.5.1 on 26 October 2026](https://pypi.org/project/alphalens-reloaded/0.5.1/)) supports quantile and forward return studies. Our outcome is an operating growth rank. We keep companies without that outcome in the original groups.

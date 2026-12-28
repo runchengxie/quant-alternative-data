@@ -1,4 +1,4 @@
-// Reviewed development counts. Rebuild with statement-recovery compare --parts PARTS.csv --page.
+// Reviewed development counts. Rebuild with statement-recovery compare --parts PARTS.csv --check-pages READINGS.csv CHECK.csv --page.
 export const counts = {
   "fields": {
     "net_profit": {
@@ -30,6 +30,36 @@ export const counts = {
       "opposite": 0,
       "unavailable": 0,
       "visual": 0
+    }
+  },
+  "followUp": {
+    "documents": 28,
+    "fields": {
+      "net_profit": {
+        "caption": 0,
+        "same": 19,
+        "scope": 7
+      },
+      "ocf_net": {
+        "caption": 1,
+        "same": 20,
+        "scope": 7
+      },
+      "rd_expenses": {
+        "caption": 0,
+        "same": 0,
+        "scope": 5
+      },
+      "total_assets": {
+        "caption": 0,
+        "same": 19,
+        "scope": 7
+      },
+      "total_liabilities": {
+        "caption": 0,
+        "same": 17,
+        "scope": 7
+      }
     }
   },
   "parts": {

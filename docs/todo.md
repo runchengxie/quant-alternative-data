@@ -10,7 +10,8 @@
 - [ ] Verify the transcribed pages independently, including [Capcom’s simultaneous definitions](spending.html?company=capcom&year=2022#en). Check merger histories and changed fiscal ends before turning an index match into a time series.
 
 - [x] [Replayed all 11,457 discussion records](discussion.md). Reproduced 120 existing matches in 125 pilot pairs. Checked 174 other pairs (135 comparable) and both headings in the [first 18 pairs](discussion.html?code=002736#en). Keep 2021 missing under the original rule.
-- [ ] Obtain a second reading of the 18 pairs. Review digit masking, changed section scope, ambiguous boundaries and the two timeouts separately. Require fresh validation before changing the rule.
+- [x] Reopened the [two FY2020 timeouts](discussion.md) with the original section rule. Both titles fall outside it. No change to the 6,311 comparable pairs.
+- [ ] Obtain a second reading of the 18 pairs. Review digit masking, changed section scope and ambiguous boundaries. Require fresh validation before changing the rule.
 
 - [x] [Compare R&D, sales growth and mainland valuations](rd-markets.md). Java and Python agree for all ten market-years. The sign depends on the denominator. Read the [Japan and Hong Kong cases](spending.html#en) including two scopes for one Capcom fiscal year. The front page now opens the investment question. Earlier date and exit evidence remain under data checks.
 - [ ] Reconstruct membership, first filings and comparable R&D definitions for Japan and Hong Kong. Check the rights for each input separately. Keep the eight cases outside any statistical claim.
@@ -19,7 +20,8 @@
 - [x] Verified the [four original schedules](exit-evidence.md) and distinguished [Yihua’s two dates](exits.html?notice=600978#en). Three of six announced starts came after the original observation.
 
 - [x] Replayed the 251 filings and rechecked all 47 where only the total matched. [Four more operating revenue lines matched](statement-recovery.md), bringing the total to 196 of 243. Compare [two annual originals](reading.html?code=600816#en) and [three pairs of reporting vintages](reading.html?compare=002567#en).
-- [ ] Check the 43 total-only filings, three unlabelled scopes and one date conflict independently. Inspect 109 further line items in 28 reports. The reason for the presentation change at 002567 and the eliminations at 000785 remain open.
+- [x] [Checked all 109 open entries](reading.html?code=000090#en) in 28 reports. Another 75 matched on amount and date. An unclear scope still affects 33 and a heading conflicts with the content in one.
+- [ ] Verify those page readings independently. Check the 43 total-only filings, three unlabelled revenue scopes and one date conflict independently. The reason for the presentation change at 002567 and the eliminations at 000785 remain open.
 
 ### 27 Dec 2026 UTC
 

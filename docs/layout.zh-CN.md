@@ -20,7 +20,7 @@
 
 在[管理层讨论](discussion.html?code=601998#zh)里切换抽查样本和全库，查看每年有多少对可比。按公司代码找原件，检查两份年报里讨论的起止位置。用[复算命令](discussion.zh-CN.md)核对汇总，再运行 `node --test tests/discussion.test.mjs`。
 
-从[读年报](reading.html#zh)进入，或搜索[东方电气](reading.html?code=600875#zh)。核对[各行金额](reading-model.mjs)时查看所链接的原页，按[复查步骤](statement-recovery.zh-CN.md)重算[汇总](statement-counts.mjs)。[跨年对照](reading.html?compare=002567#zh)取自[公开比较数](comparatives.mjs)，检查两份公告日期和报表期间。
+从[读年报](reading.html#zh)进入，或搜索[东方电气](reading.html?code=600875#zh)。核对[各行金额](reading-model.mjs)时查看所链接的原页，按[复查步骤](statement-recovery.zh-CN.md)重算[汇总](statement-counts.mjs)。[跨年对照](reading.html?compare=002567#zh)取自[公开比较数](comparatives.mjs)，检查两份公告日期和报表期间。打开[天健集团](reading.html?code=000090#zh)，对照第 91、177 页。切换补查前后和界面语言，核实每个字段仍合计 70 份，待查从 109 项减到 34 项。
 
 搜原代码 600747 或退市板块代码 400078，都能打开[大连大福](exits.html?notice=600747#zh)。按[离线复算步骤](exit-evidence.zh-CN.md)生成[公告名录](exit-notices.mjs)，输入只用已核对的公开文件。公告筛选与上方的到期日图表相互独立。
 
