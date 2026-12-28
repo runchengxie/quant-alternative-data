@@ -28,8 +28,8 @@ export const copy={
     notes:'Research notes',
     cash:['China   /   Profit forecasts','Forecasting profits with cash flow',
       (gain,n)=>'Adding a cash measure reduced mean absolute error in next year’s profit rank by '+gain+' percentage points over '+n+' years. This was an exploratory test.'],
-    spending:['Japan & Hong Kong   /   Company accounts','Why Nintendo’s R&D share jumped',
-      'R&D rose by 4% in the year to March 2025. Sales fell by 30%. See which change mattered more and compare seven other companies.'],
+    spending:['Japan & Hong Kong   /   Company accounts','Lenovo spent less on R&D. Its ratio rose.',
+      'Lenovo’s R&D share rose two years running. Sales fell 8.2% after the first increase and grew 21.5% after the second. Compare the filings.'],
     pilot:['Company file   /   Inovance','From development to validation',
       'Inovance moved a linear actuator into validation. We found no confirmed order in either annual report.'],
     network:'Industry research',sector:'Who supplies whom?',
@@ -49,8 +49,8 @@ export const copy={
     notes:'研究短文',
     cash:['沪深 A 股　/　盈利预测','现金流能让盈利预测准多少？',
       (gain,n)=>'加入现金指标后，模型对次年盈利排名的平均绝对误差降低了 '+gain+' 个百分点。这项探索性检验覆盖 '+n+' 年。'],
-    spending:['日本与香港　/　公司对照','任天堂的研发费涨了多少？',
-      '截至 2025 年 3 月的一年里，任天堂研发费增加了 4%，收入却少了 30%。看这两笔账怎样改变了研发费用率。'],
+    spending:['日本与香港　/　公司对照','联想少花了研发费，占比却升了',
+      '联想的研发费用率连续两年上升。两次上升之后，次年收入一次下降 8.2%，一次增长 21.5%。从年报里看差别。'],
     pilot:['公司档案　/　汇川技术','直线执行器进入验证阶段',
       '汇川技术在 2024 年报里把它列为开发项目。一年后进了验证阶段，仍未见客户下单的记录。'],
     network:'产业研究',sector:'谁在给谁供货？',
@@ -71,7 +71,7 @@ export function stories(lang,summary) {
     const [section,title,body]=t[key];
     const text=key==='cash'?body(gain,summary.windows):body;
     const url=key==='pilot'?topic(key,lang).href.replace('#','?project=actuator#'):
-      key==='spending'?caseLink('nintendo',lang,2025):topic(key,lang).href;
+      key==='spending'?caseLink('lenovo',lang,2024):topic(key,lang).href;
     return {key,section,title,text,url};
   });
 }

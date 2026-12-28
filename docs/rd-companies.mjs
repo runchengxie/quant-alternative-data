@@ -12,6 +12,22 @@ export const companies={
 export function issuerName(id,lang) {
   return companies[id][lang==='zh'?2:1];
 }
-export function caseLink(id,lang,year) {
-  return 'spending.html?company='+id+(year?'&year='+year:'')+'#'+lang;
+const reports={
+  tencent:['https://www.tencent.com/en-us/investors/financial-reports.html',
+    'https://www.tencent.com/zh-cn/investors/financial-reports.html'],
+  netease:['https://ir.netease.com/financial-information/annual-reports',
+    'https://ir.netease.com/zh-hans/financial-information/annual-reports'],
+  xiaomi:['https://ir.mi.com/financial-information/annual-interim-reports',
+    'https://ir.mi.com/zh-hans/financial-information/annual-interim-reports'],
+  lenovo:['https://investor.lenovo.com/en/publications/reports.php',
+    'https://investor.lenovo.com/sc/publications/reports.php']
+};
+
+export function reportsLink(id,lang) {
+  return reports[id]?.[lang==='zh'?1:0];
+}
+
+export function caseLink(id,lang,year,view) {
+  return 'spending.html?company='+id+(year?'&year='+year:'')+
+    (view==='history'||view==='admin'&&id==='capcom'?'&view='+view:'')+'#'+lang;
 }

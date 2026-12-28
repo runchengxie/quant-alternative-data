@@ -107,13 +107,18 @@ def script():
     with RD_DISCLOSURES.open(encoding="utf-8", newline="") as f:
         source = csv.DictReader(f)
         rows = cases(source)
-    # Compact one period per line. No computed market rankings or prices in the case file.
+    return panel_script("filings", rows)
+
+
+def panel_script(variable, rows):
+    """One period per line. No computed market rankings or prices in the case file."""
     panels = []
     for name, panel in rows.items():
-        observations = panel.pop("rows")
+        observations = panel["rows"]
+        header = {k: v for k, v in panel.items() if k != "rows"}
         encoded = ",\n".join("    "+json.dumps(r, allow_nan=False) for r in observations)
-        panels.append(f'  "{name}": '+json.dumps(panel)[:-1]+', "rows": [\n'+encoded+"\n  ]}")
-    return "export const filings = {\n"+",\n".join(panels)+"\n};\n"
+        panels.append(f'  "{name}": '+json.dumps(header)[:-1]+', "rows": [\n'+encoded+"\n  ]}")
+    return "export const "+variable+" = {\n"+",\n".join(panels)+"\n};\n"
 
 
 def main():
