@@ -61,6 +61,7 @@ COMMANDS = {
     "sec-watch": "collection.sec_watch",
     "market-queue": "collection.market_queue",
     "sec-bulk": "collection.sec_bulk",
+    "sec-cash": "evaluation.sec_cash",
     "sec-batch": "collection.sec_batch",
     "sec-collect": "collection.sec_collect",
     "sec-window": "collection.sec_window",

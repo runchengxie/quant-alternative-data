@@ -4,7 +4,8 @@ import {readFileSync} from 'node:fs';
 import {copy} from '../docs/cash-forecast-copy.mjs';
 import {topic,findTopics} from '../docs/library.mjs';
 import {cashForecast} from '../docs/cash-results.mjs';
-import {contrast,stats,summary,span,studyLink,view,historyFor} from '../docs/cash-study.mjs';
+import {cashReplay} from '../docs/cash-replay.mjs';
+import {contrast,stats,summary,span,studyLink,view,historyFor,tableFor} from '../docs/cash-study.mjs';
 
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10,[a,b].join(' / '));
 
@@ -21,9 +22,10 @@ test('Both languages link the annual results and explain where the samples diffe
     for(const query of ['营运资金 预测','working capital prediction']){
       assert.ok(findTopics(query,lang).some(r=>r.href===href));
     }
-    for(const market of ['CN','US']){
-      for(const row of cashForecast[market].filter(r=>r.base!=null)){
-        const pp=n=>(n*100).toFixed(3);
+    for(const market of ['CN','US','replay']){
+      const rows=market==='replay'?cashReplay.US_distinct:cashForecast[market];
+      for(const row of rows.filter(r=>r.base!=null)){
+        const pp=n=>(n*100).toFixed(market==='replay'?4:3);
         const scores=[row.base,row.total,row.split,row.base-row.split,row.total-row.split];
         const cells=[row.year,row.paired,row.train_n,...scores.map(pp)];
         assert.ok(doc.includes('|'+cells.join('|')+'|'),[market,lang,row.year].join(' '));
@@ -33,7 +35,7 @@ test('Both languages link the annual results and explain where the samples diffe
 });
 
 test('Each annual score needs the same 30 pairs and two completed cohorts',()=>{
-  for(const rows of Object.values(cashForecast)) {
+  for(const rows of [...Object.values(cashForecast),...Object.values(cashReplay)]) {
     assert.deepEqual(rows.map(r=>r.year),[2016,2017,2018,2019,2020,2021,2022,2023,2024]);
     for(const r of rows){
       const counts=[r.universe,r.dated,r.reported,r.complete,r.formed,r.observed,r.paired];
@@ -88,12 +90,37 @@ test('Equal-year averages, direction, and every leave-one-year-out comparison',(
 test('Deep links preserve the market, year, model and joint filing preference',()=>{
   assert.deepEqual(view(new URLSearchParams('market=JP&test=invalid&year=2031&exclude=1')),
                    {market:'CN',year:null,test:'split',exclude:false});
-  for(const market of ['CN','US'])for(const test of Object.keys(contrast)) {
+  for(const market of ['CN','US','replay'])for(const test of Object.keys(contrast)) {
     for(const year of [null,2016,2019,2024])for(const lang of ['zh','en'])for(const exclude of [true,false]){
       const state={market,test,year,exclude};
       const url=new URL(studyLink(state,lang),'https://example.org/');
       assert.equal(url.hash,'#'+lang);
-      assert.deepEqual(view(url.searchParams),{...state,exclude:market==='US'&&exclude});
+      assert.deepEqual(view(url.searchParams),{...state,exclude:market!=='CN'&&exclude});
     }
+  }
+});
+
+test('Additional US companies have their own training set, default exclusions and yearly scores',()=>{
+  const state=view(new URLSearchParams('market=US&sample=additional&test=extra'));
+  assert.deepEqual(state,{market:'replay',year:null,test:'extra',exclude:true});
+  const fair=tableFor(state), all=tableFor({...state,exclude:false});
+  assert.equal(fair,cashReplay.US_distinct);
+  assert.equal(all,cashReplay.US);
+  assert.equal(tableFor(view(new URLSearchParams('market=US'))),cashForecast.US);
+  assert.equal(tableFor(view(new URLSearchParams('sample=additional'))),cashForecast.CN);
+  assert.ok(fair.every((r,i)=>r.universe===5287&&all[i].universe-r.universe===144));
+  assert.equal(summary(fair).paired,2577);
+  assert.equal(summary(all).paired,2613);
+  const first=fair.find(r=>r.base!==null);
+  assert.deepEqual([first.year, first.train_n, first.train_end], [2019,489,2017]);
+  const primary=stats(fair,'split'), secondary=stats(fair,'extra');
+  near(primary.gain,.09480531019054628);
+  near(secondary.gain,.0005294457888029);
+  assert.deepEqual([primary.n,primary.wins,secondary.wins],[6,4,2]);
+  assert.ok(primary.low>0&&secondary.low<0&&secondary.high>0);
+  for(const t of Object.values(copy)){
+    assert.match(t.readings.replay,/0\.0005/);
+    assert.match(t.includingShared,/2,613/);
+    assert.equal(t.coverage.replay.length,4);
   }
 });

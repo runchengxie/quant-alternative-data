@@ -14,7 +14,7 @@ import org.apache.commons.csv.CSVPrinter;
 import org.apache.commons.csv.DuplicateHeaderMode;
 import static filings.us.Statements.Metric.*;
 
-/** Emit all eleven fiscal years for every issuer in the frozen development cohort. */
+/** Emit the complete annual grid, including missing filings, for each study cohort. */
 final class SecPanel {
     private SecPanel() {}
 
@@ -47,21 +47,30 @@ final class SecPanel {
         return build(issuers, folder, Statements.TAGS);
     }
 
+    @FunctionalInterface
+    private interface Reader {
+        String read(String cik, Map<String, Statements> originals) throws IOException;
+    }
+
     private static List<Observation> build(Map<String, Issuer> issuers, Path folder,
                                            Map<String, Statements.Metric> tags) throws IOException {
+        return build(issuers, 2015, (cik, originals) -> CompanyFacts.read(folder, cik, originals, tags));
+    }
+
+    private static List<Observation> build(Map<String, Issuer> issuers, int firstYear, Reader reader) throws IOException {
         var panel = new ArrayList<Observation>();
         for (var entry : issuers.entrySet()) {
             var issuer = entry.getValue();
             var chosen = new TreeMap<Integer, Filing.Choice>();
             var originals = new HashMap<String, Statements>();
-            for (int year = 2015; year <= 2025; year++) {
+            for (int year = firstYear; year <= 2025; year++) {
                 var end = java.time.LocalDate.of(year, 12, 31);
                 var choice = Filing.select(issuer.filings.values().stream().filter(f -> f.report().equals(end)).toList());
                 chosen.put(year, choice);
                 if (choice.status().equals("original"))
                     originals.put(choice.filing().accession(), new Statements(choice.filing()));
             }
-            String received = CompanyFacts.read(folder, entry.getKey(), originals, tags);
+            String received = reader.read(entry.getKey(), originals);
             chosen.forEach((year, choice) -> {
                 var values = choice.status().equals("original")
                         ? originals.get(choice.filing().accession()) : new Statements(null);
@@ -78,9 +87,23 @@ final class SecPanel {
     static void run(Path index, Path folder, PrintStream out, boolean cash) throws IOException {
         // Finish every input and receipt check before writing any observations.
         var panel = build(read(index), folder, cash ? Statements.CASH_TAGS : Statements.TAGS);
-        var csv = new CSVPrinter(out, CSVFormat.RFC4180);
         List<Statements.Metric> columns = cash ? List.of(INVENTORY, RECEIVABLES, PAYABLES)
                 : List.of(REVENUE, PROFIT, ASSETS, OCF, RD);
+        write(panel, columns, out);
+    }
+
+    static void bulk(Path index, Path folder, PrintStream out) throws IOException {
+        var issuers = read(index);
+        List<Observation> panel;
+        try (var archive = new BulkFacts(folder)) {
+            panel = build(issuers, 2016, archive::read);
+        }
+        write(panel, List.of(PROFIT, ASSETS, OCF, INVENTORY, RECEIVABLES, PAYABLES), out);
+    }
+
+    private static void write(List<Observation> panel, List<Statements.Metric> columns,
+                              PrintStream out) throws IOException {
+        var csv = new CSVPrinter(out, CSVFormat.RFC4180);
         var header = new ArrayList<>(List.of("cik", "sic", "audit", "year", "status", "amendments",
                 "accession", "filed", "accepted", "received"));
         for (var metric : columns) header.add(metric.name().toLowerCase(java.util.Locale.ROOT));

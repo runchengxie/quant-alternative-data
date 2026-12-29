@@ -32,7 +32,7 @@ export const copy={
       title:'Does less inventory mean more cash?',
       deck:'Lower inventories and receivables added almost $6.6 billion to Lenovo’s operating cash. Falling payables and related items more than offset both gains. Trace all three adjustments in the annual reports.',
       firms:'Read the cash flow statements',
-      forecast:'Mainland China · In six cash forecasts, the sum beat the separate items →',
+      forecast:'US cash forecasts · Six years, 2,577 company-years and a near tie →',
       caption:'Lenovo · Year to March 2023 · USD million',
       labels:['Inventory','Receivables etc.','Payables etc.','Combined']
     },
@@ -63,7 +63,7 @@ export const copy={
       title:'库存少了，现金就多了吗？',
       deck:'联想的存货和应收等项目减少，释放了近 66 亿美元。但应付等项目也在减少。三项合起来，反倒占用了 2.28 亿美元。',
       firms:'查看各公司的现金流',
-      forecast:'预测次年现金流，沪深六次检验都是合计更准 →',
+      forecast:'用美股另外 2,577 条公司年度记录再算，明细和合计几乎打平 →',
       caption:'联想集团 · 截至 2023 年 3 月的一年 · 亿美元',
       labels:['存货','应收等','应付等','三项合计']
     },

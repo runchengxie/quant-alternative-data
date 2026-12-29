@@ -1,5 +1,6 @@
 """Optional independent check. Run on the same private accounts.csv with pandas and NumPy."""
 import argparse
+from collections import Counter
 import csv
 import json
 from pathlib import Path
@@ -40,7 +41,7 @@ def check_prices(formed, score, year):
     return dict(year=year,check=result)
 
 
-def calculate(path):
+def calculate(path, *, frequencies=None):
     records = pd.read_csv(path, dtype=str, keep_default_na=False)
     for field in ("ocf","profit","assets",*TRIO,"next_ocf","next_assets"):
         records[field] = pd.array([int(x) if x else None for x in records[field]],dtype="Int64")
@@ -51,6 +52,7 @@ def calculate(path):
     output, stress = [], []
     for name, sample in data.items():
         archive = {}
+        scored = Counter()
         for y, cohort in sample.groupby("year",sort=True):
             year = int(y)
             known = cohort.dropna(subset=TRIO)
@@ -71,6 +73,7 @@ def calculate(path):
                 target = (paired.next_ocf/paired.next_assets).astype(float)
                 Y = scaled(target.to_frame(name="outcome"))
                 if len(past)>=2:
+                    scored.update(paired.index.get_level_values("symbol"))
                     train = pd.concat([archive[t] for t in past]).to_numpy()
                     design = X.loc[paired.index].to_numpy()
                     fitted = {}
@@ -84,6 +87,9 @@ def calculate(path):
                         stress.append(check_prices(formed,fitted["split"]-fitted["base"],year))
                 archive[year] = X.loc[paired.index].join(Y)
             output.append(record)
+        if frequencies is not None and scored:
+            frequencies[name] = dict(issuers=len(scored), pairs=scored.total(),
+                                     years_per_issuer=dict(sorted(Counter(scored.values()).items())))
     return output, stress
 
 
@@ -91,8 +97,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("accounts",type=Path)
     parser.add_argument("--stress",type=Path,help="Compare against the private price check")
+    parser.add_argument("--issuers",action="store_true",help="Print counts by number of scored years instead of errors")
     args = parser.parse_args()
-    rows, sensitivity = calculate(args.accounts)
+    frequencies = {}
+    rows, sensitivity = calculate(args.accounts, frequencies=frequencies)
     if args.stress:
         observed = json.loads(args.stress.read_bytes())
         for a,b in zip(observed,sensitivity,strict=True):
@@ -108,6 +116,9 @@ def main():
                     if not (left[key]==val or (val is not None and left[key] is not None and
                                                np.isclose(left[key],val,atol=1e-12,rtol=0))):
                         raise ValueError("Different cost or missing-exit result")
+    if args.issuers:
+        print(json.dumps(frequencies))
+        return
     writer = csv.DictWriter(sys.stdout,COLUMNS)
     writer.writeheader()
     writer.writerows(rows)

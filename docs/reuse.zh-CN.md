@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 29 日
 
+### 美股现金流预测换一批公司复算
+
+已有的 [SEC 批量档案](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)覆盖了[另选的公司](sec-cash.zh-CN.md)。沿用 12 月 28 日核对过的 [EdgarTools 6.7.0](https://pypi.org/project/edgartools/6.7.0/)（MIT，今天用已安装版本离线复算）和它的 Companyfacts 解析器。没有逐家请求或另写下载器。用同一份申报目录和压缩包核对 325,860 个字段位置，含缺项，全部与 Java 一致。两边都依赖同一份目录和事后行业代码。沿用 Java 检查压缩包、选择原始申报和拟合模型，EdgarTools 独立核对取数。问题参考 [Barth、Cram 和 Nelson（2001）](https://www.gsb.stanford.edu/faculty-research/publications/accruals-prediction-future-cash-flows)，检验目标和样本另定。未收入第三方原始数据或代码。
+
 ### 核对留存的台湾公告
 
 继续用[每日采集程序](../src/quant_alternative_data/collection/tw_daily.py)核对完整事件标识，用 [SQLite 只读模式](https://www.sqlite.org/uri.html)检查索引。随 Python 维护的 [HTMLParser](https://docs.python.org/3/library/html.parser.html)（[PSF 许可证](https://docs.python.org/3/license.html)）可解码上市公司表单中的可见单元格。[Beautiful Soup 4.15.0](https://pypi.org/project/beautifulsoup4/4.15.0/)（MIT，2026 年 6 月 7 日）提供文档树查询。两个工具都无法推断最初的收取时间。固定格式用标准库并检查表格结构即可。源端改版后再验证。工具许可不授予数据访问或再发布权。

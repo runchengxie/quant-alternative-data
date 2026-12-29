@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 29 December 2026
 
+### US cash forecasts beyond the pilot
+
+The [SEC bulk archives](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) already covered the [additional issuers](sec-cash.md). Reused the 28 December review of [EdgarTools 6.7.0](https://pypi.org/project/edgartools/6.7.0/) (MIT, version installed and rerun offline today) and its Companyfacts parser. No per-issuer requests or second downloader. The independent check expanded to 325,860 positions, including missing tags. All matched Java on the same index and ZIP. Both paths depend on that index and later industry codes. Retain Java for ZIP identity, original filing selection and the existing regression, and keep EdgarTools as a separate check. The study borrows the question from [Barth, Cram and Nelson (2001)](https://www.gsb.stanford.edu/faculty-research/publications/accruals-prediction-future-cash-flows), with a different target and sample. No third-party raw data or code included.
+
 ### Checking saved TWSE disclosures
 
 Reuse the [daily normalizer](../src/quant_alternative_data/collection/tw_daily.py) for full event identity and [SQLite read-only mode](https://www.sqlite.org/uri.html) for the index. [Python HTMLParser](https://docs.python.org/3/library/html.parser.html) ships with the supported Python runtime ([PSF license](https://docs.python.org/3/license.html)). It decodes visible cells in the listed-company forms. [Beautiful Soup 4.15.0](https://pypi.org/project/beautifulsoup4/4.15.0/) (MIT, June 7, 2026) adds tree navigation. Neither parser can infer a receipt time. The saved forms only need the standard library and explicit layout checks. Retest if the source changes. No additional data rights follow.

@@ -74,7 +74,7 @@ def outcome(r, published, cash, assets):
         r.update(next_date=published, next_ocf=cash, next_assets=assets)
 
 
-def us_rows(panel, tags):
+def us_rows(panel, tags, *, window=WINDOW, joint=()):
     def index(records):
         result = {(r["cik"], int(r["year"])): r for r in records}
         if len(result) != len(records):
@@ -83,7 +83,7 @@ def us_rows(panel, tags):
 
     main, extra = index(panel), index(tags)
     issuers = {r["cik"] for r in panel}
-    if not issuers or main.keys() != extra.keys() or set(main) != {(c,y) for c in issuers for y in WINDOW}:
+    if not issuers or main.keys() != extra.keys() or set(main) != {(c,y) for c in issuers for y in window}:
         raise ValueError("Incomplete US grid")
     fixed = {}
     for key, report in main.items():
@@ -94,7 +94,7 @@ def us_rows(panel, tags):
             raise ValueError("Inconsistent US cohort")
     primary = [r for r in panel if r["audit"] == "verified"]
     counts = Counter(r["accession"] for r in primary if r["accession"])
-    shared = {r["cik"] for r in primary if counts[r["accession"]] > 1}
+    shared = set(joint) | {r["cik"] for r in primary if counts[r["accession"]] > 1}
     result = []
     for (cik, year), current in sorted(main.items()):
         if current["audit"] != "verified" or year not in YEARS:

@@ -6,6 +6,10 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 从 SEC 压缩包到六次年度检验
+
+运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=BulkFactsTest,CashForecastTest test`。先看 [BulkFacts](../src/java/src/main/java/filings/us/BulkFacts.java) 怎样核对整份压缩包，再看 [SecPanel](../src/java/src/main/java/filings/us/SecPanel.java) 在缺年报时怎样保留一行。一个虚构的发行人为什么能得到十行结果，却没有一次预测评分？在[复算说明](sec-cash.zh-CN.md)里对照 `us-sec … --bulk-cash` 和 `cash-forecast … --us-only` 各自做了哪一步。
+
 ## 一次会计变更，为什么会影响两次比较？
 
 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=InventoryAuditTest test`。在 [InventoryAudit](../src/java/src/main/java/filings/inventory/InventoryAudit.java) 里沿着政策变更前后各查一份年报。改用平均库存时，为什么还要多查一年？用 Python [独立复算 40 份报告](inventory.zh-CN.md)。
