@@ -1,0 +1,24 @@
+{
+  "plan": "7d7e63e68c25d80efb9d51e7963d7c1a7ceb96fdc03176f2fdba6d66c4656a5c",
+  "source": {
+    "saved": "b2046fa70669321e83708d3ae474f455e7229e50faee7a17feaeb9aadb21d58f",
+    "fresh": "0b3bb5c4573f47d8bbe57708d9def9bd91e92f06c1f39a1ac4dedb6dec6830c2"
+  },
+  "layouts": {
+    "development-saved": "82004d24b85516f91cc875a8655d9699539209a514c493ff3e2b3d5f58972cb7",
+    "development-fresh": "0b3bb5c4573f47d8bbe57708d9def9bd91e92f06c1f39a1ac4dedb6dec6830c2",
+    "evaluation-saved": "39b0c3497df6d745e4687a82753a34dc4e3d816e6bfbb1b9195be8c5317817da"
+  },
+  "snapshots": "b9333508c7f6b8a6a95e4fef9ded8bd45db0c09b1a7988ffaf7bbdf9e23784bd",
+  "windows": {
+    "development": {
+      "notes": "d8be0658bfd656b37eed80cd00ff29ca59f926f4dbd7585d3f4254dd5506cf65",
+      "costs": "f00b27252d495af1203e427d237d071f83f3bdc565383f8f662dfe325026042d",
+      "assets": "e84c59b38049067976a3cce74cf894f2d7ffd33f36608c236cbc43455fb151d2"
+    }
+  },
+  "development": {
+    "saved": "cfabd5e85e10ec00c3e92c9675e7656e912f23fb603ecf0553a061b1a521fe22",
+    "fresh": "e7ca3d8d3f46cf8dc49c24df47ecbc52ae11e53679002c4ac1d3af92c24c5977"
+  }
+}

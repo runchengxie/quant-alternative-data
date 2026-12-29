@@ -12,6 +12,11 @@ from tests.test_revenue_pairs import RECEIPT, TEXT, filing
 
 
 class AlternateReadingTest(unittest.TestCase):
+    def test_cli_has_the_completed_page_manifest_digest(self):
+        from src.quant_alternative_data.paths import REVENUE_CONTINUATIONS
+        pins = json.loads(REVENUE_CONTINUATIONS.read_bytes())
+        self.assertRegex(pins.get("complete", ""), "^[a-f0-9]{64}$")
+
     def setUp(self):
         self.ref = RECEIPT | dict(pages="13")
         self.win = dict(sha256=self.ref["sha256"], first=12, last=13)
