@@ -44,6 +44,11 @@
     <section id="pair-study" hidden>
       <h2 id="pair-heading"></h2>
       <p id="pair-lead"></p>
+      <div class="pair-options">
+        <label><input type="checkbox" id="join-pages" aria-controls="pair-bars pair-result"><span id="join-label"></span></label>
+        <label><input type="checkbox" id="limit-date" aria-controls="pair-bars pair-result"><span id="date-label"></span></label>
+      </div>
+      <p id="pair-result" role="status"></p>
       <div class="spread">
         <figure>
           <div id="pair-bars" class="evidence" role="table" aria-labelledby="pair-heading" aria-describedby="pair-note"></div>
@@ -53,6 +58,7 @@
           <div id="pair-aside" class="rubric"></div>
           <div id="pair-flags"></div>
           <a id="pair-method"></a>
+          <p><a id="join-method"></a></p>
           <p><a id="business-link"></a></p>
         </aside>
       </div>

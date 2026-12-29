@@ -25,8 +25,8 @@ public final class StatementAudit {
 
     public static final String HELP =
             "java -jar filing-audit.jar cn-statements MANIFEST.csv LAYOUT_DIR "
-                    + "[--revenue-parts | --revenue-columns | --page-readings READINGS.csv]";
-    private enum Output { CURRENT, PARTS, COLUMNS }
+                    + "[--revenue-parts | --revenue-columns | --revenue-continuations | --page-readings READINGS.csv]";
+    private enum Output { CURRENT, PARTS, COLUMNS, CONTINUATIONS }
     private static final List<String> FIELDS = List.of(
             "sha256", "layout_sha256", "field", "status", "page", "line",
             "heading_page", "columns", "scale", "amount", "step");
@@ -77,6 +77,7 @@ public final class StatementAudit {
                 case CURRENT -> FIELDS;
                 case PARTS -> RevenueParts.HEADER;
                 case COLUMNS -> RevenueColumns.HEADER;
+                case CONTINUATIONS -> RevenueColumns.WINDOW_HEADER;
             });
         try (var in = Files.newBufferedReader(manifest);
                 var records = INPUT.parse(in)) {
@@ -97,8 +98,10 @@ public final class StatementAudit {
                     throw new IllegalArgumentException("Invalid or duplicate receipt");
                 int pages = Integer.parseInt(record.get("pages"));
                 String text = layout(folder, id, layoutId, pages);
-                if (mode == Output.COLUMNS) {
-                    RevenueColumns.read(text, Integer.parseInt(fiscal)).print(csv, id, layoutId);
+                if (mode == Output.COLUMNS || mode == Output.CONTINUATIONS) {
+                    boolean pagesAllowed = mode == Output.CONTINUATIONS;
+                    RevenueColumns.read(text, Integer.parseInt(fiscal), pagesAllowed)
+                            .print(csv, id, layoutId, pagesAllowed);
                     continue;
                 }
                 var results = Layout.extract(text, Integer.parseInt(fiscal));
@@ -147,6 +150,7 @@ public final class StatementAudit {
         Output mode = Output.CURRENT;
         if (args.length == 4 && args[3].equals("--revenue-parts")) mode = Output.PARTS;
         if (args.length == 4 && args[3].equals("--revenue-columns")) mode = Output.COLUMNS;
+        if (args.length == 4 && args[3].equals("--revenue-continuations")) mode = Output.CONTINUATIONS;
         boolean readings = args.length == 5 && args[3].equals("--page-readings");
         if (args.length != 3 && mode == Output.CURRENT && !readings) {
             err.println(HELP);

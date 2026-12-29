@@ -55,6 +55,7 @@ export const library = {
   filings: ['filings','Filing index', '公告索引', 'SEC 巨潮 cninfo XBRL'],
   reading: ['reading.html','Reading a filing','读年报','Operating revenue total 营业总收入 营业收入 合并 费用 正负号 括号'],
   pairMethods: ['revenue-pairs','Checking revenue across reports','跨年核对营业收入','779 950 263 31 两年比较数 Java 财年 adjustment'],
+  joinMethods: ['revenue-continuations','Revenue across page breaks','跨页年报与披露日核对','合并利润表 读数冲突 跨页 原报 参考日期 Java PDFBox Poppler'],
   recovery: ['statement-recovery','Second pass on statements','重查报表缺口','Java 结构化数据 报表核对 OCR 原件 研发费用'],
   parse: ['parser-benchmark','Statement checks', '三表核对', '解析 PDF 资产负债表 现金流量表 结构化数据'],
   original: ['research-panel', 'Coverage audit', '年报覆盖复算', '样本 年报 口径'],

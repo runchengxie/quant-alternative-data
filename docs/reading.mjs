@@ -1,6 +1,7 @@
 import {reports, example, articleLink, sourceLink, difference, money, groups, sample, same, table, beforeTable, followUp} from './reading-model.mjs';
 import {copy,pairText} from './reading-copy.mjs';
 import {pairStudy as pairCounts} from './revenue-pairs.mjs';
+import {screens,size} from './revenue-sensitivity.mjs';
 import {comparisons,comparison,change,compareLink,timeline,passes} from './comparatives.mjs';
 import {annotate} from './annotations.mjs';
 import {topic} from './library.mjs';
@@ -40,9 +41,24 @@ function progress(record,lang,item) {
 
 function pairStudy(lang) {
   const t=pairText[lang],s=pairCounts, n=x=>x.toLocaleString(lang);
-  const total=values=>values.reduce((a,b)=>a+b,0);
+  const view=screens(new URLSearchParams(location.search));
+  const {numeric,screened}=view.stages;
   el('pair-heading').textContent=t.study;
-  el('pair-lead').textContent=t.summary(n(s.pairs),n(total(s.stages.numeric)),n(s.stages.numeric[2]));
+  el('pair-lead').textContent=t.summary(n(s.pairs),n(size(s.stages.numeric)),n(s.stages.numeric[2]));
+  el('join-label').textContent=t.join;
+  el('date-label').textContent=t.atDate;
+  el('pair-result').textContent=t.result(n(size(numeric)),n(numeric[2]),n(size(screened)),n(screened[2]));
+  for(const [id,key,value,enabled] of [['join-pages','pages','joined',view.joined],['limit-date','record','dated',view.dated]]) {
+    const input=el(id);
+    input.checked=enabled;
+    input.onchange=()=>{
+      const url=new URL(location.href);
+      if(input.checked) url.searchParams.set(key,value);
+      else url.searchParams.delete(key);
+      history.replaceState(history.state,'',url);
+      pairStudy(lang);
+    };
+  }
   const line=make('div');
   const cell=(kind,text,role)=>{
     const node=make(kind,text);
@@ -55,24 +71,28 @@ function pairStudy(lang) {
   spacer.setAttribute('aria-hidden','true');
   const [label,kept,diff]=t.keys.map(text=>cell('span',text,'columnheader'));
   line.append(label,spacer,kept,diff);
-  const bars=Object.values(s.stages).map((counts,i)=>{
+  const bars=Object.values(view.stages).map((counts,i)=>{
     const row=make('div'),track=make('span'),equal=make('i'),different=make('i');
     row.setAttribute('role','row');
     track.setAttribute('aria-hidden','true');
     equal.style.width=(100*(counts[0]+counts[1])/s.pairs)+'%';
     different.style.width=(100*counts[2]/s.pairs)+'%';
     track.append(equal,different);
-    row.append(cell('span',t.rows[i],'rowheader'),track,cell('b',n(total(counts)),'cell'),cell('b',n(counts[2]),'cell'));
+    row.append(cell('span',t.rows[i],'rowheader'),track,cell('b',n(size(counts)),'cell'),cell('b',n(counts[2]),'cell'));
     return row;
   });
   el('pair-bars').replaceChildren(line,...bars);
-  el('pair-note').replaceChildren(make('p',t.legend),make('p',t.rules));
+  el('pair-note').replaceChildren(make('p',t.legend),
+    make('p',t.extra(n(view.added),n(view.different),n(view.seen),n(view.seenChanges),n(view.confirmed))),
+    make('p',t.rules),make('p',t.rule));
   el('pair-aside').textContent=t.flags;
   const a=s.prompt;
   el('pair-flags').replaceChildren(make('p',t.detail(n(a.different[1]),n(a.equal[0]+a.rounded[0]),
     n(a.different[2]+a.rounded[2]+a.equal[2]))),make('p',t.caution));
   el('pair-method').textContent=t.methods;
   el('pair-method').href=topic('pairMethods',lang).href;
+  el('join-method').textContent=t.joinMethods;
+  el('join-method').href=topic('joinMethods',lang).href;
   const next=topic('business',lang);
   el('business-link').textContent=next.name+' →';
   el('business-link').href=next.href;

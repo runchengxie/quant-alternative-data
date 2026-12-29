@@ -113,6 +113,10 @@ footer{border-top:1px solid var(--ink);padding-top:24px}
 #minimum-note{margin:0;color:var(--muted);font-size:14px}
 #pair-study h2{margin:0;font-size:clamp(25px,3vw,34px)}
 #pair-lead{max-width:46em}
+.pair-options{display:flex;gap:2px 24px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:4px 0;font:15px/1.4 var(--sans)}
+.pair-options label{display:flex;align-items:center;min-height:42px;cursor:pointer}
+.pair-options input{flex:none;margin:0 9px 0 0;width:17px;height:17px;accent-color:var(--link)}
+#pair-result{font:600 16px/1.55 var(--sans);font-variant-numeric:tabular-nums}
 #pair-study .spread{margin:22px 0 0}
 #pair-study figure{margin:0}
 #pair-study figcaption{margin-top:14px}

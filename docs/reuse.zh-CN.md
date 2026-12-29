@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 29 日
 
+### 同一批原件，换一套 PDF 工具再读
+
+[跨页核对](revenue-continuations.zh-CN.md)用 [Apache PDFBox 3.0.8](https://pdfbox.apache.org/download.html)（Apache-2.0，2026 年 7 月 11 日）在隔离环境重读原页。Java 继续读 Poppler 26.12.0 的版面。1,662 份同页报告的两列数字完全一致，102 份跨页报告中有 93 份两套结果一致。两边共用选定的页码，仍需独立复核。暂不增加其他表格库。运行前核对[官方指纹](https://downloads.apache.org/pdfbox/3.0.8/pdfbox-app-3.0.8.jar.sha512)，仓库不含 Java 运行环境和 JAR。
+
 ### 主营和其他业务的毛利
 
 沿用站内[年份播放](playback.mjs)和[报表对照](comparatives.mjs)的日期约束。按 [Novy-Marx 的论文](https://www.nber.org/papers/w15940)提出问题，在[单一公司案例](business-mix.zh-CN.md)中固定年末总资产，更换毛利口径。单项核验沿用 Poppler 26.12.0，又用 [Apache PDFBox 3.0.8](https://pdfbox.apache.org/download.html)（Apache-2.0，2026 年 7 月 11 日发布）从相同文件复读指定页。两种工具能对照数字，不能判断两张表的业务分类是否相同。本页不分发解析器或原件。

@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 29 December 2026
 
+### Reading the same reports with two PDF engines
+
+The [continuation check](revenue-continuations.md) used [Apache PDFBox 3.0.8](https://pdfbox.apache.org/download.html) (Apache-2.0, 11 July 2026) to extract text from the original pages in isolation. Keep the Java reader on Poppler 26.12.0 layouts. The second engine reproduced both cells on 1,662 single-page reports and agreed on 93 of 102 split cases. It shares the page selection, so keep the independent review request. No new table library needed. The [official digest](https://downloads.apache.org/pdfbox/3.0.8/pdfbox-app-3.0.8.jar.sha512) is checked before reading. No runtime or JAR ships here.
+
 ### Gross profit by business line
 
 Reused the site’s [playback](playback.mjs) and the date boundaries from [paired filings](comparatives.mjs). The [one-company study](business-mix.md) uses [Novy-Marx’s question](https://www.nber.org/papers/w15940) to compare two numerators over the same group assets. Kept Poppler 26.12.0 and used [Apache PDFBox 3.0.8](https://pdfbox.apache.org/download.html) (Apache-2.0, released 11 July 2026) to re-read selected pages from the identical PDFs. Two readers can check amounts but cannot resolve differences in business definitions. No PDF software or original files are redistributed.

@@ -20,6 +20,8 @@ COMMANDS = {
     "annual-windows": "evaluation.windows",
     "revenue-scan": "evaluation.receipts",
     "revenue-pairs": "evaluation.revenue_pairs",
+    "revenue-pages": "evaluation.revenue_pages",
+    "revenue-continuations": "evaluation.revenue_continuations",
     "parser-benchmark": "evaluation.benchmarks.cli",
     "income-check": "evaluation.income_check",
     "decade": "evaluation.decade",

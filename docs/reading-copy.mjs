@@ -206,26 +206,36 @@ export const copy = {
 export const pairText={
   en:{
     study:'What happens when we read both annual reports?',
-    summary:(all,usable,changed)=>'We started with '+all+' A-share codes with FY2024 and FY2025 reports. Two readers agreed on both columns for '+usable+' pairs. In '+changed+' of those, the next report gave a different revenue figure for FY2024.',
+    summary:(all,usable,changed)=>'We started with '+all+' A-share codes with FY2024 and FY2025 reports. On the first pass, two readers agreed on both columns for '+usable+' pairs. In '+changed+' of those, the next report gave a different revenue figure for FY2024.',
     keys:['Evidence required','Pairs','Differ'],
     rows:['Both readers agree','Currency confirmed','Same registered issuer¹','Stable listing and name²','Dated figures agree³','Both download receipts'],
     legend:'Each row keeps a subset of the one above it. Hatched marks show equal amounts. Solid marks show differences.',
     rules:'¹ Both reports give the same corporate ID and name. The name also matches the listing record. ² No recorded name change between filings and no exit before the later report. ³ The original and comparative figures each match their own dated reference.',
-    flags:'Does the adjustment box catch it?',
-    detail:(miss,other,unknown)=>'Among pairs with readable numbers, '+miss+' change came with a “No”. In '+other+' pairs marked “Yes”, revenue stayed the same. The question also covers other accounting figures. We could not classify '+unknown+' responses.',
+    join:'Include tables split across two pages',
+    atDate:'Ignore later updates to each original figure',
+    result:(read,changes,kept,remaining)=>'Revenue differs in '+changes+' of '+read+' readable pairs. After matching dated records, '+remaining+' of '+kept+' pairs differ.',
+    extra:(added,diff,seen,seenChanges,confirmed)=>'We checked '+confirmed+' of the original pairs with a second PDF engine. Reading across page breaks adds '+added+' pairs, with '+diff+' differences. We had already inspected '+seen+' of these pairs and seen '+seenChanges+' difference.',
+    rule:'The date option changes only which original records may conflict. We always check the comparative against its own publication date. Neither choice establishes when an investor first had access.',
+    flags:'What did the box say in the first sample?',
+    detail:(miss,other,unknown)=>'On the first pass, '+miss+' change came with a “No”. In '+other+' pairs marked “Yes”, revenue stayed the same. The question also covers other accounting figures. We could not classify '+unknown+' responses.',
     caution:'This archive favors recent filers. Counts reflect what we could verify in saved copies. A retrieval receipt cannot tell us when the market first saw a number.',
-    methods:'Sample, checks and original pages ↗'
+    methods:'Sample, checks and original pages ↗',joinMethods:'Page breaks and dates ↗'
   },
   zh:{
-    study:'把两份年报放在一起对照，会看到多少差异？',
-    summary:(all,usable,changed)=>'我们从同时有 2024 和 2025 年报的 '+all+' 个 A 股代码开始。两套程序都能读出本年和上年两列，且读数一致的有 '+usable+' 对。其中 '+changed+' 对年报里，2024 年的营业收入前后不同。',
+    study:'年报里的上年收入，和原报一致吗？',
+    summary:(all,usable,changed)=>'我们对照了 '+all+' 个 A 股代码的 2024 和 2025 年报。第一遍，两套程序都能读全、读数也一致的有 '+usable+' 对。其中 '+changed+' 对的 2024 年营业收入前后不同。',
     keys:['逐步增加核对条件','剩余','有差异'],
-    rows:['两套程序读数一致','币种有明文依据','核实发行人¹','期间未更名或退市²','与外部披露记录相符³','两份均有下载回执'],
+    rows:['两套程序读数一致','币种有明文依据','核实发行人¹','期间未更名或退市²','披露日金额相符³','两份均有下载回执'],
     legend:'每一行都从上一行继续筛选。斜线表示金额相同，实色表示有差异。',
     rules:'¹ 两份年报的公司全名和统一社会信用代码相同，名称也与证券主表一致。² 两次披露间未查到证券简称变更，第二份报告披露前未退市。³ 原报、次年报和比较数分别与各自日期的记录核对。',
-    flags:'只看调整勾选框够吗？',
-    detail:(miss,other,unknown)=>'能读出两份年报的样本里，'+miss+' 对勾了「否」但收入变了。另有 '+other+' 对勾了「是」，收入却没变。这道题也涵盖其他会计数据。还有 '+unknown+' 对没能辨认勾选结果。',
+    join:'计入跨页读出的年报',
+    atDate:'核对原报时排除后来更新的本年数',
+    result:(read,changes,kept,remaining)=>'读全的 '+read+' 对中有 '+changes+' 对收入不同。再核对披露日的金额，留下的 '+kept+' 对中有 '+remaining+' 对不同。',
+    extra:(added,diff,seen,seenChanges,confirmed)=>'另一套 PDF 工具复现了原样本 '+confirmed+' 对的读数。接上跨页的表格，多读出 '+added+' 对，其中 '+diff+' 对收入不同。定规则前已看过 '+seen+' 对，其中 '+seenChanges+' 对收入不同。',
+    rule:'勾选日期选项后，核对原报时忽略披露日更晚的本年数。次年报里的上年数仍按次年披露日核对。',
+    flags:'原样本里，调整栏怎么勾的？',
+    detail:(miss,other,unknown)=>'原样本中，'+miss+' 对勾了「否」但收入变了。另有 '+other+' 对勾了「是」，收入却没变。这道题也涵盖其他会计数据。还有 '+unknown+' 对没能辨认勾选结果。',
     caution:'样本偏向近年仍在披露的公司。下载回执只能证明我们何时取到文件，无法确定市场最早何时见到这个数字。',
-    methods:'查看样本、核对方法与年报原页 ↗'
+    methods:'查看样本、核对方法与年报原页 ↗',joinMethods:'跨页读表与日期核对 ↗'
   }
 };
