@@ -135,7 +135,7 @@ function render(){
     ...[korea.coverage[r.year].status.ok,r.formed,r.scored,r.same,r.different,r.missing].map(count)]));
   write('detail-link',t.detail+' ↗');
   $('detail-link').href=topic('koreaMethods',lang).href;
-  document.querySelector('.pages').replaceChildren(...['cashForecast','investing','cashCases','international','overview'].map(id=>{
+  document.querySelector('.pages').replaceChildren(...['profitRanks','cashForecast','investing','cashCases','international','overview'].map(id=>{
     const item=topic(id,lang);
     return Object.assign(el('a',item.name),{href:item.href});
   }));

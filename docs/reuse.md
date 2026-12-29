@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 29 December 2026
 
+### When the two lists overlap
+
+For [profitability ranks](profit-ranks.md) we checked [Open Source Asset Pricing](https://github.com/OpenSourceAP/CrossSection) on 29 December. The repository showed 1,362 commits and a GPL-2.0 license. Its Python and R workflow and data access assumptions suit signal and portfolio replication. Keep it for a later price comparison. This question needs paired selection weights and incomplete operating results on three frozen panels.
+
+We checked [wmwm 1.0.0](https://cran.r-project.org/web/packages/wmwm/wmwm.pdf), published 27 July 2024 under MIT with a license file, and [Zeng, Adams and Bodenham](https://arxiv.org/abs/2403.15327). That two-sample test addresses missing ranks. Our companies can sit on both lists, sharing one outcome and fractional places at tied cutoffs. We need attainable differences in mean rank. Reuse the local cohort readers, fractional ranks, Java QR solver, timeline and chart styles. Add only the paired selection and bounds in both languages. No new runtime dependency or hypothesis test.
+
 ### Earnings ranks from Korean annual files
 
 On 29 December we checked the [English DART batch archive](https://engopendart.fss.or.kr/disclosureinfo/fnltt/dwld/main.do), [OpenDartReader](https://github.com/FinanceData/OpenDartReader), [dart-fss](https://github.com/josw123/dart-fss) and [opendart-reader for the JVM](https://github.com/aaron-jang/opendart-reader). The three clients showed MIT licenses and histories of 99, 431 and 32 commits respectively at review. Those counts describe the repositories, not guarantees of ongoing support. The archive was already local. An API client would add network and credential handling without reproducing these receipt-bound files. Use Python’s ZIP reader, the existing [cohort rules](../src/quant_alternative_data/evaluation/decade.py), Commons CSV and the shared Java rank and QR methods. The earlier ledger and the new reader agree on 17,785 triples on identical inputs. Keep [cash evidence](kr-cash.md) separate from original-filing tests. Reconsider the clients if authenticated first-release records become available. Code licenses do not grant redistribution rights to disclosures.

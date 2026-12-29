@@ -6,6 +6,10 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 两份名单都没选中的公司，也能改变结论吗？
+
+运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=ProfitRanksTest test`。从[并列入选和次年结果缺失的例子](../src/java/src/test/java/filings/model/ProfitRanksTest.java)开始。在 [ProfitRanks](../src/java/src/main/java/filings/model/ProfitRanks.java) 里跟着分数权重往下读，看看 `extreme` 每一步有哪些选择。对同一批排名，比较动态规划和[逐对计算](profit-ranks.zh-CN.md)的结果。
+
 ## 公司第二年改了名，第一年的预测会变吗？
 
 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=KoreaCashTest test`。从[模拟年报](../src/java/src/test/java/filings/kr/KoreaCashTest.java)入手，跟着 [KoreaCash](../src/java/src/main/java/filings/kr/KoreaCash.java) 筛选同行、计算并列名次，再逐年训练。有一道题把次年的公司名改了。第一年的名单没变，要求同名能给 39 家评分，只要求同代码能给 40 家评分。另一道题让往年的利润全都一样。即使最后一年的排名相关系数是 1，模型从以前的数据里也学不到这层关系。有本地档案可按[离线步骤](kr-cash.zh-CN.md)复算。

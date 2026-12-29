@@ -4,6 +4,10 @@
 
 The cash signal has the same direction in the Chinese and US retrospective comparisons. Neither sample establishes live alpha. Do not pool coefficients, issuer counts or currencies. The Hong Kong cases test accounting definitions only.
 
+## Lower error and better selection
+
+The [same top-fifth test](profit-ranks.html?year=mean#en) improved forecast accuracy every year in all three markets. Only China A had a positive six-year mean change in selected profitability under every placement of missing results. The [FY2024 exception](profit-ranks.md) shows why a better average forecast can still produce a slightly worse list. No stock returns enter this comparison.
+
 ## Korea · ten annual exports per statement
 
 The [Korean study](kr-cash.html#en) uses the same cash-minus-profit question on local consolidated accounts. A forecast based on profit alone missed next year’s adjusted rank by 16.867 points. Adding cash less profit cut that error by 0.218 and adding cash directly cut it by 0.473. The [six annual comparisons](kr-cash.md) use a narrower baseline than the mainland study, which also adjusts for market variables. Comparing the sizes of the reductions across markets would conflate the question with the starting model. We have no full series of filing vintages for Korea.

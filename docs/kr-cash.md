@@ -4,6 +4,8 @@
 
 Operating cash flow improved a forecast of next year’s profitability rank in all six Korean tests. In the main sample, adding cash flow to current earnings reduced mean absolute error from 16.867 to 16.394 percentage points. First subtracting earnings from cash reduced it to 16.649. A small difference in the ranking of reported earnings tells us little about stock returns. A trading test would need dated originals, investable prices and exits.
 
+The [three-market comparison](profit-ranks.html?market=KR&year=mean#en) reproduces these Korean forecast errors and tests the highest fifth in each industry. Missing results can reverse the difference in selected profitability.
+
 ## Why the two cash forecasts differ
 
 Take three totals from the consolidated accounts. Let A be year-end assets, P net profit or loss, C operating cash flow. The baseline uses P/A. Add either (C−P)/A, the original question about cash backing, or C/A, a check on how the subtraction affects the answer. The two sets of unranked variables span the same linear space. Here the model ranks the ratios first. The rank of a difference can change even when neither component changes rank. A fixed penalty also depends on the choice of inputs.

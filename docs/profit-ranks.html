@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="Compare next-year earnings ranks for the top fifth of each industry with and without operating cash flow in China, the US and Korea.">
+  <title>Better forecasts, better picks? · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="growth-plot.css">
+  <link rel="stylesheet" href="rank-chart.css">
+  <link rel="stylesheet" href="profit-ranks.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="profit-ranks.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <article>
+    <div class="rubric" id="rubric"></div>
+    <h1 id="title">Better forecasts, better picks?</h1>
+    <p id="answer"></p>
+    <section>
+      <h2 id="test"></h2>
+      <p id="protocol"></p>
+      <div id="selector">
+        <div><h3 id="market-name"></h3><div id="market"></div></div>
+        <div><h3 id="model-name"></h3><div id="model"></div></div>
+        <div><h3 id="lag-name"></h3><div id="lag"></div></div>
+      </div>
+      <div class="rank-paper">
+        <figure aria-labelledby="test" aria-describedby="read">
+          <div class="sub" id="unit"></div>
+          <div class="rank-chart" id="plot"></div>
+          <div class="scrub"><button type="button" id="play"></button>
+            <input type="range" min="0" max="6" step="1" id="seek"><output for="seek" id="year"></output>
+          </div>
+          <figcaption class="sub" id="read"></figcaption>
+          <p id="changed"></p>
+        </figure>
+        <aside class="detail" aria-live="polite" aria-atomic="true">
+          <h3 id="period"></h3>
+          <p id="coverage"></p>
+          <dl id="result"></dl>
+          <p id="switches"></p>
+          <strong id="verdict"></strong>
+          <p id="train"></p>
+        </aside>
+      </div>
+    </section>
+    <section>
+      <h2 id="mean"></h2>
+      <p id="answer-mean"></p>
+      <table id="comparison" aria-labelledby="mean"></table>
+      <p class="sub" id="averaging"></p>
+      <div class="rank-paper">
+        <div>
+          <h3 id="timing"></h3>
+          <table id="delay" aria-labelledby="timing"></table>
+          <p class="sub" id="timing-note"></p>
+        </div>
+        <aside class="detail"><h3 id="outlier"></h3><p id="leave"></p></aside>
+      </div>
+    </section>
+    <section>
+      <h2 id="unknown"></h2>
+      <div class="rank-paper">
+        <div>
+          <p id="fixed"></p><p id="share"></p>
+          <label for="shift" id="condition"></label>
+          <div class="scrub scenario">
+            <input type="range" min="0" max="50" step="1" id="shift">
+            <output for="shift" id="assumption"></output>
+          </div>
+          <p id="impact" aria-live="polite"></p>
+          <p class="sub" id="tip"></p>
+        </div>
+        <aside class="detail"><h3 id="recompute"></h3><p id="positions"></p><p id="spread"></p></aside>
+      </div>
+      <details><summary id="errors"></summary><p id="error-case"></p></details>
+    </section>
+    <section>
+      <h2 id="interpretation"></h2>
+      <p id="limits"></p>
+      <p id="data"></p>
+      <a id="methods"></a>
+    </section>
+  </article>
+  <footer><nav class="pages"></nav></footer>
+</main>
+</body>
+</html>

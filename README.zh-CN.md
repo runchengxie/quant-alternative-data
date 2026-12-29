@@ -2,6 +2,8 @@
 
 [English](README.md) · [打开互动图表](https://runchengxie.com/quant-alternative-data/#zh) · [半导体产业图谱](https://runchengxie.com/quant-alternative-data/industry.html#zh)
 
+预测更准，选得更好吗？[把经营现金流加进预测](https://runchengxie.com/quant-alternative-data/profit-ranks.html#zh)，沪深 A 股、美股和韩国的 18 次年度检验，平均误差都缩小了。可在 2024 财年的沪深 A 股样本里，新名单次年的盈利排名反而略低。[看每个行业怎么挑前两成](docs/profit-ranks.zh-CN.md)
+
 预测毛利，要不要去掉其他业务？在[212 家 A 股公司](https://runchengxie.com/quant-alternative-data/gross-profit.html#zh)里，保留它们，每百元资产平均少错约 9 分钱。能和同行比排名的 70 家里，有 62 家换了算法也没换名次。[看样本和算法](docs/gross-profit.zh-CN.md)
 
 库存多了，销售跟得上吗？[日股和港股五家公司](https://runchengxie.com/quant-alternative-data/inventory.html#zh)有 15 次库存金额和天数一起升。次年收入增长了 11 次，其中 8 次毛利率也没降。[看原表和算法](docs/inventory.zh-CN.md)

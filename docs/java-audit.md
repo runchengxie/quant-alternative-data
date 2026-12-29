@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Can a firm on neither list change the answer?
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=ProfitRanksTest test`. Start at [the tied cutoff and missing outcomes](../src/java/src/test/java/filings/model/ProfitRanksTest.java). In [ProfitRanks](../src/java/src/main/java/filings/model/ProfitRanks.java), follow the fractional weights, then the two choices at each step in `extreme`. Compare the dynamic program with [the pairwise calculation](profit-ranks.md) on the same rankings.
+
 ## Would a later change of name alter a forecast?
 
 Run `mvn -B -ntp -f src/java/pom.xml -Dtest=KoreaCashTest test`. Start with the [synthetic annual panel](../src/java/src/test/java/filings/kr/KoreaCashTest.java) and follow [KoreaCash](../src/java/src/main/java/filings/kr/KoreaCash.java) through peer selection, tied ranks and a rolling fit. One exercise changes the next company name. The current membership stays fixed, but the exact-name rule scores 39 companies and the code-only rule scores 40. Another makes all earlier profits identical. The last rank correlation reaches one while the earlier training pairs offer no way to learn that relationship. For a local archive follow [the paired offline procedure](kr-cash.md).

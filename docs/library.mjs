@@ -33,6 +33,8 @@ export const library = {
   cashForecast: ['cash-forecast.html','Forecasting next year’s operating cash','预测次年经营现金流','预测现金流 现金流预测 营运资金 加总 合计 存货 应收 应付 拆开 美国 沪深 排名 误差 美股 复验 明细 cash forecast working capital prediction inventory US replication SEC 10-K 2577'],
   korea: ['kr-cash.html','How much does cash tell us about earnings in Korea?','韩国公司，看现金流能把盈利猜准多少？','韩国 韩股 韩企 现金流 盈利 利润 差额 预测 流失 样本 误差 Korea earnings quality cash flow DART KOSPI KOSDAQ missing'],
   koreaMethods: ['kr-cash','Korean sample and rank forecasts','韩国盈利预测的样本和算法','韩国 韩股 经营现金流 算法 检验 Korea DART sample methods'],
+  profitRanks: ['profit-ranks.html','Better forecasts, better picks?','预测更准，选得更好吗？','经营现金流 盈利排名 选股 行业 前五分之一 入选组 缺失结果 沪深 A股 美股 韩国 portfolio selection top fifth operating cash profitability rank prediction China US Korea'],
+  rankMethods: ['profit-ranks','How we compared the top fifth in three markets','三地盈利排名的算法与缺失处理','行业配额 并列名次 上下界 预测误差 tied ranks missing outcomes bounds'],
   forecastMethods: ['cash-forecast','Operating cash forecast methods','复算现金流预测','现金流预测方法 稳健性 样本 日期 训练年 cash forecast methods training regression'],
   exits: ['exits.html','Missing prices','到期缺价','delisting suspension exit quote 涨跌停 停牌 退市 现金选择权 换股 确权 公告 转让'],
   exitMethods: ['exit-evidence','Exit dates and evidence','缺价核对与公告出处','qualifying close 退市整理 复牌'],

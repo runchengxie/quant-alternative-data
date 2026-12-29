@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 29 日
 
+### 两份名单有重叠时怎么比
+
+12 月 29 日为[盈利排名](profit-ranks.zh-CN.md)复查 [Open Source Asset Pricing](https://github.com/OpenSourceAP/CrossSection)。仓库显示 1,362 次提交，许可为 GPL-2.0。它用 Python 和 R 复现股票信号和组合，需要相应的数据权限。留到价格研究再比较。当前问题要在三份冻结的报表样本里处理配对的入选权重和不完整的经营结果。
+
+同日复查 [wmwm 1.0.0](https://cran.r-project.org/web/packages/wmwm/wmwm.pdf)，发布于 2024 年 7 月 27 日，MIT 许可并附许可文件。它按 [Zeng、Adams 和 Bodenham 的研究](https://arxiv.org/abs/2403.15327)做两样本缺失排名检验。这里同一家公司可能同时入选两份名单，次年结果只有一个，并列时还要平分名额。我们要算平均排名之差能达到的上下限。复用本地的样本读取、百分位、Java QR 求解、时间轴和图表样式，只补两套配对选择和边界算法，没有新增运行依赖或假设检验。
+
 ### 韩国年报里的现金流和盈利
 
 12 月 29 日复查了[英文 DART 批量档案](https://engopendart.fss.or.kr/disclosureinfo/fnltt/dwld/main.do)、[OpenDartReader](https://github.com/FinanceData/OpenDartReader)、[dart-fss](https://github.com/josw123/dart-fss) 和 [JVM 版 opendart-reader](https://github.com/aaron-jang/opendart-reader)。三个客户端均标注 MIT 许可证，检查时分别有 99、431、32 次提交。提交数只反映已有记录。文件和获取凭据已经在本地，再接 API 客户端要多处理联网和凭据，也无法保证取到同一版。沿用 Python 标准库读取 ZIP，复用[已有年度样本规则](../src/quant_alternative_data/evaluation/decade.py)、Commons CSV 和 Java 的排名及 QR 求解程序。相同档案里的 17,785 组三项金额与旧表逐项相同。[韩国结果](kr-cash.zh-CN.md)单独列示。取得带首次披露时间的版本后，再评估是否需要接客户端。代码许可不包含财报的再分发权。

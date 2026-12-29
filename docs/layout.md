@@ -18,6 +18,8 @@ On the [coverage page](coverage.html?span=5#en), choose [ten years](coverage.htm
 
 Open [Wannianqing on 12 February](reading.html?compare=000789&at=2026-02-12#en). Only the original amounts should be visible. Switch to 27 March, move the gross margin threshold and check the [paired sample and reading rules](revenue-pairs.md). [Include page breaks](reading.html?compare=000789&pages=joined#en), toggle the original date rule and check the [second reading](revenue-continuations.md). Run `node tests/comparatives.test.mjs` and `node tests/revenue-sensitivity.test.mjs`.
 
+The [current cover](index.html?rankMarket=CN&rankYear=2024#en) links to the [earnings selection test](profit-ranks.html#en). Check yearly and mean links, ties and the missing-outcome scenario with `node --test --test-isolation=none tests/profit-ranks.test.mjs`. The [previous cover](index.html?story=gross#en) keeps its test and sample controls. See the [replay](profit-ranks.md).
+
 Open [Korean earnings](kr-cash.html#en), play the years and switch between name and code matching. See [the archive check](kr-cash.md). Run `node tests/kr-cash.test.mjs` for the aggregate fingerprint, matched totals and missing-outcome limits.
 
 For the [gross profit study](gross-profit.html#en), switch the target and sample separately. The [reproduction guide](gross-profit.md) explains the fixed development and evaluation groups. Use `node tests/gross-profit.test.mjs` to check the aggregate fingerprints.

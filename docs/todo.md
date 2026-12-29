@@ -12,6 +12,9 @@
 
 ### 29 Dec 2026 UTC
 
+- [x] [Compare the top fifth in three markets](profit-ranks.html#en). Verify all 66 annual model and delay comparisons, including shared and missing positions. Keep the FY2024 China A reversal and the [post-result sensitivity](profit-ranks.md).
+- [ ] Check the selected lists against contemporary filing versions and dated industry membership. Before looking at price outcomes, define investability, delisting proceeds and costs on a new sample.
+
 - [x] [Compare Korean operating cash and next-year profitability](kr-cash.html#en). Verify 40 annual ZIPs and 17,785 broad records. The default rolling sample has 8,606 observations. [Document](kr-cash.md) the code-only check, different comparative amounts and limits for missing outcomes.
 - [ ] Recover first disclosures, amendments and issuer continuity for the Korean sample. Independently review the absent report-type values for 2023–25. Do not use the later snapshot to claim a historical trading return.
 

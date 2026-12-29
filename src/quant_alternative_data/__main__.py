@@ -32,6 +32,7 @@ COMMANDS = {
     "rd-markets": "evaluation.rd_comparison",
     "cash-forecast": "evaluation.cash_forecast",
     "kr-cash": "evaluation.kr_cash",
+    "profit-ranks": "evaluation.profit_ranks",
     "rd-sales": "evaluation.rd_sales",
     "inventory": "evaluation.inventory",
     "inventory-mix": "evaluation.inventory_mix",
