@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 29 December 2026
 
+### Japan · daily lists and offline XBRL
+
+Used [edinet-tools](https://github.com/matthelmer/edinet-tools) (MIT, 289 commits at review, [0.9.1](https://pypi.org/project/edinet-tools/0.9.1/) on 13 October 2026). With a checksum-pinned wheel and network disabled, it read both generated and inline XBRL from each of the 99 archived packages. Keep it for the [pilot](jp-ledger.md). Reuse the existing Jackson and Java XML APIs for the calendar and an independent check of the generated instance. Both readings agree on all 291 comparable amounts. No new default dependency, API client or download queue. The other Japan projects reviewed below remain options for broader taxonomy coverage. Raw filings stay out of the site.
+
 ### Annual captions and two revenue columns
 
 The [new pass](revenue-periods.md) reuses the filing receipts and the Poppler and [PDFBox](https://pdfbox.apache.org/download.html) readers reviewed below. We checked [moqian-fin-lens](https://github.com/zhaoxuejie/moqian-fin-lens) (MIT, 65 commits visible) for page references and [china-a-share-report-extractor](https://github.com/kibovrwa/china-a-share-report-extractor) (MIT, two commits visible) for product breakdowns. Neither documented a comparison of original and later columns at printed precision with frozen version and currency checks. No new runtime dependency. Keep the 863 prior decisions. Recheck agreement on all 66 new and control windows. Beyond this run, prioritize independent review over more exceptions for individual layouts.

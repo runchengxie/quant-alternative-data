@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="Check Japan’s March year-end filings against two backtest cutoffs. Compare submission times on June 30 with the Tokyo market clock.">
+  <title>Which annual reports were in by the open? · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="jp-ledger.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="jp-ledger.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <article>
+    <div id="rubric" class="rubric"></div>
+    <h1 id="title">Which annual reports were in by the open?</h1>
+    <p id="answer"></p>
+    <section>
+      <h2 id="chart"></h2>
+      <div class="paper">
+        <figure aria-labelledby="chart" aria-describedby="read">
+          <div id="rule"></div>
+          <div id="key"></div>
+          <div id="axis" aria-hidden="true"></div>
+          <div id="bars" role="group"></div>
+          <div id="controls">
+            <button id="play" type="button"></button>
+            <input id="seek" type="range" min="0" max="8" step="1">
+            <output id="year" for="seek"></output>
+          </div>
+          <figcaption id="read"></figcaption>
+        </figure>
+        <aside class="detail">
+          <h3 id="mode"></h3>
+          <div id="clock"></div>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="period"></p>
+            <div id="notYet"></div>
+            <div id="late"></div>
+            <p id="meaning"></p>
+            <dl id="cut"></dl>
+            <p id="total"></p>
+          </div>
+        </aside>
+      </div>
+      <p id="combined"></p>
+      <p id="limit" class="note"></p>
+    </section>
+    <section>
+      <h2 id="wide"></h2>
+      <p id="other"></p>
+      <table id="timing" aria-labelledby="wide"></table>
+      <p id="explain" class="note"></p>
+    </section>
+    <section>
+      <h2 id="edits"></h2>
+      <div class="paper">
+        <div>
+          <p id="horizon"></p>
+          <table id="follow" aria-labelledby="edits"></table>
+        </div>
+        <aside class="detail">
+          <h3 id="same"></h3>
+          <p id="parent"></p>
+          <p id="change"></p>
+        </aside>
+      </div>
+    </section>
+    <section>
+      <h2 id="data"></h2>
+      <p id="intro"></p>
+      <details>
+        <summary id="byYear"></summary>
+        <table id="sources" aria-labelledby="byYear"></table>
+        <p class="note" id="window"></p>
+      </details>
+      <div class="paper archive">
+        <div>
+          <h3 id="sample"></h3>
+          <p id="directory"></p>
+          <p id="missing"></p>
+        </div>
+        <aside class="detail">
+          <h3 id="pilot"></h3>
+          <p id="readings"></p>
+          <p id="scope"></p>
+        </aside>
+      </div>
+      <p class="note"><a id="source" href="https://disclosure2.edinet-fsa.go.jp/"></a> · <span id="credit"></span></p>
+      <a id="detail-link"></a>
+    </section>
+  </article>
+  <footer><nav class="pages"></nav></footer>
+</main>
+</body>
+</html>

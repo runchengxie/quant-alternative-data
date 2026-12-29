@@ -31,6 +31,8 @@ export const library = {
   cashCases: ['cash.html','Inventory and operating cash','库存和经营现金流','现金流拆解 存货 应收 应付 营运资金 现金转化 inventory working capital'],
   cashMethods: ['cash-accounts','Sources for cash flow adjustments','核对现金流分项和原页','cash sources 现金流分项 单位 递延所得税'],
   cashForecast: ['cash-forecast.html','Forecasting next year’s operating cash','预测次年经营现金流','预测现金流 现金流预测 营运资金 加总 合计 存货 应收 应付 拆开 美国 沪深 排名 误差 美股 复验 明细 cash forecast working capital prediction inventory US replication SEC 10-K 2577'],
+  japan: ['jp-ledger.html','Japan’s June 30 filings','日本年报，开盘时哪些还没交？','日本 日股 年报 截止日 时点 开盘 收盘 更正 财年 回测 日本語 EDINET Japan 90 days June 30 March annual filings Tokyo'],
+  japanMethods: ['jp-ledger','Checking Japan’s filing dates','日本申报日期与年报读数核对','日本 日股 EDINET Java 申报 更正 Japan source timing dates XBRL'],
   korea: ['kr-cash.html','How much does cash tell us about earnings in Korea?','韩国公司，看现金流能把盈利猜准多少？','韩国 韩股 韩企 现金流 盈利 利润 差额 预测 流失 样本 误差 Korea earnings quality cash flow DART KOSPI KOSDAQ missing'],
   koreaMethods: ['kr-cash','Korean sample and rank forecasts','韩国盈利预测的样本和算法','韩国 韩股 经营现金流 算法 检验 Korea DART sample methods'],
   profitRanks: ['profit-ranks.html','Better forecasts, better picks?','预测更准，选得更好吗？','经营现金流 盈利排名 选股 行业 前五分之一 入选组 缺失结果 沪深 A股 美股 韩国 portfolio selection top fifth operating cash profitability rank prediction China US Korea'],

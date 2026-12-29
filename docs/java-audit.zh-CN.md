@@ -6,6 +6,10 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 年报能赶上收盘吗？
+
+运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=JapanWindowTest,JapanStatementsTest test`，看[日本研究](jp-ledger.zh-CN.md)。[JapanWindow](../src/java/src/main/java/filings/jp/JapanWindow.java) 用 Jackson 逐条读目录，按原申报编号匹配更正，再比较日期算法。[JapanStatements](../src/java/src/main/java/filings/jp/JapanStatements.java) 用 Java XML 接口读取已核验的试读压缩包。可以试试重复申报、改结账日，以及同一项出现两个不同的金额。
+
 ## 两份名单都没选中的公司，也能改变结论吗？
 
 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=ProfitRanksTest test`。从[并列入选和次年结果缺失的例子](../src/java/src/test/java/filings/model/ProfitRanksTest.java)开始。在 [ProfitRanks](../src/java/src/main/java/filings/model/ProfitRanks.java) 里跟着分数权重往下读，看看 `extreme` 每一步有哪些选择。对同一批排名，比较动态规划和[逐对计算](profit-ranks.zh-CN.md)的结果。

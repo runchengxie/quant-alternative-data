@@ -13,6 +13,9 @@
 
 ### 29 Dec 2026 UTC
 
+- [x] Check all [3,652 EDINET lists](jp-ledger.md) against their receipts. Compare [two decision times](jp-ledger.html#en) on the 1,279 June 30 filings. Reconcile 30,694 timing records and the 99 archived packages.
+- [ ] For Japan, check earnings announcements and actual availability separately. Trace the two ambiguous corrections and later changes to accounting amounts. The pilot only covers early 2017 filings. Revisit rights, historical directory coverage and bulk tools before expanding it.
+
 - [x] [Compare the top fifth in three markets](profit-ranks.html#en). Verify all 66 annual model and delay comparisons, including shared and missing positions. Keep the FY2024 China A reversal and the [post-result sensitivity](profit-ranks.md).
 - [ ] Check the selected lists against contemporary filing versions and dated industry membership. Before looking at price outcomes, define investability, delisting proceeds and costs on a new sample.
 
