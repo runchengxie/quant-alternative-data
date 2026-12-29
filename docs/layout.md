@@ -18,6 +18,8 @@ On the [coverage page](coverage.html?span=5#en), choose [ten years](coverage.htm
 
 Open [Wannianqing on 12 February](reading.html?compare=000789&at=2026-02-12#en). Only the original amounts should be visible. Switch to 27 March, move the gross margin threshold and check the [paired sample and reading rules](revenue-pairs.md). Run `node tests/comparatives.test.mjs`.
 
+Play the fiscal years at [Xiong’an New Power](business-mix.html#en), switch publication dates and check [gross profit to assets](business-mix.html?at=2025-04-29&year=2024&basis=assets#en). The original filing should show two years only. Compare the [three source documents](business-mix.md) and run `node tests/business-mix.test.mjs`.
+
 The edition uses [verified summaries](rd-results.mjs), [original annual reports](rd-annual.mjs), [retrospective comparisons](rd-cases.mjs) and [forecast summaries](decade-data.js). [Reproduce the R&D checks](rd-markets.md) and run `node --test tests/rd-markets.test.mjs tests/rd-annual.test.mjs`. Check the wording in [edition.mjs](edition.mjs), coverage and masthead date when changing the feature. The actuator drawing illustrates the category without reproducing a company design. Pages provide system, light and dark modes. They [request that Dark Reader skip recolouring](https://github.com/darkreader/darkreader/blob/main/CONTRIBUTING.md#disabling-dark-reader-on-your-site) because a second pass can obscure chart labels.
 
 From the [US comparison for 2024](growth.html?market=US&year=2024#en), open [sales history](sales.html?market=US&year=2024#en). Changing the calculation keeps the year and market. Select an earlier year to see why there is no forecast yet. [Reproduce the results](sales-control.md) and run `node --test tests/rd-sales.test.mjs`.

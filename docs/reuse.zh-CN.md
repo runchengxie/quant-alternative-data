@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 29 日
 
+### 主营和其他业务的毛利
+
+沿用站内[年份播放](playback.mjs)和[报表对照](comparatives.mjs)的日期约束。按 [Novy-Marx 的论文](https://www.nber.org/papers/w15940)提出问题，在[单一公司案例](business-mix.zh-CN.md)中固定年末总资产，更换毛利口径。单项核验沿用 Poppler 26.12.0，又用 [Apache PDFBox 3.0.8](https://pdfbox.apache.org/download.html)（Apache-2.0，2026 年 7 月 11 日发布）从相同文件复读指定页。两种工具能对照数字，不能判断两张表的业务分类是否相同。本页不分发解析器或原件。
+
 ### 同一年的两版营业收入
 
 复查了 12 月 28 日比较的 [PDFBox](https://pdfbox.apache.org/3.0/faq.html)（Apache-2.0）和 [Tabula](https://github.com/tabulapdf/tabula-java)（MIT），维护记录见下文。更换抽取引擎会改变输入，也不能确认合并范围。[这次核对](revenue-pairs.zh-CN.md)沿用 Poppler 26.12.0 的版面文本，并用同一程序的 `-bbox` 选项抽查文字坐标。保留项目中已有的金额精度规则和按公告日核对程序。两套读取代码仍可能遇到相同的 PDF 问题。

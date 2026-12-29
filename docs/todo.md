@@ -6,10 +6,13 @@
 
 - [ ] Freeze the [12,642-file inventory](research-panel.md) by hash, filing version and issuer. Exclude all reserved samples before development. For each exchange, sector and fiscal year, count eligible reports, readable originals, candidate R&D tables and failures. Audit both hits and misses against page labels using a seeded stratified draw. Report weighted precision and recall with uncertainty separately from the 100-report development rates.
 - [x] [Review 950 A-share codes](revenue-pairs.md). One code had multiple versions and 170 pairs lacked a joint reading. Of 779 numeric pairs, 31 changed. Twelve differences remained in 263 pairs after reference and other checks. [Replay Wannianqing](reading.html?compare=000789#en).
-- [ ] Revisit the 170 unreadable pairs, starting with 102 split-page reports. Check the multi-version code and four pairs with conflicting external records separately. Have another reader examine accepted and blocked samples. Confirm issuer continuity, consolidation scope, restatement notes and timing before comparing growth.
+- [ ] Revisit the 170 unreadable pairs, starting with 102 split-page reports. Check the four pairs with conflicting external records separately. Have another reader examine accepted and blocked samples. Confirm issuer continuity, consolidation scope, restatement notes and timing before comparing growth.
 - [ ] Repeat one market at a time for Hong Kong, the US, Japan and Korea after checking access rights and local filing definitions. Track eligible issuer-years, revisions and missing receipts by market across the planned ten years before extending to fifteen. Reconcile resumed runs against uninterrupted manifests. Keep unobserved filings out of historical tests.
 
 ### 29 Dec 2026 UTC
+
+- [x] Trace the multi-version code. The product table at [Xiong’an New Power](business-mix.html#en) changed while the amounts in the FY2024 note stayed the same. Keep the three files outside the first sample. See the [sources and calculations](business-mix.md).
+- [ ] Seek an independent review of the business definitions and the differing deductions. Before testing persistence of core gross profit, freeze availability and industry matching rules and check how many other issuers disclose a comparable split.
 
 - [x] [Verify the earlier years](research-panel.md) against the 27 Dec archive. The 1,184 additional PDFs complete FY2016–25 histories for 299 stock codes.
 - [x] [Repeat the US cash forecast](sec-cash.md) outside all 191 pilot issuers. Reconcile 325,860 field positions from 5,431 candidates. Excluding shared filing numbers gives 2,577 scored observations from 720 issuers. [Run the comparison with and without shared filings](cash-forecast.html?market=US&sample=additional&test=extra#en).

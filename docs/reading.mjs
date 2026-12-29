@@ -73,6 +73,9 @@ function pairStudy(lang) {
     n(a.different[2]+a.rounded[2]+a.equal[2]))),make('p',t.caution));
   el('pair-method').textContent=t.methods;
   el('pair-method').href=topic('pairMethods',lang).href;
+  const next=topic('business',lang);
+  el('business-link').textContent=next.name+' →';
+  el('business-link').href=next.href;
 }
 
 function marginView(record,current,lang,item) {

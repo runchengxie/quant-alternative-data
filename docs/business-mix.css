@@ -1,0 +1,78 @@
+.research-note #title{max-width:22em}
+#editions{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 0}
+#editions button{border:0;border-bottom:1px solid var(--border);border-radius:0;text-align:left;padding:7px 10px 10px 0}
+#editions time{display:block;font-size:14px;color:var(--muted)}
+#editions span{font-weight:600}
+#editions button[aria-pressed=true]{box-shadow:inset 0 -2px var(--link);border-color:var(--link);color:var(--link)}
+#article section:first-child{border:0;margin-top:5px}
+.split{display:grid}
+figure{min-width:0;margin:0}
+.tools,.playback,#basis,#key{display:flex;align-items:center;flex-wrap:wrap;gap:6px 17px}
+.tools{justify-content:space-between;border-block:1px solid var(--rule);padding:12px 0;margin:0 0 22px}
+#basis button{font-size:16px;padding:5px 0;border:0;border-radius:0}
+#basis button[aria-pressed=true]{box-shadow:inset 0 -2px var(--link);color:var(--link);font-weight:bold}
+#play{font-size:15px;padding:3px 13px}
+#current{font-variant-numeric:tabular-nums}
+#scrub{accent-color:var(--print);width:clamp(120px,22vw,245px);cursor:pointer;margin:0;min-height:32px}
+#key{font-size:14px;gap:3px 18px}
+#key span::before{display:inline-block;content:"";height:12px;width:16px;background:var(--comparison-hatch);box-shadow:inset 0 0 0 1px var(--bar);margin-right:7px;vertical-align:-1px}
+#key span+span::before{background:var(--print);box-shadow:none}
+#plot{--year:48px;--amount:65px;--space:13px}
+.axis{margin:12px calc(var(--amount) + var(--space) + 8px) 2px calc(var(--year) + var(--space) + 8px);height:20px;display:flex;justify-content:space-between}
+.axis span{color:var(--muted);font-size:13px;width:0;display:flex;justify-content:center;text-wrap:nowrap}
+#plot button{display:grid;width:100%;padding:10px 8px;align-items:center;gap:6px var(--space);grid-template-columns:var(--year) minmax(0,1fr) var(--amount);border:0;border-bottom:1px solid var(--rule);border-radius:0;text-align:left;font-size:15px;line-height:1.35}
+#plot button:hover,#plot button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+#plot button[aria-pressed=true]>span:first-child{color:var(--link);font-weight:700}
+#plot button>span:first-child{grid-row:span 2;font-size:17px}
+#plot b{text-align:right;font-weight:500}
+#plot button>span:not(:first-child){background:repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px 20%);box-shadow:inset -1px 0 var(--rule)}
+#plot i{display:block;height:15px;background:var(--comparison-hatch);box-shadow:inset 0 0 0 1px var(--bar)}
+#plot span:last-of-type i{background:var(--print);box-shadow:none}
+#plot b:last-child{color:var(--link)}
+#value{font:normal clamp(44px,4.5vw,62px)/1.3 var(--serif);color:var(--link);font-variant-numeric:tabular-nums}
+#unit{font-size:15px}
+#detail #history{color:var(--ink);border-top:1px solid var(--rule);padding-top:10px}
+#balance,#scope,.sources{font:15px/1.7 var(--sans)}
+.sources{gap:6px 22px}
+table{width:100%;border-collapse:collapse;text-align:right}
+thead th,tbody th{font-weight:500}
+thead th{color:var(--muted)}
+th,td{padding:12px 4px;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left}
+tbody tr:nth-child(2){color:var(--link)}
+tbody tr:last-child>*{border-bottom:3px double var(--border)}
+#evidence{margin:0 0 17px}
+#productYear{font-size:14px}
+footer{margin-top:36px;border-top:1px solid var(--ink)}
+@media(max-width:800px){
+  .research-note .split{grid-template-columns:minmax(0,1fr);gap:16px}
+  #editions span{font-size:14px}
+  #editions time{font-size:13px}
+}
+@media(max-width:720px){
+  .playback{width:100%}
+  #scrub{flex:1}
+  .tools{gap:12px}
+  table,tbody,tr,tbody th,td{display:block}
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  tbody th{border:0;padding:10px 0 2px;font-weight:600}
+  td{display:flex;justify-content:space-between;gap:6px;padding:6px 0;border:0}
+  td::before{content:attr(data-label);color:var(--muted)}
+  tbody tr:last-child>*{border:0}
+  tbody tr{border-bottom:1px solid var(--rule);padding:3px 0}
+  tbody tr:last-child{border-bottom:3px double var(--border)}
+}
+@media(max-width:490px){
+  #editions button{padding-right:5px}
+  #editions time{font-size:12px}
+  #plot{--year:36px;--amount:50px;--space:9px}
+  #plot button{font-size:14px}
+  #plot button>span:first-child{font-size:15px}
+  .axis span{font-size:12px}
+  .playback{gap:9px}
+}
+@media print{
+  #plot i,#key span::before{print-color-adjust:exact}
+  .playback{display:none}
+  table,figure,.split{break-inside:avoid}
+}

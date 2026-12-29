@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="Compare revenue and gross profit across the business lines disclosed by Xiong’an New Power. Read the figures by fiscal year and publication date.">
+  <title>Gross profit by business line · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="business-mix.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="business-mix.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <div class="rubric" id="rubric"></div>
+  <h1 id="title">Gross profit by business line</h1>
+  <p id="answer"></p>
+  <div id="editions" role="group"></div>
+  <article id="article" hidden>
+    <section>
+      <h2 id="chart"></h2>
+      <div class="tools">
+        <div id="basis" role="group"><button></button><button></button></div>
+        <div class="playback">
+          <button id="play"></button>
+          <input id="scrub" type="range" min="2023" max="2025" value="2024" step="1" aria-controls="detail figures">
+          <output id="current" for="scrub"></output>
+        </div>
+      </div>
+      <div class="split">
+        <figure aria-labelledby="chart">
+          <figcaption id="key"></figcaption>
+          <div id="plot" role="group" aria-labelledby="chart" aria-describedby="scope"></div>
+          <p id="scope"></p>
+        </figure>
+        <aside class="detail" id="detail" aria-live="polite" aria-atomic="true">
+          <h3 id="focus"></h3>
+          <div><span id="value"></span><span id="unit"></span></div>
+          <p id="explain"></p>
+          <p id="history"></p>
+        </aside>
+      </div>
+    </section>
+    <section>
+      <div class="case-heading"><h2 id="figures"></h2><span id="asof"></span></div>
+      <table aria-labelledby="figures"></table>
+      <p id="balance"></p>
+      <div class="sources" id="sources"></div>
+    </section>
+    <section>
+      <h2 id="editionHeading"></h2>
+      <div class="split">
+        <div>
+          <p id="evidence"></p>
+          <div class="sources" id="products"></div>
+        </div>
+        <aside class="detail">
+          <h3 id="product"></h3><span class="difference" id="fraction"></span>
+          <p id="productName"></p><p id="productYear"></p>
+        </aside>
+      </div>
+    </section>
+    <section>
+      <h2 id="finding"></h2>
+      <p id="hypothesis"></p><p id="question"></p>
+      <a id="methods"></a>
+    </section>
+  </article>
+  <footer><nav class="pages"></nav></footer>
+</main>
+</body>
+</html>
