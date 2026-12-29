@@ -4,7 +4,9 @@
 
 ## Which annual reports support a valid comparison?
 
-- [ ] Freeze the [12,642-file inventory](research-panel.md) by hash, filing version and issuer. Exclude all reserved samples before development. For each exchange, sector and fiscal year, count eligible reports, readable originals, candidate R&D tables and failures. Audit both hits and misses against page labels using a seeded stratified draw. Report weighted precision and recall with uncertainty separately from the 100-report development rates.
+- [x] [Test the R&D screen](rd-screen.md) on the 12,642-file inventory after verifying exclusions and filing versions. Count coverage and failures by exchange, industry and year. [Switch headings](rd-screen.html#en). Among 5,249 matches in FY2021–25 outside the pilot issuers, only nine came from Shanghai. Keep registration checks separate from stock codes.
+- [x] Freeze the 69-report draw of hits and misses (15,210 pages), keep the 100 pilot reports separate and test the weighted scorer on synthetic labels.
+- [ ] Adjudicate every sampled page. Report weighted document precision and recall with simultaneous intervals. Check whether the correct page was found and inspect blank scans independently. Confirm legal identity where registration evidence is incomplete.
 - [x] [Review 950 A-share codes](revenue-pairs.md). One code had multiple versions and 170 pairs lacked a joint reading. Of 779 numeric pairs, 31 changed. Twelve differences remained in 263 pairs after reference and other checks. [Replay Wannianqing](reading.html?compare=000789#en).
 - [x] [Re-read 1,764 reports](revenue-continuations.md) with a second PDF engine. Join 93 of 102 split tables. Recover 84 pairs, including five differences. [Switch samples and reference dates](reading.html?compare=000789&pages=joined&record=dated#en). Keep the first pass unchanged.
 - [x] [Recheck the remaining 86 pairs](revenue-periods.md). Recover 2 of 19 with two missing rows, 12 of 13 with unconfirmed years and 8 of 10 involving page breaks. [Compare 873 explicit pairs with all 885](reading.html?compare=000789&pages=annual#en).

@@ -26,8 +26,8 @@ public final class StatementAudit {
     public static final String HELP =
             "java -jar filing-audit.jar cn-statements MANIFEST.csv LAYOUT_DIR "
                     + "[--revenue-parts | --revenue-columns | --revenue-continuations | --revenue-periods | --business-note"
-                    + " | --page-readings READINGS.csv]";
-    private enum Output { CURRENT, PARTS, COLUMNS, CONTINUATIONS, PERIODS, BUSINESS }
+                    + " | --rd-headings | --page-readings READINGS.csv]";
+    private enum Output { CURRENT, PARTS, COLUMNS, CONTINUATIONS, PERIODS, BUSINESS, RD }
     private static final List<String> FIELDS = List.of(
             "sha256", "layout_sha256", "field", "status", "page", "line",
             "heading_page", "columns", "scale", "amount", "step");
@@ -81,6 +81,7 @@ public final class StatementAudit {
                 case CONTINUATIONS -> RevenueColumns.WINDOW_HEADER;
                 case PERIODS -> RevenuePeriods.HEADER;
                 case BUSINESS -> BusinessNote.HEADER;
+                case RD -> RdHeadings.HEADER;
             });
         try (var in = Files.newBufferedReader(manifest);
                 var records = INPUT.parse(in)) {
@@ -95,12 +96,17 @@ public final class StatementAudit {
                         || !code.matches("[0-9]{6}")
                         || !fiscal.matches("20[0-9]{2}")
                         || !record.get("pages").matches("[1-9]\\d{0,4}")
-                        || !Set.of("both", "income", "statements").contains(record.get("group"))
+                        || !(mode == Output.RD ? "rd".equals(record.get("group"))
+                                : Set.of("both", "income", "statements").contains(record.get("group")))
                         || !ids.add(id)
                         || !years.add(code + fiscal))
                     throw new IllegalArgumentException("Invalid or duplicate receipt");
                 int pages = Integer.parseInt(record.get("pages"));
                 String text = layout(folder, id, layoutId, pages);
+                if (mode == Output.RD) {
+                    RdHeadings.read(text).print(csv, id, layoutId);
+                    continue;
+                }
                 if (mode == Output.PERIODS) {
                     RevenuePeriods.read(text, Integer.parseInt(fiscal)).print(csv, id, layoutId);
                     continue;
@@ -164,6 +170,7 @@ public final class StatementAudit {
         if (args.length == 4 && args[3].equals("--revenue-continuations")) mode = Output.CONTINUATIONS;
         if (args.length == 4 && args[3].equals("--revenue-periods")) mode = Output.PERIODS;
         if (args.length == 4 && args[3].equals("--business-note")) mode = Output.BUSINESS;
+        if (args.length == 4 && args[3].equals("--rd-headings")) mode = Output.RD;
         boolean readings = args.length == 5 && args[3].equals("--page-readings");
         if (args.length != 3 && mode == Output.CURRENT && !readings) {
             err.println(HELP);

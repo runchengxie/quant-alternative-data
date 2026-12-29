@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 29 日
 
+### 研发项目表头和分层抽查
+
+[这次筛选](rd-screen.zh-CN.md)必须保留原始排版、没找到表的报告和换页位置。继续用已有的 Poppler 文本、[冻结的读法](../src/quant_alternative_data/research/cn_rd/review_headers.py)和 Java 回执检查。[Financial report RAG](https://github.com/silasxlx/financial-report-rag)（MIT，核对时有 9 次提交）能为提问定位原页和单元格，无法确定有多少报告没被找到。[pdfplumber](https://github.com/jsvine/pdfplumber)（MIT，820 次提交，[0.11.11](https://pypi.org/project/pdfplumber/0.11.11/)）能另外检查表格线和位置。在相同的 6 份空白报告上，用 [pypdfium2](https://github.com/pypdfium2-team/pypdfium2)（BSD-3-Clause 或 Apache-2.0，依赖另计，3,227 次提交，[5.16.0](https://pypi.org/project/pypdfium2/5.16.0/)）检查每页有没有大图、能否读出文字。没有分发模型或原始数据。
+
+[SciPy](https://github.com/scipy/scipy)（BSD-3-Clause，39,056 次提交）支持[超几何分布尾部概率](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.hypergeom.html)。这次每组最多抽 12 份，标准库 `math.comb` 最多加 13 项整数就够，省去新的编译依赖。用 12 份抽 5 份的所有可能结果测试区间覆盖率，逐个检查总体有表的每一种份数。扩大抽样时再评估。
+
 ### 日本 · 每日目录和离线 XBRL
 
 采用 [edinet-tools](https://github.com/matthelmer/edinet-tools)（MIT，复查时可见 289 次提交，2026 年 10 月 13 日发布 [0.9.1](https://pypi.org/project/edinet-tools/0.9.1/)）。固定安装包指纹并断开网络，逐份读取 99 套存档里的独立 XBRL 文件和网页内嵌数据。[试读](jp-ledger.zh-CN.md)保留这套工具。日期比较和独立读数沿用现成的 Jackson 和 Java XML 接口，291 个可比金额全部一致。没有引入默认依赖、新接口或下载队列。扩大报表格式覆盖时，可继续比较下文记录的日本工具。原件不上传网站。

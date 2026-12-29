@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Which words survive a page break?
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=RdHeadingsTest,StatementAuditTest test`. In [RdHeadings](../src/java/src/main/java/filings/cn/RdHeadings.java), follow an exact match across a page boundary and a local match at a 40-character boundary. A single non-BMP character takes two Java `char` values. The [archive check](rd-screen.md) compares results with Python on every layout.
+
 ## Can a filing make the close?
 
 Try [the Japanese filing test](jp-ledger.md) with `mvn -B -ntp -f src/java/pom.xml -Dtest=JapanWindowTest,JapanStatementsTest test`. [JapanWindow](../src/java/src/main/java/filings/jp/JapanWindow.java) streams the daily lists with Jackson, matches corrections by parent and compares calendar arithmetic. [JapanStatements](../src/java/src/main/java/filings/jp/JapanStatements.java) reads the sealed pilot ZIPs with Java XML APIs. Try a repeat submission, a change of fiscal year-end and two different amounts for one fact.

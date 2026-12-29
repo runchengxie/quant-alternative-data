@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 29 December 2026
 
+### R&D project headings and stratified review
+
+The [archive screen](rd-screen.md) needs the original extraction, including misses and page breaks. Retain the previous Poppler layouts, [saved wording](../src/quant_alternative_data/research/cn_rd/review_headers.py) and Java receipt reader. [Financial report RAG](https://github.com/silasxlx/financial-report-rag) (MIT, nine commits at review) retrieves page and cell evidence for questions. It cannot establish the denominator of a negative search. [pdfplumber](https://github.com/jsvine/pdfplumber) (MIT, 820 commits, [0.11.11](https://pypi.org/project/pdfplumber/0.11.11/)) can inspect geometry independently. Keep that check separate. Use [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) (BSD-3-Clause or Apache-2.0 with dependency terms, 3,227 commits, [5.16.0](https://pypi.org/project/pypdfium2/5.16.0/)) to distinguish blank extracts from images on the same six files. No models or source data are redistributed.
+
+[SciPy](https://github.com/scipy/scipy) (BSD-3-Clause, 39,056 commits) supports the [hypergeometric tails](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.hypergeom.html). With at most 12 draws per cell the standard library can sum at most 13 exact integer terms with `math.comb`. It avoids a new compiled dependency. Test coverage by enumerating every sample of five from twelve for each possible population success count. Revisit the dependency for larger draws.
+
 ### Japan · daily lists and offline XBRL
 
 Used [edinet-tools](https://github.com/matthelmer/edinet-tools) (MIT, 289 commits at review, [0.9.1](https://pypi.org/project/edinet-tools/0.9.1/) on 13 October 2026). With a checksum-pinned wheel and network disabled, it read both generated and inline XBRL from each of the 99 archived packages. Keep it for the [pilot](jp-ledger.md). Reuse the existing Jackson and Java XML APIs for the calendar and an independent check of the generated instance. Both readings agree on all 291 comparable amounts. No new default dependency, API client or download queue. The other Japan projects reviewed below remain options for broader taxonomy coverage. Raw filings stay out of the site.

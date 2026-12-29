@@ -40,6 +40,24 @@ class StatementAuditTest {
     }
 
     @Test
+    void researchHeadingsNeedTheirOwnGroupAndVerifiedBytes() throws Exception {
+        String pages = "研发费用 研发投入 主要研发项目名称 项目目的 项目进展 拟达到\f";
+        String row = fixture(pages.getBytes(StandardCharsets.UTF_8));
+        Path file = folder.resolve("study.csv");
+        String[] args = {"cn-statements", file.toString(), folder.toString(), "--rd-headings"};
+        Files.writeString(file, HEADER + row.replace(",income,", ",rd,"));
+        assertEquals(0, StatementAudit.run(args, new PrintStream(bytes), new PrintStream(errors)));
+        String result = bytes.toString(StandardCharsets.UTF_8).strip();
+        assertTrue(result.endsWith("," + pages.replaceAll("\\s", "").length() + ",1,1,1,1,1,0"), result);
+        bytes.reset();
+        Files.writeString(folder.resolve(ID + ".txt"), "研发投入\f");
+        assertEquals(1, StatementAudit.run(args, new PrintStream(bytes), new PrintStream(errors)));
+        Files.writeString(file, HEADER + fixture(pages.getBytes(StandardCharsets.UTF_8)));
+        assertEquals(1, StatementAudit.run(args, new PrintStream(bytes), new PrintStream(errors)));
+        assertEquals(1, run(HEADER + row.replace(",income,", ",rd,")));
+    }
+
+    @Test
     void businessRowsStayAlignedWithReceiptsAndNoFallbackNumbersLeak() throws Exception {
         var content = BusinessNoteTest.GROUP.replace("2024年度", "2023年度")
                 .replace("2025年度", "2024年度") + "\f";

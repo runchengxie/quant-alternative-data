@@ -1,6 +1,6 @@
 const copy = {
   en: {
-    home:'Research', industry:'Chip industry cases', desk:'A SHARES　/　ANNUAL REPORTS', date:'27 DEC 2026 UTC',
+    home:'Research', rdScreen:'R&D project tables', industry:'Chip industry cases', desk:'A SHARES　/　ANNUAL REPORTS', date:'27 DEC 2026 UTC',
     reviewLink:'Checking Beijing’s one-day difference ↗',
     cashTitle:'Which quarter generated more cash?',
     cashUnit:'Hubei Fuxing · 000926 · FY2025 operating cash flow in CNY',
@@ -50,7 +50,7 @@ const copy = {
     methods:'Methods, limitations and reproduction ↗'
   },
   zh: {
-    home:'研究首页', industry:'半导体案例', desk:'A 股　/　年报档案', date:'2026 年 12 月 27 日 UTC',
+    home:'研究首页', rdScreen:'研发项目表', industry:'半导体案例', desk:'A 股　/　年报档案', date:'2026 年 12 月 27 日 UTC',
     reviewLink:'北交所的两列日期相差一天，怎么核对？ ↗',
     cashTitle:'哪一季的经营现金流更高？',
     cashUnit:'福星股份 · 000926 · 2025 年经营活动现金流量净额（元）',
@@ -408,6 +408,7 @@ function render() {
   el('switch').onclick = () => { location.hash = zh ? 'en' : 'zh'; };
   for (const [id,value] of Object.entries(t)) if (typeof value === 'string' && !['sensitivity','restrictedScope'].includes(id)) el(id).textContent = value;
   el('home').href = 'index.html#' + lang;
+  el('rdScreen').href = 'rd-screen.html#'+lang;
   el('reading').href = 'reading.html#'+lang;
   el('paired').textContent=zh?'万年青的毛利率为什么变了？ →':'Why did the gross margin change? →';
   el('paired').href='reading.html?compare=000789#'+lang;
