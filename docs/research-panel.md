@@ -2,6 +2,8 @@
 
 [简体中文](research-panel.zh-CN.md) · [Coverage chart](coverage.html#en) · [Backlog](todo.md)
 
+[Which stocks pass a project screen?](rd-screen.html#en) After separating all versions of three ambiguous years and the original pilot issuers, 12,474 reports remain. The [coverage test](rd-screen.md) tracks eight reader failures separately.
+
 ## Which stocks have every report from FY2016 to FY2025?
 
 As of 29 December 2026 UTC, [299 stock codes](coverage.html?span=10#en) have all ten years on file. On 27 December none did. We checked 1,184 older PDFs already held for stocks with FY2021–25 coverage. This adds 6.55 GiB and no new codes.

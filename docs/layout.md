@@ -16,6 +16,8 @@ Choose a market and a fiscal year on the [R&D cover](index.html?story=growth#en)
 
 On the [coverage page](coverage.html?span=5#en), choose [ten years](coverage.html?span=10#en) and compare the [27 December counts](coverage.html?asof=2026-12-27&span=10#en). Inspect the [revenue scan](coverage.html?span=revenue#en) or open the [300503 correction](coverage.html?code=300503#en). Search [000926](coverage.html?code=000926#en) to compare the quarterly cash flows in the two reports. [Reproduce](research-panel.md) the [historical totals](coverage-history.js) and [first scan](coverage-data.js) without publishing any input records.
 
+On the [R&D screen](rd-screen.html?rule=extended&year=2024#en), switch from both formats to the original rule. Shanghai should drop from 24 to two reports, with Shenzhen unchanged at 970. Choose FY2016. Shanghai has no denominator. Shenzhen has a measured zero. [How the counts were checked](rd-screen.md).
+
 On the [Japanese filing clock](jp-ledger.html?year=2023&clock=close#en), move from June 2023 to June 2025. A weekend separates the 15:00 and 15:30 closes. The [ledger](jp-ledger.md) counts entries, distinct reports and archived files separately.
 
 [Revenue across reports](reading.html?compare=000789&pages=annual#en) opens at the comparison. Pick a reading rule and change the date filter separately. The [methods](revenue-periods.md) explain the 64 pairs still missing and why their possible range uses 949 as the denominator.
