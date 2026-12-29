@@ -10,7 +10,7 @@
 
 ### 28 Dec 2026 UTC
 
-- [ ] Check the issue date on the [TWSE daily disclosures](https://openapi.twse.com.tw/v1/opendata/t187ap04_L). The feed had December 28 records while the last integrity-checked snapshot covered December 27. Reconcile payload hashes, distinct members and receipt times by Taipei date. `tests/test_tw_daily.py` covers date parsing and repeated receipts. A rolling feed cannot establish historical completeness.
+- [x] Reconcile daily TWSE archive digests, members and receipt times by Taipei date with the [offline check](panel.md). Keep the missing December 28 issue date visible. A later historical match cannot replace a missing daily receipt. [Synthetic cases](../tests/test_tw_audit.py) include equal counts with different members and encoded titles.
 - [ ] A diagnostic replay of the mainland annual filing audit completed. Review ambiguous versions, unmapped filings and empty responses separately against originals. Preserve exclusions and require both version and availability time for point-in-time use. See the [market queue](market-queue.md).
 
 - [x] Check annual assets from paired SEC snapshots and separate [private queues by evidence type](market-queue.md).

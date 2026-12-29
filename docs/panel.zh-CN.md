@@ -13,5 +13,7 @@
 ## 其他市场
 
 - [台股每日重大讯息](https://openapi.twse.com.tw/v1/opendata/t187ap04_L) 可用 `python -m src.quant_alternative_data tw-daily "$OUTPUT"` 采集。每次保留来源指纹和 SQLite 索引。去除首尾空格并统一时间格式后按内容去重，措辞变更保留新记录。漏采一天可能产生缺口。
+- 离线核对已有档案时运行 `python -B -m src.quant_alternative_data tw-audit "$OUTPUT"`。[核对程序](../src/quant_alternative_data/collection/tw_audit.py)只读 SQLite，逐批核对原文指纹、去重成员、首次收取时间和新增数。按台北时间分列收取时刻、出表日和发言日。缺少出表日只说明本地没有该日记录。
+- 每份已保存的[公开资讯观测站](https://mopsov.twse.com.tw/mops/web/ajax_t05st02)网页可追加一组 `--history 2026-12-27 "$SAVED_HTML"`。只取指定发言日期的上市公司表单，按公司代码、时间和去除空白的标题比对。查看字符解码前后的匹配数，以及多条消息共用一个比对键的次数。匹配不能证明正文相同或当时已经收到。命令通过时仍可能报告缺口。样本为空或无法读取时，覆盖情况未知。核对过程不联网，不补写收取记录。
 - [港交所标题检索](https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=en) 用于人工复核，未接入授权数据流。
 - [日本 EDINET](https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/download/ESE140206.pdf) 与[韩国 OpenDART](https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019001) 的计划查询需要 API 密钥。
