@@ -1,0 +1,92 @@
+package filings.cn;
+
+import org.apache.commons.csv.CSVPrinter;
+
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.regex.Pattern;
+
+/** Retain the prior-year column without changing the original current-year scan. */
+final class RevenueColumns {
+    private RevenueColumns() {}
+
+    static final List<String> HEADER = List.of(
+            "sha256", "layout_sha256", "status", "page", "line", "title_line", "years_line",
+            "scale", "currency", "amount", "step", "prior", "prior_step");
+
+    record Result(String status, Layout.Fact fact, int title, int years, String currency,
+                  BigDecimal prior, BigDecimal priorStep) {
+        Result(String status) {
+            this(status, null, 0, 0, "", null, null);
+        }
+
+        void print(CSVPrinter out, String digest, String layout) throws IOException {
+            if (fact == null) {
+                out.printRecord(digest, layout, status, "", "", "", "", "", "", "", "", "", "");
+            } else {
+                out.printRecord(digest, layout, status, fact.page(), fact.line(), title, years,
+                        fact.scale(), currency, fact.amount().toPlainString(),
+                        fact.step().toPlainString(), prior.toPlainString(), priorStep.toPlainString());
+            }
+        }
+    }
+
+    private static final Pattern YEARS = Pattern.compile(
+            "(?:项目|科目)?(?:附注)?[一二三四五六七八九十、0-9]{0,3}"
+                    + "((?:19|20)\\d{2})年度?((?:19|20)\\d{2})年度?");
+    private static final Pattern ADJUSTED = Pattern.compile("追溯|重述|重列|重新列报|调整|更正");
+    private static final Pattern FOREIGN = Pattern.compile(
+            "美元|美金|港元|港币|外币|欧元|日元|韩元|新加坡元|新台币|澳元|英镑|USD|HKD|JPY|EUR",
+            Pattern.CASE_INSENSITIVE);
+
+    static Result read(String text, int year) {
+        var lines = Layout.lines(text);
+        var base = Layout.extract(lines, year).get(Layout.Field.revenue);
+        var fact = base.fact();
+        if (fact == null) return new Result(base.status());
+        if (base.repeated()) return new Result("repeated");
+        if (fact.columns() != 2) return new Result("multi_scope");
+        if (fact.heading() != fact.page()) return new Result("split_page");
+
+        int title = 0, years = 0;
+        boolean cny = false, unit = false;
+        for (var line : lines) {
+            if (line.page() != fact.page()) continue;
+            String s = line.text();
+            if (line.number() == fact.line()) {
+                if (title == 0 || years == 0) return new Result("year_labels");
+                if (!unit) return new Result("unit_outside_header");
+                // A bank subtotal can stand in for the current amount in the broad scan.
+                if (Layout.rowKind(s) != Layout.Field.revenue || s.contains("营业收入合计"))
+                    return new Result("label");
+                String[] cells = line.raw().split("\\s+");
+                var prior = Layout.value(cells[cells.length - 1]);
+                if (prior == null) return new Result("prior_missing");
+                return new Result("candidate", fact, title, years, cny ? "CNY" : "unit_only",
+                        prior.scaleByPowerOfTen(fact.scale()),
+                        BigDecimal.ONE.scaleByPowerOfTen(fact.scale() - prior.scale()));
+            }
+            if (Heading.title(s) == Heading.Statement.INCOME) {
+                title = line.number();
+                years = 0;
+                cny = unit = false;
+                continue;
+            }
+            if (title == 0) continue;
+            if (ADJUSTED.matcher(s).find()) return new Result("adjusted");
+            if (FOREIGN.matcher(s).find()) return new Result("currency");
+            if (s.contains("人民币")) cny = true;
+            Integer scale = Heading.unit(s);
+            if (scale != null && scale == fact.scale()) unit = true;
+            var labels = YEARS.matcher(s);
+            if (labels.matches()) {
+                if (years != 0 || Integer.parseInt(labels.group(1)) != year
+                        || Integer.parseInt(labels.group(2)) != year - 1)
+                    return new Result("year_labels");
+                years = line.number();
+            }
+        }
+        throw new IllegalArgumentException("Cannot locate the reported revenue row");
+    }
+}

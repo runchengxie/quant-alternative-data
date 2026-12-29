@@ -98,4 +98,37 @@ footer{border-top:1px solid var(--ink);padding-top:24px}
   .review{gap:12px}
   #sheet{gap:3px}
 }
+#timeline:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 0;margin-top:23px}
+#timeline button{display:grid;gap:5px;justify-items:start;padding:10px 10px 12px 0;border:0;border-bottom:1px solid var(--border);font:600 16px/1.4 var(--sans);text-align:left;cursor:pointer;color:var(--muted);background:none}
+#timeline time{font:14px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+#timeline button[aria-pressed=true]{box-shadow:inset 0 -2px var(--link);border-color:var(--link)}
+#timeline button[aria-pressed=true],#timeline button:hover{color:var(--link)}
+#prompt-link,#pair-method{display:inline-block;margin-top:14px;font-size:16px}
+#prompt-link[hidden],#timeline[hidden],#later[hidden],#spread[hidden]{display:none}
+#margin-experiment{border-top:1px solid var(--rule);margin-top:18px;padding-top:14px;font:15px/1.5 var(--sans)}
+#margin-experiment label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600}
+#minimum-value{font:17px/1.5 var(--mono);color:var(--link)}
+#minimum{accent-color:var(--link);width:100%;height:36px;display:block;margin:3px 0;cursor:pointer}
+#selection{margin:0 0 7px;font-weight:600}
+#minimum-note{margin:0;color:var(--muted);font-size:14px}
+#pair-study h2{margin:0;font-size:clamp(25px,3vw,34px)}
+#pair-lead{max-width:46em}
+#pair-study .spread{margin:22px 0 0}
+#pair-study figure{margin:0}
+#pair-study figcaption{margin-top:14px}
+#pair-flags p,#pair-note p{margin:10px 0 0}
+.evidence>div{display:grid;grid-template-columns:34% 1fr 46px 52px;align-items:center;gap:8px;padding-block:9px;border-bottom:1px solid var(--rule);font:15px/1.35 var(--sans)}
+.evidence .evidence-head{color:var(--muted);font-size:14px}
+.evidence>div>:nth-child(2){display:flex}
+.evidence i{height:12px;background:var(--comparison-hatch)}
+.evidence i+i{background:var(--print)}
+.evidence>div>:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+.evidence>div>:last-child{color:var(--link)}
+@media(max-width:940px){#pair-study .spread{grid-template-columns:100%}#pair-study aside{border:0;padding:0}}
+@media(max-width:620px){
+  #timeline:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+  #timeline time{font-size:13px}
+  #timeline button{padding-right:0;font-size:14px}
+  .evidence>div{grid-template-columns:38% 1fr 31px 43px;gap:5px;font-size:14px}
+}
 @media print{.atlas-nav,#cases,footer{display:none} #sheet{print-color-adjust:exact}section,.spread{break-inside:avoid}}

@@ -16,7 +16,7 @@ export function studyLink(year,lang) {
 export const groups=[
   ['inventory','mix','investing','sales','cashForecast','cashCases','spending','cash','rd','pilot','changes','network','cases'],
   ['issue','vintage','exits','coverage','reading','discussion','international','earnings','releases','markets','universe','evidence'],
-  ['inventoryMethods','mixMethods','rdMethods','salesMethods','cashMethods','forecastMethods','methods','exitMethods','discussionMethods','vintageMethods','dateReview','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
+  ['inventoryMethods','mixMethods','rdMethods','salesMethods','cashMethods','forecastMethods','methods','exitMethods','discussionMethods','vintageMethods','dateReview','pairMethods','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
 ];
 
 export const copy={
@@ -40,6 +40,8 @@ export const copy={
       (gain,n)=>'Adding a cash measure reduced mean absolute error in next year’s profit rank by '+gain+' percentage points over '+n+' years. This was an exploratory test.'],
     spending:['Japan & Hong Kong   /   Company accounts','Lenovo spent less on R&D. Its ratio rose.',
       'Lenovo’s R&D share rose two years running. Sales fell 8.2% after the first increase and grew 21.5% after the second. Compare the filings.'],
+    margin:['China   /   Gross margin','Same gross profit, higher margin',
+      'Wannianqing cut both FY2024 revenue and cost by CNY 35.52 million in its next report. What did investors know at each date?'],
     pilot:['Company file   /   Inovance','From development to validation',
       'Inovance moved a linear actuator into validation. We found no confirmed order in either annual report.'],
     network:'Industry research',sector:'Who supplies whom?',
@@ -71,6 +73,8 @@ export const copy={
       (gain,n)=>'加入现金指标后，模型对次年盈利排名的平均绝对误差降低了 '+gain+' 个百分点。这项探索性检验覆盖 '+n+' 年。'],
     spending:['日本与香港　/　公司对照','联想少花了研发费，占比却升了',
       '联想的研发费用率连续两年上升。两次上升之后，次年收入一次下降 8.2%，一次增长 21.5%。从年报里看差别。'],
+    margin:['沪深 A 股　/　毛利率','毛利没变，毛利率为何高了？',
+      '万年青在次年年报里把 2024 年收入和成本各调低了 3,552 万元。沿着四次披露，看看当时能读到哪些数字。'],
     pilot:['公司档案　/　汇川技术','直线执行器进入验证阶段',
       '汇川技术在 2024 年报里把它列为开发项目。一年后进了验证阶段，仍未见客户下单的记录。'],
     network:'产业研究',sector:'谁在给谁供货？',
@@ -84,13 +88,14 @@ export const copy={
     disclaimer:'研究使用事后取得的历史数据，现有结果不能证明实际交易收益。',top:'回到首页 ↑'
   }
 };
-export function stories(lang,summary) {
+export function stories(lang,summary,earlier=false) {
   const t=copy[lang];
   const gain=new Intl.NumberFormat(lang,{minimumFractionDigits:3,maximumFractionDigits:3}).format(summary.gain*100);
-  return ['pilot','cash','spending'].map(key=>{
+  return ['pilot','cash',earlier?'spending':'margin'].map(key=>{
     const [section,title,body]=t[key];
     const text=key==='cash'?body(gain,summary.windows):body;
     const url=key==='pilot'?topic(key,lang).href.replace('#','?project=actuator#'):
+      key==='margin'?'reading.html?compare=000789#'+lang:
       key==='spending'?caseLink('lenovo',lang,2024):topic(key,lang).href;
     return {key,section,title,text,url};
   });

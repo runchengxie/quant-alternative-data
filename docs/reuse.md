@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 29 December 2026
 
+### Two versions of revenue for the same fiscal year
+
+Revisited [PDFBox](https://pdfbox.apache.org/3.0/faq.html) (Apache-2.0) and [Tabula](https://github.com/tabulapdf/tabula-java) (MIT) with the maintenance evidence from 28 December below. Switching readers would change the inputs without resolving consolidation scope. The [paired comparison](revenue-pairs.md) retains Poppler 26.12.0 layouts, with a word-coordinate check via its `-bbox` option. Reused the existing precision and announcement-date checks. Both reading paths can share a PDF extraction error.
+
+Used [python-stdnum 2.2](https://pypi.org/project/python-stdnum/2.2/) (LGPL-2.1-or-later, released 4 January 2026) in an isolated environment to validate corporate IDs. A passing format and checksum cannot establish identity. Also check the prefix, both printed names and the listing record. No third-party source or raw records included.
+
 ### Filling earlier A-share years
 
 We already held the [1,184 earlier reports](research-panel.md). The [cninf_reports](https://github.com/xfeng2020/cninf_reports) repository (MIT, four commits visible on inspection) downloads summaries along with full reports. It would add a second download path without checking our existing files. Kept the Java PDF checks and reran [DuckDB 1.4.3](https://github.com/duckdb/duckdb/releases/tag/v1.4.3) (MIT, pinned release) and Python sets on the same 12,642 entries. All four run lengths agree by year. Neither file identity nor a run of matching codes establishes that financial statements are comparable.

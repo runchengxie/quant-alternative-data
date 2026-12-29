@@ -19,6 +19,7 @@ COMMANDS = {
     "research-panel": "evaluation.research_panel",
     "annual-windows": "evaluation.windows",
     "revenue-scan": "evaluation.receipts",
+    "revenue-pairs": "evaluation.revenue_pairs",
     "parser-benchmark": "evaluation.benchmarks.cli",
     "income-check": "evaluation.income_check",
     "decade": "evaluation.decade",
