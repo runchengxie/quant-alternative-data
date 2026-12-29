@@ -1,7 +1,8 @@
 package filings.rd;
 
 import filings.model.RankRidge;
-import java.util.Arrays;
+import filings.model.RankAssociation;
+import static filings.model.RankAssociation.dot;
 import java.util.List;
 import java.util.function.ToDoubleFunction;
 import java.util.stream.IntStream;
@@ -26,15 +27,8 @@ final class Ranks {
         return RankRidge.centered(rows, Observation::sector, field);
     }
 
-    private static double dot(double[] a, double[] b) {
-        return IntStream.range(0, a.length).mapToDouble(i -> a[i]*b[i]).sum();
-    }
-
     static double[] residual(double[] y, double[] x) {
-        double xx = dot(x, x);
-        if (xx < 1e-16) return y;
-        double slope = dot(x, y) / xx;
-        return IntStream.range(0, y.length).mapToDouble(i -> y[i] - slope*x[i]).toArray();
+        return RankAssociation.residual(y, x);
     }
 
     // Solve the two-by-two normal equations separately from the Python projection code.
@@ -50,17 +44,10 @@ final class Ranks {
     }
 
     static Double correlation(double[] x, double[] y) {
-        if (x.length < 30) return null;
-        double u = Arrays.stream(x).average().orElseThrow();
-        double v = Arrays.stream(y).average().orElseThrow();
-        double[] a = Arrays.stream(x).map(t -> t-u).toArray(), b = Arrays.stream(y).map(t -> t-v).toArray();
-        if (Arrays.stream(a).allMatch(t -> Math.abs(t) < 1e-8)
-                || Arrays.stream(b).allMatch(t -> Math.abs(t) < 1e-8)) return null;
-        double norm = Math.sqrt(dot(a, a)*dot(b, b));
-        return norm <= 1e-8 ? null : dot(a, b)/norm;
+        return RankAssociation.correlation(x,y);
     }
 
     static Double partial(double[] x, double[] y, double[] control) {
-        return correlation(residual(x, control), residual(y, control));
+        return RankAssociation.partial(x,y,control);
     }
 }
