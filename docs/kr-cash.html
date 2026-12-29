@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="Compare two ways of using operating cash flow to forecast earnings in Korea, with six annual forecasts and a check for missing outcomes.">
+  <title>Cash and earnings in Korea · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="kr-cash.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="kr-cash.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <article>
+    <div class="rubric" id="rubric"></div>
+    <h1 id="title">How much does cash tell us about next year’s earnings?</h1>
+    <div class="paper">
+      <p id="answer"></p>
+      <aside class="detail"><h3 id="mode"></h3><div id="match"></div><p id="rule"></p></aside>
+    </div>
+    <section>
+      <h2 id="chart"></h2>
+      <div class="paper">
+        <figure aria-labelledby="chart" aria-describedby="read">
+          <div id="unit"></div>
+          <div id="key"></div>
+          <div id="axis" aria-hidden="true"></div>
+          <div id="bars" role="group"></div>
+          <div id="controls"><button type="button" id="play"></button>
+            <input id="seek" type="range" min="0" max="6" step="1"><output for="seek" id="year"></output>
+          </div>
+          <figcaption id="read"></figcaption>
+        </figure>
+        <aside class="detail" aria-live="polite" aria-atomic="true">
+          <h3 id="period"></h3>
+          <p id="count"></p>
+          <dl id="losses"></dl>
+          <p id="gap"></p>
+          <p id="train"></p>
+          <p id="context"></p>
+        </aside>
+      </div>
+    </section>
+    <section>
+      <h2 id="stress"></h2>
+      <div class="paper">
+        <div>
+          <p id="lost"></p>
+          <table aria-labelledby="stress" id="bounds"></table>
+          <p class="note" id="condition"></p>
+        </div>
+        <aside class="detail">
+          <h3 id="rangeTitle"></h3>
+          <p id="why"></p>
+          <p id="post"></p>
+        </aside>
+      </div>
+    </section>
+    <section>
+      <h2 id="changes"></h2>
+      <div class="paper">
+        <figure aria-labelledby="changes">
+          <p id="intro"></p>
+          <div id="sides"></div>
+          <div id="correlations"></div>
+        </figure>
+        <aside class="detail">
+          <h3 id="check"></h3><p id="versions"></p><p id="noRevision"></p>
+        </aside>
+      </div>
+      <p id="mechanism"></p>
+    </section>
+    <section>
+      <h2 id="panel"></h2>
+      <p id="coverage"></p>
+      <details><summary id="expand"></summary>
+        <table id="counts" aria-labelledby="expand"></table>
+        <p class="note" id="note"></p>
+      </details>
+      <p id="caution"></p>
+      <a id="detail-link"></a>
+    </section>
+  </article>
+  <footer><nav class="pages"></nav></footer>
+</main>
+</body>
+</html>
