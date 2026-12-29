@@ -201,3 +201,41 @@ class ArchiveGrowthTests(unittest.TestCase):
         self.assertIsNone(records[-2]["ten"])
         self.assertEqual(records[-1]["ten"], 0)
         self.assertEqual(records[-1]["five"], 1)
+
+    def history(self, *new):
+        self.run.mkdir()
+        previous = [r for r in self.a if r["year"] != "2017"] + [self.record("600001", 2025)]
+        self.write(self.base, previous)
+        rows = previous + list(new)
+        self.write(self.run / "registry.csv", rows)
+        self.write(self.run / "audit.csv", [
+            dict(code=r["code"], year=r["year"], id=Path(r["url"]).stem,
+                 status="ok", actual_sha256=r["sha256"], expected_sha256=r["sha256"], bytes="100")
+            for r in rows])
+        return {"previous": growth.digest(self.base), "registry": growth.digest(self.run / "registry.csv"),
+                "audit": growth.digest(self.run / "audit.csv")}
+
+    def test_backfilled_files_only_export_annual_counts(self):
+        proof = self.history(self.record("600001", 2017))
+        years = growth.backfill(self.run, self.base, proof, set())
+        self.assertEqual(years[-1]["ten"], 1)
+        self.assertEqual(years[-1]["pairs"], 2)
+        text = growth.yearly_export(years)
+        self.assertNotIn("600001", text)
+        self.assertTrue(text.startswith("const annualCounts = "))
+        for data in [{"path": "private"}, {"review": 1}, {"cohort": 0}, {"year": True}, {"files": -1}]:
+            with self.subTest(field=data), self.assertRaises(ValueError):
+                growth.yearly_export([years[-1] | data])
+        for field in ["previous", "registry", "audit"]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                growth.backfill(self.run, self.base, proof | {field: "0" * 64}, set())
+        with self.assertRaises(ValueError):
+            growth.backfill(self.run, self.base, proof, {"600001"})
+
+    def test_backfill_rejects_mixed_snapshots_and_replacements(self):
+        proof = self.history(self.record("600001", 2016, version=1))
+        with self.assertRaisesRegex(ValueError, "existing"):
+            growth.backfill(self.run, self.base, proof, set())
+        self.write(self.base, list(reversed(growth.read(self.base))))
+        with self.assertRaisesRegex(ValueError, "baseline"):
+            growth.backfill(self.run, self.base, proof | {"previous": growth.digest(self.base)}, set())

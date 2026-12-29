@@ -2,9 +2,35 @@
 
 [简体中文](research-panel.zh-CN.md) · [Coverage chart](coverage.html#en) · [Backlog](todo.md)
 
+## Which stocks have every report from FY2016 to FY2025?
+
+As of 29 December 2026 UTC, [299 stock codes](coverage.html?span=10#en) have all ten years on file. On 27 December none did. We checked 1,184 older PDFs already held for stocks with FY2021–25 coverage. This adds 6.55 GiB and no new codes.
+
+| Fiscal year | 2016 | 2017 | 2018 | 2019 |
+|---|---:|---:|---:|---:|
+| Stock codes on 27 Dec | 3 | 3 | 3 | 44 |
+| Added | 298 | 296 | 298 | 292 |
+| Stock codes on 29 Dec | 301 | 299 | 301 | 336 |
+
+The archive now holds 12,642 distinct PDFs (58,675,035,198 bytes) for 2,987 codes and 12,639 code-years. Three code-years have two files each. Counting each once leaves 950 two-year runs and 812 five-year runs ending in FY2025, unchanged. Two codes cover FY2015–24. A code can qualify at both ten-year endpoints, so do not add the rows.
+
+Starting from recent filers favors firms still disclosing in 2025. The table counts the entire archive. The earlier listing screen below uses a smaller set. Neither measures total market coverage. The file check cannot resolve a change of issuer, a corrected version or the first public release date. Review those before using a number in a forecast. The original revenue scan still covers only the first 10,000 PDFs.
+
+### Reproduce the 29 December inventory
+
+Use the original private 27 December registry as `PREVIOUS`. Set `HISTORY` to the new directory with the extended registry and the matching [Java PDF audit](java-audit.md). The command checks [three file digests](../artifacts/studies/annual-backfill.json), requires every old row to remain in place, excludes the reserved codes and accepts only new FY2016–19 gaps for stocks with five recent years. DuckDB and Python must agree on every annual count. The public file contains only counts and byte totals by year.
+
+```sh
+set -eC
+umask 077
+uv run --offline --no-project --with duckdb==1.4.3 python -B -m src.quant_alternative_data \
+  archive-growth backfill "$HISTORY" "$PREVIOUS" > "$HISTORY/years.js"
+cmp "$HISTORY/years.js" docs/coverage-history.js
+```
+
 ## What did 1,458 more reports add?
 
-On 27 December 2026 UTC we checked the [expanded archive](coverage.html?span=5#en) against the initial 10,000. It includes 1,457 FY2025 downloads, including [Infogem’s recovered filing](filing-review.md), and KFMI’s existing report from the [industry study](x1.md). Every PDF matched its recorded hash. This verifies file identity only. Three code-years have two different files each. A code change can break a run.
+On 27 December 2026 UTC we checked the [expanded archive](coverage.html?asof=2026-12-27&span=5#en) against the initial 10,000. It includes 1,457 FY2025 downloads, including [Infogem’s recovered filing](filing-review.md), and KFMI’s existing report from the [industry study](x1.md). Every PDF matched its recorded hash. This verifies file identity only. Three code-years have two different files each. A code change can break a run.
 
 | Measure | Initial | Expanded | Increase |
 |---|---:|---:|---:|
@@ -19,7 +45,7 @@ On 27 December 2026 UTC we checked the [expanded archive](coverage.html?span=5#e
 
 Of the additions, 761 were new stock codes in this archive, 34 had earlier records but no FY2024, 114 now run for two to four years, and 549 now cover at least five. The first 10,000 remain the denominator for the revenue scan. [FY2025 intake](universe.md) is still paused. File sizes count PDF bytes only. Task outputs and storage overhead are excluded.
 
-### Why is there no ten-year run?
+### Which years were missing on 27 December?
 
 Keep the same 812 codes. In the 2 December 2026 [security master](https://tushare.pro/document/2?doc_id=25) local snapshot, all matched once. Of these, 153 listed after 2016. The other 659 were already listed by 31 December 2016, with no delisting recorded through 31 December 2025. Together they lack 2,787 earlier code-years. Of the 659, 18 lack three, 472 lack four, and 169 lack all five. [Inspect the gaps](coverage.html?span=10#en).
 

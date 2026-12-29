@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 29 日
 
+### 补齐 A 股早期年报
+
+[1,184 份旧年报](research-panel.zh-CN.md)已经存档。[cninf_reports](https://github.com/xfeng2020/cninf_reports)（MIT，查看时有 4 次提交）会连同年报摘要一起下载，无法核对已有文件。沿用 Java 核对 PDF，按锁定的 [DuckDB 1.4.3](https://github.com/duckdb/duckdb/releases/tag/v1.4.3)（MIT）和 Python 集合分别复算相同的 12,642 条记录。四种连续年数的结果逐年相符。文件哈希和连续的证券代码都无法证明报表口径一致。
+
 ### 美股现金流预测换一批公司复算
 
 已有的 [SEC 批量档案](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)覆盖了[另选的公司](sec-cash.zh-CN.md)。沿用 12 月 28 日核对过的 [EdgarTools 6.7.0](https://pypi.org/project/edgartools/6.7.0/)（MIT，今天用已安装版本离线复算）和它的 Companyfacts 解析器。没有逐家请求或另写下载器。用同一份申报目录和压缩包核对 325,860 个字段位置，含缺项，全部与 Java 一致。两边都依赖同一份目录和事后行业代码。沿用 Java 检查压缩包、选择原始申报和拟合模型，EdgarTools 独立核对取数。问题参考 [Barth、Cram 和 Nelson（2001）](https://www.gsb.stanford.edu/faculty-research/publications/accruals-prediction-future-cash-flows)，检验目标和样本另定。未收入第三方原始数据或代码。
