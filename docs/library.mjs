@@ -19,6 +19,8 @@ export const library = {
   investing: ['growth.html','Investment research','投资研究','研发 成长 估值 增长 历史投入 交易信号 中美 A股 美股 投资逻辑 signal valuation growth innovation'],
   inventory: ['inventory.html','Inventory, sales and gross margin','库存、销售与毛利率','存货 备货 库存天数 收入 毛利率 日股 港股 Japan Hong Kong inventory days costs sales margin'],
   mix: ['inventory-mix.html','What filled the warehouse?','仓库里多的是零件，还是成品？','库存构成 存货减值 成品 原材料 备货 供货 爱德万测试 在手订单 inventory mix orders backlog'],
+  gross: ['gross-profit.html','Does main-business profit forecast next year better?','只看主营，能把明年毛利猜得更准吗？','主营毛利 其他业务毛利 毛利预测 盈利持续性 毛利与资产之比 A股 gross profit forecast core profitability persistence within-industry ranks'],
+  grossMethods: ['gross-profit','Two gross profit forecasts, one sample','毛利预测的样本与算法','毛利 样本 分组 误差 数据原件 paired forecast error'],
   business: ['business-mix.html','How much gross profit came from other operations?','其他业务贡献了多少毛利？','新动力 300152 雄安 锅炉 毛利率 毛利与总资产 盈利能力 其他业务 产品占比 Xiong’an New Power gross profitability assets core margin'],
   businessMethods: ['business-mix','Gross profit by business line','主营与其他业务原页','财报复算 数据口径 profitability source calculation'],
   mixMethods: ['inventory-mix','Inventory notes and orders','存货分项和订单原页','库存构成复算 分部 费用 write-down inventory change'],

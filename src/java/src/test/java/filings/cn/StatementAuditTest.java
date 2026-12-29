@@ -40,6 +40,27 @@ class StatementAuditTest {
     }
 
     @Test
+    void businessRowsStayAlignedWithReceiptsAndNoFallbackNumbersLeak() throws Exception {
+        var content = BusinessNoteTest.GROUP.replace("2024年度", "2023年度")
+                .replace("2025年度", "2024年度") + "\f";
+        String csv = HEADER + fixture(content.getBytes(StandardCharsets.UTF_8)).replace(",1\n", ",3\n");
+        var path = Files.writeString(folder.resolve("note.csv"), csv);
+        String[] args = {"cn-statements", path.toString(), folder.toString(), "--business-note"};
+        assertEquals(0, StatementAudit.run(args, new PrintStream(bytes), new PrintStream(errors)));
+        var output = bytes.toString(StandardCharsets.UTF_8).lines().toList();
+        assertEquals(2, output.size());
+        assertEquals(28, output.get(0).split(",", -1).length);
+        assertEquals("candidate", output.get(1).split(",", -1)[2]);
+        assertTrue(output.get(1).endsWith(",1000.00,840.00,1400.00,1306.00"));
+        bytes.reset();
+        Files.writeString(path, HEADER + fixture(PAGE.getBytes(StandardCharsets.UTF_8)));
+        assertEquals(0, StatementAudit.run(args, new PrintStream(bytes), new PrintStream(errors)));
+        var missing = bytes.toString(StandardCharsets.UTF_8).lines().toList().get(1).split(",", -1);
+        assertEquals(28, missing.length);
+        for (int i = 3; i < missing.length; i++) assertEquals("", missing[i]);
+    }
+
+    @Test
     void revenueReviewKeepsOneRowPerReceiptEvenWithoutATotal() throws Exception {
         var source = Files.writeString(folder.resolve("source.csv"),
                 HEADER + fixture(PAGE.getBytes(StandardCharsets.UTF_8)));

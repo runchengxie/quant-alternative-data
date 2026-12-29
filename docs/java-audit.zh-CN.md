@@ -6,6 +6,10 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 哪一行成本可以拿来算毛利？
+
+运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=BusinessNoteTest,StatementAuditTest test`。[测试年报](../src/java/src/test/java/filings/cn/BusinessNoteTest.java)里同时有营业总成本和营业成本。跟着 [BusinessNote](../src/java/src/main/java/filings/cn/BusinessNote.java)，从合并报表的章节标题读到每一行的四个金额。在本地测试样例里试着改动上期成本的一位数字，看看程序在哪一步停下来。[毛利研究](gross-profit.zh-CN.md)展示了怎么运行 `cn-statements … --business-note`，再用 PDFBox 读同一份原件。
+
 ## 从 SEC 压缩包到六次年度检验
 
 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=BulkFactsTest,CashForecastTest test`。先看 [BulkFacts](../src/java/src/main/java/filings/us/BulkFacts.java) 怎样核对整份压缩包，再看 [SecPanel](../src/java/src/main/java/filings/us/SecPanel.java) 在缺年报时怎样保留一行。一个虚构的发行人为什么能得到十行结果，却没有一次预测评分？在[复算说明](sec-cash.zh-CN.md)里对照 `us-sec … --bulk-cash` 和 `cash-forecast … --us-only` 各自做了哪一步。

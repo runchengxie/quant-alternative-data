@@ -2,6 +2,8 @@
 
 [English](README.md) · [打开互动图表](https://runchengxie.com/quant-alternative-data/#zh) · [半导体产业图谱](https://runchengxie.com/quant-alternative-data/industry.html#zh)
 
+预测毛利，要不要去掉其他业务？在[212 家 A 股公司](https://runchengxie.com/quant-alternative-data/gross-profit.html#zh)里，保留它们，每百元资产平均少错约 9 分钱。能和同行比排名的 70 家里，有 62 家换了算法也没换名次。[看样本和算法](docs/gross-profit.zh-CN.md)
+
 库存多了，销售跟得上吗？[日股和港股五家公司](https://runchengxie.com/quant-alternative-data/inventory.html#zh)有 15 次库存金额和天数一起升。次年收入增长了 11 次，其中 8 次毛利率也没降。[看原表和算法](docs/inventory.zh-CN.md)
 
 过去研发花得多，次年收入涨得更快吗？在[沪深 A 股和美股样本](https://runchengxie.com/quant-alternative-data/growth.html#zh)中，选哪一年的收入做分母，会改变结论。可以用[日股和港股八家公司的年报](https://runchengxie.com/quant-alternative-data/spending.html#zh)试算。[查看算法和局限](docs/rd-markets.zh-CN.md)

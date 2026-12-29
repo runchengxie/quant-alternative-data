@@ -28,7 +28,7 @@ export const copy={
     productLink:'2024 年产品构成',notice:'补充更正公告 ↗',productYear:'以下始终比较 2024 财年',
     finding:'做选股研究时，哪一种口径更有用？',
     hypothesis:'如果按毛利与总资产之比给企业排序，一笔收入很小、毛利率很高的业务也能抬高分数。切换到「毛利与资产之比」，看看只计主营毛利会差多少。我们没有把资产分给不同业务，所以不能用这个数字衡量单个分部的资产回报。',
-    question:'接下来可以用一批公司的原报做检验。固定行业和已披露的财报版本，把毛利水平相近的企业分组，再比较哪一组次年还能维持主营毛利。这家公司的三个财年不足以判断哪种方法能预测股价。',
+    question:'我们把同一个问题带到更多 A 股公司的年报里，用 2024 年报预测 2025 年毛利，再看同行排名。这家公司有两版年报，只留在这里演示。新研究也没有用股价。',
     links:'继续阅读',caseLink:'万年青的毛利率为什么变了？',method:'数据原页、计算与限制 ↗',
     emptyTitle:'按披露日查新动力年报',empty:'没有找到这个日期可以显示的报表。请选择下方的披露记录，最早一份是 2025 年 4 月 29 日的年报。'
   },
@@ -61,7 +61,7 @@ export const copy={
     productLink:'FY2024 product table',notice:'Correction notice ↗',productYear:'This comparison always refers to FY2024',
     finding:'Which measure would help pick stocks?',
     hypothesis:'A small, high-margin activity can raise a firm’s score when we rank on gross profit relative to assets. Choose “Gross profit to assets” to see what happens when we keep only core gross profit. The denominator still includes all group assets, so this calculation cannot measure a segment’s return on assets.',
-    question:'A future test could match companies in the same industry with similar gross profitability, using only reports already public at the time. We could then check which group sustained core gross profit the next year. Three periods at one firm cannot tell us which measure predicts stock returns.',
+    question:'We tested the question in other A-share filings, using FY2024 figures to forecast FY2025 gross profitability. We also checked coverage for an industry ranking. The two versions keep this example outside that sample. Neither exercise uses stock prices.',
     links:'Read next',caseLink:'Why did Wannianqing’s gross margin change?',method:'Sources, calculations and limitations ↗',
     emptyTitle:'Xiong’an New Power by disclosure date',empty:'No statement to show for this date. Select one of the disclosures below. Our first source is dated 29 April 2025.'
   }

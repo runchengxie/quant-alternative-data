@@ -79,7 +79,7 @@ function draw() {
   nav.replaceChildren(...['overview','investing','cash','network','coverage'].map((key,i)=>{
     const a=document.createElement('a'), page=topic(key,lang);
     a.href=page.href;
-    if(key==='investing'&&['/inventory.html','/inventory-mix.html','/business-mix.html','/spending.html','/sales.html','/cash.html','/cash-forecast.html'].some(p=>location.pathname.endsWith(p)))a.setAttribute('aria-current','true');
+    if(key==='investing'&&['/inventory.html','/inventory-mix.html','/business-mix.html','/gross-profit.html','/spending.html','/sales.html','/cash.html','/cash-forecast.html'].some(p=>location.pathname.endsWith(p)))a.setAttribute('aria-current','true');
     sectionLabel(a,page.name,i);
     if ((new URL(a.href).pathname===location.pathname || home && key==='overview') && !directoryView) a.setAttribute('aria-current','page');
     return a;

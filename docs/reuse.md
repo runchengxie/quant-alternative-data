@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 29 December 2026
 
+### Testing the same gross profit forecast across companies
+
+The [Chinese filing feasibility review](https://github.com/carrotly-ai/disclosures/blob/main/CN-PDF-FEASIBILITY.md) from 21 August 2026 tested consolidated statement items. The [repository](https://github.com/carrotly-ai/disclosures) has an Apache-2.0 license and showed 103 commits at review. That test leaves open whether four columns in each of three business lines can be reconciled with a separate group statement. Keep [the existing Java layouts](../src/java/src/main/java/filings/cn/BusinessNote.java) and Apache PDFBox. The [paired study](gross-profit.md) reuses 900 income statement readings in the evaluation group and 306 in development. DuckDB independently checks the arithmetic. No new library, vendor feed or download.
+
+We took the question about durable profitability from [Sparkline’s July 2025 paper](https://www.sparklinecapital.com/post/buffetts-intangible-moats) and the gross profit denominator from [Novy-Marx, 2010](https://www.nber.org/papers/w15940). Our test is limited to next-year accounts. Neither paper supplies these forecasts or establishes how a company classified a sale.
+
 ### Reading the same reports with two PDF engines
 
 The [continuation check](revenue-continuations.md) used [Apache PDFBox 3.0.8](https://pdfbox.apache.org/download.html) (Apache-2.0, 11 July 2026) to extract text from the original pages in isolation. Keep the Java reader on Poppler 26.12.0 layouts. The second engine reproduced both cells on 1,662 single-page reports and agreed on 93 of 102 split cases. It shares the page selection, so keep the independent review request. No new table library needed. The [official digest](https://downloads.apache.org/pdfbox/3.0.8/pdfbox-app-3.0.8.jar.sha512) is checked before reading. No runtime or JAR ships here.
