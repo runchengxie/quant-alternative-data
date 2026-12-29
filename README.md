@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Explore the charts](https://runchengxie.com/quant-alternative-data/) · [Semiconductor map](https://runchengxie.com/quant-alternative-data/industry.html#en)
 
+Should we ignore other operations when forecasting gross profit? In [212 A-share companies](https://runchengxie.com/quant-alternative-data/gross-profit.html#en), including them cut the average error by 0.09 yuan per 100 yuan of assets. Among 70 firms with enough industry peers, 62 kept the same predicted rank. [See the sample](docs/gross-profit.md).
+
 What does a rise in inventory tell us? [Five manufacturers in Japan and Hong Kong](https://runchengxie.com/quant-alternative-data/inventory.html#en) built inventory in 15 cases. Sales rose the following year in 11, but in only eight did gross margin also hold up. [Check the accounts](docs/inventory.md).
 
 Can past R&D tell us who will grow faster? In [China and the US](https://runchengxie.com/quant-alternative-data/growth.html#en), the answer depends on which year’s sales we use. [Eight companies in Japan and Hong Kong](https://runchengxie.com/quant-alternative-data/spending.html#en) show why. [Review the calculation and its limits](docs/rd-markets.md).

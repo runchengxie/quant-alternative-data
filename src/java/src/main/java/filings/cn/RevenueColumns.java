@@ -57,7 +57,10 @@ final class RevenueColumns {
     }
 
     static Result read(String text, int year, boolean allowContinuation) {
-        var lines = Layout.lines(text);
+        return read(Layout.lines(text), year, allowContinuation);
+    }
+
+    static Result read(List<Heading.Line> lines, int year, boolean allowContinuation) {
         var base = Layout.extract(lines, year).get(Layout.Field.revenue);
         var fact = base.fact();
         if (fact == null) return new Result(base.status());

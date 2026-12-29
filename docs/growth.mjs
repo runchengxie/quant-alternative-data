@@ -91,7 +91,7 @@ function render() {
   const method=topic('rdMethods',lang);
   $('method').href=method.href;
   $('method').textContent=method.name+' ↗';
-  document.querySelector('.pages').replaceChildren(...['business','spending','cash','vintage','overview'].map(k=>{
+  document.querySelector('.pages').replaceChildren(...['gross','business','spending','cash','vintage','overview'].map(k=>{
     const page=topic(k,lang),link=el('a',page.name);
     link.href=page.href;
     return link;

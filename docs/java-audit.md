@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Which cost belongs with the sales figure?
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=BusinessNoteTest,StatementAuditTest test`. In [the fixture](../src/java/src/test/java/filings/cn/BusinessNoteTest.java) the line labelled 营业总成本 includes more than the cost of sales. Follow [BusinessNote](../src/java/src/main/java/filings/cn/BusinessNote.java) from the group heading to the four amounts in each row. Change one digit of the prior cost in a local copy of the fixture and check where the reading stops. The [paired study](gross-profit.md) shows how to use `cn-statements … --business-note` and check the same originals with PDFBox.
+
 ## From the SEC archive to six annual tests
 
 Run `mvn -B -ntp -f src/java/pom.xml -Dtest=BulkFactsTest,CashForecastTest test`. Follow [BulkFacts](../src/java/src/main/java/filings/us/BulkFacts.java) through the ZIP receipt check, then find where [SecPanel](../src/java/src/main/java/filings/us/SecPanel.java) keeps a row for a missing report. Why does one synthetic issuer give ten rows but no test score? Compare `us-sec … --bulk-cash` and `cash-forecast … --us-only` in the [reproduction guide](sec-cash.md).

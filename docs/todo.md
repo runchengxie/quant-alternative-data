@@ -13,7 +13,8 @@
 ### 29 Dec 2026 UTC
 
 - [x] Trace the multi-version code. The product table at [Xiong’an New Power](business-mix.html#en) changed while the amounts in the FY2024 note stayed the same. Keep the three files outside the first sample. See the [sources and calculations](business-mix.md).
-- [ ] Seek an independent review of the business definitions and the differing deductions. Before testing persistence of core gross profit, freeze availability and industry matching rules and check how many other issuers disclose a comparable split.
+- [x] [Test gross profit persistence](gross-profit.html#en) on separate samples. The evaluation retained 212 of 714 companies. Of 70 firms with peers, 62 kept the same predicted rank. See [selection, paired errors and the later concentration check](gross-profit.md).
+- [ ] Ask a second reader to verify the business definitions and the differing deductions at Xiong’an New Power. Review unmatched currency and scope evidence on the fixed panel separately. Keep this test frozen and use fresh periods for any rule change.
 
 - [x] [Verify the earlier years](research-panel.md) against the 27 Dec archive. The 1,184 additional PDFs complete FY2016–25 histories for 299 stock codes.
 - [x] [Repeat the US cash forecast](sec-cash.md) outside all 191 pilot issuers. Reconcile 325,860 field positions from 5,431 candidates. Excluding shared filing numbers gives 2,577 scored observations from 720 issuers. [Run the comparison with and without shared filings](cash-forecast.html?market=US&sample=additional&test=extra#en).
