@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## From the SEC archive to six annual tests
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=BulkFactsTest,CashForecastTest test`. Follow [BulkFacts](../src/java/src/main/java/filings/us/BulkFacts.java) through the ZIP receipt check, then find where [SecPanel](../src/java/src/main/java/filings/us/SecPanel.java) keeps a row for a missing report. Why does one synthetic issuer give ten rows but no test score? Compare `us-sec … --bulk-cash` and `cash-forecast … --us-only` in the [reproduction guide](sec-cash.md).
+
 ## Can one accounting change disrupt two comparisons?
 
 Run `mvn -B -ntp -f src/java/pom.xml -Dtest=InventoryAuditTest test`. In [InventoryAudit](../src/java/src/main/java/filings/inventory/InventoryAudit.java), follow the previous and next reports around a change. Why is one more year needed for average inventory? [Check all 40 reports](inventory.md) independently with Python.

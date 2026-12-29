@@ -76,6 +76,23 @@ class CashForecastTest {
         assertEquals(test,result("US2020"));
     }
 
+    @Test void explicitUsOnlyRetainsBothUsSeriesAndRejectsMixedFiles() throws Exception {
+        var mixed = inputs().toString();
+        var us = mixed.replaceAll("(?m)^CN,.*\\R", "");
+        assertEquals(1,run(us));
+        assertEquals(0,run(mixed));
+        var expected = output.toString().lines().filter(line -> !line.startsWith("CN,")).toList();
+        for (var input : new String[]{us, mixed}) {
+            output.reset();
+            var path = Files.writeString(folder.resolve("us.csv"),input);
+            int code = CashForecast.run(new String[]{"cash-forecast",path.toString(),"--us-only"},
+                    new PrintStream(output),new PrintStream(new ByteArrayOutputStream()));
+            assertEquals(input.equals(us) ? 0 : 1,code);
+            if (code == 0) assertEquals(expected,output.toString().lines().toList());
+            else assertEquals(0,output.size());
+        }
+    }
+
     @Test void malformedDatesAmountsAndRepeatedRowsFailBeforeOutput() throws Exception {
         var input = inputs().toString();
         for (var wrong : new String[]{input.replaceFirst("2017-03-31","2017-06-01"),

@@ -23,7 +23,7 @@ document.body.prepend(skip, bar);
 bar.className='atlas-nav';
 bar.innerHTML=`
 <div class="atlas-row">
-  <div class="issue"><span id="atlas-section"></span><time datetime="2026-12-28" id="atlas-date"></time></div>
+  <div class="issue"><span id="atlas-section"></span><time datetime="2026-12-29" id="atlas-date"></time></div>
   <a class="brand" href="index.html">Filing <i>Atlas</i></a>
   <nav id="atlas-sections"></nav>
   <div class="atlas-actions">

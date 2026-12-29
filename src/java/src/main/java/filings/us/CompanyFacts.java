@@ -19,7 +19,7 @@ import java.util.Map;
 
 /** Stream one SEC Companyfacts response. The accession map is local to a single CIK. */
 final class CompanyFacts {
-    private static final JsonFactory JSON = JsonFactory.builder()
+    static final JsonFactory JSON = JsonFactory.builder()
             .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION).build();
     private static final String BASE = "https://data.sec.gov/api/xbrl/companyfacts/";
 
@@ -72,7 +72,7 @@ final class CompanyFacts {
         decode(p, cik, originals, Statements.TAGS);
     }
 
-    private static void decode(JsonParser p, String cik, Map<String, Statements> originals,
+    static void decode(JsonParser p, String cik, Map<String, Statements> originals,
                                Map<String, Statements.Metric> tags) throws IOException {
         var found = new java.util.HashSet<String>();
         p.nextToken();
@@ -103,26 +103,9 @@ final class CompanyFacts {
                        Map<String, Statements.Metric> tags) throws IOException {
         String name = "CIK" + cik + ".json";
         Path source = folder.resolve(name);
-        var receipt = new HashMap<String, String>();
-        try (var in = Files.newInputStream(folder.resolve(name + ".meta"), LinkOption.NOFOLLOW_LINKS);
-             var parser = JSON.createParser(in)) {
-            parser.nextToken();
-            fields(parser, key -> receipt.put(key, parser.getText()));
-            if (parser.nextToken() != null) throw new IOException("Trailing receipt data");
-        }
-        long bytes = Files.size(source);
-        if (!(BASE + name).equals(receipt.get("url")) || bytes > 64L * 1024 * 1024
-                || !Long.toString(bytes).equals(receipt.get("bytes")))
-            throw new IOException("Wrong SEC source or size for " + cik);
-        String received = receipt.getOrDefault("received_at", "");
-        if (Instant.parse(received).isBefore(Instant.parse("2026-06-01T04:00:00Z")))
-            throw new IOException("Snapshot predates the last cutoff");
-        MessageDigest digest;
-        try {
-            digest = MessageDigest.getInstance("SHA-256");
-        } catch (NoSuchAlgorithmException e) {
-            throw new AssertionError(e);
-        }
+        if (Files.size(source) > 64L * 1024 * 1024) throw new IOException("Oversized Companyfacts file");
+        var receipt = receipt(folder.resolve(name + ".meta"), source, BASE + name);
+        var digest = digest();
         try (var in = Files.newInputStream(source, LinkOption.NOFOLLOW_LINKS);
              var stream = new DigestInputStream(in, digest);
              var parser = JSON.createParser(stream)) {
@@ -130,6 +113,30 @@ final class CompanyFacts {
         }
         if (!HexFormat.of().formatHex(digest.digest()).equals(receipt.get("sha256")))
             throw new IOException("Companyfacts checksum mismatch for " + cik);
-        return received;
+        return receipt.get("received_at");
+    }
+
+    static MessageDigest digest() {
+        try {
+            return MessageDigest.getInstance("SHA-256");
+        } catch (NoSuchAlgorithmException e) {
+            throw new AssertionError(e);
+        }
+    }
+
+    static Map<String, String> receipt(Path meta, Path source, String expected) throws IOException {
+        var fields = new HashMap<String, String>();
+        try (var in = Files.newInputStream(meta, LinkOption.NOFOLLOW_LINKS);
+             var parser = JSON.createParser(in)) {
+            parser.nextToken();
+            fields(parser, key -> fields.put(key, parser.getText()));
+            if (parser.nextToken() != null) throw new IOException("Trailing receipt data");
+        }
+        if (!Files.isRegularFile(source, LinkOption.NOFOLLOW_LINKS) || !expected.equals(fields.get("url"))
+                || !Long.toString(Files.size(source)).equals(fields.get("bytes")))
+            throw new IOException("Wrong SEC source or size");
+        if (Instant.parse(fields.getOrDefault("received_at", "")).isBefore(Instant.parse("2026-06-01T04:00:00Z")))
+            throw new IOException("Snapshot predates the last cutoff");
+        return fields;
     }
 }

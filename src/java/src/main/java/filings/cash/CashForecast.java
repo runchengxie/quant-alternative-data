@@ -22,7 +22,7 @@ import org.apache.commons.csv.DuplicateHeaderMode;
 /** Compare three fixed forecasts of the next operating-cash-to-assets rank, one market at a time. */
 public final class CashForecast {
     private CashForecast() {}
-    public static final String HELP = "java -jar filing-audit.jar cash-forecast ACCOUNTS.csv";
+    public static final String HELP = "java -jar filing-audit.jar cash-forecast ACCOUNTS.csv [--us-only]";
     private static final String HEADER = "market,year,universe,dated,reported,inventory,receivables,payables,"
             + "all_three,complete,formed,observed,paired,train_end,train_years,train_n,base,total,split";
 
@@ -153,21 +153,24 @@ public final class CashForecast {
         return new Samples(cn,us);
     }
 
-    private static List<List<Object>> evaluate(Path path) throws IOException {
+    private static List<List<Object>> evaluate(Path path, boolean usOnly) throws IOException {
         var samples = read(path);
-        var all = series("CN",samples.cn());
+        if (usOnly && !samples.cn().isEmpty())
+            throw new IllegalArgumentException("Expected US inputs only");
+        var all = usOnly ? new ArrayList<List<Object>>() : series("CN",samples.cn());
         all.addAll(series("US",samples.us()));
         all.addAll(series("US_distinct",samples.us().stream().filter(r -> !r.shared()).toList()));
         return all;
     }
 
     public static int run(String[] args, PrintStream out, PrintStream err) {
-        if (args.length != 2 || args[1].equals("--help")) {
+        boolean usOnly = args.length == 3 && args[2].equals("--us-only");
+        if ((!usOnly && args.length != 2) || args[1].equals("--help")) {
             (args.length == 2 ? out : err).println(HELP);
             return args.length == 2 ? 0 : 2;
         }
         try {
-            var results = evaluate(Path.of(args[1]));
+            var results = evaluate(Path.of(args[1]),usOnly);
             var csv = new CSVPrinter(out,CSVFormat.RFC4180);
             csv.printRecord((Object[])HEADER.split(","));
             for (var record : results) csv.printRecord(record);

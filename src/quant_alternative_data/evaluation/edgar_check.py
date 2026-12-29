@@ -70,16 +70,24 @@ def original(rows, year):
 
 
 def read_company(folder, cik, by_tag=BY_TAG):
-    from edgar.entity.parser import EntityFactsParser
     name = f"CIK{cik}.json"
     meta = json.loads((folder/(name+".meta")).read_bytes())
     raw = (folder/name).read_bytes()
     if (meta["url"] != "https://data.sec.gov/api/xbrl/companyfacts/"+name
             or len(raw) != meta["bytes"] or hashlib.sha256(raw).hexdigest() != meta["sha256"]):
         raise ValueError(f"Invalid receipt for {cik}")
+    return parse_facts(raw, cik, by_tag), meta["received_at"]
+
+
+def parse_facts(raw, cik, by_tag, *, allow_no_gaap=False):
     data = json.loads(raw)
     if normalize_cik(data["cik"]) != cik:
         raise ValueError("Wrong Companyfacts CIK")
+    # The bulk ZIP also contains empty and metadata-only filings. A missing
+    # taxonomy is not a set of zero-valued cash adjustments.
+    if allow_no_gaap and isinstance(data.get("facts"), dict) and "us-gaap" not in data["facts"]:
+        return defaultdict(list)
+    from edgar.entity.parser import EntityFactsParser
     facts = EntityFactsParser.parse_company_facts(data)
     if facts is None:
         raise ValueError("Could not parse Companyfacts")
@@ -88,10 +96,23 @@ def read_company(folder, cik, by_tag=BY_TAG):
     for f in facts.query().by_form_type("10-K").as_of(date(2026, 5, 31)).execute():
         if f.concept in by_tag:
             by_accession[f.accession].append(f)
-    return by_accession, meta["received_at"]
+    return by_accession
 
 
-def check(index, folder, panel, by_tag=BY_TAG):
+def match_year(r, filings, year, sic, audit, received):
+    status, document, amendments = original(filings, year)
+    if (r["status"], r["amendments"], r["sic"], r["audit"], r["received"]) != (
+            status, str(amendments), sic, audit, received):
+        raise ValueError(f"Status or receipt mismatch for {r['cik']}/{year}")
+    doc = document or {}
+    if (any(r[k] != doc.get(k, "") for k in ("accession", "filed"))
+            or (document and datetime.fromisoformat(r["accepted"]) != datetime.fromisoformat(doc["accepted"]))
+            or (not document and r["accepted"])):
+        raise ValueError("Accession mismatch")
+    return document if status == "original" else None
+
+
+def check(index, folder, panel, by_tag=BY_TAG, *, window=WINDOW, read=read_company):
     concepts = set(by_tag.values())
     from importlib.metadata import version
     inputs, enrolled, actual = defaultdict(list), {}, {}
@@ -108,24 +129,16 @@ def check(index, folder, panel, by_tag=BY_TAG):
             if key in actual:
                 raise ValueError("Duplicate output")
             actual[key] = r
-    if not enrolled or set(actual) != {(c, y) for c in enrolled for y in WINDOW}:
+    if not enrolled or set(actual) != {(c, y) for c in enrolled for y in window}:
         raise ValueError("Changed cohort or missing observations")
     matched = 0
     for cik, (sic, audit) in enrolled.items():
-        company, received = read_company(folder, cik, by_tag)
-        for year in WINDOW:
+        company, received = read(folder, cik, by_tag)
+        for year in window:
             r = actual[cik, year]
-            status, document, amendments = original(inputs[cik, year], year)
-            if (r["status"], int(r["amendments"]), r["sic"], r["audit"], r["received"]) != (
-                    status, amendments, sic, audit, received):
-                raise ValueError(f"Status or receipt mismatch for {cik}/{year}")
-            doc = document or {}
-            if (any(r[k] != doc.get(k, "") for k in ("accession", "filed"))
-                    or (document and datetime.fromisoformat(r["accepted"]) != datetime.fromisoformat(doc["accepted"]))
-                    or (not document and r["accepted"])):
-                raise ValueError("Accession mismatch")
+            document = match_year(r, inputs[cik, year], year, sic, audit, received)
             values, conflicts = ({}, set())
-            if status == "original":
+            if document:
                 values, conflicts = facts_for_year(company[r["accession"]], year, document, by_tag)
             if set(filter(None, r["conflicts"].split("|"))) != conflicts:
                 raise ValueError(f"Unreconciled conflict for {cik}/{year}")

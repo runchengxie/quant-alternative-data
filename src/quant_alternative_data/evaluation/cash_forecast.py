@@ -88,8 +88,9 @@ def decode(row):
     return r
 
 
-def read(stream):
-    panels = {m:{y:[] for y in YEARS} for m in MARKETS}
+def read(stream, *, us_only=False):
+    markets = ("US", "US_distinct") if us_only else MARKETS
+    panels = {m:{y:[] for y in YEARS} for m in markets}
     seen, flags = set(), {}
     rows = csv.DictReader(stream,strict=True)
     if tuple(rows.fieldnames or ()) != COLUMNS:
@@ -99,6 +100,8 @@ def read(stream):
             raise ValueError("Bad record")
         item = decode(row)
         market, year, symbol = row["market"], int(row["year"]), row["symbol"]
+        if market not in panels:
+            raise ValueError("Expected US inputs only")
         key = (market,year,symbol)
         if key in seen or flags.setdefault(symbol,row["shared"]) != row["shared"]:
             raise ValueError("Duplicate or inconsistent issuer")
@@ -158,8 +161,8 @@ def predict(weights, row):
 
 
 def evaluate(panels):
-    results, stress = {market:[] for market in MARKETS}, []
-    for market in MARKETS:
+    results, stress = {market:[] for market in panels}, []
+    for market in panels:
         completed = {}
         for year in YEARS:
             counts, formed, features, test = cohort(panels[market][year])
@@ -207,10 +210,12 @@ def verify(results, stream):
         raise ValueError("Missing independent results")
 
 
-def script(results):
+def script(results, *, replay=False):
     # Explicit projection. Never pass private company or price fields to the public application.
-    output = {m:[{k:r[k] for k in HEADER[1:]} for r in results[m]] for m in MARKETS}
-    return "export const cashForecast = "+json.dumps(output,allow_nan=False,separators=(",",":"))+";\n"
+    markets = ("US", "US_distinct") if replay else MARKETS
+    name = "cashReplay" if replay else "cashForecast"
+    output = {m:[{k:r[k] for k in HEADER[1:]} for r in results[m]] for m in markets}
+    return f"export const {name} = "+json.dumps(output,allow_nan=False,separators=(",",":"))+";\n"
 
 
 def compare(path, audit, reference, frozen, private=None):

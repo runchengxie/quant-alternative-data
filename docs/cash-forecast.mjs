@@ -20,7 +20,8 @@ const related=k=>{
 const fmt=(v,digits=0)=>new Intl.NumberFormat(lang==='zh'?'zh-CN':'en-US',{
   minimumFractionDigits:digits,maximumFractionDigits:digits
 }).format(v);
-const signed=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v),3);
+const error=v=>fmt(v,state.market==='replay'?4:3);
+const signed=v=>(v>0?'+':v<0?'−':'')+error(Math.abs(v));
 const reason=r=>r.paired<30?t.short:t.early;
 const playback=player({
   frames:()=>years,current:()=>state.year,
@@ -33,11 +34,11 @@ const playback=player({
 });
 
 function controls(id,items,current,label,onPick){
-  $(id).replaceChildren(choices(items,current,label,(value,i)=>{
+  $(id).replaceChildren(choices(items,current,label,value=>{
     playback.pause();
     onPick(value);
     draw();
-    $(id).querySelectorAll('button')[i].focus({preventScroll:true});
+    $(id).querySelector('[aria-pressed=true]').focus({preventScroll:true});
   }));
 }
 function plot(all,which){
@@ -81,13 +82,13 @@ function focusResult(all,selected){
     return;
   }
   const label=d.pp>0?t.reduced:d.pp<0?t.increased:t.unchanged;
-  const value=el('div',fmt(Math.abs(d.pp),3),'estimate');
+  const value=el('div',error(Math.abs(d.pp)),'estimate');
   value.append(el('span',' '+t.pp));
   box.append(el('p',t.pairs[state.test]),el('div',label,'direction'),value);
   const errors=el('dl');
   for(const [k,model] of Object.entries(t.models)){
     const cls=contrast[state.test].includes(k)?'in-use':'';
-    errors.append(el('dt',model,cls),el('dd',fmt(r[k]*100,3),cls));
+    errors.append(el('dt',model,cls),el('dd',error(r[k]*100),cls));
   }
   box.append(errors,el('p',t.lower),el('p',selected?t.annualN(fmt(r.paired))+' '+t.training(r.train_end):
     t.scope(fmt(r.paired),r.count)));
@@ -109,7 +110,7 @@ function leaveOut(all){
 function coverage(all,r){
   const {market}=state;
   $('select-year').value=r.year;
-  const isUS=market==='US';
+  const isUS=market!=='CN';
   const ids=isUS?['universe','dated','all_three','complete']:['universe','dated','reported','complete'];
   const labels=[...t.coverage[market],...t.steps];
   $('coverage').replaceChildren(...[...ids,'formed','observed','paired'].map((k,i)=>{
@@ -124,6 +125,11 @@ function coverage(all,r){
   history.replaceChildren(el('h3',t.fit),el('p',yearsUsed?t.history(r.year,yearsUsed,fmt(r.train_n)):t.noTraining),
     el('p',t.time(r.year,r.year-2)),el('p',t.months));
   $('timing').textContent=t.timing[market];
+  if(market==='replay'){
+    $('filings').replaceChildren(link(t.bulk,'https://www.sec.gov/search-filings/edgar-application-programming-interfaces'),
+      related('forecastMethods'));
+    return;
+  }
   const source=isUS?link(t.dover,'https://www.sec.gov/Archives/edgar/data/29905/000002990525000006/dov-20241231.htm'):
     link(t.precision,'https://static.cninfo.com.cn/finalpage/2024-03-30/1219465099.PDF#page=166');
   $('filings').replaceChildren(source,related(isUS?'vintage':'reading'));
@@ -147,15 +153,16 @@ function select(){
 function draw(){
   const all=tableFor(state);
   for(const id of ['market','sample-market']){
-    controls(id,[['CN',t.CN],['US',t.US]],state.market,t.market,key=>{
+    controls(id,['CN','US','replay'].map(k=>[k,t[k]]),state.market,t.market,key=>{
+      if(key!==state.market)state.exclude=key==='replay';
       state.market=key;
-      if(key==='CN')state.exclude=false;
     });
   }
   controls('comparison',Object.entries(t.contrasts),state.test,t.comparison,id=>{state.test=id});
-  $('check').hidden=state.market!=='US';
+  $('check').hidden=state.market==='CN';
+  $('exclude-label').textContent=state.market==='replay'?t.excludeShared:t.excludeLabel;
   $('exclude').checked=state.exclude;
-  $('reading').textContent=t.readings[state.market];
+  $('reading').textContent=state.market==='replay'&&!state.exclude?t.includingShared:t.readings[state.market];
   plot(all,state.test);
   leaveOut(all);
   select();
@@ -172,7 +179,6 @@ function render(){
   for(const id of ['rubric','title','answer','test','target','guide','sensitivity','sample','investor',
                     'interpret','limits'])$(id).textContent=t[id];
   $('select-label').textContent=t.selectLabel;
-  $('exclude-label').textContent=t.excludeLabel;
   $('scrub').setAttribute('aria-label',t.control);
   $('scrub').min=years[0]-1;
   $('scrub').max=years.at(-1);

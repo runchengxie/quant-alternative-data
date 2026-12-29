@@ -8,6 +8,12 @@
 - [ ] Start with the 950 codes with both FY2024 and FY2025 originals, then resolve issuer continuity and exclusions. Compare FY2024 revenue with the prior-year column in FY2025. Record units, currency, scope, restatements, rounding tolerance, page and receipt time before computing growth. Reconcile comparable, missing and blocked pairs. Review flagged and unflagged pairs for false alarms and misses. Retain both versions.
 - [ ] Repeat one market at a time for Hong Kong, the US, Japan and Korea after checking access rights and local filing definitions. Track eligible issuer-years, revisions and missing receipts by market across the planned ten years before extending to fifteen. Reconcile resumed runs against uninterrupted manifests. Keep unobserved filings out of historical tests.
 
+### 29 Dec 2026 UTC
+
+- [x] [Repeat the US cash forecast](sec-cash.md) outside all 191 pilot issuers. Reconcile 325,860 field positions from 5,431 candidates. Excluding shared filing numbers gives 2,577 scored observations from 720 issuers. [Run the comparison with and without shared filings](cash-forecast.html?market=US&sample=additional&test=extra#en).
+- [x] Reopen all 42 rejected submission histories. Fifty pages disagree with their index on dates, row counts or both. One other issuer has no matching submissions entry in this archive. Keep all of them out.
+- [ ] Resolve the archive inconsistencies against independent dated records. Separately trace the effect of combined captions and later industry codes. Retain the exact-tag forecast and the reserved years unchanged.
+
 ### 28 Dec 2026 UTC
 
 - [x] Reconcile daily TWSE archive digests, members and receipt times by Taipei date with the [offline check](panel.md). Keep the missing December 28 issue date visible. A later historical match cannot replace a missing daily receipt. [Synthetic cases](../tests/test_tw_audit.py) include equal counts with different members and encoded titles.

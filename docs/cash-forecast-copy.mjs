@@ -2,10 +2,10 @@ export const copy={
   en:{
     rubric:'Operating cash   /   Mainland China and the United States',
     title:'Does a cash forecast need all the details?',
-    answer:'We forecast which companies would generate more operating cash for a given amount of assets the following year. In six annual tests in mainland China, the sum of the inventory, receivables and payables adjustments beat the separate amounts every time. We could test just three years in the US.',
+    answer:'For the same amount of assets, which company will generate more operating cash next year? In six mainland tests, adding up inventory, receivables and payables adjustments beat using them separately every year. We then set aside the US pilot and tested other US companies. Over six years the two approaches came out almost even.',
     test:'Did the forecast improve?',
     target:'Start with net profit and operating cash. Add the three signed adjustments either separately or as a single sum. Divide each amount by year-end assets, rank companies in the same market and subtract industry averages. Compare three forecasts on exactly the same firms.',
-    market:'Choose a market',CN:'China A',US:'US sample',comparison:'Choose a comparison',
+    market:'Choose a sample',CN:'China A',US:'US pilot',replay:'Other US issuers',comparison:'Choose a comparison',
     contrasts:{split:'Add three separate items',total:'Add their sum',extra:'Separate items vs sum'},
     pairs:{split:'Separate items vs starting model',total:'Sum vs starting model',extra:'Separate items vs sum'},
     models:{base:'Starting model',total:'Add the sum',split:'Add each item'},
@@ -15,7 +15,7 @@ export const copy={
     result:(market,y)=>market+' · '+(y?'FY'+y+' → FY'+(y+1):'Test years'),
     lower:'Mean absolute error in rank, pp. Lower is better.',
     reduced:'Smaller error',increased:'Larger error',unchanged:'Same error',
-    fraction:(a,b)=>'In the original tests, '+a+' of '+b+' years improved.',
+    fraction:(a,b)=>'The forecast improved in '+a+' of '+b+' test years.',
     scope:(n,y)=>n+' company-years in '+y+' tests.',
     annualN:n=>n+' paired companies.',
     unscored:'No forecast',small:n=>'Only '+n+' comparable companies. A year needs at least 30 to enter training or testing.',
@@ -23,8 +23,10 @@ export const copy={
     training:y=>'Last training cohort · '+y,
     readings:{
       CN:'The sum reduced the average error from 18.19 to 17.80 percentage points. The separate items reached 17.96. Each year, the simpler addition helped more.',
-      US:'The separate items helped in two of three years. A larger miss in 2022 outweighed both improvements. Across all three tests the average error rose from 14.33 to 14.39 percentage points.'
+      US:'The separate items helped in two of three years. A larger miss in 2022 outweighed both improvements. Across all three tests the average error rose from 14.33 to 14.39 percentage points.',
+      replay:'Across 2,577 company-years from 720 issuers, using separate items cut the average error by 0.0948 points against the starting model and by only 0.0005 against the sum. The separate items beat the sum in just two years. Leave 2019 out and the sum wins on average.'
     },
+    includingShared:'Including issuers that share filing numbers gives 2,613 company-years. Separate items cut the average error by 0.0888 points against the starting model and by 0.0014 against the sum. They still beat the sum in only two of six years.',
     example:'Trace the three items at Lenovo →',previous:'Forecasting profits with cash flow →',
     sensitivity:'How much does one year matter?',
     repeat:'Leave one test year out at a time. Each row gives the average reduction in error over the remaining years. The underlying forecasts stay fixed.',
@@ -32,16 +34,19 @@ export const copy={
     range:'Range across omissions',flip:'The sign changes depending on the omitted year. A claim about the direction is fragile.',
     stable:'The direction is the same in each calculation. The sample is still historical and small.',
     sample:'Which companies counted?',selectLabel:'Formation year',excludeLabel:'Exclude issuers sharing an accession in this sample',
+    excludeShared:'Exclude 144 issuers that share an original filing number in the wider index',
     coverage:{
       CN:['Original mainland cohort','Unique statements on the same date','Matching direct and indirect operating cash','All three adjustments available'],
-      US:['Frozen US cohort','On-time original 10-K','All three exact tags','Also have profit, assets and cash']
+      US:['US pilot','On-time original 10-K with XBRL','All three exact tags','Also have profit, assets and cash'],
+      replay:['Other US candidates','On-time original 10-K with XBRL','All three exact tags','Also have profit, assets and cash']
     },
     steps:['At least five in the industry','Next cash and assets observed','At least five pairs in the industry'],
     availability:(i,r,p)=>'Individual items · inventory '+i+' · receivables '+r+' · payables '+p+'.',
     usScope:n=>'Among the on-time filings, '+n+' have the starting model inputs. Some lack one or more of the three adjustment tags.',
     timing:{
       CN:'The sample uses a later database snapshot. We screened the stated and actual publication dates through the following May 31. Across all nine years, 52 records failed the common-date test and 13 had different operating cash totals. The dates cannot rule out later revisions.',
-      US:'We kept the original accession and a single value per exact USD tag. A combined line can be economically relevant yet fail this screen. The cohort reflects 2020 coverage and later industry labels. Dropping three issuers with a shared filing in the cohort leaves the scores unchanged.'
+      US:'We kept the original accession and a single value per exact USD tag. A combined line can be economically relevant yet fail this screen. The cohort reflects 2020 coverage and later industry labels. Dropping three issuers with a shared filing in the cohort leaves the scores unchanged.',
+      replay:'We set all 191 pilot issuers aside and trained from scratch. The tests overlap in time. We used the original 10-K filing number and exact dollar amounts in the structured filing data (XBRL). The SEC archives and industry codes came later. The candidates include issuers without a filing in the selected year. They do not reconstruct the listed market at the time.'
     },
     fit:'What could the model know?',
     history:(year,train,n)=>'For the '+year+' test the model could use '+n+' pairs from '+train+'.',
@@ -51,16 +56,16 @@ export const copy={
     investor:'Can an investor use this?',
     interpret:'A company can release cash by running down inventory and use it to pay old bills. For forecasting, the net effect can matter more than the size of either movement. Separate weights can add estimation noise. The models also rank differently. One ranks the sum and the other ranks each item. This test cannot isolate the cause.',
     limits:'We measured operating results. A stock price may already reflect the change. We have no evidence here of tradable excess returns. Japan and Hong Kong remain individual cases.',
-    dover:'Dover · original 2024 10-K ↗',precision:'Jinhe · 2023 report, p. 166 ↗',
+    dover:'Dover · original 2024 10-K ↗',precision:'Jinhe · 2023 report, p. 166 ↗',bulk:'SEC · submissions and financial facts ↗',
     paper:'Barth, Cram and Nelson (2001) ↗',case:'Read the accounts →'
   },
   zh:{
     rubric:'经营现金流　/　沪深 A 股与美股',
     title:'拆开现金流，预测会更准吗？',
-    answer:'同样多的资产，哪家公司明年能带来更多经营现金？沪深 A 股六次年度检验中，把存货、应收和应付的调整额加起来，年年都比分开用更准。美股样本只够检验三年。',
+    answer:'同样多的资产，哪家公司明年能带来更多经营现金？把存货、应收和应付的调整额加起来，沪深 A 股六次检验都比分开用更准。美股换一批公司再算，六年平均下来，两种做法几乎打平。',
     test:'预测误差变了多少？',
     target:'基础模型只看当年的净利润和经营现金流。再试两种做法，一种加入三项调整的合计，另一种把它们分开用。各项金额都先除以年末总资产，在同一市场内排名，再减去行业平均排名。三种预测用的是同一批公司。',
-    market:'选择市场',CN:'沪深 A 股',US:'美股样本',comparison:'选择比较方式',
+    market:'选择样本',CN:'沪深 A 股',US:'美股原样本',replay:'美股另选公司',comparison:'选择比较方式',
     contrasts:{split:'加入三项明细',total:'只加三项合计',extra:'明细与合计相比'},
     pairs:{split:'明细与基础模型相比',total:'合计与基础模型相比',extra:'明细与合计相比'},
     models:{base:'基础模型',total:'加三项合计',split:'加三项明细'},
@@ -70,7 +75,7 @@ export const copy={
     result:(market,y)=>market+' · '+(y?y+' → '+(y+1)+' 年':'各年均值'),
     lower:'排名的平均绝对误差，单位为百分点。越小越准。',
     reduced:'误差减少',increased:'误差增加',unchanged:'误差持平',
-    fraction:(a,b)=>'原来的 '+b+' 次单年检验里，有 '+a+' 次预测更准。',
+    fraction:(a,b)=>b+' 次年度检验里，有 '+a+' 次预测更准。',
     scope:(n,y)=>y+' 年合计 '+n+' 条公司年度记录。',
     annualN:n=>'有 '+n+' 家公司可以核对次年结果。',
     unscored:'当年没有评分',small:n=>'只有 '+n+' 家公司可比。满 30 家才用这一年的数据训练模型或检验预测。',
@@ -78,8 +83,10 @@ export const copy={
     training:y=>'最近一批训练样本来自 '+y+' 财年。',
     readings:{
       CN:'沪深样本中，加入三项合计，平均误差从 18.19 降到 17.80 个百分点。拆开之后，误差为 17.96 个百分点。六年里，每年用合计都更准。',
-      US:'在美股样本里，加入三项明细后，有两年预测更准。但 2022 年误差增加的幅度，超过另外两年的改善之和。三年平均，误差从 14.33 升到 14.39 个百分点。'
+      US:'在美股原样本里，加入三项明细后，有两年预测更准。但 2022 年误差增加的幅度，超过另外两年的改善之和。三年平均，误差从 14.33 升到 14.39 个百分点。',
+      replay:'另选的美股公司中，720 家有结果可核对，六年共 2,577 条公司年度记录。加入三项明细，平均误差比基础模型低 0.0948 个百分点。跟只用合计比，明细只赢了两年，平均少错 0.0005 个百分点。去掉 2019 年再算，合计就反超了。'
     },
+    includingShared:'把共用申报编号的公司也算进来，共有 2,613 条公司年度记录。明细模型的平均误差比基础模型低 0.0888 个百分点，比合计低 0.0014 个百分点。六年里，明细仍然只赢了合计两次。',
     example:'看联想的三笔钱怎样抵消 →',previous:'看现金流能否帮忙预测利润 →',
     sensitivity:'少看一年，结论会变吗？',
     repeat:'每次去掉一个检验年份，用剩下的年份重算平均误差缩小了多少。原来的预测结果保持不变。',
@@ -87,16 +94,19 @@ export const copy={
     range:'逐年剔除后的范围',flip:'去掉不同年份，结果有正有负。连改善还是变差，都取决于保留哪一年。',
     stable:'每次剔除后的方向都一样。样本仍只覆盖有限的历史年份。',
     sample:'哪些公司进了比较？',selectLabel:'基准财年',excludeLabel:'剔除样本内共用申报编号的公司',
+    excludeShared:'剔除在整个核对范围内共用原始申报编号的 144 家公司',
     coverage:{
       CN:['原沪深样本','各表唯一且实际披露日相同','两种算法的经营现金流相符','存货、应收、应付三项齐全'],
-      US:['原美股样本','按时提交原始 10-K','三项都有指定的独立标签','利润、资产和现金流也齐全']
+      US:['原美股样本','按时提交且有结构化数据的原始 10-K','三项都有指定的独立标签','利润、资产和现金流也齐全'],
+      replay:['另选的美股候选公司','按时提交且有结构化数据的原始 10-K','三项都有指定的独立标签','利润、资产和现金流也齐全']
     },
     steps:['同行业至少五家','能查到次年现金流与资产','次年仍有至少五家同行可比'],
     availability:(i,r,p)=>'三项单独计数，存货 '+i+' 家，应收 '+r+' 家，应付 '+p+' 家。',
     usScope:n=>'按时申报的公司里，有 '+n+' 家具备基础模型需要的数字。其中一部分缺少分项标签。',
     timing:{
       CN:'沪深样本来自事后取得的数据库快照。公告日和实际披露日都要在次年 5 月 31 日或以前。九年中有 52 条记录的报表日期不一致，另有 13 条的两种经营现金流净额不同。仅凭日期无法排除后续修订。',
-      US:'只认当年 10-K 的原始申报编号，每个指定美元标签只能对应一个金额。公司把几项合并披露，也可能通不过筛选。入选与 2020 年的覆盖及后来的行业分类有关。剔除样本内共用申报编号的三家公司，评分没有变化。'
+      US:'只认当年 10-K 的原始申报编号，每个指定美元标签只能对应一个金额。公司把几项合并披露，也可能通不过筛选。入选与 2020 年的覆盖及后来的行业分类有关。剔除样本内共用申报编号的三家公司，评分没有变化。',
+      replay:'原来考察过的 191 家公司全部排除，重新训练模型。两次研究有些年份重叠。美元金额按原始 10-K 的申报编号从结构化财务数据中提取。申报档案和行业分类都在事后取得。有些候选公司当年查不到符合条件的申报，不能用这份名单还原当年的市场。'
     },
     fit:'当时能用哪几年的数据？',
     history:(year,train,n)=>'做 '+year+' 财年的预测，可用 '+train+' 财年的 '+n+' 条记录训练。',
@@ -106,7 +116,7 @@ export const copy={
     investor:'投资时怎么看？',
     interpret:'卖掉一批库存能回笼现金，结清以前的货款又会花掉现金。预测明年时，先算两者相抵后还剩多少，可能更有用。明细模型要分别估计三个权重，也要逐项排名。合计模型先加金额再排名。这次检验还分不清，两种做法的差别有多少来自权重，有多少来自排名顺序。',
     limits:'这里检验的是经营结果。股价可能早就反映了变化，这项研究不能证明有可交易的超额收益。港股和日股目前只做公司个案。',
-    dover:'Dover · 2024 年原始 10-K ↗',precision:'锦和商管 · 2023 年报第 166 页 ↗',
+    dover:'Dover · 2024 年原始 10-K ↗',precision:'锦和商管 · 2023 年报第 166 页 ↗',bulk:'SEC 申报目录和结构化财务数据 ↗',
     paper:'Barth、Cram 和 Nelson（2001）↗',case:'读公司年报 →'
   }
 };
