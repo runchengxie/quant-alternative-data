@@ -1,6 +1,7 @@
 import {topic} from './library.mjs';
 
 const notes={
+  'jp-ledger':['answer','japanMethods','Use Japan time and the submission date of the annual report. A company may have already announced results. No returns tested.','使用日本当地的年报提交时间。公司可能更早公布过业绩。这里没有检验股票回报。'],
   'kr-cash':['answer','koreaMethods','Later copies of ten annual files per statement. Measure earnings after subtracting the industry mean rank. No price returns.','每类报表有十个年度文件，取自事后整理的档案。排名扣除同行平均名次，没有检验股价回报。'],
   'business-mix':['answer','businessMethods','One issuer. FY2023 is a revised comparative from the FY2024 accounts. Gross profit equals revenue less cost of sales.','只看新动力一家公司。2023 年取自 2024 年报调整后的比较数。营业收入减去营业成本就是毛利。'],
   'profit-ranks':['answer','rankMethods','One place per five firms within each industry. Both lists keep their original members if a later result is missing. No share prices enter the comparison.','同行每五家公司给一个名额。次年结果缺失的公司保留原来的名额。这次只看盈利排名，未检验股价回报。'],

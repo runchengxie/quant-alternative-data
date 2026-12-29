@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 29 日
 
+### 日本 · 每日目录和离线 XBRL
+
+采用 [edinet-tools](https://github.com/matthelmer/edinet-tools)（MIT，复查时可见 289 次提交，2026 年 10 月 13 日发布 [0.9.1](https://pypi.org/project/edinet-tools/0.9.1/)）。固定安装包指纹并断开网络，逐份读取 99 套存档里的独立 XBRL 文件和网页内嵌数据。[试读](jp-ledger.zh-CN.md)保留这套工具。日期比较和独立读数沿用现成的 Jackson 和 Java XML 接口，291 个可比金额全部一致。没有引入默认依赖、新接口或下载队列。扩大报表格式覆盖时，可继续比较下文记录的日本工具。原件不上传网站。
+
 ### 年度标题和两列营业收入
 
 [这轮补读](revenue-periods.zh-CN.md)沿用下文核过的原件回执、Poppler 和 [PDFBox](https://pdfbox.apache.org/download.html)。查看了能追溯页码的 [moqian-fin-lens](https://github.com/zhaoxuejie/moqian-fin-lens)（MIT，页面可见 65 次提交）和拆分产品数据的 [china-a-share-report-extractor](https://github.com/kibovrwa/china-a-share-report-extractor)（MIT，页面可见 2 次提交）。两者的说明都没有覆盖按印刷精度比较原报和次年报两列数字、固定版本并核对币种的整个过程。没有增加运行依赖。保留原有 863 对判断，对 66 份候选和对照文件逐份核对。下一步优先独立复核，暂停为个别版式增加例外。

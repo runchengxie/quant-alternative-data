@@ -1,3 +1,4 @@
+import {table} from './research-table.mjs';
 import {player} from './playback.mjs';
 import {topic} from './library.mjs';
 import {el,choices} from './growth-plot.mjs';
@@ -13,23 +14,6 @@ const count=n=>n.toLocaleString(locale);
 const fmt=(n,places=3)=>n.toLocaleString(locale,{minimumFractionDigits:places,maximumFractionDigits:places}).replace('-','−');
 const signed=n=>(n>0?'+':'')+fmt(n);
 const label=y=>y===null?t.avg:t.year(y);
-
-function table(id,labels,rows) {
-  const top=el('thead'),head=el('tr'),body=el('tbody');
-  for (const text of labels)head.append(Object.assign(el('th',text),{scope:'col'}));
-  top.append(head);
-  for(const row of rows){
-    const tr=el('tr');
-    tr.append(Object.assign(el('th',row[0]),{scope:'row'}));
-    row.slice(1).forEach((v,i)=>{
-      const cell=el('td',v);
-      cell.dataset.label=labels[i+1];
-      tr.append(cell);
-    });
-    body.append(tr);
-  }
-  $(id).replaceChildren(top,body);
-}
 
 function paint(rows) {
   const chart=$('bars');

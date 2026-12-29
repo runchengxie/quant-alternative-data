@@ -16,6 +16,8 @@ Choose a market and a fiscal year on the [R&D cover](index.html?story=growth#en)
 
 On the [coverage page](coverage.html?span=5#en), choose [ten years](coverage.html?span=10#en) and compare the [27 December counts](coverage.html?asof=2026-12-27&span=10#en). Inspect the [revenue scan](coverage.html?span=revenue#en) or open the [300503 correction](coverage.html?code=300503#en). Search [000926](coverage.html?code=000926#en) to compare the quarterly cash flows in the two reports. [Reproduce](research-panel.md) the [historical totals](coverage-history.js) and [first scan](coverage-data.js) without publishing any input records.
 
+On the [Japanese filing clock](jp-ledger.html?year=2023&clock=close#en), move from June 2023 to June 2025. A weekend separates the 15:00 and 15:30 closes. The [ledger](jp-ledger.md) counts entries, distinct reports and archived files separately.
+
 [Revenue across reports](reading.html?compare=000789&pages=annual#en) opens at the comparison. Pick a reading rule and change the date filter separately. The [methods](revenue-periods.md) explain the 64 pairs still missing and why their possible range uses 949 as the denominator.
 
 Open [Wannianqing on 12 February](reading.html?compare=000789&at=2026-02-12#en). Only the original amounts should be visible. Switch to 27 March, move the gross margin threshold and check the [paired sample and reading rules](revenue-pairs.md). [Include page breaks](reading.html?compare=000789&pages=joined#en), toggle the original date rule and check the [second reading](revenue-continuations.md). Run `node tests/comparatives.test.mjs` and `node tests/revenue-sensitivity.test.mjs`.
