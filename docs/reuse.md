@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 29 December 2026
 
+### Filling earlier A-share years
+
+We already held the [1,184 earlier reports](research-panel.md). The [cninf_reports](https://github.com/xfeng2020/cninf_reports) repository (MIT, four commits visible on inspection) downloads summaries along with full reports. It would add a second download path without checking our existing files. Kept the Java PDF checks and reran [DuckDB 1.4.3](https://github.com/duckdb/duckdb/releases/tag/v1.4.3) (MIT, pinned release) and Python sets on the same 12,642 entries. All four run lengths agree by year. Neither file identity nor a run of matching codes establishes that financial statements are comparable.
+
 ### US cash forecasts beyond the pilot
 
 The [SEC bulk archives](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) already covered the [additional issuers](sec-cash.md). Reused the 28 December review of [EdgarTools 6.7.0](https://pypi.org/project/edgartools/6.7.0/) (MIT, version installed and rerun offline today) and its Companyfacts parser. No per-issuer requests or second downloader. The independent check expanded to 325,860 positions, including missing tags. All matched Java on the same index and ZIP. Both paths depend on that index and later industry codes. Retain Java for ZIP identity, original filing selection and the existing regression, and keep EdgarTools as a separate check. The study borrows the question from [Barth, Cram and Nelson (2001)](https://www.gsb.stanford.edu/faculty-research/publications/accruals-prediction-future-cash-flows), with a different target and sample. No third-party raw data or code included.

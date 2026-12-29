@@ -35,7 +35,7 @@ export const library = {
   sales: ['sales.html','R&D or slowing sales?','研发还是收入放缓？','收入放缓 收入对照 预测误差 研发预测 信号反证 sales control forecast rank error'],
   network: ['galaxy.html', 'Supply network', '产业图谱', 'suppliers chain galaxy 3D 客户 供应链 历年披露 产业关系'],
   cases: ['industry.html', 'Chip industry cases', '半导体案例', '采购 供货 关系 case notes'],
-  coverage: ['coverage.html', 'Coverage', '数据覆盖', '11458 11457 10000 1457 1458 PDFs 十年原件 五年 缺口 样本 营收 版本 年报 结构化数据'],
+  coverage: ['coverage.html', 'Coverage', '数据覆盖', '12642 1184 299 812 950 11458 11457 10000 1457 1458 PDFs decade 十年原件 五年 缺口 样本 营收 版本 年报 结构化数据'],
   dateReview: ['filing-review','Filing dates and issuers','核对公告日期和公司主体','BSE Beijing 北交所 日期差异 301396 601992 600463 300085 退市换码 宏景科技 空港股份'],
   pilot: ['projects.html', 'R&D project tracker', '研发项目跟踪', '100 汇川技术 Inovance 项目进展 验证'],
   discussion: ['discussion.html','Changes in management commentary','管理层讨论改了多少','MD&A A7 管理层讨论与分析 经营情况讨论与分析 隐去数字 年报模板 text masking disclosure'],

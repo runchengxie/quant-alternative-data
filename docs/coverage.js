@@ -130,6 +130,56 @@ const readerText = {
   zh:{cases:['002249 · 五年变化','300503 · 跨年不一致','300666 · 江丰电子','688213 · 思特威','688082 · 盛美上海','688126 · 沪硅产业','600481 · 双良节能'], annual:'2024 财年营收同比变化',
       change:'2021 至 2025 财年营收累计增长', conflict:'2022 年报附注披露了前期会计差错更正。两个口径分开保留，暂停计算增幅。差额（元）',note:'2022 年报 · 更正明细 · 第 178 页 ↗',page:'第'}
 };
+const query=new URLSearchParams(location.search);
+const previousEdition=query.get('asof')==='2026-12-27';
+const sumBy=key=>annualCounts.reduce((n,row)=>n+row[key],0);
+// The inventory check accepts only earlier years of codes already in the Dec 27 archive.
+const comparison=previousEdition?archiveGrowth:{
+  base:archiveGrowth.updated,
+  updated:{years:annualCounts,files:sumBy('files'),bytes:sumBy('bytes'),
+    codes:archiveGrowth.updated.codes,code_years:sumBy('codes')}
+};
+const historyText={
+  en:{
+    edition:'View 27 Dec edition →', latest:'View 29 Dec edition →', date:'29 DEC 2026 UTC',
+    title:'{ten} stock codes now have ten years of reports',
+    lead:'We filled {added} gaps in FY2016–19. Of the {five} stock codes with every report from FY2021 to FY2025, {ten} now go back to FY2016 without a break. The 27 December archive had none.',
+    gapTitle:'Stock codes with a report in each fiscal year',
+    legend:['On file on 27 Dec','Added since','First 10,000 PDFs only','On file','Missing','Shorter history','Already complete','Newly complete'],
+    tenNote:'Each row above counts ten consecutive years ending in that year. A code can qualify in both rows. The lower chart counts each year separately.',
+    side:'Which gaps did we fill?',
+    sample:'All {added} files cover earlier years for codes we already tracked. The count of FY2024–25 pairs stays at {pairs}.',
+    limit:'We looked for older reports among stocks with five recent years. That selection favors firms still filing in 2025. We have yet to check whether each pair uses the same accounting basis.',
+    jumps:['View ten-year histories →','View five-year histories →']
+  },
+  zh:{
+    edition:'查看 12 月 27 日版 →', latest:'查看 12 月 29 日版 →', date:'2026 年 12 月 29 日 UTC',
+    title:'{ten} 个证券代码有了连续十年的年报',
+    lead:'这次补齐了 2016 至 2019 财年的 {added} 份年报。已有近五年年报的 {five} 个代码中，{ten} 个能从 2016 年一直查到 2025 年。12 月 27 日的档案里，这十年还没有一个代码能凑齐。',
+    gapTitle:'各财年有年报的代码数',
+    legend:['12 月 27 日已有','本次补入','仅首批 10,000 份','已有','缺少','未集齐','此前已集齐','本次集齐'],
+    tenNote:'上图按连续十年的最后一年计数。同一个代码可能两次入选，两行不能相加。下图按单个财年计数。',
+    side:'补回了哪些年份？',
+    sample:'新补的 {added} 份都是已有代码的早期年报。能配齐 2024 和 2025 两年的仍有 {pairs} 个代码。',
+    limit:'我们从近五年年报齐全的股票往回找，样本偏向 2025 年仍在披露的公司。两份年报的会计口径是否一致，还要逐项核对。',
+    jumps:['查看连续十年的年报 →','查看连续五年的年报 →']
+  }
+};
+
+function coverageURL(lang, span, earlier=previousEdition) {
+  const params=new URLSearchParams();
+  if(earlier) params.set('asof','2026-12-27');
+  if(span) params.set('span',span);
+  if(query.get('code')) params.set('code',query.get('code'));
+  return (params.size?'?'+params:'')+'#'+lang;
+}
+
+function updateLinks(lang) {
+  const span=query.get('span');
+  el('edition').href='coverage.html'+coverageURL(lang,span,!previousEdition);
+  el('drill').href='coverage.html'+coverageURL(lang,el('metric').value==='10'?'5':'10');
+}
+
 function renderExamples(lang) {
   const t = readerText[lang], menu = el('example'), selected = menu.value || String(Math.max(0,t.cases.findIndex(item=>item.startsWith(new URLSearchParams(location.search).get('code')+' '))));
   const amount = new Intl.NumberFormat(lang,{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -155,7 +205,9 @@ function renderExamples(lang) {
     }));
   };
   menu.onchange = () => {
-    history.replaceState(null,'','?code='+t.cases[Number(menu.value)].slice(0,6)+'#'+lang);
+    query.set('code',t.cases[Number(menu.value)].slice(0,6));
+    history.replaceState(null,'',coverageURL(lang,query.get('span')));
+    updateLinks(lang);
     show();
   };
   show();
@@ -197,7 +249,7 @@ function drawCash(lang,t) {
 const windows = ['1','2','5','revenue','10'];
 const revenueCandidates = [0,2,1,1,15,865,1007,983,565,1027,211];
 
-function compareRow(year, value, extra, maximum, lang, gap=false, annual=null) {
+function compareRow(year, value, extra, maximum, lang, labels, gap=false, annual=null) {
   const row=document.createElement('div'), track=document.createElement('i');
   const total=document.createElement('span'), delta=document.createElement('span');
   const held=document.createElement('b'), plus=document.createElement('b');
@@ -223,8 +275,6 @@ function compareRow(year, value, extra, maximum, lang, gap=false, annual=null) {
     row.append(all);
   } else if(extra===null) row.className+=' scan';
   if(value!==null && extra!==null) {
-    const t=copy[lang];
-    const labels=gap?[t.legend[3],t.legend[4]]:annual!==null?[t.legend[6],t.legend[7]]:[t.legend[0],t.legend[1]];
     row.title=labels[0]+' '+start.toLocaleString(lang)+' · '+labels[1]+' '+extra.toLocaleString(lang);
   }
   return row;
@@ -240,11 +290,11 @@ function caption(id, names) {
 }
 
 function drawCoverage(lang,t) {
-  const {base,updated,added,cohort}=archiveGrowth;
-  const menu=el('metric'), query=new URLSearchParams(location.search);
+  const {base,updated,added,cohort}=comparison;
+  const menu=el('metric');
   const selected=menu.value || query.get('span');
   menu.replaceChildren(...[0,1,2,4,3].map(i=>new Option(t.options[i],windows[i])));
-  menu.value=windows.includes(selected)?selected:'5';
+  menu.value=windows.includes(selected)?selected:previousEdition?'5':'10';
   const stats=[updated.files,updated.codes,updated.code_years].map(n=>n.toLocaleString(lang));
   stats.push((updated.bytes/2**30).toLocaleString(lang,{minimumFractionDigits:1,maximumFractionDigits:1})+' GiB');
   el('totals').replaceChildren(...stats.map((n,i)=>{
@@ -265,8 +315,9 @@ function drawCoverage(lang,t) {
     });
     const context=key==='pairs'||key==='five';
     const max=Math.max(1,...series.map((r,i)=>context?updated.years[i].codes:r[1]));
-    el('baseKey').textContent=t.legend[ten?3:scan?2:context?6:0];
-    el('extraKey').textContent=t.legend[ten?4:context?7:1];
+    const keys=ten||context?t.legend.slice(6):t.legend.slice(0,2);
+    el('baseKey').textContent=scan?t.legend[2]:keys[0];
+    el('extraKey').textContent=keys[1];
     el('extraKey').hidden=scan;
     el('restKey').textContent=t.legend[5];
     el('restKey').hidden=!context;
@@ -275,22 +326,30 @@ function drawCoverage(lang,t) {
     caption('barHeader',context?[fy,'',run,change,annual]:[fy,'',scan?candidates:total,scan?'':change]);
     const rows=series.flatMap(([y,val,delta],i)=>{
       if(ten && val===null) return [];
-      return [compareRow(y,val,delta,max,lang,false,context?updated.years[i].codes:null)];
+      return [compareRow(y,val,delta,max,lang,keys,false,context?updated.years[i].codes:null)];
     });
     el('bars').replaceChildren(...rows.reverse());
     el('earlier').hidden=!ten;
-    if(ten) {
+    el('yearBase').textContent=t.legend[previousEdition?3:0];
+    el('yearChange').textContent=t.legend[previousEdition?4:1];
+    if(ten && previousEdition) {
       caption('gapHeader',[fy,'',held,missing]);
       el('gapBars').replaceChildren(...cohort.missing.map((n,i)=>
-        compareRow(2016+i,cohort.early-n,n,cohort.early,lang,true)).reverse());
+        compareRow(2016+i,cohort.early-n,n,cohort.early,lang,t.legend.slice(3,5),true)).reverse());
+    } else if(ten) {
+      caption('gapHeader',[fy,'',total,change]);
+      const peak=Math.max(...updated.years.map(row=>row.codes));
+      el('gapBars').replaceChildren(...updated.years.map(({year,codes},i)=>
+        compareRow(year,codes,codes-base.years[i].codes,peak,lang,t.legend.slice(0,2))).reverse());
     }
     el('unit').textContent=key==='codes'?t.single[0]:t.notes[mode];
     el('side').textContent=t.sides[mode];
     el('sampleNote').textContent=t.samples[mode];
     el('scopeNote').textContent=t.limits[mode];
     const labels=[t.labelsAdded,t.labelsGaps,t.labelsScan][mode];
-    const values=[[added.first,added.interrupted,added.short,added.long],cohort.distribution.slice(3),
-      [revenueCandidates.reduce((a,n)=>a+n),5317,6]][mode];
+    const values=scan ? [revenueCandidates.reduce((a,n)=>a+n),5317,6] :
+      !previousEdition ? updated.years.slice(1,5).map((row,i)=>row.files-base.years[i+1].files) :
+      ten ? cohort.distribution.slice(3) : [added.first,added.interrupted,added.short,added.long];
     el('partition').replaceChildren(...labels.map((label,i)=>{
       const line=document.createElement('div'), count=document.createElement('b');
       count.textContent=values[i].toLocaleString(lang);
@@ -298,7 +357,7 @@ function drawCoverage(lang,t) {
       return line;
     }));
     const drill=el('drill');
-    drill.href='coverage.html?span='+(ten?'5':'10')+'#'+lang;
+    updateLinks(lang);
     drill.textContent=t.jumps[ten?1:0];
     drill.onclick=event=>{
       if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
@@ -310,21 +369,32 @@ function drawCoverage(lang,t) {
     };
   }
   menu.onchange=()=>{
-    history.replaceState(null,'','?span='+menu.value+'#'+lang);
+    query.set('span',menu.value);
+    history.replaceState(null,'',coverageURL(lang,menu.value));
     update();
   };
   update();
 }
 
 function coverageText(lang) {
-  const {base,updated,added,cohort}=archiveGrowth;
-  const numbers={
+  const {base,updated,added,cohort}=comparison;
+  const numbers=previousEdition?{
     before:base.years.at(-1).five, current:updated.years.at(-1).five, more:added.long,
     added:updated.files-base.files, early:cohort.early, later:cohort.later,
     gaps:cohort.missing.reduce((total,n)=>total+n,0)
-  };
+  }:{...updated.years.at(-1),added:updated.files-base.files};
   const fill=s=>s.replace(/\{([a-z]+)\}/g,(_,key)=>numbers[key].toLocaleString(lang));
-  const t=copy[lang];
+  const original=copy[lang], h=historyText[lang];
+  const annualLabels=updated.years.slice(1,5).map(row=>String(row.year));
+  const t=previousEdition?{...original,edition:h.latest}:{
+    ...original,edition:h.edition,date:h.date,title:h.title,lead:h.lead,
+    legend:h.legend,gapTitle:h.gapTitle,jumps:h.jumps,
+    notes:[original.notes[0],h.tenNote,original.notes[2]],
+    sides:[h.side,h.side,original.sides[2]],
+    samples:[h.sample,h.sample,original.samples[2]],
+    limits:[h.limit,h.limit,original.limits[2]],
+    labelsAdded:annualLabels,labelsGaps:annualLabels
+  };
   return {...t,title:fill(t.title),lead:fill(t.lead),gapTitle:fill(t.gapTitle),
     notes:t.notes.map(fill),samples:t.samples.map(fill)};
 }
@@ -344,6 +414,7 @@ function render() {
     (zh ? '.zh-CN' : '') + '.md';
   el('reviewLink').href=el('methods').href.replace('research-panel','filing-review');
   drawCash(lang,t);
+  el('date').dateTime=previousEdition?'2026-12-27':'2026-12-29';
   drawCoverage(lang,t);
   el('verification').textContent=zh?'五项财务数据与外部记录相符吗？':'How often did five fields agree with the reference?';
   el('verificationNote').textContent=zh?'单独抽取 1,894 份单版本年报，与 2026 年 11 月 21 日的结构化数据快照比较。下图统计金额及实际公告日都相符的份数，分母包括解析失败和缺失。数据源一致不能证明读数正确。':'Separate sample of 1,894 single-version reports against the 21 Nov 2026 structured data snapshot. Counts require both amount and actual announcement date to agree. Missing and failed reads stay in the denominator. Agreement does not establish accuracy.';

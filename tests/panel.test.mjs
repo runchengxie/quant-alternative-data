@@ -30,7 +30,8 @@ function page(name,lang,search="") {
     readFileSync('docs/'+name+'.js','utf8');
   const data = ['decade','coverage'].includes(name) ? readFileSync('docs/'+name+'-data.js','utf8') : '';
   const history={replaceState(_state,_title,url){nodes.url=url;}};
-  runInNewContext(data+script,{document,URLSearchParams,location:{search,hash:'#'+lang},window:{
+  const years=name==='coverage'?readFileSync('docs/coverage-history.js','utf8'):'';
+  runInNewContext(data+years+script,{document,URLSearchParams,location:{search,hash:'#'+lang},window:{
     addEventListener(name,handler) { if(name==='pageshow') nodes.show=handler; },
     requestAnimationFrame(fn){fn();}
   },history,Option:Element,renderAppearance(){}});
@@ -69,6 +70,24 @@ test('published PDF coverage reconciles unique files, repeats and the listing sc
   assert.equal(cohort.unknown,0);
   assert.equal(cohort.distribution.reduce((s,n)=>s+n,0),cohort.early);
   assert.equal(cohort.distribution.reduce((s,n,i)=>s+n*i,0),cohort.missing.reduce((s,n)=>s+n,0));
+  const annual=readFileSync('docs/coverage-history.js','utf8').match(/^const annualCounts = (\[.*\]);\s*$/);
+  assert.ok(annual);
+  const years=JSON.parse(annual[1]);
+  assert.equal(years.length,updated.years.length);
+  assert.equal(years.reduce((n,row)=>n+row.bytes,0),58675035198);
+  for(const [i,row] of years.entries()){
+    assert.deepEqual(Object.keys(row).sort(),['bytes','codes','files','five','pairs','ten','year']);
+    assert.equal(row.year,2015+i);
+    const old=updated.years[i];
+    const extra=[0,298,296,298,292][i]??0;
+    assert.equal(row.files-old.files,extra);
+    assert.equal(row.codes-old.codes,extra);
+    if(extra===0) assert.equal(row.bytes,old.bytes);
+    for(const [key,span] of [['pairs',2],['five',5],['ten',10]]){
+      if(i+1<span) assert.equal(row[key],null);
+      else assert.ok(Number.isSafeInteger(row[key]) && row[key]>=old[key] && row[key]<=row.codes);
+    }
+  }
 });
 for (const lang of ['en','zh']) {
   test('R&D project links select the intended report pair · '+lang,()=>{
@@ -104,9 +123,45 @@ for (const lang of ['en','zh']) {
     assert.ok(n.cashWhy.textContent.includes('300,497,149.06'));
     assert.ok(n.cashNotice.textContent.length>4);
   });
-  test('coverage '+lang,()=>{
+  test('annual history separates endpoints and preserves comparison links · '+lang,()=>{
+    const n=page('coverage',lang);
+    assert.equal(n.metric.value,'10');
+    assert.equal(page('coverage',lang,'?span=bad').metric.value,'10');
+    assert.match(n.title.textContent,/299/);
+    for(const count of ['1,184','812','299']) assert.ok(n.lead.textContent.includes(count));
+    assert.equal(n.date.dateTime,'2026-12-29');
+    assert.equal(n.edition.href,'coverage.html?asof=2026-12-27#'+lang);
+    assert.equal(n.drill.href,'coverage.html?span=5#'+lang);
+    assert.deepEqual(n.totals.children.slice(0,3).map(b=>b.children[0].textContent),['12,642','2,987','12,639']);
+    assert.deepEqual(n.bars.children.map(r=>[r.children[0],r.children[2].textContent,r.children[3].textContent]),
+      [['2025','299','+299'],['2024','2','+2']]);
+    assert.ok(n.bars.children.every(r=>r.title.includes(n.extraKey.textContent)));
+    assert.deepEqual(n.partition.children.map(r=>[r.children[0],r.children[1].textContent]),
+      [['2016','298'],['2017','296'],['2018','298'],['2019','292']]);
+    assert.equal(n.gapBars.children.length,11);
+    assert.ok(n.gapBars.children.every(r=>r.title.includes(n.yearChange.textContent)));
+    assert.ok(n.sampleNote.textContent.includes('950'));
+    assert.equal(n.gapBars.children.reduce((s,r)=>s+Number(r.children[3].textContent),0),1184);
+    for(const [metric,old,total] of [['1',11455,12639],['2',8122,9313],['5',2098,3289],['revenue',4677,4677]]) {
+      n.metric.value=metric;
+      n.metric.onchange();
+      const sum=col=>n.bars.children.reduce((s,r)=>s+Number(r.children[col].textContent.replace(/[—,]/g,'')),0);
+      assert.equal(sum(2),total);
+      assert.equal(sum(2)-sum(3),old);
+      assert.equal(n.earlier.hidden,true);
+      assert.equal(n.extraKey.hidden,metric==='revenue');
+      assert.equal(n.url,'?span='+metric+'#'+lang);
+    }
+    n.example.value='1'; n.example.onchange();
+    assert.equal(n.url,'?span=revenue&code=300503#'+lang);
+    assert.equal(n.edition.href,'coverage.html?asof=2026-12-27&span=revenue&code=300503#'+lang);
+    assert.equal(n.drill.href,'coverage.html?span=10&code=300503#'+lang);
+  });
+  test('27 Dec edition · '+lang,()=>{
     assert.equal(page('projects',lang).panel.href,'coverage.html#'+lang);
-    const n = page('coverage',lang);
+    const n = page('coverage',lang,'?asof=2026-12-27');
+    assert.equal(n.date.dateTime,'2026-12-27');
+    assert.equal(n.edition.href,'coverage.html#'+lang);
     assert.equal(n.filings.children.length,5);
     assert.match(n.title.textContent,/549/);
     for(const count of ['1,458','812','263']) assert.ok(n.lead.textContent.includes(count));
@@ -118,7 +173,7 @@ for (const lang of ['en','zh']) {
     assert.deepEqual(n.totals.children.slice(0,3).map(b=>b.children[0].textContent),['11,458','2,987','11,455']);
     assert.match(n.totals.children[3].children[0].textContent,/GiB$/);
     assert.equal(n.decade.href,'decade.html#'+lang);
-    assert.equal(n.drill.href,'coverage.html?span=10#'+lang);
+    assert.equal(n.drill.href,'coverage.html?asof=2026-12-27&span=10#'+lang);
     assert.deepEqual(n.partition.children.map(r=>r.children[1].textContent),['761','34','114','549']);
     assert.deepEqual(n.checks.children.map(r=>r.children[2].textContent),['1660','1563','1721','1721','1720']);
     assert.match(n.answer.textContent,/22.00%/);
@@ -132,7 +187,7 @@ for (const lang of ['en','zh']) {
     assert.equal(n.scores.children[0].children[2].textContent,"15.568");
     n.experiment.value="original"; n.experiment.onchange();
     assert.equal(n.scores.children[0].children[2].textContent,"15.366");
-    assert.equal(n.url,'?code=300503#'+lang);
+    assert.equal(n.url,'?asof=2026-12-27&code=300503#'+lang);
     assert.equal(n.bars.children[0].children[2].textContent,'812');
     assert.equal(n.bars.children[0].children[3].textContent,'+549');
     assert.equal(n.bars.children[7].children[2].textContent,'—');
@@ -147,17 +202,18 @@ for (const lang of ['en','zh']) {
       assert.equal(sum(2),total);
       assert.equal(sum(2)-sum(3),old);
       assert.equal(n.extraKey.hidden,metric==='revenue');
-      assert.equal(n.url,'?span='+metric+'#'+lang);
+      assert.equal(n.url,'?asof=2026-12-27&span='+metric+'&code=300503#'+lang);
     }
   });
   test('ten-year coverage separates short histories, zero and unfilled years · '+lang,()=>{
-    const n=page('coverage',lang,'?span=10');
+    const n=page('coverage',lang,'?asof=2026-12-27&span=10');
     assert.equal(n.earlier.hidden,false);
-    assert.equal(n.drill.href,'coverage.html?span=5#'+lang);
+    assert.equal(n.drill.href,'coverage.html?asof=2026-12-27&span=5#'+lang);
     assert.deepEqual(n.bars.children.map(r=>r.children[0]),['2025','2024']);
     assert.deepEqual(n.bars.children.map(r=>r.children[2].textContent),['0','0']);
     assert.ok(n.bars.children.every(r=>r.children[1].children.every(b=>b.style.width==='0%')));
     assert.deepEqual(n.gapBars.children.map(r=>r.children[2].textContent),['489','12','3','3','1']);
+    assert.ok(n.gapBars.children.every(r=>r.title.includes(n.yearChange.textContent)));
     assert.deepEqual(n.partition.children.map(r=>r.children[1].textContent),['18','472','169']);
     assert.equal(n.gapBars.children.reduce((s,r)=>s+Number(r.children[3].textContent),0),2787);
     assert.ok(n.sampleNote.textContent.includes('153'));
@@ -168,7 +224,7 @@ for (const lang of ['en','zh']) {
     n.metric.value='2';n.metric.onchange();
     assert.equal(n.earlier.hidden,true);
     assert.equal(n.bars.children[0].children[2].textContent,'950');
-    assert.equal(page('coverage',lang,'?span=bad').metric.value,'5');
+    assert.equal(page('coverage',lang,'?asof=2026-12-27&span=bad').metric.value,'5');
   });
   test('relationship filter '+lang,()=>{
     const n=page('industry',lang);

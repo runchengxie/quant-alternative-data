@@ -288,37 +288,84 @@ def compare(folder, audit, instruments=None, fingerprint=None):
     return report
 
 
+def backfill(folder, previous, proof, excluded):
+    """Reconcile an append-only historical extension against the reviewed 2025 baseline."""
+    from .filing_counts import join_audit
+
+    def pinned(path, name):
+        if path.is_symlink() or digest(path) != proof[name]:
+            raise ValueError("Unapproved inventory digest")
+        rows = read(path)
+        if digest(path) != proof[name]:
+            raise ValueError("Inventory changed during read")
+        return rows
+
+    before = pinned(previous, "previous")
+    records = pinned(folder / "registry.csv", "registry")
+    # All paths have already been normalized to archive-relative names.
+    list(registry(folder, records, ()))
+    if len(records) <= len(before) or any(
+        any(r[field] != old[field] for field in HEADER)
+        for old, r in zip(before, records[:len(before)], strict=True)
+    ):
+        raise ValueError("Different baseline")
+    if any(r["code"] in excluded for r in records):
+        raise ValueError("Excluded issuer")
+    checked = join_audit(records, pinned(folder / "audit.csv", "audit"))
+    if any(r["status"] != "ok" for r in checked):
+        raise ValueError("Incomplete PDF verification")
+    counts = Counter((r["code"], r["year"]) for r in checked)
+    five = {c for c, y in counts if y == 2025 and all((c, t) in counts for t in range(2021, 2025))}
+    extra = checked[len(before):]
+    if any(r["year"] not in range(2016, 2020) or r["code"] not in five
+           or counts[r["code"], r["year"]] != 1 for r in extra):
+        raise ValueError("Not a gap in an existing five-year series")
+    return snapshot(checked)["years"]
+
+
+def _check_counts(fields, required, nullable=()):
+    if type(fields) is not dict or set(fields) != set(required):
+        raise ValueError("Unexpected public fields")
+    for field, n in fields.items():
+        if field in nullable and n is None:
+            continue
+        if type(n) is not int or not 0 <= n < 2**53:
+            raise ValueError("Expected safe integer counts")
+
+
+def _check_years(years):
+    if type(years) is not list or not years:
+        raise ValueError("Expected annual counts")
+    for row in years:
+        _check_counts(
+            row, ("year", "files", "bytes", "codes", "pairs", "five", "ten"), ("pairs", "five", "ten")
+        )
+
+
+def yearly_export(years):
+    """Only annual counts and byte totals may leave this inventory."""
+    _check_years(years)
+    return "const annualCounts = " + json.dumps(years, separators=(",", ":")) + ";"
+
+
 def export(report):
     """Serialize only the computed counts and byte totals."""
-
-    def counts(fields, required, nullable=()):
-        if set(fields) != set(required):
-            raise ValueError("Unexpected public fields")
-        for field, n in fields.items():
-            if field in nullable and n is None:
-                continue
-            if type(n) is not int or not 0 <= n < 2**53:
-                raise ValueError("Expected safe integer counts")
-
     if set(report) - {"base", "updated", "added", "cohort"}:
         raise ValueError("Unexpected public fields")
     for name in ("base", "updated"):
         summary = dict(report[name])
         years = summary.pop("years")
-        counts(summary, ("files", "codes", "code_years", "multi", "bytes"))
-        for row in years:
-            counts(
-                row, ("year", "files", "bytes", "codes", "pairs", "five", "ten"), ("pairs", "five", "ten")
-            )
-    counts(report["added"], ("first", "interrupted", "short", "long"))
+        _check_counts(summary, ("files", "codes", "code_years", "multi", "bytes"))
+        _check_years(years)
+    _check_counts(report["added"], ("first", "interrupted", "short", "long"))
     if "cohort" in report:
         group = dict(report["cohort"])
         for key, width in (("missing", 5), ("distribution", 6)):
             data = group.pop(key)
             if type(data) is not list:
                 raise ValueError("Invalid distribution")
-            counts(dict(enumerate(data)), range(width))
-        counts(group, ("early", "later", "unknown"))
+            _check_counts(dict(enumerate(data)), range(width))
+        _check_counts(group, ("early", "later", "unknown"))
         if sum(group.values()) != (report["updated"]["years"][-1]["five"] or 0):
             raise ValueError("Listing counts differ")
     return "const archiveGrowth = " + json.dumps(report, separators=(",", ":")) + ";"
@@ -336,7 +383,18 @@ def main():
     check.add_argument("folder", type=Path)
     check.add_argument("--instruments", type=Path, help="Local Parquet listing snapshot")
     check.add_argument("--instrument-sha256")
+    history = sub.add_parser("backfill", help="Check the frozen FY2016–19 additions and emit counts")
+    for key in ("folder", "previous"):
+        history.add_argument(key, type=Path)
     args = cli.parse_args()
+    if args.action == "backfill":
+        from ..paths import ANNUAL_BACKFILL
+        from ..research.cn_rd.holdout import frozen_sample, load_protocol
+
+        years = backfill(args.folder, args.previous, json.loads(ANNUAL_BACKFILL.read_bytes()),
+                         set(frozen_sample(load_protocol())))
+        print(yearly_export(years))
+        return
     if args.action == "compare":
         print(
             export(
