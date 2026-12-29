@@ -3,6 +3,7 @@ import {topic} from './library.mjs';
 const notes={
   'kr-cash':['answer','koreaMethods','Later copies of ten annual files per statement. Measure earnings after subtracting the industry mean rank. No price returns.','每类报表有十个年度文件，取自事后整理的档案。排名扣除同行平均名次，没有检验股价回报。'],
   'business-mix':['answer','businessMethods','One issuer. FY2023 is a revised comparative from the FY2024 accounts. Gross profit equals revenue less cost of sales.','只看新动力一家公司。2023 年取自 2024 年报调整后的比较数。营业收入减去营业成本就是毛利。'],
+  'profit-ranks':['answer','rankMethods','One place per five firms within each industry. Both lists keep their original members if a later result is missing. No share prices enter the comparison.','同行每五家公司给一个名额。次年结果缺失的公司保留原来的名额。这次只看盈利排名，未检验股价回报。'],
   'gross-profit':['answer','grossMethods','Both forecasts use FY2024 closing assets. Only the outcome uses FY2025 accounts. One year of comparisons cannot establish a return premium.','两个预测都除以 2024 年末合并资产。2025 年报用来检验预测。只比较了一年，无法据此判断股票回报。'],
   'inventory-mix':['answer','mixMethods','Five manufacturers. Compare changes within one company at a time. We chose the breakdown after seeing the sales outcomes.','五家制造企业各自与上一年比较。先看过收入结果，再拆库存分项，结论有待另取样本检验。'],
   inventory:['answer','inventoryMethods','Five selected companies, fiscal years ending in 2018–25. When the report appeared, the following year had already begun.','选取五家公司的 40 份年报，财年结束于 2018 至 2025 年。年报发布时，下一财年已经开始。'],

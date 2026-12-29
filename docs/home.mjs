@@ -1,4 +1,6 @@
 import {copy as editions} from './inventory-copy.mjs';
+import {view as rankView,sync as syncRanks,openStudy as rankStudy} from './rank-model.mjs';
+import {captions,cover as drawRanks} from './rank-cover.mjs';
 import {view as inventoryView,detailLink,sync} from './inventory-model.mjs';
 import {drawPlot} from './inventory-plot.mjs';
 import {plot as drawProfit} from './gross-plot.mjs';
@@ -16,6 +18,8 @@ const params=new URLSearchParams(location.search);
 const earlier=params.get('story')==='growth'||params.has('market')||params.has('year')&&!params.has('company');
 const inventoryCover=params.get('story')==='inventory'||params.has('company')||params.has('metric');
 const profit=choose(params);
+const profitCover=params.get('story')==='gross'||params.has('test')||params.has('sample');
+const rank=rankView(params,true);
 const stock=inventoryView(params);
 const libraryView=params.get('view')==='library';
 const show=constellation($('globe'));
@@ -73,6 +77,27 @@ function inventoryStory() {
   },true);
 }
 
+function rankStory() {
+  const c=captions[lang];
+  $('section').textContent=c.area;
+  $('issue-link').textContent=c.issue;
+  $('headline').replaceChildren(...c.headline.map(part=>element('span',part)));
+  $('intro').textContent=c.deck;
+  $('comparison').className='rank-cover';
+  $('follow').textContent=c.previous;
+  $('follow').href='index.html?story=gross#'+lang;
+  $('newer').hidden=true;
+  for(const id of ['issue-link','headline'])$(id).href=rankStudy(rank,lang);
+  drawRanks($('comparison'),rank,lang,(change,focus)=>{
+    Object.assign(rank,change);
+    const active=new URL(location.href);
+    syncRanks(active.searchParams,rank,true);
+    history.replaceState(null,'',active);
+    rankStory();
+    $('comparison').querySelector(focus).focus({preventScroll:true});
+  });
+}
+
 function profitStory() {
   const cover=profitCopy[lang],base=summary(profit).dataset.estimates.total;
   $('section').textContent=cover.market+(profit.sample==='development'?' · '+cover.development:'');
@@ -89,6 +114,7 @@ function profitStory() {
   drawProfit($('comparison'),profit,lang,test=>{
     profit.test=test;
     const active=new URL(location.href);
+    active.searchParams.set('story','gross');
     syncProfit(active.searchParams,profit);
     history.replaceState(null,'',active);
     profitStory();
@@ -139,7 +165,8 @@ function frontPage() {
   cashStory();
   if(earlier)growthStory();
   else if(inventoryCover)inventoryStory();
-  else profitStory();
+  else if(profitCover)profitStory();
+  else rankStory();
   $('notes').setAttribute('aria-label',t.notes);
   $('notes').replaceChildren(...stories(lang,decadeData[0].summary,earlier?'growth':inventoryCover?'inventory':'gross').map(story=>{
     const a=element('a'),section=element('div',story.section);

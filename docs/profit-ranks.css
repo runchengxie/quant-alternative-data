@@ -1,0 +1,42 @@
+main {max-width:1290px}
+#answer {margin:0}
+#selector {margin-bottom:10px}
+.rank-paper {display:grid;grid-template-columns:minmax(0,2.15fr) minmax(238px,1fr);gap:5%;align-items:start}
+.rank-paper>div>p:first-child {margin-top:0}
+figure {margin:0;min-width:0}
+#result {margin:14px 0;padding:15px 0;border-block:1px solid var(--rule)}
+#result dd {text-align:right}
+#result dd:last-child {font-weight:600;color:var(--link)}
+#unit {margin-bottom:12px}
+.sub,:lang(zh-CN) .sub {font:14px/1.7 var(--sans);color:var(--muted)}
+.scrub {display:grid;grid-template-columns:auto minmax(0,1fr) 4.3em;gap:15px;align-items:center;font-size:14px;margin:14px 0}
+.scrub input {min-width:0;width:100%;accent-color:var(--print);margin:0;min-height:38px;cursor:ew-resize}
+.scrub output {font-variant-numeric:tabular-nums;text-align:right}
+.scrub button {min-width:6em}
+.scenario {grid-template-columns:minmax(0,1fr) 6em}
+#impact,:lang(zh-CN) #impact {color:var(--link);font:600 17px/1.6 var(--sans)}
+#condition {font-weight:600}
+#averaging {margin-bottom:30px}
+table {width:100%;font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums;border-collapse:collapse}
+th,td {padding:9px 6px;text-align:right;border-bottom:1px solid var(--rule)}
+td {white-space:nowrap}
+th:first-child {text-align:left;padding-left:0}
+thead th {border-color:var(--border)}
+tbody th {font-weight:400}
+tbody tr.current {background:color-mix(in srgb,var(--ink) 5%,transparent)}
+tr.current th {color:var(--link);font-weight:600}
+summary {cursor:pointer;color:var(--link);font-weight:600;margin:12px 0}
+@media (max-width:940px) {
+  .rank-paper {grid-template-columns:minmax(0,1fr);gap:25px}
+  #answer {font-size:19px}
+  .detail {max-width:730px}
+}
+@media (max-width:730px) {
+  table,tbody,tr {display:block}
+  thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody th {display:block;font-weight:600;border-color:var(--border);margin-top:8px}
+  td {display:flex;justify-content:space-between;gap:10px;padding:6px 3px;font-size:14px}
+  td::before {content:attr(data-label);color:var(--muted);font-weight:400;text-align:left;white-space:normal}
+  #result {font-size:14px}
+}
+@media print {#selector .choices button[aria-pressed=false],#play,#seek {display:none}}

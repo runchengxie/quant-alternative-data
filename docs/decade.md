@@ -16,6 +16,8 @@ Secondary diagnostics use adjusted closes from the first June session to the fir
 
 Specified after seeing the R&D results and before calculating cash results. Inspired by [Sloan (1996)](https://www.cuhk.edu.hk/acy2/workshop/June2009Wasley/1996TAR%29.pdf#page=2), test whether operating cash flow minus net income, scaled by closing assets, predicts next year’s net income over closing assets. Use the same calendar, availability screens, market controls, industry comparison and price windows as above. Substitute current net income over assets for current R&D intensity. Require positive assets, not positive profit. Evaluate this benchmark separately, without filtering on R&D. These two hypotheses and secondary horizons remain exploratory.
 
+The [top-fifth study](profit-ranks.md) reuses these annual samples with a profit-only starting model. Dropping the market controls and using cash directly changes the forecast question. The new results do not replace this benchmark.
+
 ## Findings and challenge checks
 
 [Interactive results](decade.html#en) · [US and HK](international.md) · [Reuse decisions](reuse.md)
