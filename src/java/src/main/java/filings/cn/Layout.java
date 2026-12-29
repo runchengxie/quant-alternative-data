@@ -41,7 +41,11 @@ final class Layout {
             int columns,
             int scale) {}
 
-    record Result(String status, Fact fact) {}
+    record Result(String status, Fact fact, boolean repeated) {
+        Result(String status, Fact fact) {
+            this(status, fact, false);
+        }
+    }
 
     private static final Pattern PREFIX =
             Pattern.compile("^(?:\\(?[一二三四五六七八九十0-9]{1,3}[)、.])?(?:(?:其中|减|加)[:：])?");
@@ -170,7 +174,7 @@ final class Layout {
                 table.scale());
     }
 
-    private static List<Line> lines(String text) {
+    static List<Line> lines(String text) {
         var lines = new ArrayList<Line>();
         int page = 0;
         for (String content : text.split("\f", -1)) {
@@ -227,7 +231,10 @@ final class Layout {
     }
 
     static Map<Field, Result> extract(String text, int year) {
-        var lines = lines(text);
+        return extract(lines(text), year);
+    }
+
+    static Map<Field, Result> extract(List<Line> lines, int year) {
         var result = new EnumMap<Field, Result>(Field.class);
         for (var field : Field.values())
             result.put(field, new Result(lines.isEmpty() ? "empty_text" : "no_heading", null));
@@ -280,6 +287,9 @@ final class Layout {
                 result.put(field, new Result("conflict", null));
             } else if (before.fact() == null) {
                 result.put(field, new Result("candidate", found));
+            } else {
+                // Equal current amounts do not prove equal comparative amounts.
+                result.put(field, new Result(before.status(), before.fact(), true));
             }
         }
         return result;

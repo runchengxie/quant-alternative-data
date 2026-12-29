@@ -16,6 +16,7 @@
     <h1 id="title">Two revenue lines in one filing</h1>
     <p id="standfirst"></p>
     <nav id="cases"></nav>
+    <div id="timeline" role="group" hidden></div>
     <div class="spread" id="spread">
       <div class="ledger">
         <label id="years" hidden><span id="year-label"></span><select id="year"></select></label>
@@ -31,8 +32,30 @@
         <div class="rubric" id="annotation"></div>
         <div class="amount"><span id="number"></span> <span id="scale"></span></div>
         <p id="explanation"></p>
+        <a id="prompt-link" hidden></a>
+        <div id="margin-experiment" hidden>
+          <label for="minimum"><span id="minimum-label"></span><output id="minimum-value" for="minimum"></output></label>
+          <input id="minimum" type="range" min="1720" max="1760" step="1" value="1740" aria-describedby="minimum-note">
+          <p id="selection"></p>
+          <p id="minimum-note"></p>
+        </div>
       </aside>
     </div>
+    <section id="pair-study" hidden>
+      <h2 id="pair-heading"></h2>
+      <p id="pair-lead"></p>
+      <div class="spread">
+        <figure>
+          <div id="pair-bars" class="evidence" role="table" aria-labelledby="pair-heading" aria-describedby="pair-note"></div>
+          <figcaption id="pair-note"></figcaption>
+        </figure>
+        <aside>
+          <div id="pair-aside" class="rubric"></div>
+          <div id="pair-flags"></div>
+          <a id="pair-method"></a>
+        </aside>
+      </div>
+    </section>
     <section id="results">
       <h2 id="count-title"></h2>
       <p id="population"></p>

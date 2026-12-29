@@ -14,6 +14,8 @@ As of 29 December 2026 UTC, [299 stock codes](coverage.html?span=10#en) have all
 
 The archive now holds 12,642 distinct PDFs (58,675,035,198 bytes) for 2,987 codes and 12,639 code-years. Three code-years have two files each. Counting each once leaves 950 two-year runs and 812 five-year runs ending in FY2025, unchanged. Two codes cover FY2015–24. A code can qualify at both ten-year endpoints, so do not add the rows.
 
+Of the 950 recent pairs, [779 allowed a comparison](revenue-pairs.md). The two versions of FY2024 revenue differed in 31 pairs. [See one case by disclosure date](reading.html?compare=000789#en).
+
 Starting from recent filers favors firms still disclosing in 2025. The table counts the entire archive. The earlier listing screen below uses a smaller set. Neither measures total market coverage. The file check cannot resolve a change of issuer, a corrected version or the first public release date. Review those before using a number in a forecast. The original revenue scan still covers only the first 10,000 PDFs.
 
 ### Reproduce the 29 December inventory

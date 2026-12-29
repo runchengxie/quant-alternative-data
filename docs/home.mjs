@@ -113,7 +113,7 @@ function frontPage() {
   if(earlier)growthStory();
   else inventoryStory();
   $('notes').setAttribute('aria-label',t.notes);
-  $('notes').replaceChildren(...stories(lang,decadeData[0].summary).map(story=>{
+  $('notes').replaceChildren(...stories(lang,decadeData[0].summary,earlier).map(story=>{
     const a=element('a'),section=element('div',story.section);
     a.href=story.url;
     section.className='kicker';

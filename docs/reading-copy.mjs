@@ -5,6 +5,32 @@ export const copy = {
       source:n=>'PDF, '+n+' ↗',
       difference:'Increase in operating revenue',intro:'Figures refer to the same period. The second column became public later.',
       items:{
+        '000789':{
+          name:'Wannianqing Cement · FY2024',title:'Why did the margin rise on the same gross profit?',
+          earlier:'What gross margin could we see at the time?',
+          unavailable:'No figures to show for this date. Select a filing below. Our first source is dated 23 April 2025.',
+          intro:'Wannianqing’s two annual reports give different revenue and cost figures for 2024. Both fell by exactly CNY 35,521,856.11. Switch dates to see when each figure appeared.',
+          labels:['Operating revenue','Operating cost'],
+          note:'The smaller revenue denominator raised the margin by 0.104 percentage points. The company reported a change to net accounting for some coal trades. Its notice does not itemize the full difference.',
+          choose:'Publication dates',steps:['Original report','Regulatory notice','Company response','Later comparative'],
+          dates:['23 Apr 2025','24 Jan 2026','12 Feb 2026','27 Mar 2026'],
+          stages:[
+            'The company reported CNY 5.96 billion of FY2024 operating revenue. Gross margin divides revenue less operating cost by revenue.',
+            'The company disclosed a regulatory finding. It had counted the full value of some trades when it should have reported the net amount.',
+            'The company said it had switched some 2024 coal transactions to net reporting. This notice gives no replacement figure for annual revenue.'
+          ],
+          notes:[
+            'This is the margin an analyst could compute from the original annual report.',
+            'Mark the earlier figure for review. The notice identifies the problem without giving a replacement amount.',
+            'The amount still comes from the original report. A disclosure about the accounting method does not tell us the new margin.'
+          ],
+          profit:'Gross profit¹',rate:'Gross margin¹',originalRate:'Original FY2024 margin',
+          laterRate:'FY2024 margin in the later report',
+          calculation:'¹ Gross margin equals gross profit divided by revenue. Each date shows only the sources available in this sequence by that date.',
+          prompt:'The company ticked “No” on page 7 ↗',
+          threshold:'Minimum gross margin',selection:['Original','Later'],decisions:['out','in'],
+          demonstration:'We chose 17.40% after seeing the figures. The screen uses unrounded amounts. We did not test returns.'
+        },
         '002567':{name:'Tangrenshen · FY2020',title:'Same sales period, different revenue',
           intro:'In its next annual report, Tangrenshen showed a higher operating revenue figure for 2020. The total stayed the same.',
           labels:['Total operating revenue','Operating revenue','Premiums earned'],
@@ -81,6 +107,32 @@ export const copy = {
       source:n=>'第 '+n+' 页 ↗',
       difference:'营业收入增加了',intro:'两列对应同一期间。右列到次年才公开。',
       items:{
+        '000789':{
+          name:'万年青 · 2024 全年',title:'毛利没变，毛利率为什么高了？',
+          earlier:'当时能算出多少毛利率？',
+          unavailable:'这个日期没有可显示的数据。请选择下方的披露记录，最早一份是 2025 年 4 月 23 日的年报。',
+          intro:'万年青在次年年报里，把 2024 年的营业收入和营业成本各调低了 3,552.19 万元。选一个披露日期，看看当时能算出多少。',
+          labels:['营业收入','营业成本'],
+          note:'收入和成本各少了 35,521,856.11 元，毛利不变。分母变小，毛利率就高了 0.104 个百分点。公司披露部分煤炭贸易改按净额核算，整改报告没有逐项列明全部差额。',
+          choose:'披露日期',steps:['年报原件','监管公告','整改报告','次年比较数'],
+          dates:['2025 年 4 月 23 日','2026 年 1 月 24 日','2026 年 2 月 12 日','2026 年 3 月 27 日'],
+          stages:[
+            '万年青披露 2024 年营业收入为 59.57 亿元。收入减去营业成本就是毛利，再除以收入就能算出毛利率。',
+            '万年青披露，监管部门发现部分贸易应按净额确认收入，公司却把整笔交易额都算了进去。',
+            '万年青称，已把 2024 年部分煤炭贸易改按净额核算。整改报告没有列出调整后的全年收入。'
+          ],
+          notes:[
+            '按这份原报，2024 年每 100 元营业收入对应约 17.33 元毛利。',
+            '原报数字需要复核。这个公告说明了问题，仍无法据此算出新金额。',
+            '左表仍保留原报数字。知道公司改了核算方法，还算不出调整后的毛利率。'
+          ],
+          profit:'毛利¹',rate:'毛利率¹',originalRate:'2024 年原报毛利率',
+          laterRate:'按次年比较数计算的 2024 年毛利率',
+          calculation:'¹ 毛利率等于毛利除以营业收入。切换日期后，只展示这组材料中截至当天已经披露的文件。',
+          prompt:'查看第 7 页勾选的「否」↗',
+          threshold:'最低毛利率',selection:['原报','次年比较数'],decisions:['未入选','入选'],
+          demonstration:'17.40% 是看到数据后选的演示门槛。按未四舍五入的金额计算，没有检验收益。'
+        },
         '002567':{name:'唐人神 · 2020 全年',title:'同一年的营收，为什么多了 1,318 万元？',
           intro:'唐人神在次年年报里调高了 2020 年的营业收入，营业总收入却一分没变。',
           labels:['营业总收入','营业收入','已赚保费'],
@@ -148,5 +200,32 @@ export const copy = {
     fields:{net_profit:'合并净利润',rd_expenses:'研发费用',total_assets:'总资产',total_liabilities:'总负债',ocf_net:'经营现金流净额'},
     rd:'¹ 参考记录有 34 份缺少当期合并研发费用，保留为空。以上复核结果单独统计，原先的对照结果不变。',
     coverage:'查看数据覆盖 →',method:'核对方法与复现步骤 ↗',baseline:'首次对照结果 ↗'
+  }
+};
+
+export const pairText={
+  en:{
+    study:'What happens when we read both annual reports?',
+    summary:(all,usable,changed)=>'We started with '+all+' A-share codes with FY2024 and FY2025 reports. Two readers agreed on both columns for '+usable+' pairs. In '+changed+' of those, the next report gave a different revenue figure for FY2024.',
+    keys:['Evidence required','Pairs','Differ'],
+    rows:['Both readers agree','Currency confirmed','Same registered issuer¹','Stable listing and name²','Dated figures agree³','Both download receipts'],
+    legend:'Each row keeps a subset of the one above it. Hatched marks show equal amounts. Solid marks show differences.',
+    rules:'¹ Both reports give the same corporate ID and name. The name also matches the listing record. ² No recorded name change between filings and no exit before the later report. ³ The original and comparative figures each match their own dated reference.',
+    flags:'Does the adjustment box catch it?',
+    detail:(miss,other,unknown)=>'Among pairs with readable numbers, '+miss+' change came with a “No”. In '+other+' pairs marked “Yes”, revenue stayed the same. The question also covers other accounting figures. We could not classify '+unknown+' responses.',
+    caution:'This archive favors recent filers. Counts reflect what we could verify in saved copies. A retrieval receipt cannot tell us when the market first saw a number.',
+    methods:'Sample, checks and original pages ↗'
+  },
+  zh:{
+    study:'把两份年报放在一起对照，会看到多少差异？',
+    summary:(all,usable,changed)=>'我们从同时有 2024 和 2025 年报的 '+all+' 个 A 股代码开始。两套程序都能读出本年和上年两列，且读数一致的有 '+usable+' 对。其中 '+changed+' 对年报里，2024 年的营业收入前后不同。',
+    keys:['逐步增加核对条件','剩余','有差异'],
+    rows:['两套程序读数一致','币种有明文依据','核实发行人¹','期间未更名或退市²','与外部披露记录相符³','两份均有下载回执'],
+    legend:'每一行都从上一行继续筛选。斜线表示金额相同，实色表示有差异。',
+    rules:'¹ 两份年报的公司全名和统一社会信用代码相同，名称也与证券主表一致。² 两次披露间未查到证券简称变更，第二份报告披露前未退市。³ 原报、次年报和比较数分别与各自日期的记录核对。',
+    flags:'只看调整勾选框够吗？',
+    detail:(miss,other,unknown)=>'能读出两份年报的样本里，'+miss+' 对勾了「否」但收入变了。另有 '+other+' 对勾了「是」，收入却没变。这道题也涵盖其他会计数据。还有 '+unknown+' 对没能辨认勾选结果。',
+    caution:'样本偏向近年仍在披露的公司。下载回执只能证明我们何时取到文件，无法确定市场最早何时见到这个数字。',
+    methods:'查看样本、核对方法与年报原页 ↗'
   }
 };

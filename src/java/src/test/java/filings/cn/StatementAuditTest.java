@@ -57,6 +57,24 @@ class StatementAuditTest {
     }
 
     @Test
+    void revenueColumnsShowBothAmountsOrAnExplicitReason() throws Exception {
+        var csv = HEADER + fixture(PAGE.getBytes(StandardCharsets.UTF_8));
+        var manifest = Files.writeString(folder.resolve("pair.csv"), csv);
+        String[] args = {"cn-statements", manifest.toString(), folder.toString(), "--revenue-columns"};
+        assertEquals(0, StatementAudit.run(args, new PrintStream(bytes), new PrintStream(errors)));
+        var rows = bytes.toString(StandardCharsets.UTF_8).lines().toList();
+        assertEquals(2, rows.size());
+        assertTrue(rows.get(1).endsWith(",candidate,1,4,1,3,0,unit_only,2123.60,0.01,2038.50,0.01"));
+        bytes.reset();
+        Files.writeString(manifest, HEADER + fixture(PAGE.replace("2,038.50", "—").getBytes(StandardCharsets.UTF_8)));
+        assertEquals(0, StatementAudit.run(args, new PrintStream(bytes), new PrintStream(errors)));
+        rows = bytes.toString(StandardCharsets.UTF_8).lines().toList();
+        assertEquals(2, rows.size());
+        assertEquals("prior_missing", rows.get(1).split(",", -1)[2]);
+        assertEquals(rows.get(0).split(",", -1).length, rows.get(1).split(",", -1).length);
+    }
+
+    @Test
     void returnsCompleteOrderedRowsWithSourceCoordinates() throws Exception {
         assertEquals(0, run(HEADER + fixture(PAGE.getBytes(StandardCharsets.UTF_8))));
         var rows = bytes.toString(StandardCharsets.UTF_8).lines().toList();

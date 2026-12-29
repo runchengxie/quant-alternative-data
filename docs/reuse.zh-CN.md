@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 29 日
 
+### 同一年的两版营业收入
+
+复查了 12 月 28 日比较的 [PDFBox](https://pdfbox.apache.org/3.0/faq.html)（Apache-2.0）和 [Tabula](https://github.com/tabulapdf/tabula-java)（MIT），维护记录见下文。更换抽取引擎会改变输入，也不能确认合并范围。[这次核对](revenue-pairs.zh-CN.md)沿用 Poppler 26.12.0 的版面文本，并用同一程序的 `-bbox` 选项抽查文字坐标。保留项目中已有的金额精度规则和按公告日核对程序。两套读取代码仍可能遇到相同的 PDF 问题。
+
+隔离安装了 [python-stdnum 2.2](https://pypi.org/project/python-stdnum/2.2/)（LGPL-2.1-or-later，2026 年 1 月 4 日发布），用现有函数验证统一社会信用代码。校验通过只说明格式和校验位相符。另查前缀、两版印刷全称和上市记录。没有复制第三方源码或发布原始数据。
+
 ### 补齐 A 股早期年报
 
 [1,184 份旧年报](research-panel.zh-CN.md)已经存档。[cninf_reports](https://github.com/xfeng2020/cninf_reports)（MIT，查看时有 4 次提交）会连同年报摘要一起下载，无法核对已有文件。沿用 Java 核对 PDF，按锁定的 [DuckDB 1.4.3](https://github.com/duckdb/duckdb/releases/tag/v1.4.3)（MIT）和 Python 集合分别复算相同的 12,642 条记录。四种连续年数的结果逐年相符。文件哈希和连续的证券代码都无法证明报表口径一致。

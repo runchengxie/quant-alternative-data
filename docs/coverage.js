@@ -409,6 +409,8 @@ function render() {
   for (const [id,value] of Object.entries(t)) if (typeof value === 'string' && !['sensitivity','restrictedScope'].includes(id)) el(id).textContent = value;
   el('home').href = 'index.html#' + lang;
   el('reading').href = 'reading.html#'+lang;
+  el('paired').textContent=zh?'万年青的毛利率为什么变了？ →':'Why did the gross margin change? →';
+  el('paired').href='reading.html?compare=000789#'+lang;
   el('industry').href = 'industry.html#' + lang;
   el('methods').href = 'https://github.com/runchengxie/quant-alternative-data/blob/main/docs/research-panel' +
     (zh ? '.zh-CN' : '') + '.md';

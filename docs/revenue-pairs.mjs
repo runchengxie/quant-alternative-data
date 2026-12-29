@@ -1,0 +1,1 @@
+export const pairStudy = {"pairs":950,"single":949,"stages":{"numeric":[748,0,31],"currency":[465,0,16],"issuer":[270,0,14],"stable":[251,0,14],"screened":[251,0,12],"retrieved":[240,0,11]},"prompt":{"equal":[16,637,95],"rounded":[0,0,0],"different":[30,1,0]}};

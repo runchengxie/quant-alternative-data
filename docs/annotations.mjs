@@ -13,13 +13,15 @@ const notes={
   decade:['answer','methods','Ten years of structured financials do not imply ten complete years of original PDFs.','十年研究使用结构化财务数据。年报原件仍有年份缺失。'],
   exits:['answer','exitMethods','An exchange notice can explain a missing quote. Settlement proceeds require separate evidence.','公告能解释为什么没有报价。股东实际收到多少钱，还需另查。'],
   reading:['standfirst','recovery','Use the units and reporting scope printed on the cited page before comparing figures.','先核对所引原页的金额单位和合并范围，再比较数字。'],
+  revenuePairs:['standfirst','pairMethods','The figures cover FY2024. A screen in 2025 could use the original figures only after publication.','比较的都是 2024 财年。在 2025 年做筛选时，只能用当时已经披露的原报数字。'],
   projects:['lead','protocol','A change in project status alone cannot confirm a customer order.','研发项目进入验证阶段，仍需订单或合同才能确认采购。'],
   changes:['lead','filings','Changes in wording can also reflect a new template. Compare the passages in context.','模板变化也会改变文本相似度。判断业务变化前应对照上下文。'],
   industry:['lead','evidence','Read the direction of supply carefully. A named chipmaker may supply the reporting company.','核对供货方向时要看清谁在采购。年报里提到的芯片厂也可能是供应商。']
 };
 
 export function annotate(lang){
-  const key=location.pathname.split('/').pop().split('.')[0];
+  const page=location.pathname.split('/').pop().split('.')[0];
+  const key=page==='reading'&&new URLSearchParams(location.search).get('compare')==='000789'?'revenuePairs':page;
   if(!Object.hasOwn(notes,key))return;
   const [id,ref,en,zh]=notes[key], lead=document.getElementById(id);
   let aside=document.getElementById('margin-note');

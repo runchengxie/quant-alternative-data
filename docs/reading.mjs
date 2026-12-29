@@ -1,6 +1,8 @@
 import {reports, example, articleLink, sourceLink, difference, money, groups, sample, same, table, beforeTable, followUp} from './reading-model.mjs';
-import {copy} from './reading-copy.mjs';
-import {comparisons,comparison,change,compareLink} from './comparatives.mjs';
+import {copy,pairText} from './reading-copy.mjs';
+import {pairStudy as pairCounts} from './revenue-pairs.mjs';
+import {comparisons,comparison,change,compareLink,timeline,passes} from './comparatives.mjs';
+import {annotate} from './annotations.mjs';
 import {topic} from './library.mjs';
 import {cashLink} from './cash-model.mjs';
 
@@ -12,12 +14,114 @@ const make=(kind,text='')=>{
 };
 let selected=-1,afterCheck=true;
 
+function progress(record,lang,item) {
+  const at=new URLSearchParams(location.search).get('at');
+  const current=timeline(record,at);
+  const box=el('timeline');
+  box.setAttribute('aria-label',item.choose);
+  box.replaceChildren(...current.sources.map((doc,i)=>{
+    const btn=make('button');
+    btn.type='button';
+    const date=make('time',item.dates[i]);
+    date.dateTime=doc.date;
+    btn.append(date,make('span',item.steps[i]));
+    btn.setAttribute('aria-pressed',String(i===current.step));
+    btn.onclick=()=>{
+      const url=new URL(location.href);
+      url.searchParams.set('at',doc.date);
+      history.replaceState(history.state,'',url);
+      filing(lang,copy[lang]);
+      box.children[i].focus({preventScroll:true});
+    };
+    return btn;
+  }));
+  return current;
+}
+
+function pairStudy(lang) {
+  const t=pairText[lang],s=pairCounts, n=x=>x.toLocaleString(lang);
+  const total=values=>values.reduce((a,b)=>a+b,0);
+  el('pair-heading').textContent=t.study;
+  el('pair-lead').textContent=t.summary(n(s.pairs),n(total(s.stages.numeric)),n(s.stages.numeric[2]));
+  const line=make('div');
+  const cell=(kind,text,role)=>{
+    const node=make(kind,text);
+    node.setAttribute('role',role);
+    return node;
+  };
+  line.setAttribute('role','row');
+  line.className='evidence-head';
+  const spacer=make('span');
+  spacer.setAttribute('aria-hidden','true');
+  const [label,kept,diff]=t.keys.map(text=>cell('span',text,'columnheader'));
+  line.append(label,spacer,kept,diff);
+  const bars=Object.values(s.stages).map((counts,i)=>{
+    const row=make('div'),track=make('span'),equal=make('i'),different=make('i');
+    row.setAttribute('role','row');
+    track.setAttribute('aria-hidden','true');
+    equal.style.width=(100*(counts[0]+counts[1])/s.pairs)+'%';
+    different.style.width=(100*counts[2]/s.pairs)+'%';
+    track.append(equal,different);
+    row.append(cell('span',t.rows[i],'rowheader'),track,cell('b',n(total(counts)),'cell'),cell('b',n(counts[2]),'cell'));
+    return row;
+  });
+  el('pair-bars').replaceChildren(line,...bars);
+  el('pair-note').replaceChildren(make('p',t.legend),make('p',t.rules));
+  el('pair-aside').textContent=t.flags;
+  const a=s.prompt;
+  el('pair-flags').replaceChildren(make('p',t.detail(n(a.different[1]),n(a.equal[0]+a.rounded[0]),
+    n(a.different[2]+a.rounded[2]+a.equal[2]))),make('p',t.caution));
+  el('pair-method').textContent=t.methods;
+  el('pair-method').href=topic('pairMethods',lang).href;
+}
+
+function marginView(record,current,lang,item) {
+  const format=rate=>rate.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+  const tr=make('tr'),th=make('th',item.rate);
+  th.scope='row';
+  tr.className='focus';
+  tr.append(th,...current.rates.map((v,i)=>{
+    const td=make('td',format(v));
+    td.dataset.label=copy[lang].history.columns[i];
+    return td;
+  }));
+  el('entries').append(tr);
+  el('annotation').textContent=current.later?item.laterRate:item.originalRate;
+  el('number').textContent=format(current.rates.at(-1));
+  el('scale').textContent='';
+  el('explanation').textContent=item.notes[current.step]??item.note;
+  el('standfirst').textContent=item.stages[current.step]??item.intro;
+  el('comparative-note').textContent=item.calculation;
+  if(current.later) {
+    el('margin-experiment').hidden=false;
+    const range=el('minimum');
+    el('minimum-label').textContent=item.threshold;
+    el('minimum-note').textContent=item.demonstration;
+    range.oninput=()=>{
+      const threshold=Number(range.value);
+      const value=format(threshold/100);
+      range.setAttribute('aria-valuetext',value);
+      el('minimum-value').value=value;
+      el('selection').textContent=passes(current,threshold).map((yes,i)=>
+        item.selection[i]+' '+item.decisions[Number(yes)]).join('　/　');
+    };
+    range.oninput();
+    el('prompt-link').hidden=false;
+    el('prompt-link').textContent=item.prompt;
+    el('prompt-link').href=sourceLink({...record.later,page:7});
+    el('pair-study').hidden=false;
+    pairStudy(lang);
+  }
+}
+
 function versionView(record,lang,t) {
   const h=t.history,item=h.items[record.id];
+  const current=record.steps?progress(record,lang,item):null;
+  const title=current&&!current.later?item.earlier:item.title;
   el('folio').textContent=record.code;
-  el('title').textContent=item.title;
-  document.title=item.title+' · Filing Atlas';
-  el('standfirst').textContent=item.intro;
+  el('title').textContent=title;
+  document.title=title+' · Filing Atlas';
+  if(!current) el('standfirst').textContent=item.intro;
   el('years').hidden=false;
   el('year-label').textContent=h.choose;
   const select=el('year');
@@ -25,18 +129,19 @@ function versionView(record,lang,t) {
   select.value=record.id;
   select.onchange=()=>{
     history.replaceState(history.state,'',compareLink(comparison(select.value),lang));
+    annotate(lang);
     filing(lang,t);
   };
   el('spread').classList.add('paired');
   el('issuer').textContent=item.name;
   el('label').textContent=h.heading;
   el('units').textContent=h.columns[0];
-  el('later').hidden=false;
+  el('later').hidden=!!current&&!current.later;
   el('later').textContent=h.columns[1];
-  el('entries').replaceChildren(...record.rows.map((row,i)=>{
-    const tr=make('tr'),th=make('th',item.labels[i]);
+  el('entries').replaceChildren(...(current?.rows??record.rows).map((row,i)=>{
+    const tr=make('tr'),th=make('th',item.labels[i]??item.profit);
     th.scope='row';
-    if(i===record.index) tr.className='focus';
+    if(!current&&i===record.index) tr.className='focus';
     tr.append(th,...row.map((amount,column)=>{
       const td=make('td',money(amount,0,lang));
       td.dataset.label=h.columns[column];
@@ -44,13 +149,21 @@ function versionView(record,lang,t) {
     }));
     return tr;
   }));
-  el('sources').replaceChildren(...[record.original,record.later].map((doc,i)=>{
+  el('sources').replaceChildren(...(current?.visible??[record.original,record.later]).map((doc,i)=>{
     const date=new Intl.DateTimeFormat(lang==='zh'?'zh-CN':'en-GB',{dateStyle:'medium',timeZone:'UTC'});
     const page=doc.through?doc.page+'–'+doc.through:doc.page;
-    const link=make('a',h.columns[i]+' · '+date.format(new Date(doc.date))+' · '+h.source(page));
+    const link=make('a',(item.steps??h.columns)[i]+' · '+date.format(new Date(doc.date))+' · '+h.source(page));
     link.href=sourceLink(doc);
     return link;
   }));
+  el('spread').hidden=current?.step===-1;
+  if(el('spread').hidden) {
+    el('standfirst').textContent=item.unavailable;
+    el('entries').replaceChildren();
+    el('number').textContent=el('explanation').textContent='';
+    return;
+  }
+  if(current) return marginView(record,current,lang,item);
   el('annotation').textContent=h.difference;
   el('number').textContent=(change(record)/(lang==='zh'?1e6:1e8)).toLocaleString(lang,
     {minimumFractionDigits:2,maximumFractionDigits:2});
@@ -81,6 +194,10 @@ function filing(lang,t) {
   link.href=compareLink(pair??comparisons[0],lang);
   if(pair) link.setAttribute('aria-current','page');
   el('cases').append(link);
+  el('timeline').hidden=!pair?.steps;
+  el('margin-experiment').hidden=true;
+  el('prompt-link').hidden=el('pair-study').hidden=true;
+  el('results').hidden=el('checks').hidden=!!pair?.steps;
   if(pair) return versionView(pair,lang,t);
   const fiscal=t.fiscal(current.year??2024);
   const item=t.topics[current.code];
