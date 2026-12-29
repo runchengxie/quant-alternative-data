@@ -24,6 +24,7 @@ COMMANDS = {
     "revenue-continuations": "evaluation.revenue_continuations",
     "business-manifests": "evaluation.business_manifest",
     "business-pages": "evaluation.business_pages",
+    "gross-impact": "evaluation.gross_impact",
     "gross-profit": "evaluation.gross_profit",
     "parser-benchmark": "evaluation.benchmarks.cli",
     "income-check": "evaluation.income_check",

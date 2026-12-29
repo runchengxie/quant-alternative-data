@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 29 日
 
+### 跨公司比较两种毛利预测
+
+2026 年 8 月 21 日的[中国年报可行性记录](https://github.com/carrotly-ai/disclosures/blob/main/CN-PDF-FEASIBILITY.md)测试了合并报表取数。[项目](https://github.com/carrotly-ai/disclosures)采用 Apache-2.0 许可，复查时有 103 次提交。那次测试没有回答一个问题。能否把主营业务、其他业务和合计的四列金额一一对应，再与合并利润表核对？我们沿用[现有 Java 读表程序](../src/java/src/main/java/filings/cn/BusinessNote.java)和 Apache PDFBox。[这次比较](gross-profit.zh-CN.md)复用了检验组 900 份、开发组 306 份利润表的复读记录，再用 DuckDB 独立复算。没有为此接入新数据源、增加依赖或下载新年报。
+
+[Sparkline 2025 年 7 月的文章](https://www.sparklinecapital.com/post/buffetts-intangible-moats)启发我们研究盈利能持续多久。[Novy-Marx 2010 年的论文](https://www.nber.org/papers/w15940)提供了用毛利除以资产的思路。这里的预测方法和业务分类由我们另行核对，只检验次年财报数字。
+
 ### 同一批原件，换一套 PDF 工具再读
 
 [跨页核对](revenue-continuations.zh-CN.md)用 [Apache PDFBox 3.0.8](https://pdfbox.apache.org/download.html)（Apache-2.0，2026 年 7 月 11 日）在隔离环境重读原页。Java 继续读 Poppler 26.12.0 的版面。1,662 份同页报告的两列数字完全一致，102 份跨页报告中有 93 份两套结果一致。两边共用选定的页码，仍需独立复核。暂不增加其他表格库。运行前核对[官方指纹](https://downloads.apache.org/pdfbox/3.0.8/pdfbox-app-3.0.8.jar.sha512)，仓库不含 Java 运行环境和 JAR。

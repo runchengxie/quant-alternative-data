@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="Use two annual reports to test how well main-business and total gross profit predict next year's gross profitability in a sample of Chinese companies.">
+  <title>Which profits carry over? · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="gross-plot.css">
+  <link rel="stylesheet" href="gross-profit.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="gross-profit.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <div class="rubric" id="rubric"></div>
+  <h1 id="title">Which profits carry over?</h1>
+  <p id="answer"></p>
+  <article>
+    <section>
+      <div id="sample-tools"><div id="group"></div><span id="scope"></span></div>
+      <h2 id="chart"></h2>
+      <div class="split">
+        <div>
+          <figure id="results" aria-labelledby="chart" aria-describedby="caption"></figure>
+          <p class="note" id="caption"></p>
+        </div>
+        <aside class="detail" aria-live="polite" aria-atomic="true">
+          <h3 id="test-name"></h3>
+          <p id="explain"></p>
+          <div id="metrics"></div>
+          <dl id="errors"></dl>
+          <div id="score"></div>
+          <div id="wins" role="group"></div>
+          <p id="median"></p>
+        </aside>
+      </div>
+    </section>
+    <section class="split">
+      <div>
+        <h2 id="impact-title"></h2>
+        <p id="impact"></p>
+        <div id="shares"></div>
+        <p class="note" id="parts"></p>
+      </div>
+      <aside class="detail">
+        <h3 id="wins-title"></h3>
+        <p id="level"></p>
+        <p id="ranks-count"></p>
+      </aside>
+    </section>
+    <section class="split">
+      <div>
+        <h2 id="gains"></h2>
+        <p id="idea"></p>
+        <table aria-labelledby="gains" id="signs"></table>
+        <p class="note" id="signs-note"></p>
+      </div>
+      <aside class="detail">
+        <h3 id="caseTitle"></h3>
+        <p id="example"></p>
+        <details><summary id="reveal"></summary><p id="outcome"></p></details>
+        <p id="exception"></p>
+        <a id="case-link"></a>
+      </aside>
+    </section>
+    <section class="split">
+      <div>
+        <h2 id="ranks"></h2>
+        <p id="omissions"></p>
+        <p id="within"></p>
+      </div>
+      <aside class="detail">
+        <h3 id="industries"></h3>
+        <p id="eligible"></p>
+        <p id="rankNote"></p>
+      </aside>
+    </section>
+    <section>
+      <h2 id="sampleTitle"></h2>
+      <p id="archive"></p>
+      <details class="screen"><summary id="limits"></summary><table id="losses" aria-labelledby="limits"></table></details>
+      <p id="checks"></p>
+      <p id="limitation"></p>
+      <a id="methods"></a>
+    </section>
+  </article>
+  <footer><nav class="pages"></nav></footer>
+</main>
+</body>
+</html>

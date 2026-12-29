@@ -1,6 +1,9 @@
 import {copy as editions} from './inventory-copy.mjs';
 import {view as inventoryView,detailLink,sync} from './inventory-model.mjs';
 import {drawPlot} from './inventory-plot.mjs';
+import {plot as drawProfit} from './gross-plot.mjs';
+import {copy as profitCopy} from './gross-copy.mjs';
+import {choose,number,summary,sync as syncProfit,openStudy} from './gross-model.mjs';
 import {drawGrowth} from './growth-plot.mjs';
 import {growthState,researchLink,salesLink,slower} from './growth-model.mjs';
 import {industries, mapLink, topic, repo} from './library.mjs';
@@ -11,6 +14,8 @@ import {annual,cashLink,companyYear,formatAmount,issuerName,names,signedTotal} f
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const earlier=params.get('story')==='growth'||params.has('market')||params.has('year')&&!params.has('company');
+const inventoryCover=params.get('story')==='inventory'||params.has('company')||params.has('metric');
+const profit=choose(params);
 const stock=inventoryView(params);
 const libraryView=params.get('view')==='library';
 const show=constellation($('globe'));
@@ -68,6 +73,28 @@ function inventoryStory() {
   },true);
 }
 
+function profitStory() {
+  const cover=profitCopy[lang],base=summary(profit).dataset.estimates.total;
+  $('section').textContent=cover.market+(profit.sample==='development'?' · '+cover.development:'');
+  $('issue-link').textContent=cover.issue;
+  $('headline').replaceChildren(...cover.headline.map(part=>element('span',part)));
+  $('intro').textContent=cover.headlineResult(base.n,number(lang,base.total,false,2),number(lang,base.main,false,2));
+  $('comparison').className='profit-chart';
+  $('follow').textContent=cover.previous;
+  $('follow').href='index.html?story=inventory#'+lang;
+  $('newer').hidden=false;
+  $('newer').textContent=topic('business',lang).name+' →';
+  $('newer').href=topic('business',lang).href;
+  for(const id of ['issue-link','headline'])$(id).href=openStudy(profit,lang);
+  drawProfit($('comparison'),profit,lang,test=>{
+    profit.test=test;
+    const active=new URL(location.href);
+    syncProfit(active.searchParams,profit);
+    history.replaceState(null,'',active);
+    profitStory();
+  },true);
+}
+
 function cashStory() {
   const {series,title,deck,caption,labels,firms}=t.accounts;
   $('cash-series').textContent=series;
@@ -111,7 +138,8 @@ function growthStory() {
 function frontPage() {
   cashStory();
   if(earlier)growthStory();
-  else inventoryStory();
+  else if(inventoryCover)inventoryStory();
+  else profitStory();
   $('notes').setAttribute('aria-label',t.notes);
   $('notes').replaceChildren(...stories(lang,decadeData[0].summary,earlier).map(story=>{
     const a=element('a'),section=element('div',story.section);

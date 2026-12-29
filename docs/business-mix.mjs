@@ -155,7 +155,8 @@ function render() {
   $('methods').textContent=t.method;
   const nav=document.querySelector('.pages');
   nav.setAttribute('aria-label',t.links);
-  nav.replaceChildren(link(t.caseLink+' →','reading.html?compare=000789#'+lang),
+  nav.replaceChildren(link(topic('gross',lang).name+' →',topic('gross',lang).href),
+    link(t.caseLink+' →','reading.html?compare=000789#'+lang),
     ...['inventory','cashForecast','overview'].map(k=>{
       const other=topic(k,lang);
       return link(other.name+' →',other.href);
