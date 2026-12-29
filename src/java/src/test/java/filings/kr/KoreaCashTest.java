@@ -50,6 +50,8 @@ final class KoreaCashTest {
         assertEquals(0.0,(double)last.get("gain"),1e-12);
         assertEquals(25.0,(double)last.get("extra"),1e-12);
         assertEquals(last.get("upper"),last.get("lower"));
+        assertEquals(0.0,(double)last.get("flow_lower"),1e-12);
+        assertEquals(0.0,(double)last.get("versus_upper"),1e-12);
         assertNull(last.get("different_gain"));
         p.get(2025).remove("000010");
         var after = KoreaCash.series(p,true).getLast();

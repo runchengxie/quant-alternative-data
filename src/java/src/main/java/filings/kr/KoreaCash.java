@@ -92,19 +92,24 @@ public final class KoreaCash {
         var direct = new DoubleSummaryStatistics();
         var changes = new DoubleSummaryStatistics();
         var bounds = new DoubleSummaryStatistics();
+        var flowBounds = new DoubleSummaryStatistics();
+        var gapBounds = new DoubleSummaryStatistics();
         var by = new HashMap<String,DoubleSummaryStatistics>();
         for (var entry : formed.entrySet()) {
             String code = entry.getKey();
             Input x = entry.getValue();
             double p = a*x.base(), q = b[0]*x.base()+b[1]*x.spread();
+            double r = c[0]*x.base()+c[1]*x.flow();
             if (!labels.containsKey(code)) {
                 bounds.accept(Math.abs(p-q));
+                flowBounds.accept(Math.abs(p-r));
+                gapBounds.accept(Math.abs(q-r));
                 continue;
             }
             double y = labels.get(code);
             base.accept(Math.abs(p-y));
             extra.accept(Math.abs(q-y));
-            direct.accept(Math.abs((c[0]*x.base()+c[1]*x.flow())-y));
+            direct.accept(Math.abs(r-y));
             double gain = Math.abs(p-y)-Math.abs(q-y);
             changes.accept(gain);
             by.computeIfAbsent(strata.get(code), key -> new DoubleSummaryStatistics()).accept(gain);
@@ -116,9 +121,21 @@ public final class KoreaCash {
         if (!delay) {
             out.put("lower",100*(changes.getSum()-bounds.getSum())/formed.size());
             out.put("upper",100*(changes.getSum()+bounds.getSum())/formed.size());
+            sensitivity(out,"flow",base,direct,flowBounds);
+            sensitivity(out,"versus",extra,direct,gapBounds);
             for (String key : GROUPS)
                 out.put(key+"_gain",by.containsKey(key) ? 100*by.get(key).getAverage() : null);
         }
+    }
+
+    // Report these retrospective comparisons separately from the primary missing-label test.
+    static void sensitivity(Map<String,Object> out, String label, DoubleSummaryStatistics other,
+                            DoubleSummaryStatistics flow, DoubleSummaryStatistics widths) {
+        double improvement = other.getSum()-flow.getSum();
+        long n = flow.getCount()+widths.getCount();
+        out.put(label+"_gain",100*improvement/flow.getCount());
+        out.put(label+"_lower",100*(improvement-widths.getSum())/n);
+        out.put(label+"_upper",100*(improvement+widths.getSum())/n);
     }
 
     static List<Map<String,Object>> series(Map<Integer,Map<String,Statement>> panel, boolean name) {

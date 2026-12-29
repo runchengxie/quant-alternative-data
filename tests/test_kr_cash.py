@@ -93,10 +93,17 @@ class KoreaCashTest(unittest.TestCase):
         report = k.forecast(batches,cohort,labels,groups,False)
         self.assertLess(report["lower"],report["upper"])
         self.assertAlmostEqual((report["lower"]+report["upper"])/2,report["gain"]*35/40)
+        self.assertAlmostEqual(report["flow_gain"],report["base"]-report["direct"])
+        self.assertAlmostEqual(report["versus_gain"],report["extra"]-report["direct"])
+        for key in ("flow_", "versus_"):
+            self.assertAlmostEqual((report[key+"lower"]+report[key+"upper"])/2,report[key+"gain"]*35/40)
         for actual in (-1,0,1):
             expanded = labels|{r["code"]:actual for r in cohort[-5:]}
             observed = k.forecast(batches,cohort,expanded,groups,False)["gain"]
             self.assertTrue(report["lower"]-1e-10 <= observed <= report["upper"]+1e-10)
+            for key in ("flow_","versus_"):
+                value = k.forecast(batches,cohort,expanded,groups,False)[key+"gain"]
+                self.assertTrue(report[key+"lower"]-1e-10 <= value <= report[key+"upper"]+1e-10)
 
     def test_comparison_catches_population_and_null_drift_and_drops_private_labels(self):
         years = panel()

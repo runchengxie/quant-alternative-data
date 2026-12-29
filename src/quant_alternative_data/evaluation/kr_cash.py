@@ -63,17 +63,20 @@ def forecast(training, cohort, labels, strata, delay):
     cash = estimate(history, ("baseline", "signal"))
     direct = estimate(history, ("baseline", "cash"))
     errors, augmented, simple, uncertainty = [], [], [], []
+    direct_width, gap_width = [], []
     by = {group: [] for group in GROUPS}
     for row in cohort:
         code, x = row["code"], row["x"]
-        a, b = base(x), cash(x)
+        a, b, c = base(x), cash(x), direct(x)
         if code not in labels:
             uncertainty.append(abs(a-b))
+            direct_width.append(abs(a-c))
+            gap_width.append(abs(b-c))
             continue
         y = labels[code]
         errors.append(abs(y-a))
         augmented.append(abs(y-b))
-        simple.append(abs(y-direct(x)))
+        simple.append(abs(y-c))
         by[strata[code]].append(errors[-1]-augmented[-1])
     delta = fsum(errors)-fsum(augmented)
     metrics.update(base=100*mean(errors), extra=100*mean(augmented),
@@ -82,6 +85,12 @@ def forecast(training, cohort, labels, strata, delay):
         # With fixed predictions the unknown error difference is at most |a-b|.
         spread = fsum(uncertainty)
         metrics.update(lower=100*(delta-spread)/len(cohort), upper=100*(delta+spread)/len(cohort))
+        # Exploratory follow-up after inspecting direct cash. Leave the original pair intact.
+        for label, other, widths in (("flow",errors,direct_width), ("versus",augmented,gap_width)):
+            improvement = fsum(other)-fsum(simple)
+            metrics[label+"_gain"] = 100*improvement/len(labels)
+            metrics[label+"_lower"] = 100*(improvement-fsum(widths))/len(cohort)
+            metrics[label+"_upper"] = 100*(improvement+fsum(widths))/len(cohort)
         for group, gains in by.items():
             metrics[group+"_gain"] = 100*mean(gains) if gains else None
     return {prefix+k: v for k,v in metrics.items()}
@@ -173,7 +182,8 @@ def verified(annual, coverage, audit):
     scores = {rule: annual_scores(annual, rule) for rule in RULES}
     check(audit, [r for rows in scores.values() for r in rows])
     def public(rows):
-        fields = ("raw","partial","base","extra","direct","gain","late_gain","lower","upper")
+        fields = ("raw","partial","base","extra","direct","gain","late_gain","lower","upper",
+                  "flow_gain","flow_lower","flow_upper","versus_gain","versus_lower","versus_upper")
         data = [{k:v for k,v in row.items() if k not in (*HASHES,"rule")} for row in rows]
         return dict(years=data, metrics={key:overview(rows,key) for key in fields})
     return dict(coverage=coverage, **{k:public(v) for k,v in scores.items()})
