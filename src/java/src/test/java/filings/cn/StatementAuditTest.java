@@ -57,6 +57,25 @@ class StatementAuditTest {
     }
 
     @Test
+    void continuationOptionLeavesTheFirstAuditAlone() throws Exception {
+        var text = PAGE.replace("项目", "79\n\f例示公司2024年年度报告\n项目");
+        var csv = HEADER + fixture(text.getBytes(StandardCharsets.UTF_8)).replace(",1\n", ",2\n");
+        var manifest = Files.writeString(folder.resolve("adjacent.csv"), csv);
+        String[] args = {"cn-statements", manifest.toString(), folder.toString(), "--revenue-columns"};
+        assertEquals(0, StatementAudit.run(args, new PrintStream(bytes), new PrintStream(errors)));
+        var rows = bytes.toString(StandardCharsets.UTF_8).lines().toList();
+        assertEquals("split_page", rows.get(1).split(",", -1)[2]);
+        assertEquals(13, rows.get(0).split(",").length);
+        bytes.reset();
+        args[3] = "--revenue-continuations";
+        assertEquals(0, StatementAudit.run(args, new PrintStream(bytes), new PrintStream(errors)));
+        rows = bytes.toString(StandardCharsets.UTF_8).lines().toList();
+        assertTrue(rows.get(0).endsWith(",title_page,years_page"));
+        assertEquals(15, rows.get(1).split(",", -1).length);
+        assertTrue(rows.get(1).endsWith(",candidate,2,3,1,2,0,unit_only,2123.60,0.01,2038.50,0.01,1,2"));
+    }
+
+    @Test
     void revenueColumnsShowBothAmountsOrAnExplicitReason() throws Exception {
         var csv = HEADER + fixture(PAGE.getBytes(StandardCharsets.UTF_8));
         var manifest = Files.writeString(folder.resolve("pair.csv"), csv);

@@ -39,20 +39,23 @@ STOP = re.compile(r"母公司|本公司|财务报表附注|重述|追溯|重列|
                   r"中期|半年度|季度|合并现金流量表|美元|港币|港元|外币|日元|欧元|澳元|USD|HKD|JPY|EUR", re.I)
 
 
-def java_result(row, doc):
-    if (not row or set(row) != JAVA_FIELDS or None in row.values()
+def java_result(row, doc, *, window=None):
+    extra = ("title_page", "years_page") if window else ()
+    if (not row or set(row) != JAVA_FIELDS.union(extra) or None in row.values()
             or any(row[k] != doc[k] for k in ("sha256", "layout_sha256"))):
         raise ValueError("Java result does not match receipt")
-    if row["status"] in BLOCKS:
+    if row["status"] in BLOCKS or (window and row["status"] == "discontinuity"):
         if any(value for key, value in row.items() if key not in ("sha256", "layout_sha256", "status")):
             raise ValueError("Amount or location attached to a failure")
         return None
     if row["status"] != "candidate" or row["currency"] not in ("unit_only", "CNY"):
         raise ValueError("Invalid comparative result")
-    if not all(re.fullmatch("[1-9][0-9]{0,6}", row[k]) for k in COORDS):
+    if not all(re.fullmatch("[1-9][0-9]{0,6}", row[k]) for k in COORDS + extra):
         raise ValueError("Missing coordinate")
     page, title, years, line = (int(row[k]) for k in COORDS)
-    if page > int(doc["pages"]) or not title < years < line:
+    start, middle = int(row.get("title_page", page)), int(row.get("years_page", page))
+    if (page > int(doc["pages"]) or not (start, title) < (middle, years) < (page, line)
+            or page - start > 1 or window and window != dict(sha256=row["sha256"], first=start, last=page)):
         raise ValueError("Invalid physical coordinates")
     prior = monetary(dict(scale=row["scale"], amount=row["prior"], step=row["prior_step"]))
     return Columns(page, title, years, line, int(row["scale"]), row["currency"], *monetary(row), *prior)

@@ -44,9 +44,13 @@ For the 1,898 files, 1,799 have a retrieval time, 59 have only another first-see
 
 [Java](../src/java/src/main/java/filings/cn/RevenueColumns.java) checks the labelled columns on a single consolidated income statement page. [Python](../src/quant_alternative_data/evaluation/revenue_rows.py) locates the lines independently in the same saved layout. We require exact agreement on the title, year labels, physical page and row, scale, currency evidence, both amounts and their printed steps. The reader excludes total revenue, parent rows, four-column layouts, explicit adjusted headers, missing prior amounts and split pages. A block means the rule could not establish comparability.
 
-First pass, 1,658 files agreed. Four were Java-only, six Python-only and 230 yielded no candidate in either reader. Recognizing the printed note prefix `注释` in Python resolved the four Java-only cases. That added two equal pairs. All 31 differences were already present. Six Python-only results stay out. The original seven-field Java output matched the earlier run byte for byte.
+First pass, 1,658 files agreed. Four were Java-only, six Python-only and 230 yielded no candidate in either reader. Recognizing the printed note prefix `注释` in Python resolved the four Java-only cases. That added two equal pairs. All 31 differences were already present. Six Python-only results stay out. The original Java output for seven line items matched the earlier run byte for byte.
 
 We ranked codes separately within each outcome by SHA-256 of `qad-cn-202412-replay-v1|` followed by the six-digit code and checked the first eight or all if fewer. On the original PDFs, a second Poppler pass using word coordinates reproduced both cells on all 32 pages from eight equal and eight differing pairs. Of eight unreadable pairs, five separated the title and figures across pages. Joining the pages for inspection gave four ties and one difference. These five stay out. The other three involved a total with no separate revenue line, four columns or relative year headings. The one multi-version code stayed blocked. This was an automated cross-check with selected page reviews. It shares a PDF engine and supplies no population accuracy estimate.
+
+## What happens when we join a table across a page break?
+
+The [second reading](revenue-continuations.md) uses an independent PDF engine on the same files. [Add the recovered pairs or limit references by date](reading.html?compare=000789&pages=joined#en). The original 779 pairs and the adjustment counts above stay fixed.
 
 ## Reproduce on the private archive
 
