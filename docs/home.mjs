@@ -141,7 +141,7 @@ function frontPage() {
   else if(inventoryCover)inventoryStory();
   else profitStory();
   $('notes').setAttribute('aria-label',t.notes);
-  $('notes').replaceChildren(...stories(lang,decadeData[0].summary,earlier).map(story=>{
+  $('notes').replaceChildren(...stories(lang,decadeData[0].summary,earlier?'growth':inventoryCover?'inventory':'gross').map(story=>{
     const a=element('a'),section=element('div',story.section);
     a.href=story.url;
     section.className='kicker';

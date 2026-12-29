@@ -1,4 +1,5 @@
 import {years} from './vintage-data.mjs';
+import {summary as koreanEarnings} from './kr-model.mjs';
 import {caseLink} from './rd-companies.mjs';
 import {topic} from './library.mjs';
 
@@ -14,9 +15,9 @@ export function studyLink(year,lang) {
 }
 
 export const groups=[
-  ['gross','business','inventory','mix','investing','sales','cashForecast','cashCases','spending','cash','rd','pilot','changes','network','cases'],
+  ['gross','korea','business','inventory','mix','investing','sales','cashForecast','cashCases','spending','cash','rd','pilot','changes','network','cases'],
   ['issue','vintage','exits','coverage','reading','discussion','international','earnings','releases','markets','universe','evidence'],
-  ['grossMethods','businessMethods','inventoryMethods','mixMethods','rdMethods','salesMethods','cashMethods','forecastMethods','methods','exitMethods','discussionMethods','vintageMethods','dateReview','pairMethods','joinMethods','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
+  ['grossMethods','koreaMethods','businessMethods','inventoryMethods','mixMethods','rdMethods','salesMethods','cashMethods','forecastMethods','methods','exitMethods','discussionMethods','vintageMethods','dateReview','pairMethods','joinMethods','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
 ];
 
 export const copy={
@@ -36,8 +37,10 @@ export const copy={
       caption:'Lenovo · Year to March 2023 · USD million',
       labels:['Inventory','Receivables etc.','Payables etc.','Combined']
     },
+    korea:['Korea   /   Profit forecasts','Should we subtract profit first?',
+      (gap,cash)=>'Starting with earnings alone, adding cash flow cut the error by '+cash+' points. Adding cash less profit saved '+gap+' points.'],
     cash:['China   /   Profit forecasts','Forecasting profits with cash flow',
-      (gain,n)=>'Adding a cash measure reduced mean absolute error in next year’s profit rank by '+gain+' percentage points over '+n+' years. This was an exploratory test.'],
+      (gain,n)=>'After accounting for valuation and momentum, a cash measure cut mean absolute rank error by '+gain+' percentage points over '+n+' years.'],
     spending:['Japan & Hong Kong   /   Company accounts','Lenovo spent less on R&D. Its ratio rose.',
       'Lenovo’s R&D share rose two years running. Sales fell 8.2% after the first increase and grew 21.5% after the second. Compare the filings.'],
     margin:['China   /   Gross margin','Same gross profit, higher margin',
@@ -69,8 +72,10 @@ export const copy={
       caption:'联想集团 · 截至 2023 年 3 月的一年 · 亿美元',
       labels:['存货','应收等','应付等','三项合计']
     },
+    korea:['韩国市场　/　盈利预测','现金流要先减去利润吗？',
+      (gap,cash)=>'从只看利润出发，直接加入经营现金流，次年盈利排名平均少错 '+cash+' 个百分点。先减去利润再用差额，少错 '+gap+' 个百分点。'],
     cash:['沪深 A 股　/　盈利预测','现金流能让盈利预测准多少？',
-      (gain,n)=>'加入现金指标后，模型对次年盈利排名的平均绝对误差降低了 '+gain+' 个百分点。这项探索性检验覆盖 '+n+' 年。'],
+      (gain,n)=>'考虑估值、动量等因素后，再加现金指标，预测次年盈利排名平均少错 '+gain+' 个百分点。我们测了 '+n+' 年。'],
     spending:['日本与香港　/　公司对照','联想少花了研发费，占比却升了',
       '联想的研发费用率连续两年上升。两次上升之后，次年收入一次下降 8.2%，一次增长 21.5%。从年报里看差别。'],
     margin:['沪深 A 股　/　毛利率','毛利没变，毛利率为何高了？',
@@ -88,12 +93,16 @@ export const copy={
     disclaimer:'研究使用事后取得的历史数据，现有结果不能证明实际交易收益。',top:'回到首页 ↑'
   }
 };
-export function stories(lang,summary,earlier=false) {
+export function stories(lang,summary,issue='gross') {
   const t=copy[lang];
   const gain=new Intl.NumberFormat(lang,{minimumFractionDigits:3,maximumFractionDigits:3}).format(summary.gain*100);
-  return ['pilot','cash',earlier?'spending':'margin'].map(key=>{
+  const korea=koreanEarnings({match:'name',year:null});
+  const fmt=new Intl.NumberFormat(lang,{minimumFractionDigits:3,maximumFractionDigits:3});
+  const last=issue==='growth'?'spending':issue==='inventory'?'margin':'korea';
+  return ['pilot','cash',last].map(key=>{
     const [section,title,body]=t[key];
-    const text=key==='cash'?body(gain,summary.windows):body;
+    const text=key==='cash'?body(gain,summary.windows):
+      key==='korea'?body(fmt.format(korea.gain),fmt.format(korea.flow_gain)):body;
     const url=key==='pilot'?topic(key,lang).href.replace('#','?project=actuator#'):
       key==='margin'?'reading.html?compare=000789#'+lang:
       key==='spending'?caseLink('lenovo',lang,2024):topic(key,lang).href;

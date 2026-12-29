@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Would a later change of name alter a forecast?
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=KoreaCashTest test`. Start with the [synthetic annual panel](../src/java/src/test/java/filings/kr/KoreaCashTest.java) and follow [KoreaCash](../src/java/src/main/java/filings/kr/KoreaCash.java) through peer selection, tied ranks and a rolling fit. One exercise changes the next company name. The current membership stays fixed, but the exact-name rule scores 39 companies and the code-only rule scores 40. Another makes all earlier profits identical. The last rank correlation reaches one while the earlier training pairs offer no way to learn that relationship. For a local archive follow [the paired offline procedure](kr-cash.md).
+
 ## Which cost belongs with the sales figure?
 
 Run `mvn -B -ntp -f src/java/pom.xml -Dtest=BusinessNoteTest,StatementAuditTest test`. In [the fixture](../src/java/src/test/java/filings/cn/BusinessNoteTest.java) the line labelled 营业总成本 includes more than the cost of sales. Follow [BusinessNote](../src/java/src/main/java/filings/cn/BusinessNote.java) from the group heading to the four amounts in each row. Change one digit of the prior cost in a local copy of the fixture and check where the reading stops. The [paired study](gross-profit.md) shows how to use `cn-statements … --business-note` and check the same originals with PDFBox.

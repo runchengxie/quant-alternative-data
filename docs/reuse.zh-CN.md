@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 29 日
 
+### 韩国年报里的现金流和盈利
+
+12 月 29 日复查了[英文 DART 批量档案](https://engopendart.fss.or.kr/disclosureinfo/fnltt/dwld/main.do)、[OpenDartReader](https://github.com/FinanceData/OpenDartReader)、[dart-fss](https://github.com/josw123/dart-fss) 和 [JVM 版 opendart-reader](https://github.com/aaron-jang/opendart-reader)。三个客户端均标注 MIT 许可证，检查时分别有 99、431、32 次提交。提交数只反映已有记录。文件和获取凭据已经在本地，再接 API 客户端要多处理联网和凭据，也无法保证取到同一版。沿用 Python 标准库读取 ZIP，复用[已有年度样本规则](../src/quant_alternative_data/evaluation/decade.py)、Commons CSV 和 Java 的排名及 QR 求解程序。相同档案里的 17,785 组三项金额与旧表逐项相同。[韩国结果](kr-cash.zh-CN.md)单独列示。取得带首次披露时间的版本后，再评估是否需要接客户端。代码许可不包含财报的再分发权。
+
 ### 跨公司比较两种毛利预测
 
 2026 年 8 月 21 日的[中国年报可行性记录](https://github.com/carrotly-ai/disclosures/blob/main/CN-PDF-FEASIBILITY.md)测试了合并报表取数。[项目](https://github.com/carrotly-ai/disclosures)采用 Apache-2.0 许可，复查时有 103 次提交。那次测试没有回答一个问题。能否把主营业务、其他业务和合计的四列金额一一对应，再与合并利润表核对？我们沿用[现有 Java 读表程序](../src/java/src/main/java/filings/cn/BusinessNote.java)和 Apache PDFBox。[这次比较](gross-profit.zh-CN.md)复用了检验组 900 份、开发组 306 份利润表的复读记录，再用 DuckDB 独立复算。没有为此接入新数据源、增加依赖或下载新年报。

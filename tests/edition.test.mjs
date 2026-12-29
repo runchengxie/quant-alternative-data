@@ -39,8 +39,10 @@ for(const lang of ['zh','en']) {
     assert.ok(notes.every(n=>n.url.endsWith('#'+lang)&&n.title&&n.section));
     assert.equal(notes.find(n=>n.key==='pilot').url,'projects.html?project=actuator#'+lang);
     assert.match(notes.find(n=>n.key==='cash').text,/0\.105/);
-    assert.equal(notes.find(n=>n.key==='margin').url,'reading.html?compare=000789#'+lang);
-    assert.equal(stories(lang,cash.summary,true).find(n=>n.key==='spending').url,'spending.html?company=lenovo&year=2024#'+lang);
+    assert.match(notes.find(n=>n.key==='korea').text,/0\.473.*0\.218/);
+    assert.equal(notes.find(n=>n.key==='korea').url,'kr-cash.html#'+lang);
+    assert.equal(stories(lang,cash.summary,'inventory').find(n=>n.key==='margin').url,'reading.html?compare=000789#'+lang);
+    assert.equal(stories(lang,cash.summary,'growth').find(n=>n.key==='spending').url,'spending.html?company=lenovo&year=2024#'+lang);
     assert.equal(notes.some(n=>n.key==='exits'||n.key==='vintage'),false);
     assert.ok(groups[1].includes('exits')&&groups[1].includes('vintage'));
     const comparison=copy[lang].intro(5,4);

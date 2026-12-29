@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 29 December 2026
 
+### Earnings ranks from Korean annual files
+
+On 29 December we checked the [English DART batch archive](https://engopendart.fss.or.kr/disclosureinfo/fnltt/dwld/main.do), [OpenDartReader](https://github.com/FinanceData/OpenDartReader), [dart-fss](https://github.com/josw123/dart-fss) and [opendart-reader for the JVM](https://github.com/aaron-jang/opendart-reader). The three clients showed MIT licenses and histories of 99, 431 and 32 commits respectively at review. Those counts describe the repositories, not guarantees of ongoing support. The archive was already local. An API client would add network and credential handling without reproducing these receipt-bound files. Use Python’s ZIP reader, the existing [cohort rules](../src/quant_alternative_data/evaluation/decade.py), Commons CSV and the shared Java rank and QR methods. The earlier ledger and the new reader agree on 17,785 triples on identical inputs. Keep [cash evidence](kr-cash.md) separate from original-filing tests. Reconsider the clients if authenticated first-release records become available. Code licenses do not grant redistribution rights to disclosures.
+
 ### Testing the same gross profit forecast across companies
 
 The [Chinese filing feasibility review](https://github.com/carrotly-ai/disclosures/blob/main/CN-PDF-FEASIBILITY.md) from 21 August 2026 tested consolidated statement items. The [repository](https://github.com/carrotly-ai/disclosures) has an Apache-2.0 license and showed 103 commits at review. That test leaves open whether four columns in each of three business lines can be reconciled with a separate group statement. Keep [the existing Java layouts](../src/java/src/main/java/filings/cn/BusinessNote.java) and Apache PDFBox. The [paired study](gross-profit.md) reuses 900 income statement readings in the evaluation group and 306 in development. DuckDB independently checks the arithmetic. No new library, vendor feed or download.
