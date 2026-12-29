@@ -22,6 +22,7 @@ COMMANDS = {
     "revenue-pairs": "evaluation.revenue_pairs",
     "revenue-pages": "evaluation.revenue_pages",
     "revenue-continuations": "evaluation.revenue_continuations",
+    "revenue-periods": "evaluation.revenue_periods",
     "business-manifests": "evaluation.business_manifest",
     "business-pages": "evaluation.business_pages",
     "gross-impact": "evaluation.gross_impact",

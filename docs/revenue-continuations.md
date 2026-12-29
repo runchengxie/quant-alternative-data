@@ -2,6 +2,8 @@
 
 [简体中文](revenue-continuations.zh-CN.md) · [Try both choices](reading.html?compare=000789&pages=joined#en) · [Original sample](revenue-pairs.md)
 
+[Annual headers](revenue-periods.md) added another 22 pairs and one difference. The results below describe the preceding pass.
+
 We could compare 84 more pairs of annual reports after joining tables across a page break. Five of the additional pairs showed different FY2024 revenue in the original and in the next year's comparative. The share with different numbers rose from 31 of 779 (3.98%) to 36 of 863 (4.17%). All counts below refer to a selected archive reviewed on 29 December 2026 UTC.
 
 ## Two decisions change the sample

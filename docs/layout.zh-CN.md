@@ -16,6 +16,8 @@
 
 在[数据覆盖](coverage.html?span=5#zh)选择[连续十年](coverage.html?span=10#zh)，查看补档结果。和 [12 月 27 日的统计](coverage.html?asof=2026-12-27&span=10#zh)比较。打开[营收初筛](coverage.html?span=revenue#zh)或直接查[300503](coverage.html?code=300503#zh)的更正明细。搜[福星股份](coverage.html?code=000926#zh)可对照两版年报的季度现金流。按[复算步骤](research-panel.zh-CN.md)核对[历次汇总](coverage-history.js)和[初筛统计](coverage-data.js)，不要发布原始清单。
 
+[年报里的上年收入](reading.html?compare=000789&pages=annual#zh)直接打开比较图。可以分别切换读表范围和核对日期。[核对方法](revenue-periods.zh-CN.md)解释还有哪 64 对没读全，以及为什么要用 949 作分母。
+
 打开[万年青的披露时间线](reading.html?compare=000789&at=2026-02-12#zh)。这时只能看到原报金额。切换至 3 月 27 日后，拖动毛利率门槛，再核对[两年年报的样本与取数方法](revenue-pairs.zh-CN.md)。[加上跨页年报](reading.html?compare=000789&pages=joined#zh)，切换日期规则并核对[复读结果](revenue-continuations.zh-CN.md)。运行 `node tests/comparatives.test.mjs` 和 `node tests/revenue-sensitivity.test.mjs`。
 
 在[首页](index.html?rankMarket=CN&rankYear=2024#zh)切换年份和市场后打开[盈利排名](profit-ranks.html#zh)。用 `node --test --test-isolation=none tests/profit-ranks.test.mjs` 检查逐年和均值链接、并列名次与缺失假设。[上期封面](index.html?story=gross#zh)保留样本和检验选项。见[复算方法](profit-ranks.zh-CN.md)。

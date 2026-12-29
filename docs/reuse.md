@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 29 December 2026
 
+### Annual captions and two revenue columns
+
+The [new pass](revenue-periods.md) reuses the filing receipts and the Poppler and [PDFBox](https://pdfbox.apache.org/download.html) readers reviewed below. We checked [moqian-fin-lens](https://github.com/zhaoxuejie/moqian-fin-lens) (MIT, 65 commits visible) for page references and [china-a-share-report-extractor](https://github.com/kibovrwa/china-a-share-report-extractor) (MIT, two commits visible) for product breakdowns. Neither documented a comparison of original and later columns at printed precision with frozen version and currency checks. No new runtime dependency. Keep the 863 prior decisions. Recheck agreement on all 66 new and control windows. Beyond this run, prioritize independent review over more exceptions for individual layouts.
+
 ### When the two lists overlap
 
 For [profitability ranks](profit-ranks.md) we checked [Open Source Asset Pricing](https://github.com/OpenSourceAP/CrossSection) on 29 December. The repository showed 1,362 commits and a GPL-2.0 license. Its Python and R workflow and data access assumptions suit signal and portfolio replication. Keep it for a later price comparison. This question needs paired selection weights and incomplete operating results on three frozen panels.
