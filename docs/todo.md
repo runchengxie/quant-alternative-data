@@ -2,6 +2,12 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
+## Which annual reports support a valid comparison?
+
+- [ ] Freeze the [11,458-file inventory](research-panel.md) by hash, filing version and issuer. Exclude all reserved samples before development. For each exchange, sector and fiscal year, count eligible reports, readable originals, candidate R&D tables and failures. Audit both hits and misses against page labels using a seeded stratified draw. Report weighted precision and recall with uncertainty separately from the 100-report development rates.
+- [ ] Start with the 950 codes with both FY2024 and FY2025 originals, then resolve issuer continuity and exclusions. Compare FY2024 revenue with the prior-year column in FY2025. Record units, currency, scope, restatements, rounding tolerance, page and receipt time before computing growth. Reconcile comparable, missing and blocked pairs. Review flagged and unflagged pairs for false alarms and misses. Retain both versions.
+- [ ] Repeat one market at a time for Hong Kong, the US, Japan and Korea after checking access rights and local filing definitions. Track eligible issuer-years, revisions and missing receipts by market across the planned ten years before extending to fifteen. Reconcile resumed runs against uninterrupted manifests. Keep unobserved filings out of historical tests.
+
 ### 28 Dec 2026 UTC
 
 - [ ] Check the issue date on the [TWSE daily disclosures](https://openapi.twse.com.tw/v1/opendata/t187ap04_L). The feed had December 28 records while the last integrity-checked snapshot covered December 27. Reconcile payload hashes, distinct members and receipt times by Taipei date. `tests/test_tw_daily.py` covers date parsing and repeated receipts. A rolling feed cannot establish historical completeness.
