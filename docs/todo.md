@@ -12,6 +12,9 @@
 
 ### 29 Dec 2026 UTC
 
+- [x] [Compare Korean operating cash and next-year profitability](kr-cash.html#en). Verify 40 annual ZIPs and 17,785 broad records. The default rolling sample has 8,606 observations. [Document](kr-cash.md) the code-only check, different comparative amounts and limits for missing outcomes.
+- [ ] Recover first disclosures, amendments and issuer continuity for the Korean sample. Independently review the absent report-type values for 2023–25. Do not use the later snapshot to claim a historical trading return.
+
 - [x] Trace the multi-version code. The product table at [Xiong’an New Power](business-mix.html#en) changed while the amounts in the FY2024 note stayed the same. Keep the three files outside the first sample. See the [sources and calculations](business-mix.md).
 - [x] [Test gross profit persistence](gross-profit.html#en) on separate samples. The evaluation retained 212 of 714 companies. Of 70 firms with peers, 62 kept the same predicted rank. See [selection, paired errors and the later concentration check](gross-profit.md).
 - [ ] Ask a second reader to verify the business definitions and the differing deductions at Xiong’an New Power. Review unmatched currency and scope evidence on the fixed panel separately. Keep this test frozen and use fresh periods for any rule change.

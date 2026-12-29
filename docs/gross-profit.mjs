@@ -121,7 +121,7 @@ function render() {
   $('methods').href=topic('grossMethods',lang).href;
   const nav=document.querySelector('.pages');
   nav.setAttribute('aria-label',t.more);
-  nav.replaceChildren(...['business','cashForecast','investing','overview'].map(key=>{
+  nav.replaceChildren(...['business','korea','cashForecast','investing','overview'].map(key=>{
     const page=topic(key,lang);
     return Object.assign(el('a',page.name+' →'),{href:page.href});
   }));

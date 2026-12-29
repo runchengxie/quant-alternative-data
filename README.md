@@ -10,7 +10,7 @@ Can past R&D tell us who will grow faster? In [China and the US](https://runchen
 
 Inovance listed its linear actuator as under development in its FY2024 annual report and under validation in the next one. Did a customer place an order? [Compare the two filings](docs/pilot.md). We found no confirmation of orders or customer acceptance. The predictive value of these project milestones for business performance or stock returns remains open.
 
-[Ten years of fundamentals](https://runchengxie.com/quant-alternative-data/decade.html#en) tests a separate measure of cash quality. We subtract net income from operating cash flow and divide by year-end assets. Adding this measure reduced the mean absolute error in next year's profitability rank by 0.105 percentage points across six forecast years.
+[Ten years of fundamentals](https://runchengxie.com/quant-alternative-data/decade.html#en) tests a separate measure of cash quality. We subtract net income from operating cash flow and divide by year-end assets. Adding this measure reduced the mean absolute error in next year's profitability rank by 0.105 percentage points across six forecast years. The [Korean comparison](https://runchengxie.com/quant-alternative-data/kr-cash.html#en) also tests cash flow directly, starting from a simpler earnings model.
 
 We added this forecast check after seeing preliminary results. The price comparison also depends on missing exit prices. Under an adverse scenario for those exits, the average 12-month spread between the high and low groups turned negative after costs. [Check the sample and assumptions](docs/decade.md).
 

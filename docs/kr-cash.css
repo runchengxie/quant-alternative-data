@@ -2,8 +2,12 @@ main {max-width:1280px}
 .paper {display:grid;grid-template-columns:minmax(0,2.1fr) minmax(245px,1fr);gap:5%;align-items:start}
 .paper p:first-child {margin-top:0}
 #answer {line-height:1.75;margin:0}
-#rule {margin-bottom:0}
-.choices {display:flex;gap:5px 14px;flex-wrap:wrap;margin:8px 0}
+.research-note #title {max-width:23em}
+.matching {display:flex;flex-wrap:wrap;align-items:center;column-gap:5%;border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:16px}
+.matching>div {flex:1 1 260px}
+.matching h3 {font-size:14px}
+#rule {margin:0;flex:1.7 1 320px}
+.choices {display:flex;gap:5px 14px;flex-wrap:wrap;margin:3px 0 6px}
 .choices button {padding:4px 0;border:0;border-bottom:2px solid transparent;border-radius:0;font-size:14px}
 .choices button[aria-pressed=true] {color:var(--link);border-color:currentColor;font-weight:600}
 figure {margin:0;min-width:0}

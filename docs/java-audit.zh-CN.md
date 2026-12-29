@@ -6,6 +6,10 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 公司第二年改了名，第一年的预测会变吗？
+
+运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=KoreaCashTest test`。从[模拟年报](../src/java/src/test/java/filings/kr/KoreaCashTest.java)入手，跟着 [KoreaCash](../src/java/src/main/java/filings/kr/KoreaCash.java) 筛选同行、计算并列名次，再逐年训练。有一道题把次年的公司名改了。第一年的名单没变，要求同名能给 39 家评分，只要求同代码能给 40 家评分。另一道题让往年的利润全都一样。即使最后一年的排名相关系数是 1，模型从以前的数据里也学不到这层关系。有本地档案可按[离线步骤](kr-cash.zh-CN.md)复算。
+
 ## 哪一行成本可以拿来算毛利？
 
 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=BusinessNoteTest,StatementAuditTest test`。[测试年报](../src/java/src/test/java/filings/cn/BusinessNoteTest.java)里同时有营业总成本和营业成本。跟着 [BusinessNote](../src/java/src/main/java/filings/cn/BusinessNote.java)，从合并报表的章节标题读到每一行的四个金额。在本地测试样例里试着改动上期成本的一位数字，看看程序在哪一步停下来。[毛利研究](gross-profit.zh-CN.md)展示了怎么运行 `cn-statements … --business-note`，再用 PDFBox 读同一份原件。

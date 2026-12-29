@@ -192,7 +192,7 @@ function render(){
   $('omissions').setAttribute('aria-label',t.remaining+' · '+t.pp);
   $('methods').replaceChildren(related('forecastMethods'),link(t.paper,
     'https://www.gsb.stanford.edu/faculty-research/publications/accruals-prediction-future-cash-flows'));
-  document.querySelector('.pages').replaceChildren(...['cashCases','investing','sales','overview'].map(related));
+  document.querySelector('.pages').replaceChildren(...['cashCases','korea','investing','sales','overview'].map(related));
   draw();
 }
 window.addEventListener('hashchange',render);
