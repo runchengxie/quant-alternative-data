@@ -65,6 +65,7 @@ COMMANDS = {
     "sec-collect": "collection.sec_collect",
     "sec-window": "collection.sec_window",
     "tw-daily": "collection.tw_daily",
+    "tw-audit": "collection.tw_audit",
 }
 
 

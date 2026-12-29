@@ -4,6 +4,12 @@
 
 立项、进入新研究阶段、重大方法变更和刷新基准时，复查本地负责人和上游工具，记录依据再决定是否切换。没有新增定时联网任务。数据与模型权利另行核对。
 
+## 2026 年 12 月 29 日
+
+### 核对留存的台湾公告
+
+继续用[每日采集程序](../src/quant_alternative_data/collection/tw_daily.py)核对完整事件标识，用 [SQLite 只读模式](https://www.sqlite.org/uri.html)检查索引。随 Python 维护的 [HTMLParser](https://docs.python.org/3/library/html.parser.html)（[PSF 许可证](https://docs.python.org/3/license.html)）可解码上市公司表单中的可见单元格。[Beautiful Soup 4.15.0](https://pypi.org/project/beautifulsoup4/4.15.0/)（MIT，2026 年 6 月 7 日）提供文档树查询。两个工具都无法推断最初的收取时间。固定格式用标准库并检查表格结构即可。源端改版后再验证。工具许可不授予数据访问或再发布权。
+
 ## 2026 年 12 月 28 日
 
 ### 从小样本扩到多个市场

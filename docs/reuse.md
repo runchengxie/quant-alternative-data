@@ -4,6 +4,12 @@
 
 Check local owners and upstream options at intake, new research stages, significant method changes and benchmark refreshes. Record evidence and alternatives before switching tools. No scheduled network job is needed. Verify data and model rights separately.
 
+## 29 December 2026
+
+### Checking saved TWSE disclosures
+
+Reuse the [daily normalizer](../src/quant_alternative_data/collection/tw_daily.py) for full event identity and [SQLite read-only mode](https://www.sqlite.org/uri.html) for the index. [Python HTMLParser](https://docs.python.org/3/library/html.parser.html) ships with the supported Python runtime ([PSF license](https://docs.python.org/3/license.html)). It decodes visible cells in the listed-company forms. [Beautiful Soup 4.15.0](https://pypi.org/project/beautifulsoup4/4.15.0/) (MIT, June 7, 2026) adds tree navigation. Neither parser can infer a receipt time. The saved forms only need the standard library and explicit layout checks. Retest if the source changes. No additional data rights follow.
+
 ## 28 December 2026
 
 ### Scaling from a pilot to multiple markets
