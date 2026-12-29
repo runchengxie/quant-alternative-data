@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 29 日
 
+### 年度标题和两列营业收入
+
+[这轮补读](revenue-periods.zh-CN.md)沿用下文核过的原件回执、Poppler 和 [PDFBox](https://pdfbox.apache.org/download.html)。查看了能追溯页码的 [moqian-fin-lens](https://github.com/zhaoxuejie/moqian-fin-lens)（MIT，页面可见 65 次提交）和拆分产品数据的 [china-a-share-report-extractor](https://github.com/kibovrwa/china-a-share-report-extractor)（MIT，页面可见 2 次提交）。两者的说明都没有覆盖按印刷精度比较原报和次年报两列数字、固定版本并核对币种的整个过程。没有增加运行依赖。保留原有 863 对判断，对 66 份候选和对照文件逐份核对。下一步优先独立复核，暂停为个别版式增加例外。
+
 ### 两份名单有重叠时怎么比
 
 12 月 29 日为[盈利排名](profit-ranks.zh-CN.md)复查 [Open Source Asset Pricing](https://github.com/OpenSourceAP/CrossSection)。仓库显示 1,362 次提交，许可为 GPL-2.0。它用 Python 和 R 复现股票信号和组合，需要相应的数据权限。留到价格研究再比较。当前问题要在三份冻结的报表样本里处理配对的入选权重和不完整的经营结果。

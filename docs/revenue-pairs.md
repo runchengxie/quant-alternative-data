@@ -2,6 +2,8 @@
 
 [简体中文](revenue-pairs.zh-CN.md) · [Replay the disclosures](reading.html?compare=000789#en) · [File coverage](research-panel.md)
 
+[Later checks](revenue-periods.md) raised the count to 885 readable pairs with 37 differences. The original comparison below stays fixed.
+
 We could read both revenue columns in both reports for 779 of 950 A-share codes. In 31 pairs, the number shown for FY2024 changed. Twelve differences survived stricter checks on 263 pairs. The comparison asks how accounting figures change with the publication date. It does not measure investment returns or estimate how often the whole market revises its accounts.
 
 ## A margin that rose without an extra yuan of gross profit

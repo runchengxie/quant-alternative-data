@@ -1,7 +1,7 @@
 import {reports, example, articleLink, sourceLink, difference, money, groups, sample, same, table, beforeTable, followUp} from './reading-model.mjs';
 import {copy,pairText} from './reading-copy.mjs';
 import {pairStudy as pairCounts} from './revenue-pairs.mjs';
-import {screens,size} from './revenue-sensitivity.mjs';
+import {screens,size,alternatives} from './revenue-sensitivity.mjs';
 import {comparisons,comparison,change,compareLink,timeline,passes} from './comparatives.mjs';
 import {annotate} from './annotations.mjs';
 import {topic} from './library.mjs';
@@ -39,26 +39,63 @@ function progress(record,lang,item) {
   return current;
 }
 
+function ranges(lang,view,t,n,rate) {
+  const scale=make('span');
+  scale.className='pair-axis';
+  for(let i=0;i<=5;i++)scale.append(make('span',n(i*5)+'%'));
+  el('range-caption').textContent=t.caption;
+  el('range-head').replaceChildren(make('span',t.ruleChoice),make('span',t.read),scale,make('span',t.range));
+  const lines=el('range-lines');
+  const focus=lines.contains(document.activeElement);
+  const rows=alternatives.map(({pass,bounds:b})=>{
+    const row=make('label'),label=make('span'),opt=make('input'),track=make('span'),limits=make('i');
+    row.className='pair-row';
+    opt.type='radio';
+    opt.name='pages';
+    opt.value=pass;
+    opt.checked=view.pass===pass;
+    opt.setAttribute('aria-controls','pair-result pair-bars');
+    opt.setAttribute('aria-label',t.choice(t.options[pass],n(b.read),rate(b.low),rate(b.high)));
+    opt.onchange=()=>{
+      const url=new URL(location.href);
+      if(pass==='first')url.searchParams.delete('pages');
+      else url.searchParams.set('pages',pass);
+      history.replaceState(history.state,'',url);
+      pairStudy(lang);
+    };
+    label.append(opt,make('span',t.options[pass]));
+    track.className='pair-track';
+    track.setAttribute('aria-hidden','true');
+    limits.style.left=b.low*400+'%';
+    limits.style.width=(b.high-b.low)*400+'%';
+    track.append(limits);
+    row.append(label,make('span',n(b.read)),track,make('span',rate(b.low)+' – '+rate(b.high)));
+    return row;
+  });
+  lines.replaceChildren(...rows);
+  if(focus)lines.querySelector(':checked').focus({preventScroll:true});
+  el('range-note').textContent=t.bounds(n(pairCounts.single),n(view.bounds.unknown));
+}
+
 function pairStudy(lang) {
   const t=pairText[lang],s=pairCounts, n=x=>x.toLocaleString(lang);
+  const rate=x=>x.toLocaleString(lang,{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
   const view=screens(new URLSearchParams(location.search));
   const {numeric,screened}=view.stages;
   el('pair-heading').textContent=t.study;
   el('pair-lead').textContent=t.summary(n(s.pairs),n(size(s.stages.numeric)),n(s.stages.numeric[2]));
-  el('join-label').textContent=t.join;
+  ranges(lang,view,t,n,rate);
   el('date-label').textContent=t.atDate;
-  el('pair-result').textContent=t.result(n(size(numeric)),n(numeric[2]),n(size(screened)),n(screened[2]));
-  for(const [id,key,value,enabled] of [['join-pages','pages','joined',view.joined],['limit-date','record','dated',view.dated]]) {
-    const input=el(id);
-    input.checked=enabled;
-    input.onchange=()=>{
-      const url=new URL(location.href);
-      if(input.checked) url.searchParams.set(key,value);
-      else url.searchParams.delete(key);
-      history.replaceState(history.state,'',url);
-      pairStudy(lang);
-    };
-  }
+  el('pair-result').textContent=t.result(n(size(numeric)),n(numeric[2]),n(size(screened)),n(screened[2]),rate(view.bounds.observed));
+  const input=el('limit-date');
+  input.checked=view.dated;
+  input.onchange=()=>{
+    const url=new URL(location.href);
+    if(input.checked) url.searchParams.set('record','dated');
+    else url.searchParams.delete('record');
+    history.replaceState(history.state,'',url);
+    pairStudy(lang);
+  };
   const line=make('div');
   const cell=(kind,text,role)=>{
     const node=make(kind,text);
@@ -84,7 +121,7 @@ function pairStudy(lang) {
   el('pair-bars').replaceChildren(line,...bars);
   el('pair-note').replaceChildren(make('p',t.legend),
     make('p',t.extra(n(view.added),n(view.different),n(view.seen),n(view.seenChanges),n(view.confirmed))),
-    make('p',t.rules),make('p',t.rule));
+    make('p',t.headers),make('p',t.rules),make('p',t.rule));
   el('pair-aside').textContent=t.flags;
   const a=s.prompt;
   el('pair-flags').replaceChildren(make('p',t.detail(n(a.different[1]),n(a.equal[0]+a.rounded[0]),
@@ -93,6 +130,8 @@ function pairStudy(lang) {
   el('pair-method').href=topic('pairMethods',lang).href;
   el('join-method').textContent=t.joinMethods;
   el('join-method').href=topic('joinMethods',lang).href;
+  el('period-method').textContent=t.periodMethods;
+  el('period-method').href=topic('periodMethods',lang).href;
   const next=topic('business',lang);
   el('business-link').textContent=next.name+' →';
   el('business-link').href=next.href;
@@ -348,3 +387,11 @@ function render() {
 }
 window.addEventListener('hashchange',render);
 render();
+
+// A link with a named reading pass opens the comparison, an issuer link
+// still opens the filing. Leave browser history restoration alone.
+const opening=new URLSearchParams(location.search);
+if(!el('pair-study').hidden&&alternatives.some(v=>v.pass===opening.get('pages'))
+    &&performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+  requestAnimationFrame(()=>el('pair-study').scrollIntoView({block:'start'}));
+}

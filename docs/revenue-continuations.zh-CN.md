@@ -2,6 +2,8 @@
 
 [English](revenue-continuations.md) · [自己切换两种条件](reading.html?compare=000789&pages=joined#zh) · [最初的样本](revenue-pairs.zh-CN.md)
 
+[核对年度表头](revenue-periods.zh-CN.md)又补齐了 22 对，多发现 1 对差异。下文保留跨页核对当时的结果。
+
 接上跨页的表格，我们多读出 84 对年报。其中 5 对的 2024 年营业收入，和次年报里回列的上年数不同。把这批加进去，有差异的比例从 31 / 779（3.98%）升到 36 / 863（4.17%）。我们在 2026 年 12 月 29 日（UTC）核对了这批存档。
 
 ## 哪两项选择会影响结果？

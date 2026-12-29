@@ -44,8 +44,13 @@
     <section id="pair-study" hidden>
       <h2 id="pair-heading"></h2>
       <p id="pair-lead"></p>
+      <fieldset class="pair-ranges" aria-describedby="range-note">
+        <legend id="range-caption"></legend>
+        <div id="range-head" class="pair-row" aria-hidden="true"></div>
+        <div id="range-lines"></div>
+      </fieldset>
+      <p id="range-note"></p>
       <div class="pair-options">
-        <label><input type="checkbox" id="join-pages" aria-controls="pair-bars pair-result"><span id="join-label"></span></label>
         <label><input type="checkbox" id="limit-date" aria-controls="pair-bars pair-result"><span id="date-label"></span></label>
       </div>
       <p id="pair-result" role="status"></p>
@@ -59,6 +64,7 @@
           <div id="pair-flags"></div>
           <a id="pair-method"></a>
           <p><a id="join-method"></a></p>
+          <p><a id="period-method"></a></p>
           <p><a id="business-link"></a></p>
         </aside>
       </div>
