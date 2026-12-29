@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 29 December 2026
 
+### Gross profit by business line
+
+Reused the site’s [playback](playback.mjs) and the date boundaries from [paired filings](comparatives.mjs). The [one-company study](business-mix.md) uses [Novy-Marx’s question](https://www.nber.org/papers/w15940) to compare two numerators over the same group assets. Kept Poppler 26.12.0 and used [Apache PDFBox 3.0.8](https://pdfbox.apache.org/download.html) (Apache-2.0, released 11 July 2026) to re-read selected pages from the identical PDFs. Two readers can check amounts but cannot resolve differences in business definitions. No PDF software or original files are redistributed.
+
 ### Two versions of revenue for the same fiscal year
 
 Revisited [PDFBox](https://pdfbox.apache.org/3.0/faq.html) (Apache-2.0) and [Tabula](https://github.com/tabulapdf/tabula-java) (MIT) with the maintenance evidence from 28 December below. Switching readers would change the inputs without resolving consolidation scope. The [paired comparison](revenue-pairs.md) retains Poppler 26.12.0 layouts, with a word-coordinate check via its `-bbox` option. Reused the existing precision and announcement-date checks. Both reading paths can share a PDF extraction error.

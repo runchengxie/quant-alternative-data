@@ -18,6 +18,8 @@
 
 打开[万年青的披露时间线](reading.html?compare=000789&at=2026-02-12#zh)。这时只能看到原报金额。切换至 3 月 27 日后，拖动毛利率门槛，再核对[两年年报的样本与取数方法](revenue-pairs.zh-CN.md)。运行 `node tests/comparatives.test.mjs`。
 
+在[新动力专题](business-mix.html#zh)播放财年、切换财报日期，再看[毛利与资产之比](business-mix.html?at=2025-04-29&year=2024&basis=assets#zh)。原报应只显示两个财年。核对[三份原件](business-mix.zh-CN.md)，运行 `node tests/business-mix.test.mjs`。
+
 首页使用已核对的[分组汇总](rd-results.mjs)、[当年报告](rd-annual.mjs)、[历史对照](rd-cases.mjs)和[预测汇总](decade-data.js)。[复算研发比较](rd-markets.zh-CN.md)后运行 `node --test tests/rd-markets.test.mjs tests/rd-annual.test.mjs`。更换主文时核对 [edition.mjs](edition.mjs) 的表述、样本范围和刊期。执行器插图只作示意，不对应公司的实际产品设计。本站支持跟随系统、浅色和深色模式。为避免图表文字被二次改色遮住，页面[请求 Dark Reader 跳过改色](https://github.com/darkreader/darkreader/blob/main/CONTRIBUTING.md#disabling-dark-reader-on-your-site)。
 
 从[美股 2024 年的研究](growth.html?market=US&year=2024#zh)进入[收入对照](sales.html?market=US&year=2024#zh)。切换算法时，市场和年份保持不变。选前两年可查看没有预测的原因。按[复算说明](sales-control.zh-CN.md)核对结果，再运行 `node --test tests/rd-sales.test.mjs`。
