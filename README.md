@@ -1,6 +1,8 @@
-# What can company disclosures tell us about a business?
+# What can we learn beyond prices, volume and standard financials?
 
 [简体中文](README.zh-CN.md) · [Explore the charts](https://runchengxie.com/quant-alternative-data/) · [Semiconductor map](https://runchengxie.com/quant-alternative-data/industry.html#en)
+
+We study early signs of business changes. Published work focuses on filings. Next we plan to test whether news, video and procurement evidence from Research Desk help identify actual deliveries. [Roadmap](docs/roadmap.md) · [Backlog](docs/todo.md)
 
 [Which peer slips into a loss?](https://runchengxie.com/quant-alternative-data/profit-spreads.html#en) For profitable China A peers with similar earnings, next-year loss rates averaged 11.8% on the higher-cash side and 16.2% on the higher-profit side. [US and Korean comparisons](docs/profit-spreads.md).
 

@@ -6,6 +6,25 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 30 December 2026
 
+### Alternative data tool choices
+
+Reviewed 30 December 2026 UTC. Month-day entries indicate the last repository push in 2026 unless a full date is given. Tested readers show versions. † means licensing remains unconfirmed. Consult public documentation only for those entries. Check data and model rights separately.
+
+| Project | License and review reference | Decision and next check |
+|---|---|---|
+| [Research Desk](https://github.com/runchengxie/research-desk) | eaedb4f | Keep the existing event history and review path. Test a correction and a retracted delivery claim before extending it. |
+| [Trafilatura](https://github.com/adbar/trafilatura) · [Whisper](https://github.com/openai/whisper) | Apache-2.0 12-29 · MIT 08-31 | Evaluate upstream only where text or captions are missing. Check dates, negation, quantities and timecodes against the originals. |
+| [OCDS](https://github.com/open-contracting/standard) | 12-09 † | Borrow distinctions between tender, award, contract and implementation. Require separate evidence of delivery. |
+| [EdgarTools](https://github.com/dgunning/edgartools) · [edinet-tools](https://github.com/matthelmer/edinet-tools) | MIT 6.7.0 · MIT 0.9.1 | Keep as independent readers. The US check matched 325,860 field positions. Japan tested 99 packages. Revisit joint filings and corrections before any replacement. |
+| [edgar-pit](https://github.com/broiisapro/edgar-pit) · [AsOf](https://github.com/RaghhavMalani/AsOf) | MIT 12-28 · MIT 08-23 | Pilot the first, study the second. Query immediately before and after amendments. Check issuer identity and distinguish acceptance from receipt. |
+| [OpenDartReader](https://github.com/FinanceData/OpenDartReader) · [hkex-tools](https://github.com/leofisG/hkex-tools) | MIT 12-29 · 03-03 † | Compare Korean filing types to originals. Study Hong Kong search only until terms are clear. |
+| [a-share-financials](https://github.com/alicexl/a-share-financials) · [FinGLM](https://github.com/MetaGLM/FinGLM) | 09-21 † · 2024-05-08 † | Reference only. Compare table layouts, wrong columns and revised reports against reviewed pages. |
+| [FinRobot](https://github.com/AI4Finance-Foundation/FinRobot) · [FinanceToolkit](https://github.com/JerBouma/FinanceToolkit) | Apache-2.0 12-24 · MIT 12-30 | Compare evidence citations and ratio definitions. Keep Desk as review owner. Check average versus closing inventory. |
+| [Qlib](https://github.com/microsoft/qlib) · [Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded) | MIT 12-09 · Apache-2.0 12-28 | Try existing backtests and factor diagnostics first. Compare alignment, exclusions and turnover on one frozen sample. |
+| [Open Source Asset Pricing](https://github.com/OpenSourceAP/CrossSection) · [JKP](https://github.com/bkelly-lab/jkp-data) | GPL-2.0 10-27 · MIT 12-27 | Benchmark portfolio construction and international replication. Check universe, timing and data access separately. |
+
+Apart from the documented checks, this review covers documentation and maintenance only. No replacements installed. Check upstream coverage against the [roadmap](roadmap.md) before extending downloaders or building another editorial desk or backtester. Retain independent evidence, availability and selection checks.
+
 ### Interrupted PDF checks
 
 The full Java audit reads past individual failures so that a normal inventory can list every finding. For [one manual range](java-audit.md#verify-one-range-after-an-interruption), reuse the same registry validation, SHA-256 reader and [Apache Commons CSV 1.14.1](https://commons.apache.org/proper/commons-csv/changes.html) ([Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), 27 July 2025). This preserves quoted records and path checks with no new runtime dependency. On a synthetic 12,642-record list, two adjoining pieces matched a single 32-file read. A changed file stopped the range without a success line.

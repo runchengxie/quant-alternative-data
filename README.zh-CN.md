@@ -1,6 +1,8 @@
-# 从公司公告里，能看出哪些经营变化？
+# 除了量价和常规财务指标，还有哪些线索？
 
 [English](README.md) · [打开互动图表](https://runchengxie.com/quant-alternative-data/#zh) · [半导体产业图谱](https://runchengxie.com/quant-alternative-data/industry.html#zh)
+
+我们研究哪些信号能提前揭示经营变化。已有研究以财报为主，下一步计划从 Research Desk 引入新闻、视频和采购记录，检验产品是否真正交付。[研究路线图](docs/roadmap.zh-CN.md) · [待办](docs/todo.zh-CN.md)
 
 [哪家更容易转亏？](https://runchengxie.com/quant-alternative-data/profit-spreads.html#zh) 沪深 A 股里，两家同行都赚钱，盈利也差不多。经营现金流更强的一边次年转亏率平均为 11.8%，利润更高的一边为 16.2%。[对照美股和韩国](docs/profit-spreads.zh-CN.md)
 

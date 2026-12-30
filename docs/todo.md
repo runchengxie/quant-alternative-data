@@ -2,6 +2,18 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
+## Pause point and next priorities (30 December 2026 UTC)
+
+[Alternative data roadmap](roadmap.md) · [Open-source choices](reuse.md#alternative-data-tool-choices) · [R1 through R8](#follow-up-studies)
+
+The dated entries below retain earlier work and open questions. Verify the archive first. Prioritize evidence beyond filings for the next new study. This list grants no collection or deployment authorization.
+
+- [ ] **Verify the archive.** Check the device and pinned registry before [resuming by range](java-audit.md). The first 6,272 of 12,642 originals passed. Resume the remaining 6,370 at record 6,273 only if the registry and order match. Stop on new errors. P0–P2 still cover historical market completeness.
+- [ ] **Finish existing work.** The announcement comparison for 40 periods across five companies in Japan and Hong Kong is a draft. Verify documents, dates, accounting changes and controls before completing bilingual methods and tests. Revisit the three-market loss panel, 38 US observations missing amounts, Japanese corrections and Korean filing types. Preserve CN1 holdout isolation.
+- [ ] **Obtain one real event history from Research Desk.** Test a complete export with authorized news, video and procurement evidence. Include syndication, corrections and counterevidence. Document missing fields, reproduce the sample as of each observation date and retain reasons for exclusions.
+- [ ] **Test R3 and R4.** Freeze unseen products and companies. Evaluate text, images and buyer records separately. Report false positives, lead time, missed companies and null results. Use the roadmap to sequence R1, R2, R5–R8 and X1.
+- [ ] **Reduce duplicate development.** Compare tools with existing readers on identical inputs. Record what to keep, replace or stop extending, including rights, maintenance cost and rollback. Require independent replication before moving to returns and costs.
+
 ## Does stronger operating cash flow help a profitable peer avoid a loss?
 
 - [x] [Check losses and earnings gaps](profit-spreads.md). Keep each known side in all 2,556 profitable pairs. Compare 4,084 pairs at fixed earnings margins and drop each recurring code and year in turn.
