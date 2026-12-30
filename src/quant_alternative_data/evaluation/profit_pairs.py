@@ -25,6 +25,8 @@ class Firm:
     profit: int
     cash: int
     future: int | None
+    # Keep the original sign when a very small loss rounds to zero.
+    loss: bool | None = None
 
 
 def units(value):
@@ -47,7 +49,8 @@ def read(text):
                 or not re.fullmatch(r"[A-Za-z0-9_.-]{1,32}", sector)):
             raise ValueError("Unexpected firm or group")
         bucket[code] = Firm(sector, units(r["profit"]), units(r["cash"]),
-                            None if r["future"] is None else units(r["future"]))
+                            None if r["future"] is None else units(r["future"]),
+                            None if r["future"] is None else r["future"] < 0)
     if data.keys() != {(m,y) for m in source.MARKETS for y in source.YEARS}:
         raise ValueError("Missing markets or years")
     return data
@@ -109,11 +112,12 @@ def groups(firms):
     return [g for g in by_sector.values() if len(g) >= 5]
 
 
-def main_pairs(firms):
-    """Fixed pairs in the primary contest, higher cash first."""
+def main_pairs(firms, *, cash_floor=5*PP):
+    """Keep the earnings matches fixed even when testing another cash floor."""
     for group in groups(firms):
         for a,b in match(group, PP):
-            if "main" in decisions(PP, firms[a], firms[b]):
+            left, right = firms[a], firms[b]
+            if left.profit < right.profit and left.cash - right.cash >= cash_floor:
                 yield a,b
 
 

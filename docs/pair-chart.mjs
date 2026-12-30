@@ -1,4 +1,5 @@
 import {el,choices} from './growth-plot.mjs';
+import {topic} from './library.mjs';
 import {copy} from './pair-copy.mjs';
 import {markets,years,ticks,position,result,format,link,sync} from './pair-model.mjs';
 
@@ -77,11 +78,14 @@ export function cover(root,state,lang){
   $('intro').textContent=t.deck(fmt.rate(result('CN',null).rate),fmt.count(us.total),fmt.count(us.missing));
   $('follow').textContent=t.previous;
   $('follow').href='index.html?story=selection#'+lang;
-  $('newer').hidden=true;
+  $('newer').hidden=false;
+  $('newer').textContent='08 · '+topic('profitSpreads',lang).name+' →';
+  $('newer').href='index.html#'+lang;
   function update(year){
     state.year=year;
     const url=new URL(location.href);
     sync(url.searchParams,state,true);
+    url.searchParams.set('story','pairs');
     history.replaceState(null,'',url);
     paint();
   }

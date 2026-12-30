@@ -2,6 +2,8 @@ import {player} from './playback.mjs';
 import {topic} from './library.mjs';
 import {el} from './growth-plot.mjs';
 import {table} from './research-table.mjs';
+import {link as lossLink} from './spread-model.mjs';
+import {copy as lossCopy} from './spread-copy.mjs';
 import {evidence} from './pair-data.mjs';
 import {copy} from './pair-copy.mjs';
 import {draw} from './pair-chart.mjs';
@@ -60,6 +62,8 @@ function tables(){
 function show(){
   const {year,market}=state;
   const r=result(market,year);
+  write('loss-follow',lossCopy[lang].read);
+  $('loss-follow').href=lossLink({market,year},lang);
   const index=year===null?0:years.indexOf(year)+1;
   draw($('chart'),state,lang,timer.seek,m=>{
     timer.pause();

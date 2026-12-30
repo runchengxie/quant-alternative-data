@@ -2,12 +2,13 @@
 
 [简体中文](README.zh-CN.md) · [Explore the charts](https://runchengxie.com/quant-alternative-data/) · [Semiconductor map](https://runchengxie.com/quant-alternative-data/industry.html#en)
 
-[When profits are close, does cash break the tie?](https://runchengxie.com/quant-alternative-data/profit-pairs.html#en) With a five-point cash flow lead or more, the China A firm trailing slightly on profit pulled ahead in 56.7% of known pairs on average. The US rate looks higher, with 335 pairs unresolved. [Compare three markets and missing results](docs/profit-pairs.md).
+[Which peer slips into a loss?](https://runchengxie.com/quant-alternative-data/profit-spreads.html#en) For profitable China A peers with similar earnings, next-year loss rates averaged 11.8% on the higher-cash side and 16.2% on the higher-profit side. [US and Korean comparisons](docs/profit-spreads.md).
 
 [Adding cash flow](https://runchengxie.com/quant-alternative-data/profit-ranks.html#en) reduced forecast error in all 18 annual tests across China, the US and Korea. In FY2024 the new China A list still ranked slightly lower on next-year profitability. [How we picked the top fifth](docs/profit-ranks.md).
 
 ## More questions
 
+- [When profits are close, does cash break the tie?](https://runchengxie.com/quant-alternative-data/profit-pairs.html#en) With a five-point cash flow lead or more, the China A firm trailing slightly on profit pulled ahead in 56.7% of known pairs on average. The US rate looks higher, with 335 pairs unresolved. [Compare three markets and missing results](docs/profit-pairs.md).
 - [Does an R&D heading change the stock list?](https://runchengxie.com/quant-alternative-data/rd-selection.html#en) In FY2024 it changed 110 of 221 A-share picks. Shanghai fell from 102 places to one. [Compare the lists](docs/rd-selection.md).
 - [Does other business matter for gross profit?](https://runchengxie.com/quant-alternative-data/gross-profit.html#en) Including it cut error by 0.09 yuan per 100 yuan of assets in [212 A-share companies](docs/gross-profit.md).
 - [Do sales catch up with inventory?](https://runchengxie.com/quant-alternative-data/inventory.html#en) Among [five manufacturers in Japan and Hong Kong](docs/inventory.md), sales rose in 11 of 15 cases. Gross margin also held up in eight.

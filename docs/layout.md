@@ -30,9 +30,11 @@ Open the [Japanese review list](jp-reviews.html?year=2023#en). Check the 201 pla
 
 For the home page, paired earnings, the cash forecast, Korean earnings, both R&D selection pages and both Japanese studies, keep the catalog and related modules on the same release. After edits run `node tests/page-assets.test.mjs --write` from the root and review the HTML diff. Run `node tests/page-assets.test.mjs` without the flag for a read-only check. Each import map precedes the first module. Version page scripts and their stylesheets separately. The home page also reads the Korean forecast modules. A browser can still use an old HTML page until it reloads. Check that a fresh page with old unversioned modules in cache shows the directory, method links and related pages.
 
+On the [loss-rate cover](index.html?lossYear=2024#en) open the [US comparison](profit-spreads.html?market=US&year=2024#en). Check 65 of 85, change the starting sample and reload. Jump to China A FY2024. The raw mean should be −1.51. Check both [sets of denominators](profit-spreads.md) with `node tests/profit-spreads.test.mjs`.
+
 Check the [US cutoff table](profit-pairs.html?market=US&year=2022#en) for 234 and 240 known pairs. Switch to all years, check 257 of 358 missing results with a notice and open [the filing rules](us-pair-gaps.md). Switch markets and use the US shortcut to bring focus back to that heading.
 
-The [current cover](index.html?pairYear=2024#en) opens [earnings pairs](profit-pairs.html#en) for each market. Select the US, change the assumed win rate and reload. Check the annual and six-year denominators with `node tests/profit-pairs.test.mjs`. See [matching and bounds](profit-pairs.md).
+The [previous cover](index.html?pairYear=2024#en) opens [earnings pairs](profit-pairs.html#en) for each market. Select the US, change the assumed win rate and reload. Check the annual and six-year denominators with `node tests/profit-pairs.test.mjs`. See [matching and bounds](profit-pairs.md).
 
 The [headings cover](index.html?listYear=2024&listRule=original#en) illustrates [how headings affect the list](rd-selection.html#en). Check the exchange counts, switches, [earlier earnings cover](index.html?story=ranks#en), language and year controls. Use `node tests/rd-selection.test.mjs` for the [fixed sales forecasts](rd-selection.md).
 

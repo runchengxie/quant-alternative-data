@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Keep the known side of an incomplete pair
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=ProfitSpreadsTest test`. The [exercise](../src/java/src/test/java/filings/model/ProfitSpreadsTest.java) covers the loss sign before rounding and inclusive thresholds. [ProfitSpreads](../src/java/src/main/java/filings/model/ProfitSpreads.java) uses the original earnings matches. Check the three-by-three counts against the [two US endpoints](profit-spreads.md) before trying the private replay.
+
 ## Why can two new results settle only one comparison?
 
 Run `mvn -B -ntp -f src/java/pom.xml -Dtest=PairGapsTest,SubmissionLinksTest test`. Trace `oneNewMemberDoesNotNecessarilyGiveANewPair` through [PairGaps](../src/java/src/main/java/filings/us/PairGaps.java). Handle each company's deadline and missing amount separately before counting [US pairs](us-pair-gaps.md). Keep the earlier cash study on its original May window.

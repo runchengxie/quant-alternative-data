@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 30 December 2026
 
+### Profit gaps and accounting losses
+
+Keep the [earnings matches](profit-pairs.md), the Java and Python fixed-unit audit, and the site’s existing player and tables. The [follow-up](profit-spreads.md) uses Java 21 `Math.clamp` and Python’s standard library. [NumPy clip](https://numpy.org/doc/stable/reference/generated/numpy.clip.html) ([BSD-3-Clause](https://github.com/numpy/numpy/blob/main/LICENSE.txt), [2.5.5 on 15 November, 2.6.0 on 28 December](https://github.com/numpy/numpy/releases)) supplies a test-only reference. Use the cached 2.5.5. The [checks](../tests/profit_spread_reference.py) agree on 300 synthetic groups and the published loss gaps and bounds in 36 market-year samples. The full optional panel check remains open.
+
+[SciPy 1.18 winsorize](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mstats.winsorize.html) ([BSD-3-Clause](https://github.com/scipy/scipy/blob/main/LICENSE.txt), [releases](https://github.com/scipy/scipy/releases)) selects percentiles. The earnings limits are fixed dollar differences per $100 of assets. Keep the current runtime dependencies and reviewed inputs. Reconsider a statistics package if estimating sampling uncertainty across recurring firms.
+
 ### Missing US peer results
 
 For the [May and August checks](us-pair-gaps.md) we rechecked the [SEC bulk format](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), [EdgarTools](https://github.com/dgunning/edgartools) and [Arelle](https://github.com/Arelle/Arelle). The comparison below still applies. Keep the local Java archive readers and reuse the MIT EdgarTools 6.7.0 Companyfacts parser independently on the same two archives. Both runs for 3,236 company-years agreed on the six annual ledgers. The filing and acceptance dates must be checked separately. Neither parser can identify successor companies or affected securities from notice counts. Reserve Arelle (Apache-2.0, release 2.49.0 dated 17 December) for original filing contexts. No additional download or dependency.

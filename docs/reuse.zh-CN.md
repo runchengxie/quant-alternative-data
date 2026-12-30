@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 30 日
 
+### 盈利差距和转亏率
+
+沿用[盈利配对](profit-pairs.zh-CN.md)、Java 和 Python 的整数核对程序，以及网页的播放和表格组件。[新研究](profit-spreads.zh-CN.md)使用 Java 21 的 `Math.clamp` 和 Python 标准库。[NumPy clip](https://numpy.org/doc/stable/reference/generated/numpy.clip.html)（[BSD 三条款](https://github.com/numpy/numpy/blob/main/LICENSE.txt)，[11 月 15 日发布 2.5.5，12 月 28 日发布 2.6.0](https://github.com/numpy/numpy/releases)）仅用于复核。[测试](../tests/profit_spread_reference.py)用本机已有的 2.5.5 对照 300 组合成数据和两组共 36 行公开年度亏损差距与范围，结果一致。整份底稿的可选复算仍待核对。
+
+[SciPy 1.18 winsorize](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mstats.winsorize.html)（[BSD 三条款](https://github.com/scipy/scipy/blob/main/LICENSE.txt)，[发布记录](https://github.com/scipy/scipy/releases)）按分位数截取。这里固定每百元资产的差距上限。保留现有运行依赖和核对过的输入。若要估计同一家公司跨年重复时的抽样误差，再复查统计工具。
+
 ### 美股配对缺结果
 
 为[核对 5 月和 8 月的差别](us-pair-gaps.zh-CN.md)，复查了[美国证监会的归档格式](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)、[EdgarTools](https://github.com/dgunning/edgartools) 和 [Arelle](https://github.com/Arelle/Arelle)。沿用下文评估。保留本地 Java 归档读取程序，另用 MIT 许可的 EdgarTools 6.7.0 独立读取同一批 Companyfacts。两轮都核对了 3,236 条公司年度记录，六年明细指纹一致。申报日和受理日须分别核实。两套程序都无法根据通知数量判断公司继承关系和涉及的具体证券。Arelle（Apache-2.0，12 月 17 日发布 2.49.0）留给原始报表上下文复核。本次没新增下载或依赖。

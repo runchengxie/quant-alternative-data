@@ -1,4 +1,5 @@
 #answer {max-width:48em}
+#loss-follow {font:600 16px/1.55 var(--sans)}
 #chart .figure-top h2 {font:600 clamp(21px,2vw,26px)/1.35 var(--serif)}
 #chart .pair-market {padding-left:3px}
 #chart .pair-market::after {content:" ›";color:var(--link)}

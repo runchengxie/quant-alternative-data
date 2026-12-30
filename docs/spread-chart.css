@@ -1,0 +1,65 @@
+.lead[data-feature="loss"] h1 {font-size:clamp(38px,4.35vw,69px);text-wrap:balance}
+:lang(zh-CN) .lead[data-feature="loss"] h1 {font-size:clamp(34px,4.2vw,68px)}
+.loss-chart {container-type:inline-size;min-width:0;font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.loss-chart .figure-top {gap:6px 12px}
+.loss-chart .choices {gap:4px 14px}
+.loss-chart .growth-legend {margin:8px 0 15px;gap:7px 16px}
+.loss-chart .growth-legend span::before {width:19px;height:11px;print-color-adjust:exact}
+.loss-chart .growth-legend .low::before {border:1px solid var(--bar)}
+.loss-row {
+  display:grid;grid-template-columns:5.5em minmax(0,1fr) 7.4em;align-items:center;gap:14px;
+  width:100%;padding:10px 0;color:var(--ink);font:inherit;text-align:left;
+  text-decoration:none;border:none;border-radius:0;border-bottom:1px solid var(--rule)
+}
+.loss-market {font-weight:650;white-space:nowrap}
+.loss-count,.loss-head {color:var(--muted);font-size:14px;text-align:right}
+.loss-head {padding:4px 0;line-height:1.35;font-size:inherit}
+.loss-head>span:last-child {font-size:14px}
+.loss-axis,.loss-bars {margin-right:3.7rem;position:relative;display:block}
+.loss-axis {height:18px}
+.loss-axis span {position:absolute;transform:translateX(-50%);font-size:13px}
+.loss-bars::before {
+  content:"";position:absolute;inset:-10px 0;
+  background:linear-gradient(to right,var(--rule) 1px,transparent 1px) 0 0/25% 100%;
+  box-shadow:inset -1px 0 var(--rule);pointer-events:none
+}
+.loss-track {height:19px;display:flex;align-items:center;position:relative;font-weight:600;font-size:14px}
+.loss-track+.loss-track {margin-top:4px}
+.loss-track i {display:block;height:14px;print-color-adjust:exact}
+.loss-track span {position:absolute;margin-left:.5em;color:var(--ink)}
+.loss-track.cash-first i {background:var(--print)}
+.loss-track.profit-first i {background:var(--comparison-hatch);border:1px solid var(--bar)}
+.loss-plot .loss-row:hover,.loss-plot .loss-row[aria-pressed=true] {
+  background:color-mix(in srgb,var(--ink) 4%,transparent);text-decoration:none
+}
+.loss-plot .loss-row:hover .loss-market,.loss-row[aria-pressed=true] .loss-market {
+  color:var(--link);text-decoration:underline;text-underline-offset:.25em
+}
+.loss-chart figcaption {font:14px/1.55 var(--sans);margin-top:12px;color:var(--muted);text-wrap:pretty}
+.loss-chart figcaption a {display:block;margin-top:6px;font-weight:600}
+@container (max-width:540px) {
+  .loss-row {grid-template-columns:6.5em minmax(0,1fr);column-gap:12px;row-gap:0;font-size:14px}
+  .loss-bars,.loss-axis {grid-column:2;grid-row:1 / span 2;margin-right:3.3rem}
+  .loss-head>span:first-child {display:none}
+  .loss-head>span:last-child {grid-column:1;grid-row:1 / span 2;text-align:left;font-size:13px}
+  .loss-count {grid-column:1;grid-row:2;text-align:left;font-size:13px;white-space:nowrap}
+  .loss-axis span {font-size:12px}
+  .loss-chart .choices {width:100%;justify-content:space-between;column-gap:4px}
+  .loss-chart .choices button {font-size:13px}
+  .loss-chart .growth-legend strong {flex-basis:100%}
+  .loss-chart .growth-legend span {font-size:13px}
+}
+@container (max-width:342px) {
+  .loss-axis span:nth-child(even) {display:none}
+  .loss-chart .choices {column-gap:2px}
+  .loss-chart .choices button {font-size:12px}
+  .loss-chart .growth-legend {column-gap:10px}
+  .loss-chart .growth-legend span {font-size:12px}
+  .loss-track {font-size:13px}
+  .loss-row {grid-template-columns:6.2em minmax(0,1fr);column-gap:10px}
+  .loss-count {font-size:12px}
+}
+@media print {
+  .loss-chart {break-inside:avoid}
+  .loss-chart .choices button[aria-pressed=false] {display:none}
+}
