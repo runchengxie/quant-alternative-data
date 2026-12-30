@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 29 日
 
+### 表格行与扫描页
+
+[本轮复读](rd-screen.zh-CN.md)在隔离进程中用下文核对过的 PDFium 和 pdfplumber 版本检查列和行。原有的 Poppler 关键词检索无法核对单元格位置。六份扫描件用 [Tesseract 简体中文快速模型](https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd)（Apache-2.0，复查时 45 次提交）和 [LSTM 引擎](https://tesseract-ocr.github.io/tessdoc/Data-Files.html)。小模型适合这批 CPU 任务，文字仍可能认错。[OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF)（MPL-2.0，复查时 4,820 次提交）适合制作可检索的 PDF。这次需要逐页保留空结果和超时记录，直接把原页渲染结果送给 Tesseract。沿用项目里写入回执、固定抽样和有限总体计分的程序。模型权重、年报和提取的文字都不随网页发布。
+
 ### 研发项目表头和分层抽查
 
 [这次筛选](rd-screen.zh-CN.md)必须保留原始排版、没找到表的报告和换页位置。继续用已有的 Poppler 文本、[冻结的读法](../src/quant_alternative_data/research/cn_rd/review_headers.py)和 Java 回执检查。[Financial report RAG](https://github.com/silasxlx/financial-report-rag)（MIT，核对时有 9 次提交）能为提问定位原页和单元格，无法确定有多少报告没被找到。[pdfplumber](https://github.com/jsvine/pdfplumber)（MIT，820 次提交，[0.11.11](https://pypi.org/project/pdfplumber/0.11.11/)）能另外检查表格线和位置。在相同的 6 份空白报告上，用 [pypdfium2](https://github.com/pypdfium2-team/pypdfium2)（BSD-3-Clause 或 Apache-2.0，依赖另计，3,227 次提交，[5.16.0](https://pypi.org/project/pypdfium2/5.16.0/)）检查每页有没有大图、能否读出文字。没有分发模型或原始数据。
