@@ -1,7 +1,10 @@
 package filings;
 
 import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -20,13 +23,20 @@ record Registry(String code, String year, String id, String url, String expected
 
     static List<Registry> read(Path registry) throws IOException {
         try (var reader = Files.newBufferedReader(registry)) {
-            reader.mark(1);
-            if (reader.read() != 0xfeff) reader.reset();
+            return parse(reader);
+        }
+    }
+
+    static List<Registry> read(byte[] contents) throws IOException {
+        try (var reader = new BufferedReader(new InputStreamReader(
+                new ByteArrayInputStream(contents),StandardCharsets.UTF_8.newDecoder()))) {
             return parse(reader);
         }
     }
 
     private static List<Registry> parse(BufferedReader reader) throws IOException {
+        reader.mark(1);
+        if (reader.read() != 0xfeff) reader.reset();
         var rows = new ArrayList<Registry>();
         var ids = new HashSet<String>();
         var paths = new HashSet<Path>();

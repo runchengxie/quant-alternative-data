@@ -129,6 +129,25 @@ Each output row gives the stock code, fiscal year, announcement ID, status and a
 
 The terminal summary counts distinct hashes and company-year pairs among matches only. Two versions can yield two hashes for one company-year. A matching hash alone tells you nothing about page readability, original publication time or sample representativeness.
 
+## Verify one range after an interruption
+
+Use [panel-range](../src/java/src/main/java/filings/PanelRange.java) when the archive is stable again and you know which records have already passed. Check the intended volume and watch the host for new errors. Keep downloads and other writers idle. This command reads files. It cannot diagnose the disk or detect a transport retry that the operating system recovered.
+
+Use absolute canonical paths for a trusted, unchanged CSV (`REGISTRY`), its document directory (`PDF_ROOT`) and a stop marker (`STOP`) in an existing directory. Take the lowercase `REGISTRY_SHA256` from an approved record made before the interruption. For the exact research inventory, see the `registry` field in the [recorded fingerprints](../artifacts/studies/rd-coverage.json). A different batch needs its own fingerprint. If you only have a new hash, it cannot establish that the list is unchanged.
+
+```sh
+java -jar src/java/target/filing-audit.jar panel-range \
+  "$REGISTRY" "$REGISTRY_SHA256" "$PDF_ROOT" 21 30 "$STOP"
+```
+
+This example checks records 21 through 30 inclusive. Count parsed CSV records, starting at 1 after the header, even if a field contains a line break. The entire registry must pass the hash and format checks first (limit 20,000,000 bytes). Only the selected documents are opened. A stop marker at the supplied path or a file named `STOP` in either the registry directory or the document root interrupts the check between files. No output files, background process or automatic retries are created.
+
+- Accept only exit 0 and one complete summary. Match the registry digest, full row count, first and last record, successful count and bytes. A success covers only the specified range. Keep the original audit unchanged.
+- Exit 1 stops at the first missing, unsafe, unreadable or mismatched document. Exit 2 covers an interruption, bad input, failed output or other check error. With any interruption or new device error, set the whole current range aside. Investigate before reading further.
+- Only join nonoverlapping, gap-free ranges against the same pinned registry, archive and unchanged files. Check total bytes and rows against the original inventory. A series of range summaries cannot replace the per-file CSV required by research jobs.
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=AuditTest,PanelRangeTest test` on the [synthetic cases](../src/java/src/test/java/filings/PanelRangeTest.java). The earlier full audit continues after a file finding and keeps its existing CSV format.
+
 ## Try another batch
 
 Supply a UTF-8 CSV with a header. Keep six-digit `code`, four-digit `year`, the static CNINFO finalpage `url` ending in a numeric ID and .PDF or .pdf, and lowercase `sha256`. Extra columns are ignored except for `path`. Without it, the checker uses the ID plus .pdf. With it, give every row a relative PDF path using / between components. Each component starts with an ASCII letter, digit, underscore or hyphen and can also contain dots between the first and last characters. IDs and paths must each be unique.

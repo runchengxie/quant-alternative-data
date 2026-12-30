@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 30 December 2026
 
+### Interrupted PDF checks
+
+The full Java audit reads past individual failures so that a normal inventory can list every finding. For [one manual range](java-audit.md#verify-one-range-after-an-interruption), reuse the same registry validation, SHA-256 reader and [Apache Commons CSV 1.14.1](https://commons.apache.org/proper/commons-csv/changes.html) ([Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), 27 July 2025). This preserves quoted records and path checks with no new runtime dependency. On a synthetic 12,642-record list, two adjoining pieces matched a single 32-file read. A changed file stopped the range without a success line.
+
+[restic 0.20.0](https://restic.readthedocs.io/en/stable/045_working_with_repos.html#checking-integrity-and-consistency) ([BSD-2-Clause](https://github.com/restic/restic)) can verify subsets of backup packs. Keep that function with the backup owner. Research receipts identify documents by their position in an existing CSV. No backup changes, background verifier or additional copy of the archive.
+
 ### Profit gaps and accounting losses
 
 Keep the [earnings matches](profit-pairs.md), the Java and Python fixed-unit audit, and the site’s existing player and tables. The [follow-up](profit-spreads.md) uses Java 21 `Math.clamp` and Python’s standard library. [NumPy clip](https://numpy.org/doc/stable/reference/generated/numpy.clip.html) ([BSD-3-Clause](https://github.com/numpy/numpy/blob/main/LICENSE.txt), [2.5.5 on 15 November, 2.6.0 on 28 December](https://github.com/numpy/numpy/releases)) supplies a test-only reference. Use the cached 2.5.5. The [checks](../tests/profit_spread_reference.py) agree on 300 synthetic groups and the published loss gaps and bounds in 36 market-year samples. The full optional panel check remains open.

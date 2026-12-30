@@ -8,6 +8,8 @@ Set CONFIG_ROOT for the process or pass `--workspace` with the absolute path to 
 
 For a dedicated disk, set `project_root` in the private archive configuration to an existing absolute directory named `quant-alternative-data`. Use its canonical path outside Git. Keep project set. This overrides only this project’s storage location. An unavailable directory raises an error without falling back to the system disk. Use `python -m src.quant_alternative_data archive path` to resolve the directory for collection and task outputs. Update explicit paths and service arguments separately during migration.
 
+After an interrupted local read, see [the manual range check](java-audit.md#verify-one-range-after-an-interruption). Use the same approved registry and a stable archive. A partial check only covers the records it names.
+
 Development points to the 100 PDFs in [the registry](../artifacts/studies/filings.csv), named by lowercase URL basename. Batch holds a separate intake. Its UTF-8 JSON manifest contains a nonempty files array with unique batch-relative path and lowercase sha256 per file. Use a trusted manifest. Verification checks listed files only. Keep provenance alongside the files and record actual receipt times separately. A matching hash cannot establish historical availability.
 
 ```sh

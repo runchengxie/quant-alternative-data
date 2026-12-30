@@ -50,6 +50,7 @@ public final class Audit {
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 1 && args[0].equals("--help")) {
             out.println(USAGE);
+            out.println(PanelRange.HELP);
             out.print(Vintages.HELP);
             out.println(WindowAudit.HELP);
             out.println(AnnualAudit.HELP);
@@ -79,6 +80,7 @@ public final class Audit {
             out.println(GapAudit.HELP);
             return 0;
         }
+        if (args.length > 0 && args[0].equals("panel-range")) return PanelRange.run(args,out,err);
         if (args.length > 0 && (args[0].equals("us-snapshot") || args[0].equals("us-sec"))) {
             return Vintages.run(args, out, err);
         }
