@@ -1,7 +1,6 @@
 """Compare annual Korean cash and earnings ranks on a fixed, retrospective snapshot."""
 import argparse
 import csv
-from hashlib import sha256
 import json
 from math import fsum, isfinite
 import os
@@ -9,8 +8,9 @@ from pathlib import Path
 from statistics import mean
 
 from src.quant_alternative_data.evaluation import decade, international, kr_dart
+from src.quant_alternative_data.evaluation.audit_values import signature
 from src.quant_alternative_data.paths import KOREA_CASH
-from src.quant_alternative_data.storage import git_marker
+from src.quant_alternative_data.storage import outside
 
 FIELDS = ("baseline", "signal", "cash")
 AMOUNTS = ("assets", "profit", "cash", "prior_assets", "prior_profit", "prior_cash")
@@ -41,10 +41,6 @@ def comparison(original, later):
     if None in amounts:
         return "missing"
     return "same" if amounts == (original.assets, original.profit, original.cash) else "different"
-
-
-def signature(keys):
-    return sha256("".join(key+"\n" for key in sorted(keys)).encode("ascii")).hexdigest()
 
 
 def estimate(history, fields):
@@ -187,12 +183,6 @@ def verified(annual, coverage, audit):
         data = [{k:v for k,v in row.items() if k not in (*HASHES,"rule")} for row in rows]
         return dict(years=data, metrics={key:overview(rows,key) for key in fields})
     return dict(coverage=coverage, **{k:public(v) for k,v in scores.items()})
-
-
-def outside(path):
-    if path.absolute()!=path.resolve() or any(git_marker(p) for p in (path,*path.parents)):
-        raise ValueError("Use a canonical path outside any checkout")
-    return path.resolve()
 
 
 def main():

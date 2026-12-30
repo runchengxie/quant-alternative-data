@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 30 日
 
+### 韩国年报标注
+
+[英文批量档案](https://engopendart.fss.or.kr/disclosureinfo/fnltt/dwld/main.do)可能因更正而变化。[官方接口说明](https://engopendart.fss.or.kr/guide/detail.do?apiGrpCd=DE003&apiId=AE00034)用 11011 区分年报和季报，不能从文件名补出这个字段。沿用 12 月 29 日的客户端比较。[opendart-reader](https://github.com/aaron-jang/opendart-reader)（MIT，32 次提交）用于请求接口。[DartLab](https://github.com/eddmpython/dartlab)（Apache-2.0，复查时 7,795 次提交）能对齐不同年份、市场的科目和主题，以后扩展跨市场比较时再看。
+
+[这次核对](kr-annual.zh-CN.md)要在对齐科目前保留重复行、原始报表类型和缺失金额。用 Python 读压缩包目录，用 Java 21 独立顺序读压缩包。复用 Jackson、韩国预测模型和共用的名单校验程序。同一批 40 个文件在两边核对一致，无需新增下载和依赖。
+
 ### 美股年报共用编号
 
 [Barth、Cram 和 Nelson（2001）](https://www.gsb.stanford.edu/faculty-research/publications/accruals-prediction-future-cash-flows)研究的应计项目更多。[这次比较](sec-joint.zh-CN.md)保留原来的三项营运资金，只变动训练和评分的公司名单。[SEC 2026 年 11 月指南第 130 页](https://www.sec.gov/files/edgar/filer-information/specifications/xbrl-guide-2026-11-20.pdf#page=130)解释了怎样标明金额所属的实体。[财报数据集](https://www.sec.gov/data/financial-statements/aqfs.pdf#page=6)里的其他申报人名单可能被截短。沿用本地完整申报目录，保留申报日和受理时间，原研究的编号都能查到，无需补下载。

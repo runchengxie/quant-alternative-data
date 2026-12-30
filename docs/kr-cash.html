@@ -11,9 +11,10 @@
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="navigation.css">
   <link rel="stylesheet" href="research.css">
-  <link rel="stylesheet" href="kr-cash.css">
-  <script type="module" src="navigation.mjs"></script>
-  <script type="module" src="kr-cash.mjs"></script>
+  <link rel="stylesheet" href="kr-cash.css?v=63119dbca6f2">
+  <script type="importmap">{"imports":{"./library.mjs":"./library.mjs?v=b9f9067c2cb2","./kr-copy.mjs":"./kr-copy.mjs?v=08b8ed2a3470","./kr-model.mjs":"./kr-model.mjs?v=a5dbfbb2f2b0","./kr-evidence.mjs":"./kr-evidence.mjs?v=c132607fc096","./kr-annual.mjs":"./kr-annual.mjs?v=d2701c35482f","./kr-annual-data.mjs":"./kr-annual-data.mjs?v=c8ee6492f1fd"}}</script>
+  <script type="module" src="navigation.mjs?v=54518efde991"></script>
+  <script type="module" src="kr-cash.mjs?v=872d6c3d2f54"></script>
 </head>
 <body>
 <header>
@@ -25,6 +26,7 @@
     <div class="rubric" id="rubric"></div>
     <h1 id="title">How much does cash tell us about next year’s earnings?</h1>
     <p id="answer"></p>
+    <button type="button" id="to-labels"></button>
     <section>
       <h2 id="chart"></h2>
       <div class="matching">
@@ -80,6 +82,26 @@
         </aside>
       </div>
       <p id="mechanism"></p>
+    </section>
+    <section id="label-study" aria-labelledby="label-title">
+      <h2 id="label-title" tabindex="-1"></h2>
+      <p id="label-intro"></p>
+      <div class="paper">
+        <figure aria-labelledby="label-title" aria-describedby="label-key">
+          <div id="label-options"></div>
+          <p id="label-rule" class="note"></p>
+          <div id="label-header" aria-hidden="true"></div>
+          <div id="label-bars" role="group"></div>
+          <figcaption id="label-key"></figcaption>
+        </figure>
+        <aside class="detail">
+          <h3 id="label-clock"></h3>
+          <div id="label-cells"></div>
+          <p id="label-legend"></p>
+          <p id="label-story" aria-live="polite" aria-atomic="true"></p>
+          <a id="label-method"></a>
+        </aside>
+      </div>
     </section>
     <section>
       <h2 id="panel"></h2>

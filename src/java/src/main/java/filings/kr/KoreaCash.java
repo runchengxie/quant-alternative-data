@@ -1,25 +1,22 @@
 package filings.kr;
 
+import static filings.AuditValues.signature;
+
 import filings.model.RankAssociation;
 import filings.model.RankRidge;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.io.UncheckedIOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.DoubleSummaryStatistics;
 import java.util.HashMap;
-import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.ToDoubleFunction;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 
@@ -35,16 +32,6 @@ public final class KoreaCash {
     static List<Statement> peers(List<Statement> firms) {
         var n = firms.stream().collect(Collectors.groupingBy(Statement::sector, Collectors.counting()));
         return firms.stream().filter(s -> n.get(s.sector())>=5).toList();
-    }
-
-    static String signature(Stream<String> codes) {
-        try {
-            var digest = MessageDigest.getInstance("SHA-256");
-            codes.sorted().forEach(k -> digest.update((k+"\n").getBytes(StandardCharsets.US_ASCII)));
-            return HexFormat.of().formatHex(digest.digest());
-        } catch (NoSuchAlgorithmException ex) {
-            throw new IllegalStateException(ex);
-        }
     }
 
     static Map<String,Input> prepare(List<Statement> current) {

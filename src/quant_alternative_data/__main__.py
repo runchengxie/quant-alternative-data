@@ -33,6 +33,7 @@ COMMANDS = {
     "rd-markets": "evaluation.rd_comparison",
     "cash-forecast": "evaluation.cash_forecast",
     "kr-cash": "evaluation.kr_cash",
+    "kr-annual": "evaluation.kr_annual",
     "profit-ranks": "evaluation.profit_ranks",
     "jp-ledger": "evaluation.jp_ledger",
     "jp-reviews": "evaluation.jp_reviews",
