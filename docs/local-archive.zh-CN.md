@@ -8,6 +8,8 @@
 
 接入独立数据盘时，在本机归档配置中把 `project_root` 设为已存在的绝对目录，末级目录名为 `quant-alternative-data`，使用仓库外的真实路径。仍需保留 project。该设置只覆盖本项目的数据位置。目录不可用时命令会报错，不回退到系统盘。用 `python -m src.quant_alternative_data archive path` 取得实际目录，供采集命令和任务输出使用。迁移时另行更新显式路径和服务参数。
 
+本地读取中断后，先确认设备稳定，再用原先核准的清单[手动核对指定范围](java-audit.zh-CN.md#中断后怎样只查一段)。分段结果只覆盖列明的记录。
+
 development 指向[登记表](../artifacts/studies/filings.csv)中 100 份开发年报，文件名取网址末段并转为小写。batch 指向独立采集批次。使用可信的 UTF-8 JSON 清单，files 数组不能为空，每条包含批次内唯一的相对路径 path 和小写 sha256。只核验清单列出的文件。来源记录与原件放在一起，另记实际取得时间。指纹相符无法证明历史时点可得。
 
 ```sh

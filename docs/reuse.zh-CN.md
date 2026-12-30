@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 30 日
 
+### 原件核对中断
+
+原有 Java 全量核对会继续读取，方便一次找出所有异常。[手动查一段](java-audit.zh-CN.md#中断后怎样只查一段)复用清单校验、SHA-256 读取程序和 [Apache Commons CSV 1.14.1](https://commons.apache.org/proper/commons-csv/changes.html)（[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)，2025 年 7 月 27 日发布），保留引号、换行和路径检查，不增加运行依赖。用 12,642 条模拟记录核对相邻两段，与一次读取同样 32 份文件的结果一致。改掉一份文件后，程序在该处停下，没有输出成功记录。
+
+[restic 0.20.0](https://restic.readthedocs.io/en/stable/045_working_with_repos.html#checking-integrity-and-consistency)（[BSD 两条款](https://github.com/restic/restic)）支持分段核对备份包。这项工作继续由备份程序负责。研究核对沿用原 CSV 中的文件顺序，不改备份，不额外复制归档，也不增加后台任务。
+
 ### 盈利差距和转亏率
 
 沿用[盈利配对](profit-pairs.zh-CN.md)、Java 和 Python 的整数核对程序，以及网页的播放和表格组件。[新研究](profit-spreads.zh-CN.md)使用 Java 21 的 `Math.clamp` 和 Python 标准库。[NumPy clip](https://numpy.org/doc/stable/reference/generated/numpy.clip.html)（[BSD 三条款](https://github.com/numpy/numpy/blob/main/LICENSE.txt)，[11 月 15 日发布 2.5.5，12 月 28 日发布 2.6.0](https://github.com/numpy/numpy/releases)）仅用于复核。[测试](../tests/profit_spread_reference.py)用本机已有的 2.5.5 对照 300 组合成数据和两组共 36 行公开年度亏损差距与范围，结果一致。整份底稿的可选复算仍待核对。
