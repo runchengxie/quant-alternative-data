@@ -26,12 +26,12 @@ final class CompanyFacts {
     private CompanyFacts() {}
 
     @FunctionalInterface
-    private interface Field {
+    interface Field {
         void visit(String name) throws IOException;
     }
 
     // Enter at START_OBJECT and leave at END_OBJECT, including for ignored subtrees.
-    private static void fields(JsonParser parser, Field handler) throws IOException {
+    static void fields(JsonParser parser, Field handler) throws IOException {
         if (!parser.isExpectedStartObjectToken()) throw new IOException("Expected a JSON object");
         while (parser.nextToken() != JsonToken.END_OBJECT) {
             if (!parser.hasToken(JsonToken.FIELD_NAME)) throw new IOException("Malformed JSON field");

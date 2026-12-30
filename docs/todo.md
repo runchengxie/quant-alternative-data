@@ -2,6 +2,12 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
+## Does a later joint filing change earlier cash forecasts?
+
+- [x] [Trace the shared 10-K numbers](sec-joint.md) in all the submissions files. Of 148 flagged candidates, four were new to the screen. Count the six observations lost when industry groups became too small.
+- [x] [Compare four rules](cash-forecast.html?market=US&sample=additional&joint=dated&test=extra&year=2024#en). Check the dates, company lists and forecasts in Java and Python. The date rule restores two scored observations in six years. Separate items beat the sum in only two tests.
+- [ ] Before treating related companies as separate exposures, check original reporting contexts including the legal entity axis and dated evidence of control. Test on a new roster with known receipt dates.
+
 ## Do report formats change the companies we pick?
 
 - [x] [Compare the same sales scores](rd-selection.md) with and without the R&D heading requirement in FY2022–24. In 2024, matching the industry and exchange mix alone replaced 101 places. Requiring the heading replaced 110 of 221.
@@ -47,7 +53,7 @@
 - [ ] A diagnostic replay of the mainland annual filing audit completed. Review ambiguous versions, unmapped filings and empty responses separately against originals. Preserve exclusions and require both version and availability time for point-in-time use. See the [market queue](market-queue.md).
 
 - [x] Check annual assets from paired SEC snapshots and separate [private queues by evidence type](market-queue.md).
-- [ ] Reconcile shared accessions, review remaining A-share versions and confirm issuer links for Hong Kong and Japan before expanding the study.
+- [ ] Review remaining A-share versions and confirm issuer links for Hong Kong and Japan before expanding the study.
 
 - [x] Add a [bounded SEC CompanyFacts downloader and local alerts](sec-batch.md). Keep denials and rate limits out of automatic retries.
 - [ ] Check accession, reporting period and unit coverage before admitting additional ten-year samples to research.

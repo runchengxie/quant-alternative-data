@@ -2,6 +2,25 @@
 figure {margin:0}
 #target,#timing,#reading,#limits,#interpret {max-width:49em}
 #comparison {margin:8px 0 18px}
+#joint-control {border-block:1px solid var(--rule);padding:12px 0;margin-bottom:22px}
+#joint-label {display:inline-block;font:600 15px/1.5 var(--sans);margin:4px 12px 4px 0}
+#joint {max-width:100%;padding:4px 7px;font:15px/1.5 var(--sans);color:var(--ink);background:transparent;border:1px solid var(--rule)}
+#joint-note,:lang(zh-CN) #joint-note {margin:6px 0 0;color:var(--muted);font:14px/1.65 var(--sans)}
+#clock-intro,#peer-story {max-width:48em}
+#extra-key {display:flex;flex-wrap:wrap;gap:5px 22px;margin:14px 0;font:14px/1.5 var(--sans)}
+#extra-key span::before {content:'';display:inline-block;width:19px;height:10px;margin-right:7px}
+#extra-key .old-sample::before,#extra-bars i.old-sample {background:var(--comparison-hatch);border:1px solid var(--bar)}
+#extra-key .new-sample::before,#extra-bars i.new-sample {background:var(--print)}
+#extra-bars button {display:grid;grid-template-columns:3em minmax(0,1fr) 2em;gap:5px 12px;
+  align-items:center;font:14px/1.3 var(--mono);width:100%;border:0;border-top:1px solid var(--rule);
+  background:transparent;padding:7px 4px;text-align:right;cursor:pointer;color:var(--ink)}
+#extra-bars button[aria-pressed=true],#extra-bars button:hover {background:color-mix(in srgb,var(--ink) 6%,transparent)}
+#extra-bars button[aria-pressed=true] strong {color:var(--link);text-decoration:underline;text-underline-offset:4px}
+#extra-bars strong {grid-row:1/3;text-align:left}
+#extra-bars span {display:block;height:12px;background:var(--track)}
+#extra-bars i {display:block;height:100%;box-sizing:border-box}
+#extra-detail dl {margin:14px 0;padding:10px 0;border-block:1px solid var(--rule);gap:5px 10px}
+#extra-detail dd {font:16px/1.5 var(--mono)}
 .playbar,.controls-row {display:flex;align-items:center;gap:10px 18px}
 .playbar {margin-bottom:14px}
 #play {font-size:15px;min-width:5em}
@@ -72,6 +91,7 @@ figcaption,#item-counts,:lang(zh-CN) #item-counts,#leave-note,:lang(zh-CN) #leav
   #omissions span {font-size:14px}
 }
 @media print {
+  #extra-key span::before,#extra-bars i {print-color-adjust:exact}
   .playbar,.choices button[aria-pressed=false] {display:none}
   .track i {print-color-adjust:exact}
   #years button {min-height:33px}

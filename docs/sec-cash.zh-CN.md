@@ -16,6 +16,8 @@
 
 剩下 5,431 家候选公司。其中 130 家与其他候选公司共用过原始申报编号。扩大到本次扫描能核对的全部申报目录，又找到 14 家。每年都剔除这 144 家，留下 5,287 家。只查申报编号还不能认清所有关联关系。[把这 144 家放回去](cash-forecast.html?market=US&sample=additional&exclude=0&test=extra#zh)，重新排名并训练，能评分的有 734 家，合计 2,613 条记录。
 
+[查完整目录](sec-joint.zh-CN.md)又找到四家共用过编号的候选公司。剔除这四家，评分结果没变。[按首次联合申报日期筛选](cash-forecast.html?market=US&sample=additional&joint=dated&test=extra#zh)后，训练样本变了，评分也多了两条记录。
+
 ## 5,287 家怎样变成了 422 家？
 
 中间一列统计九个基准财年的公司年度记录，包含训练用的年份。右边一列从 [2024 年报](cash-forecast.html?market=US&sample=additional&year=2024#zh)跟到 2025 财年的经营结果。
@@ -67,4 +69,4 @@ node --test tests/cash-forecast.test.mjs
 
 ## 检查交互页面
 
-将页面宽度设为 320 像素，打开[美股比较](cash-forecast.html?market=US&sample=additional&test=extra#zh)。用 Tab 键选中另一种比较方式，按回车切换，再用空格键切回。在两处样本选择区也试一次。页面重画后，焦点应留在刚选中的按钮上。均值相差 +0.0005 个百分点。把滑块拖到 2024 年，应显示 −0.1515 个百分点，共 422 家。勾选框取消剔除共用编号后刷新，年份和选项应保留，解读应显示共 2,613 条检验记录。
+将页面宽度设为 320 像素，打开[美股比较](cash-forecast.html?market=US&sample=additional&test=extra#zh)。用 Tab 键选中另一种比较方式，按回车切换，再用空格键切回。在两处样本选择区也试一次。页面重画后，焦点应留在刚选中的按钮上。均值相差 +0.0005 个百分点。把滑块拖到 2024 年，应显示 −0.1515 个百分点，共 422 家。在下拉菜单里选「全部保留」再刷新，年份和选项应保留，解读应显示共 2,613 条检验记录。

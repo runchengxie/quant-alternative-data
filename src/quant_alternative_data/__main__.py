@@ -77,6 +77,7 @@ COMMANDS = {
     "market-queue": "collection.market_queue",
     "sec-bulk": "collection.sec_bulk",
     "sec-cash": "evaluation.sec_cash",
+    "us-joint": "evaluation.sec_joint",
     "sec-batch": "collection.sec_batch",
     "sec-collect": "collection.sec_collect",
     "sec-window": "collection.sec_window",

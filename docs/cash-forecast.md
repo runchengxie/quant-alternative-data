@@ -39,6 +39,8 @@ The last two columns show reductions in error from using separate amounts. Compu
 
 ### Other US companies
 
+The table keeps the original company list. [Screen from the first joint filing](sec-joint.md) to see why two more company-years qualify and why a forecast can change even when the test companies stay the same.
+
 In 2019 the separate items beat the sum by 0.2330 percentage points. Both models still did worse than using profit and operating cash alone. [In 2024](cash-forecast.html?market=US&sample=additional&year=2024&test=extra#en) both beat that starting point, with the sum ahead of the separate items.
 
 |Base year|Pairs|Training pairs|Starting error|Sum error|Separate error|Starting − separate|Sum − separate|

@@ -2,7 +2,7 @@ import {choices,el} from './growth-plot.mjs';
 import {player} from './playback.mjs';
 import {cashLink} from './cash-model.mjs';
 import {topic} from './library.mjs';
-import {boundary,contrast,historyFor,span,stats,studyLink,summary,tableFor,view,years} from './cash-study.mjs';
+import {boundary,contrast,historyFor,preview,ruleFor,scopeChange,screen,span,stats,studyLink,summary,tableFor,view,years} from './cash-study.mjs';
 import {copy} from './cash-forecast-copy.mjs';
 
 const $=id=>document.getElementById(id);
@@ -30,6 +30,7 @@ const playback=player({
     $('play').textContent=running?t.pause:t.play;
     $('play').setAttribute('aria-pressed',String(running));
     $('result').setAttribute('aria-live',running?'off':'polite');
+    $('extra-detail').setAttribute('aria-live',running?'off':'polite');
   }
 });
 
@@ -135,6 +136,54 @@ function coverage(all,r){
   $('filings').replaceChildren(source,related(isUS?'vintage':'reading'));
 }
 
+function clocks(){
+  const visible=state.market==='replay';
+  $('joint-control').hidden=$('joint-section').hidden=!visible;
+  if(!visible)return;
+  const policy=ruleFor(state);
+  $('joint-label').textContent=t.ruleTitle;
+  $('joint').replaceChildren(...Object.entries(t.rules).map(([k,text])=>new Option(text,k)));
+  $('joint').value=policy;
+  $('joint').onchange=e=>{playback.pause();screen(state,e.target.value);draw()};
+  $('joint-note').textContent=t.explain[policy];
+  $('clock-title').textContent=t.clockTitle;
+  $('clock-intro').textContent=t.clockIntro;
+  $('extra-title').textContent=t.comparisonTitle;
+  $('extra-caption').textContent=t.clocks;
+  $('extra-key').replaceChildren(el('span',t.historyKey,'old-sample'),el('span',t.scoreKey,'new-sample'));
+  const max=Math.max(...preview.flatMap(r=>[r.train,r.paired]));
+  $('extra-bars').replaceChildren(...preview.map(r=>{
+    const b=el('button');
+    b.type='button';
+    b.value=r.year;
+    b.setAttribute('aria-label',[r.year,t.historyKey,r.train,t.scoreKey,r.paired].join(' · '));
+    b.append(el('strong',r.year));
+    for(const [k,cls] of [['train','old-sample'],['paired','new-sample']]){
+      const line=el('span'),ink=el('i','',cls);
+      ink.style.width=(max?r[k]*100/max:0)+'%';
+      line.append(ink);
+      b.append(line,el('b',fmt(r[k])));
+    }
+    b.onclick=()=>playback.seek(r.year);
+    return b;
+  }));
+  $('peer-story').textContent=t.peerStory;
+  const source=topic('jointMethods',lang);
+  $('joint-method').replaceChildren(link(t.jointSource+' ↗',source.href));
+}
+
+function clockDetail(year){
+  const r=preview.find(d=>d.year===year);
+  for(const b of $('extra-bars').children)b.setAttribute('aria-pressed',String(Number(b.value)===year));
+  const detail=$('extra-detail');
+  detail.replaceChildren(el('h3',t.detailYear(year)));
+  if(!r){detail.append(el('p',t.trainingOnly));return}
+  const list=el('dl');
+  [r.train,r.formed,r.paired].forEach((v,i)=>list.append(el('dt',t.detailRows[i]),el('dd',fmt(v))));
+  const movement=scopeChange('dated',year);
+  detail.append(list,el('p',movement.outcome?t.absent:r.paired?t.observed:t.reused));
+}
+
 function select(){
   const all=tableFor(state);
   const active=all.find(row=>row.year===state.year);
@@ -148,21 +197,25 @@ function select(){
   for(const b of $('years').children)b.setAttribute('aria-pressed',String(b.value===String(state.year??'')));
   focusResult(all,active);
   coverage(all,active??all.at(-1));
+  if(state.market==='replay')clockDetail(state.year??years.at(-1));
 }
 
 function draw(){
   const all=tableFor(state);
   for(const id of ['market','sample-market']){
     controls(id,['CN','US','replay'].map(k=>[k,t[k]]),state.market,t.market,key=>{
-      if(key!==state.market)state.exclude=key==='replay';
+      if(key!==state.market)screen(state,key==='replay'?'legacy':'all');
       state.market=key;
     });
   }
   controls('comparison',Object.entries(t.contrasts),state.test,t.comparison,id=>{state.test=id});
-  $('check').hidden=state.market==='CN';
-  $('exclude-label').textContent=state.market==='replay'?t.excludeShared:t.excludeLabel;
+  $('check').hidden=state.market!=='US';
+  $('exclude-label').textContent=t.excludeLabel;
   $('exclude').checked=state.exclude;
-  $('reading').textContent=state.market==='replay'&&!state.exclude?t.includingShared:t.readings[state.market];
+  clocks();
+  $('reading').textContent=state.market==='replay'?{
+    all:t.includingShared,legacy:t.readings.replay,ever:t.wideReading,dated:t.datedReading
+  }[ruleFor(state)]:t.readings[state.market];
   plot(all,state.test);
   leaveOut(all);
   select();

@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 30 日
 
+### 美股年报共用编号
+
+[Barth、Cram 和 Nelson（2001）](https://www.gsb.stanford.edu/faculty-research/publications/accruals-prediction-future-cash-flows)研究的应计项目更多。[这次比较](sec-joint.zh-CN.md)保留原来的三项营运资金，只变动训练和评分的公司名单。[SEC 2026 年 11 月指南第 130 页](https://www.sec.gov/files/edgar/filer-information/specifications/xbrl-guide-2026-11-20.pdf#page=130)解释了怎样标明金额所属的实体。[财报数据集](https://www.sec.gov/data/financial-statements/aqfs.pdf#page=6)里的其他申报人名单可能被截短。沿用本地完整申报目录，保留申报日和受理时间，原研究的编号都能查到，无需补下载。
+
+保留 [EdgarTools](https://github.com/dgunning/edgartools) 6.7.0 核对过的 325,860 个字段位置（MIT，复查时 4,933 次提交）。[Arelle](https://github.com/Arelle/Arelle)（Apache-2.0，11,108 次提交）适合日后查原报里金额对应的实体。汇总时丢掉的维度，换解析器也补不回来。用 Python 标准库 zipfile 和已有的 Java ZIP、Jackson 读完整目录。两套现金流模型继续在同一份输入上核对名单和误差，不加依赖。
+
 ### 日本年报复核顺序
 
 [Bryant-Kutcher、Peng 和 Weber（2013）](https://doi.org/10.1016/j.jaccpubpol.2013.08.003)研究的是美国缩短申报期限及报表重述。[日本这次](jp-reviews.zh-CN.md)看同一公司今年比去年晚交多久，后续更正可能只涉及文字。继续使用 EDINET 目录、Java 窗口核对和 [edinet-tools](https://github.com/matthelmer/edinet-tools) 0.9.1 试读（MIT，查阅时有 289 次提交）。只看目录，换解析工具也无法确定两处冲突的报告期起点。两份都没进入样本。
