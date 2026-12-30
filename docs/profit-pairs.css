@@ -1,0 +1,25 @@
+#answer {max-width:48em}
+#chart .figure-top h2 {font:600 clamp(21px,2vw,26px)/1.35 var(--serif)}
+#chart .pair-market {padding-left:3px}
+#chart .pair-market::after {content:" ›";color:var(--link)}
+#chart .pair-row[aria-pressed=true] .pair-market::after {content:""}
+#assumption {font-weight:600}
+#threshold {line-height:1.55}
+#record,#checks {margin-block:18px}
+#checks th:last-child {max-width:10em}
+#checks tbody tr:first-child {border-bottom:2px solid var(--border)}
+#checks tbody tr:last-child {border-top:2px solid var(--border)}
+#omit {font-size:16px}
+.scrub:not(.scenario) {grid-template-columns:auto minmax(0,1fr) 5.5em}
+@media(max-width:940px) {
+  section.rank-paper {gap:12px}
+}
+@media(max-width:730px) {
+  #checks tbody tr:first-child,#checks tbody tr:last-child {border:none}
+  td::before {white-space:normal;text-align:left}
+}
+@media print {
+  .scrub:not(.scenario),.pair-chart .choices {display:none}
+  .rank-paper {display:block}
+  tr,.pair-chart {break-inside:avoid}
+}

@@ -9,8 +9,6 @@ from math import isfinite
 import re
 
 from ..paths import CASH_FINGERPRINTS, PROFIT_RANKS, SEC_CASH_FINGERPRINTS
-from ..research.cn_rd.holdout import frozen_sample, load_protocol
-from . import cash_inputs, sec_cash
 
 MARKETS = ("CN","US","KR")
 YEARS = range(2016,2025)
@@ -74,6 +72,8 @@ def mainland(directory, proof, excluded):
 
 
 def sec(selection, panel, proof):
+    from . import cash_inputs, sec_cash
+
     missing = set(json.loads(frozen(selection,proof["selection.json"]))["shared"])
     annual = defaultdict(dict)
     keys = set()
@@ -120,6 +120,8 @@ def paired(market, annual):
 
 
 def prepared(cn, selection, us, kr):
+    from ..research.cn_rd.holdout import frozen_sample, load_protocol
+
     excluded = set(frozen_sample(load_protocol()))
     if len(excluded)!=10:
         raise ValueError("Exclusion protocol changed")

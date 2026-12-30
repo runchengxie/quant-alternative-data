@@ -7,11 +7,13 @@ import {createHash} from 'node:crypto';
 const read=name=>readFileSync(new URL('../docs/'+name,import.meta.url),'utf8');
 const version=name=>name+'?v='+createHash('sha256').update(read(name)).digest('hex').slice(0,12);
 
+const peers=['pair-data','pair-model','pair-copy','pair-chart'];
 const shortlist=['rd-selection-copy','rd-selection-model','rd-selection-chart','rd-selection-data'];
 // edition.mjs also reads the original Korean forecast for the home page.
 const koreanForecast=['kr-model','kr-evidence'];
 const editions={
-  index:['home','edition',...shortlist,...koreanForecast],
+  index:['home','edition',...peers,...shortlist,...koreanForecast],
+  'profit-pairs':['profit-pairs',...peers],
   'rd-selection':['rd-selection',...shortlist],
   'cash-forecast':['cash-forecast','cash-study','cash-forecast-copy','cash-results','cash-replay','sec-joint-data'],
   'kr-cash':['kr-cash','kr-copy',...koreanForecast,'kr-annual','kr-annual-data'],
@@ -23,7 +25,8 @@ const editions={
 // Manual refresh for the static site. No writes during test discovery or normal runs.
 const write=process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url&&
   process.argv.length===3&&process.argv[2]==='--write';
-const styles=(page,entry)=>page==='index'?[entry,'rd-selection']:[entry];
+const styles=(page,entry)=>page==='index'?[entry,'rd-selection','pair-chart']:
+  page==='profit-pairs'?[entry,'pair-chart','profit-ranks']:[entry];
 function refresh(page,entry,imports){
   const source=read(page+'.html');
   const nav='<script type="module" src="navigation.mjs';
