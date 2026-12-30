@@ -6,6 +6,25 @@
 
 ## 2026 年 12 月 30 日
 
+### 另类数据工具选择
+
+下表按 2026 年 12 月 30 日 UTC 核对。月日为 2026 年仓库最近推送，标明完整日期的除外。已试用的解析器列测试版本。† 表示尚未确认许可范围，暂只参考公开说明。代码许可不涵盖数据和模型使用权。
+
+| 项目 | 许可与复查依据 | 取舍和下一项检查 |
+|---|---|---|
+| [Research Desk](https://github.com/runchengxie/research-desk) | eaedb4f | 沿用事件历史和审阅流程，先用更正与交付撤回各一例验证。 |
+| [Trafilatura](https://github.com/adbar/trafilatura) · [Whisper](https://github.com/openai/whisper) | Apache-2.0 12-29 · MIT 08-31 | 只在缺正文或字幕时由上游评测，按原文核日期、否定词、数量和时间码。 |
+| [OCDS](https://github.com/open-contracting/standard) | 12-09 † | 参考招标、中标、合同与执行的区分。实际交付另找证据。 |
+| [EdgarTools](https://github.com/dgunning/edgartools) · [edinet-tools](https://github.com/matthelmer/edinet-tools) | MIT 6.7.0 · MIT 0.9.1 | 继续用来独立复核。美股已对齐 325,860 个字段位置，日本试读 99 套。换工具前再测联合申报和更正。 |
+| [edgar-pit](https://github.com/broiisapro/edgar-pit) · [AsOf](https://github.com/RaghhavMalani/AsOf) | MIT 12-28 · MIT 08-23 | 前者小样本试用，后者参考设计。更正前后分别取数，核对主体，区分受理和实际收取时间。 |
+| [OpenDartReader](https://github.com/FinanceData/OpenDartReader) · [hkex-tools](https://github.com/leofisG/hkex-tools) | MIT 12-29 · 03-03 † | 韩国先对照原件核申报类型。香港工具暂只研究检索思路。 |
+| [a-share-financials](https://github.com/alicexl/a-share-financials) · [FinGLM](https://github.com/MetaGLM/FinGLM) | 09-21 † · 2024-05-08 † | 只参考功能设计。用已核原页检查跨页表格、取错列和更正稿。 |
+| [FinRobot](https://github.com/AI4Finance-Foundation/FinRobot) · [FinanceToolkit](https://github.com/JerBouma/FinanceToolkit) | Apache-2.0 12-24 · MIT 12-30 | 借鉴引证和比率计算。审阅仍归 Desk，先核对平均库存与期末库存的区别。 |
+| [Qlib](https://github.com/microsoft/qlib) · [Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded) | MIT 12-09 · Apache-2.0 12-28 | 优先试用现成回测和因子分析工具。同一批样本比较交易时点、剔除项与换手。 |
+| [Open Source Asset Pricing](https://github.com/OpenSourceAP/CrossSection) · [JKP](https://github.com/bkelly-lab/jkp-data) | GPL-2.0 10-27 · MIT 12-27 | 参考分组建仓和跨市场复验方法，另核股票池、时点和数据使用条件。 |
+
+除已注明的复核外，本轮只核对文档与维护记录，未安装替代工具。按[路线图](roadmap.zh-CN.md)先查上游覆盖。暂不扩写通用下载器、第二套采编台或回测框架。保留原始证据、可用时间和样本选择的独立检查。
+
 ### 原件核对中断
 
 原有 Java 全量核对会继续读取，方便一次找出所有异常。[手动查一段](java-audit.zh-CN.md#中断后怎样只查一段)复用清单校验、SHA-256 读取程序和 [Apache Commons CSV 1.14.1](https://commons.apache.org/proper/commons-csv/changes.html)（[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)，2025 年 7 月 27 日发布），保留引号、换行和路径检查，不增加运行依赖。用 12,642 条模拟记录核对相邻两段，与一次读取同样 32 份文件的结果一致。改掉一份文件后，程序在该处停下，没有输出成功记录。
