@@ -6,6 +6,16 @@
 
 ## 2026 年 12 月 30 日
 
+### 日本年报复核顺序
+
+[Bryant-Kutcher、Peng 和 Weber（2013）](https://doi.org/10.1016/j.jaccpubpol.2013.08.003)研究的是美国缩短申报期限及报表重述。[日本这次](jp-reviews.zh-CN.md)看同一公司今年比去年晚交多久，后续更正可能只涉及文字。继续使用 EDINET 目录、Java 窗口核对和 [edinet-tools](https://github.com/matthelmer/edinet-tools) 0.9.1 试读（MIT，查阅时有 289 次提交）。只看目录，换解析工具也无法确定两处冲突的报告期起点。两份都没进入样本。
+
+我们用本机已有的 [scikit-learn](https://github.com/scikit-learn/scikit-learn) 1.9.1（BSD-3-Clause）独立核对了 50 个[概率误差](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html)。查阅时在线文档已到 1.10.0。日常复算沿用 Python 和 Java，按日期筛选，同分时平分剩余名额，另算各种抽签结果的概率。运行时不加依赖。
+
+### 老读者重访
+
+我们让新版首页读取上一版专题目录，复现了目录空白的问题。[Vite](https://github.com/vitejs/vite)（MIT，查阅时已超过一万次提交）能在[构建时给资源加指纹](https://vite.dev/guide/assets.html)。现在 Pages 直接发布仓库里的网页，先在[受影响的页面](layout.zh-CN.md)上用[浏览器原生导入映射](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap)，用 Node 自带工具计算版本号。如果将来需要打包，或全站的模块都要频繁更新，再评估 Vite。
+
 ### 研发表头与选股
 
 我们在 12 月 29 日（UTC）把两套记录配起来之前查了相关研究。[Sparkline](https://www.sparklinecapital.com/post/international-intangible-value)（2024 年 4 月 16 日）把行业构成和行业内部差异分开看。[Bryzgalova、Lerner、Lettau 和 Pelger](https://doi.org/10.1093/rfs/hhae036)（2025 年 3 月刊）研究财务数据缺失与样本选择。这里把问题换成上市地点。样本、权重和结果来自本项目。保留读不出和无法核对的记录，不填估计值。

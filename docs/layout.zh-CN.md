@@ -24,6 +24,10 @@
 
 打开[万年青的披露时间线](reading.html?compare=000789&at=2026-02-12#zh)。这时只能看到原报金额。切换至 3 月 27 日后，拖动毛利率门槛，再核对[两年年报的样本与取数方法](revenue-pairs.zh-CN.md)。[加上跨页年报](reading.html?compare=000789&pages=joined#zh)，切换日期规则并核对[复读结果](revenue-continuations.zh-CN.md)。运行 `node tests/comparatives.test.mjs` 和 `node tests/revenue-sensitivity.test.mjs`。
 
+打开[日本年报复核名单](jp-reviews.html?year=2023#zh)，核对从 272 份里选 201 份时可能抽到的结果。切换训练结束年份，比较[五种选法](jp-reviews.zh-CN.md)。
+
+首页、研发筛选和选股两页、日本研究两页需要同一版目录和相关脚本。修改后在仓库根目录运行 `node tests/page-assets.test.mjs --write`，核对 HTML 差异。不带参数运行 `node tests/page-assets.test.mjs` 只做检查。导入映射放在第一个模块前，入口脚本单独加版本号。浏览器重新加载前仍可能显示旧网页。复查时让浏览器保留旧脚本，打开新网页，核对目录、研究方法和相关专题链接。
+
 [本期首页](index.html?listYear=2024&listRule=original#zh)展示[表头如何改变名单](rd-selection.html#zh)。检查沪深名额、更换数量、[上期盈利封面](index.html?story=ranks#zh)、语言和年份切换。运行 `node tests/rd-selection.test.mjs` 核对[固定的收入预测](rd-selection.zh-CN.md)。
 
 在[盈利封面](index.html?rankMarket=CN&rankYear=2024#zh)切换年份和市场后打开[盈利排名](profit-ranks.html#zh)。用 `node --test --test-isolation=none tests/profit-ranks.test.mjs` 检查逐年和均值链接、并列名次与缺失假设。[毛利封面](index.html?story=gross#zh)保留样本和检验选项。见[复算方法](profit-ranks.zh-CN.md)。

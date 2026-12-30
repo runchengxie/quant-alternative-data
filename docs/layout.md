@@ -24,6 +24,10 @@ On the [Japanese filing clock](jp-ledger.html?year=2023&clock=close#en), move fr
 
 Open [Wannianqing on 12 February](reading.html?compare=000789&at=2026-02-12#en). Only the original amounts should be visible. Switch to 27 March, move the gross margin threshold and check the [paired sample and reading rules](revenue-pairs.md). [Include page breaks](reading.html?compare=000789&pages=joined#en), toggle the original date rule and check the [second reading](revenue-continuations.md). Run `node tests/comparatives.test.mjs` and `node tests/revenue-sensitivity.test.mjs`.
 
+Open the [Japanese review list](jp-reviews.html?year=2023#en). Check the 201 places among 272 reports and the distribution of possible draws. Change the last training year and compare [the five rules](jp-reviews.md).
+
+For the home page, both R&D selection pages and both Japanese studies, keep the catalog and related modules on the same release. After edits run `node tests/page-assets.test.mjs --write` from the root and review the HTML diff. Run `node tests/page-assets.test.mjs` without the flag for a read-only check. Each import map precedes the first module. Entry scripts need their own versioned URLs. A browser can still use an old HTML page until it reloads. Check that a fresh page with old unversioned modules in cache shows the directory, method links and related pages.
+
 The [current cover](index.html?listYear=2024&listRule=original#en) illustrates [how headings affect the list](rd-selection.html#en). Check the exchange counts, switches, [earlier earnings cover](index.html?story=ranks#en), language and year controls. Use `node tests/rd-selection.test.mjs` for the [fixed sales forecasts](rd-selection.md).
 
 The [earnings cover](index.html?rankMarket=CN&rankYear=2024#en) links to the [earnings selection test](profit-ranks.html#en). Check yearly and mean links, ties and the missing-outcome scenario with `node --test --test-isolation=none tests/profit-ranks.test.mjs`. The [gross profit cover](index.html?story=gross#en) keeps its test and sample controls. See the [replay](profit-ranks.md).

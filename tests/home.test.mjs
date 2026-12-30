@@ -17,7 +17,7 @@ for(const lang of ['zh','en']) {
         assert.ok(href.endsWith('#'+lang));
         const path=href.split(/[?#]/)[0];
         const source=readFileSync('docs/'+path,'utf8');
-        assert.match(source,/src="navigation.mjs"/);
+        assert.match(source,/src="navigation\.mjs(?:\?v=[a-f0-9]{12})?"/);
         assert.match(source,/id="switch"/);
       }
     }
