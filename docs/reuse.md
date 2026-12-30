@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 29 December 2026
 
+### Rows and scanned pages
+
+For the [follow-up](rd-screen.md), use the PDFium and pdfplumber versions below in a separate offline worker. The original Poppler search cannot verify physical columns. For the six image-only files use the [Tesseract fast Chinese model](https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd) (Apache-2.0, 45 commits at review) and its [LSTM engine](https://tesseract-ocr.github.io/tessdoc/Data-Files.html). The small model keeps this CPU test practical. Transcription errors remain possible. [OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) (MPL-2.0, 4,820 commits at review) suits searchable PDF production. Here the deliverable is a receipt per page, including empty output and timeouts. Render from the original and feed Tesseract directly. Reuse the atomic receipt writer, frozen draw and finite-population scorer. Keep weights, PDFs and derived text outside the release.
+
 ### R&D project headings and stratified review
 
 The [archive screen](rd-screen.md) needs the original extraction, including misses and page breaks. Retain the previous Poppler layouts, [saved wording](../src/quant_alternative_data/research/cn_rd/review_headers.py) and Java receipt reader. [Financial report RAG](https://github.com/silasxlx/financial-report-rag) (MIT, nine commits at review) retrieves page and cell evidence for questions. It cannot establish the denominator of a negative search. [pdfplumber](https://github.com/jsvine/pdfplumber) (MIT, 820 commits, [0.11.11](https://pypi.org/project/pdfplumber/0.11.11/)) can inspect geometry independently. Keep that check separate. Use [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) (BSD-3-Clause or Apache-2.0 with dependency terms, 3,227 commits, [5.16.0](https://pypi.org/project/pypdfium2/5.16.0/)) to distinguish blank extracts from images on the same six files. No models or source data are redistributed.
