@@ -4,6 +4,8 @@
 
 用深市常见的表头筛选年报，2021 至 2025 财年能找到 5,249 份，深市占 5,240 份。要是只用这些报告做研究，还没给项目打分，沪市就几乎被筛完了。找不到表时先保留缺失。要研究研发投入和销售增长，可以另看[费用率的十年检验](decade.html?study=rd#zh)。
 
+用同一套分数选股，加表头要求后，[2024 财年](rd-selection.html?year=2024#zh)的 221 个名额换掉了 110 个。[查看名单怎么选](rd-selection.zh-CN.md)。
+
 ## 同一个问题，写法相差多远？
 
 证监会[2021 年的年报准则](https://www.csrc.gov.cn/csrc/c101864/c6df1268b5b294448bdec7e010d880a01/content.shtml)要求企业交代主要研发项目的目的、进展和目标。[2025 年修订版](https://www.csrc.gov.cn/csrc/c101954/c7547588/content.shtml)也涉及这些内容。准则无法告诉我们，提取文字后哪些词会挨着出现。凭表头还无法判断企业为什么这样排版，或是披露是否合规。
@@ -41,6 +43,29 @@
 
 每组以总份数除以抽到的份数作为权重。先把有表且被选中、有表却没被选中的份数分别加权求和，再算两个比例。[计分程序](../src/quant_alternative_data/evaluation/rd_review.py)用整数计算有限总体不放回抽样的超几何分布，反推每组有表的份数区间。每侧尾部概率取 0.025 除以未全取的组数。合计各组上下限，计算召回率时，分子和漏掉的份数取相反一端。假设组内随机抽样、人工标注准确，按 [Bonferroni 方法](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm)得到至少 95% 的同时覆盖率。分母为零时不报点估计。区间不涵盖标注错误和档案取样偏差。目前还没有人工复核结果。
 
+## 沿着表格线，能读到项目吗？
+
+原有读法选中的 21 份年报里，[另一套程序](../src/quant_alternative_data/evaluation/rd_grid.py)读出了 11 份的项目行，每份至少有一页和原来的定位相同。未选中的 48 份里，又读出了 8 份。两边意见不同的 18 份尤其需要翻原文。两边意见相同，也可能一起读错。
+
+| 交易所 | 财年 | 原有读法 | 抽查份数 | 读到项目行 | 没读到 |
+| --- | --- | --- | ---: | ---: | ---: |
+| 深市 | 2021 至 2025 | 选中 | 12 | 7 | 5 |
+| 沪市 | 2021 至 2025 | 选中 | 9 | 4 | 5 |
+| 深市 | 2021 至 2025 | 未选中 | 12 | 1 | 11 |
+| 沪市 | 2021 至 2025 | 未选中 | 12 | 4 | 8 |
+| 深市 | 2015 至 2020 | 未选中 | 12 | 2 | 10 |
+| 沪市 | 2015 至 2020 | 未选中 | 12 | 1 | 11 |
+
+看过总体覆盖情况后，我们在第二次读取前[固定复查方案和输入](../artifacts/studies/rd-pages.json)。程序只收到 PDF 和总页数，看不到原有读法的结果和审阅表。PDFium 读过 15,210 页，其中 24 页没读出文字，14,896 页不满足项目关键词条件。余下 290 页交给 pdfplumber 按默认设置找表格线。5 页没找到表格，259 页没读到符合条件的行，26 页找到了，分布在 19 份报告里。程序全部正常结束。末组没找到项目行的报告中，2 份至少有一页没读出文字。
+
+同一页需提到研发或在研，表头至少有三个独立单元格，下方同一行要有项目名称或内容，还要写明目标或进展。跳过合计行和常见的募资、投资表头。表格线断开、表格跨页或改用正文描述，都可能漏掉项目。如果同一页还写了别的项目，也可能误选。沪市后五年多找到的 4 份里，新增的表头读法只在 1 份里指向同一页。保留原有读法的抽样分组。
+
+各组抽取比例不同。按原来的权重估计，原有读法选中的报告里，沿表格线能读到项目行的占 58.3%（95% 同时区间为 20.9% 至 89.5%）。反过来，在沿表格线读到项目行的报告里，原有读法能选中 64.4%（19.5% 至 94.9%）。分母都按程序实际输出统计，部分页面没读全的也保留。区间只反映上述抽样假设下的不确定性。要知道有多少真实的项目表被漏掉，仍需人工复核。
+
+## 六份扫描件有什么线索？
+
+2026 年 12 月 30 日（UTC）完成图片识别。1,259 页全部读出文字，没有超时或引擎报错。去掉空白后，8 页不足 40 字。六份报告里，5 份读到「研发费用」，3 份读到固定表头，按原有联合规则能找到 4 份，新增表头没有找到。即使一页读出了很多字，也可能有错字或串列。六份仍留在首轮空白记录里，不放进图表、69 份抽样或人工计分表。
+
 ## 离线复算
 
 使用[年报档案](research-panel.zh-CN.md)、[讨论章节的排版文本](discussion.zh-CN.md)、[收入对照](revenue-pairs.zh-CN.md)和[行业快照](gross-profit.zh-CN.md)。以下目录都用绝对路径。`ARCHIVE` 是归档根目录，`BATCH` 是合并清单与核验表所在目录，`SAVED` 是旧排版批次目录，`LINKED` 是收入对照目录，`MISSING` 是另读的 1,186 份报告所在批次。沿用行业研究的 `REFERENCE` 和 `SNAPSHOTS` 清单。在 Git 外新建空目录 `OUT`。核验环境为 Python 3.14.10、DuckDB 1.4.3、python-stdnum 2.2、Poppler 26.12.0 和 Java 21。
@@ -74,3 +99,21 @@ cmp docs/rd-screen-data.mjs "$OUT/chart.mjs"
 ```
 
 三批分别有 11,449、1、1,186 份，最后一批含两份此前超时的报告。原回执含执行时间。若重新对补读清单运行 [layout-batch](../src/quant_alternative_data/evaluation/layout_batch.py)，要另存清单，逐一核对哈希、页数和失败记录。验证期间在输出目录放入 `STOP` 即可在文件之间暂停。保留未完成的输出，重新验证时用新目录。全部页面核对完再运行 `python -B -m src.quant_alternative_data rd-coverage score "$OUT/report/sample.json" "$ADJUDICATED"`。空白表无法计分。
+
+### 在同一批原件上复读
+
+在 Linux 下，前两条命令核验 `CHECK` 中已有的回执。若要从 PDF 重读，先在 Git 外准备好私有目录 `NEW`，运行后两条命令。[复算程序](../src/quant_alternative_data/evaluation/rd_pages.py)重新核对抽样、预留名单、抽中文件的内容、每页回执和汇总指纹。版本对不上就停止核验，保留结果查找差异。
+
+隔离进程需要 bubblewrap 和可信的专用 Python 环境 `READER`，其中安装 pypdfium2 5.16.0、pdfplumber 0.11.11、pdfminer.six 20260107 和 Pillow 13.0.0。[图片识别程序](../src/quant_alternative_data/evaluation/rd_ocr.py)使用已核对指纹的 Tesseract 5.5.6 可执行文件，`LANGUAGE_FILE` 指向本地保存的 [chi_sim.traineddata](https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/chi_sim.traineddata)。工作进程只从标准输入接收单份 PDF，无法访问档案或网络。用灰度图，最高 200 dpi，长边约 3,200 像素封顶。引擎参数为 1，页面分割模式为 3，单线程，每页最多等 55 秒。空白或失败页面两边的词不拼接。
+
+```sh
+python -B -m src.quant_alternative_data rd-pages grids "$ARCHIVE" "$OUT/report" "$CHECK/grids"
+python -B -m src.quant_alternative_data rd-pages ocr "$ARCHIVE" "$OUT/report" "$CHECK/ocr"
+
+python -B -m src.quant_alternative_data rd-pages grids "$ARCHIVE" "$OUT/report" "$NEW/grids" \
+  --runtime "$READER"
+python -B -m src.quant_alternative_data rd-pages ocr "$ARCHIVE" "$OUT/report" "$NEW/ocr" \
+  --runtime "$READER" --chinese "$LANGUAGE_FILE"
+```
+
+在回执目录或上一级放入 `STOP`，程序会在下一份报告或下一批图片前暂停，每批至多三页。移走后在原生成命令上加 `--resume` 继续。首次运行的内嵌脚本与整理后的程序各有固定指纹，两批回执分开存放。除脚本指纹外，其余字段的汇总哈希必须一致。[统计程序](../src/quant_alternative_data/evaluation/rd_grid_counts.py)不填写人工审阅表。

@@ -2,19 +2,18 @@
 
 [简体中文](README.zh-CN.md) · [Explore the charts](https://runchengxie.com/quant-alternative-data/) · [Semiconductor map](https://runchengxie.com/quant-alternative-data/industry.html#en)
 
-Better forecasts, better picks? [Adding cash flow](https://runchengxie.com/quant-alternative-data/profit-ranks.html#en) reduced error in all 18 tests in China, the US and Korea. Yet in FY2024 the new China A list ranked slightly lower on profitability a year later. [How we picked the top fifth](docs/profit-ranks.md).
+In [221 A-share picks](https://runchengxie.com/quant-alternative-data/rd-selection.html#en) for FY2024, asking for an R&D project heading replaced 110 names. Shanghai fell from 102 places to one. Next-year sales growth ranked lower. [Hold the scores fixed and compare the lists](docs/rd-selection.md).
 
-Should we ignore other operations when forecasting gross profit? In [212 A-share companies](https://runchengxie.com/quant-alternative-data/gross-profit.html#en), including them cut the average error by 0.09 yuan per 100 yuan of assets. Among 70 firms with enough industry peers, 62 kept the same predicted rank. [See the sample](docs/gross-profit.md).
+[Adding cash flow](https://runchengxie.com/quant-alternative-data/profit-ranks.html#en) reduced forecast error in all 18 annual tests across China, the US and Korea. In FY2024 the new China A list still ranked slightly lower on next-year profitability. [How we picked the top fifth](docs/profit-ranks.md).
 
-What does a rise in inventory tell us? [Five manufacturers in Japan and Hong Kong](https://runchengxie.com/quant-alternative-data/inventory.html#en) built inventory in 15 cases. Sales rose the following year in 11, but in only eight did gross margin also hold up. [Check the accounts](docs/inventory.md).
+## More questions
 
-Can past R&D tell us who will grow faster? In [China and the US](https://runchengxie.com/quant-alternative-data/growth.html#en), the answer depends on which year’s sales we use. [Eight companies in Japan and Hong Kong](https://runchengxie.com/quant-alternative-data/spending.html#en) show why. [Review the calculation and its limits](docs/rd-markets.md).
+- [Does other business matter for gross profit?](https://runchengxie.com/quant-alternative-data/gross-profit.html#en) Including it cut error by 0.09 yuan per 100 yuan of assets in [212 A-share companies](docs/gross-profit.md).
+- [Do sales catch up with inventory?](https://runchengxie.com/quant-alternative-data/inventory.html#en) Among [five manufacturers in Japan and Hong Kong](docs/inventory.md), sales rose in 11 of 15 cases. Gross margin also held up in eight.
+- [Does past R&D predict growth?](https://runchengxie.com/quant-alternative-data/growth.html#en) The [China and US results](docs/rd-markets.md) depend on which year’s sales we use. [Eight companies in Japan and Hong Kong](https://runchengxie.com/quant-alternative-data/spending.html#en) show why.
+- [Has Inovance sold the actuator?](docs/pilot.md) The reports describe validation after development. We found no confirmation of orders or customer acceptance.
 
-Inovance listed its linear actuator as under development in its FY2024 annual report and under validation in the next one. Did a customer place an order? [Compare the two filings](docs/pilot.md). We found no confirmation of orders or customer acceptance. The predictive value of these project milestones for business performance or stock returns remains open.
-
-[Ten years of fundamentals](https://runchengxie.com/quant-alternative-data/decade.html#en) tests a separate measure of cash quality. We subtract net income from operating cash flow and divide by year-end assets. Adding this measure reduced the mean absolute error in next year's profitability rank by 0.105 percentage points across six forecast years. The [Korean comparison](https://runchengxie.com/quant-alternative-data/kr-cash.html#en) also tests cash flow directly, starting from a simpler earnings model.
-
-We added this forecast check after seeing preliminary results. The price comparison also depends on missing exit prices. Under an adverse scenario for those exits, the average 12-month spread between the high and low groups turned negative after costs. [Check the sample and assumptions](docs/decade.md).
+[Ten years of fundamentals](https://runchengxie.com/quant-alternative-data/decade.html#en) compares cash flow with net income. Average next-year earnings rank error fell by 0.105 percentage points in six forecast years. [Korea](https://runchengxie.com/quant-alternative-data/kr-cash.html#en) also tests cash flow directly. This was an exploratory check. [Adverse assumptions for missing exit prices](docs/decade.md) reversed the 12-month spread after costs.
 
 [US and Hong Kong comparisons](docs/international.md) · [Explore US filings](https://runchengxie.com/quant-alternative-data/vintages.html#en)
 

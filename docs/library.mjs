@@ -31,6 +31,8 @@ export const library = {
   cashCases: ['cash.html','Inventory and operating cash','库存和经营现金流','现金流拆解 存货 应收 应付 营运资金 现金转化 inventory working capital'],
   cashMethods: ['cash-accounts','Sources for cash flow adjustments','核对现金流分项和原页','cash sources 现金流分项 单位 递延所得税'],
   cashForecast: ['cash-forecast.html','Forecasting next year’s operating cash','预测次年经营现金流','预测现金流 现金流预测 营运资金 加总 合计 存货 应收 应付 拆开 美国 沪深 排名 误差 美股 复验 明细 cash forecast working capital prediction inventory US replication SEC 10-K 2577'],
+  selection: ['rd-selection.html','How a heading changes the stock list','年报里多找一行表头，选股名单怎么变了？','选股 表头 研发费用 沪深名额 行业 110 221 销售增长 营收 名单 R&D heading screen list growth ranking Shanghai Shenzhen'],
+  selectionMethods: ['rd-selection','How we keep scores and industry places fixed','研发选股名单和名额的复算方法','Java 排名误差 研发费用 名额 配额 交易所 firm selection quota audit error'],
   rdScreen: ['rd-screen.html','Who gets through an R&D screen?','读研发项目，会漏掉哪些公司？','研发项目 研发投入 研发费用 年报 表格 表头 模板 偏差 沪深 上交所 深交所 科创板 项目目的 R&D project tables screen 12474 12,474'],
   screenMethods: ['rd-screen','How we find R&D tables and select reports for review','研发项目表的定位和抽查方法','Java PDF 研发 年报 复核 抽样 历史行业 header evidence stratified sampling'],
   japanReview: ['jp-reviews.html','Which Japanese reports would you check first?','日本年报只查一成，先查哪些？','优先顺序 日本 日股 更正 时间 抽查 迟交 复核 EDINET amendments Japan delay probability Brier'],

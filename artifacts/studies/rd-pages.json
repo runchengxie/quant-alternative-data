@@ -1,0 +1,107 @@
+{
+  "inputs": {
+    "reports": "fe0ee67f6dd568231a7ad39df0e03b767b44b8ed5a9b1ed5e992b9f91bc2a583",
+    "sample": "4eb11364ae3a9cf39d3d3d4cb294d4290a6d7db91b480a0919ef32d4467642d0",
+    "images": "d6a5222cea53178ba3bcce67795d078e8856680f92d0e52d88024cec6469e15a",
+    "plan": "9d5c17f64ae554f1e7a296ecaa7714d21fe01296b76959ca11998a0e83698f3d",
+    "tesseract": "426425306d0e1f53790207334a6e347e875c52208f171b68161fa0888ba9be19",
+    "chinese": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
+    "grid": "4f3153f9f40d32f65317563c6bef630a4b606cefd8608b916cbebee4fe82f49d",
+    "image": "8bcba4ab17ac2ba6e52795f582c4ccf4e6026c83fef5321a6dabd526f2ae5020",
+    "original": "f0b9b4461b0f1ffcb613381392a0586d7f8992fa0062ee6b1a7b5e00e26246fe"
+  },
+  "grids": {
+    "outcomes": {
+      "selected": {
+        "reports": 21,
+        "witness": 11,
+        "same": 11,
+        "new_format": 0,
+        "uncertain": 0,
+        "failed": 0
+      },
+      "other": {
+        "reports": 48,
+        "witness": 8,
+        "same": 0,
+        "new_format": 1,
+        "uncertain": 2,
+        "failed": 0
+      },
+      "grid_given_selected": [
+        0.58309519,
+        0.20937321,
+        0.89540865
+      ],
+      "selected_given_grid": [
+        0.64391031,
+        0.19454771,
+        0.94911147
+      ]
+    },
+    "pages": {
+      "blank": 24,
+      "no_heading": 14896,
+      "no_grid": 5,
+      "grid_miss": 259,
+      "found": 26,
+      "failed": 0
+    },
+    "digest": "8f0f9ad4f1f150d115c7fe7e20c711542e6d99363d5dead6c4db298a3c559aee",
+    "strata": {
+      "SH-recent-1": [
+        9,
+        4,
+        0,
+        0
+      ],
+      "SZ-recent-1": [
+        12,
+        7,
+        0,
+        0
+      ],
+      "SH-early-0": [
+        12,
+        1,
+        2,
+        0
+      ],
+      "SH-recent-0": [
+        12,
+        4,
+        0,
+        1
+      ],
+      "SZ-early-0": [
+        12,
+        2,
+        0,
+        0
+      ],
+      "SZ-recent-0": [
+        12,
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "ocr": {
+    "documents": 6,
+    "pages": {
+      "ok": 1259,
+      "empty": 0,
+      "timeout": 0,
+      "engine": 0
+    },
+    "thin": 8,
+    "any_text": 6,
+    "partial": 0,
+    "expense": 5,
+    "literal": 3,
+    "original": 4,
+    "other": 0,
+    "digest": "aa906e8cc14d3811d5b81bae9e454d40f1c42f7b944fcba42bc6d1caf35dd584"
+  }
+}

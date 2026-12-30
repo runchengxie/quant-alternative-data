@@ -1,3 +1,6 @@
+import {mount as drawLists} from './rd-selection-chart.mjs';
+import {copy as listCopy} from './rd-selection-copy.mjs';
+import {isRankCover,view as listView} from './rd-selection-model.mjs';
 import {copy as editions} from './inventory-copy.mjs';
 import {view as rankView,sync as syncRanks,openStudy as rankStudy} from './rank-model.mjs';
 import {captions,cover as drawRanks} from './rank-cover.mjs';
@@ -19,7 +22,7 @@ const earlier=params.get('story')==='growth'||params.has('market')||params.has('
 const inventoryCover=params.get('story')==='inventory'||params.has('company')||params.has('metric');
 const profit=choose(params);
 const profitCover=params.get('story')==='gross'||params.has('test')||params.has('sample');
-const rank=rankView(params,true);
+const rank=rankView(params,true),list=listView(params,true);
 const stock=inventoryView(params);
 const libraryView=params.get('view')==='library';
 const show=constellation($('globe'));
@@ -75,6 +78,21 @@ function inventoryStory() {
     inventoryStory();
     $('comparison').querySelector(focus).focus({preventScroll:true});
   },true);
+}
+
+function selectionStory() {
+  const c=listCopy[lang];
+  document.querySelector('.lead').dataset.feature='selection';
+  $('section').textContent=c.area;
+  $('issue-link').textContent=c.issue;
+  $('follow').textContent=c.previous;
+  $('follow').href='index.html?story=ranks#'+lang;
+  $('newer').hidden=true;
+  drawLists($('comparison'),list,lang,true,({slots,count,sh},link)=>{
+    $('headline').replaceChildren(...c.headline(count).map(part=>element('span',part)));
+    $('intro').textContent=c.deck(list.year,slots,...sh);
+    for(const id of ['issue-link','headline'])$(id).href=link;
+  });
 }
 
 function rankStory() {
@@ -166,7 +184,8 @@ function frontPage() {
   if(earlier)growthStory();
   else if(inventoryCover)inventoryStory();
   else if(profitCover)profitStory();
-  else rankStory();
+  else if(isRankCover(params))rankStory();
+  else selectionStory();
   $('notes').setAttribute('aria-label',t.notes);
   $('notes').replaceChildren(...stories(lang,decadeData[0].summary,earlier?'growth':inventoryCover?'inventory':'gross').map(story=>{
     const a=element('a'),section=element('div',story.section);

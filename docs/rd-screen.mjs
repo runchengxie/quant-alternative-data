@@ -4,6 +4,7 @@ import {player} from './playback.mjs';
 import {table} from './research-table.mjs';
 import {copy} from './rd-screen-copy.mjs';
 import {coverage} from './rd-screen-data.mjs';
+import {review} from './rd-pages-data.mjs';
 import {years,rules,markets,boards,counts,panel,annual,recent,view,sync,chartRow} from './rd-screen-model.mjs';
 
 const $=id=>document.getElementById(id);
@@ -69,6 +70,24 @@ function draw(){
   update();
 }
 
+function agreement(){
+  // Always compare the original rule, independently of the slider above.
+  const {selected,other}=review.outcomes;
+  write('second',t.second(...coverage.draw.map(num),num(selected.same)));
+  table('witness',t.matrix,[selected,other].map(({reports,witness},i)=>
+    [t.screened[i],num(reports),num(witness),num(reports-witness)]));
+  write('meaning',t.meaning(num(other.uncertain),num(selected.reports-selected.witness),num(other.witness)));
+  table('breakdown',t.splitColumns,markets.flatMap((m,i)=>
+    ['recent-1','recent-0','early-0'].map(type=>{
+      const [n,k]=review.strata[m+'-'+type];
+      return [t.labels[i]+' · '+(type==='early-0'?'2015–20':'2021–25'),t.screened[type.endsWith('1')?0:1],num(n),num(k)];
+    })));
+  const [n,k,,both]=review.strata['SH-recent-0'];
+  write('recent',t.recent(num(n),num(k),num(both)));
+  const {documents,pages,expense,original,other:extra,thin}=review.ocr;
+  write('image',t.image(...[documents,Object.values(pages).reduce((a,b)=>a+b,0),pages.ok,thin,expense,original,extra].map(num)));
+}
+
 function totals(){
   const [sz,sh]=markets.map(recent);
   const part=r=>t.summary(num(r.hit),num(r.read));
@@ -85,7 +104,7 @@ function totals(){
   })));
   const five=panel('SZ','five'),pilot=counts(coverage.pilot);
   write('sample',t.sample(num(pilot.hit),num(pilot.read),num(five.codes),num(five.always)));
-  write('boundary',t.boundary(...coverage.draw.map(num)));
+  agreement();
   write('source',t.source(num(coverage.archive[0]+6),num(coverage.expansion[1]),num(coverage.otherYears),
                          num(coverage.failures[0]),num(coverage.failures[1])));
   table('rows',[t.first,...t.columns.slice(1)],markets.flatMap((market,i)=>coverage.annual[market]
@@ -105,7 +124,7 @@ function render(){
   write('switch',lang==='zh'?'English':'中文');
   $('switch').onclick=()=>{location.hash=lang==='zh'?'en':'zh'};
   for(const id of ['rubric','title','chart','read','find','example','boards','scope','fixed','reg','pilot',
-    'check','lesson','byYear'])write(id,t[id]);
+    'check','pairs','parts','missed','lesson','boundary','byYear'])write(id,t[id]);
   if(t.titleParts)$('title').replaceChildren(...t.titleParts.map(v=>el('span',v)));
   $('rules').replaceChildren(choices(rules.map(rule=>[rule,t.terms[rule]]),state.rule,t.scopeLabel,rule=>{
     timer.pause();
@@ -126,7 +145,7 @@ function render(){
   write('detail-link',t.detail+' ↗');
   $('investment').href=topic('rd',lang).href;
   write('investment',t.follow+' →');
-  document.querySelector('.pages').replaceChildren(...['profitRanks','gross','discussion','coverage','japan','overview'].map(key=>{
+  document.querySelector('.pages').replaceChildren(...['selection','profitRanks','gross','discussion','coverage','japan','overview'].map(key=>{
     const entry=topic(key,lang);
     return Object.assign(el('a',entry.name),{href:entry.href});
   }));

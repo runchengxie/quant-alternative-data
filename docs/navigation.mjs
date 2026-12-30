@@ -23,7 +23,7 @@ document.body.prepend(skip, bar);
 bar.className='atlas-nav';
 bar.innerHTML=`
 <div class="atlas-row">
-  <div class="issue"><span id="atlas-section"></span><time datetime="2026-12-29" id="atlas-date"></time></div>
+  <div class="issue"><span id="atlas-section"></span><time datetime="2026-12-30" id="atlas-date"></time></div>
   <a class="brand" href="index.html">Filing <i>Atlas</i></a>
   <nav id="atlas-sections"></nav>
   <div class="atlas-actions">
@@ -80,7 +80,7 @@ function draw() {
     const a=document.createElement('a'), page=topic(key,lang);
     a.href=page.href;
     if(key==='coverage'&&['/jp-ledger.html','/jp-reviews.html','/rd-screen.html'].some(path=>location.pathname.endsWith(path)))a.setAttribute('aria-current','true');
-    if(key==='investing'&&['/profit-ranks.html','/inventory.html','/inventory-mix.html','/business-mix.html','/gross-profit.html','/kr-cash.html','/spending.html','/sales.html','/cash.html','/cash-forecast.html'].some(p=>location.pathname.endsWith(p)))a.setAttribute('aria-current','true');
+    if(key==='investing'&&['/rd-selection.html','/profit-ranks.html','/inventory.html','/inventory-mix.html','/business-mix.html','/gross-profit.html','/kr-cash.html','/spending.html','/sales.html','/cash.html','/cash-forecast.html'].some(p=>location.pathname.endsWith(p)))a.setAttribute('aria-current','true');
     sectionLabel(a,page.name,i);
     if ((new URL(a.href).pathname===location.pathname || home && key==='overview') && !directoryView) a.setAttribute('aria-current','page');
     return a;

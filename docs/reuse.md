@@ -4,7 +4,19 @@
 
 Check local owners and upstream options at intake, new research stages, significant method changes and benchmark refreshes. Record evidence and alternatives before switching tools. No scheduled network job is needed. Verify data and model rights separately.
 
+## 30 December 2026
+
+### R&D headings and stock selection
+
+We reviewed the design on 29 December UTC before joining the two panels. [Sparkline](https://www.sparklinecapital.com/post/international-intangible-value) (16 April 2024) separates industry composition from differences within industries. [Bryzgalova, Lerner, Lettau and Pelger](https://doi.org/10.1093/rfs/hhae036) (March 2025 issue) study selection and missing financial data. We adapt the question to listing venues. Neither study supplies our weights, observations or results. We leave unreadable and unscored cases visible without imputing data.
+
+[Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded) (Apache-2.0, 639 commits at review) has [group binning and a limit on sample loss](https://github.com/stefan-jansen/alphalens-reloaded/blob/main/src/alphalens/utils.py). It aligns returns with signals. Our test needs exact industry and exchange quotas with fractional ties, operating outcomes and the influence of every unscored company on the ranking. Keep [the sales model](sales-control.md), [missing-rank bounds](profit-ranks.md) and [heading records](rd-screen.md). Add the [quota comparison](rd-selection.md) and a separate Java calculation. No new package, source or return attribution engine.
+
 ## 29 December 2026
+
+### Rows and scanned pages
+
+For the [follow-up](rd-screen.md), use the PDFium and pdfplumber versions below in a separate offline worker. The original Poppler search cannot verify physical columns. For the six image-only files use the [Tesseract fast Chinese model](https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd) (Apache-2.0, 45 commits at review) and its [LSTM engine](https://tesseract-ocr.github.io/tessdoc/Data-Files.html). The small model keeps this CPU test practical. Transcription errors remain possible. [OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) (MPL-2.0, 4,820 commits at review) suits searchable PDF production. Here the deliverable is a receipt per page, including empty output and timeouts. Render from the original and feed Tesseract directly. Reuse the atomic receipt writer, frozen draw and finite-population scorer. Keep weights, PDFs and derived text outside the release.
 
 ### R&D project headings and stratified review
 

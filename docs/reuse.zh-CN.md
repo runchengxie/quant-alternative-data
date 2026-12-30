@@ -4,7 +4,19 @@
 
 立项、进入新研究阶段、重大方法变更和刷新基准时，复查本地负责人和上游工具，记录依据再决定是否切换。没有新增定时联网任务。数据与模型权利另行核对。
 
+## 2026 年 12 月 30 日
+
+### 研发表头与选股
+
+我们在 12 月 29 日（UTC）把两套记录配起来之前查了相关研究。[Sparkline](https://www.sparklinecapital.com/post/international-intangible-value)（2024 年 4 月 16 日）把行业构成和行业内部差异分开看。[Bryzgalova、Lerner、Lettau 和 Pelger](https://doi.org/10.1093/rfs/hhae036)（2025 年 3 月刊）研究财务数据缺失与样本选择。这里把问题换成上市地点。样本、权重和结果来自本项目。保留读不出和无法核对的记录，不填估计值。
+
+[Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded) 采用 Apache-2.0，复核时有 639 次提交。它能[按组分档并限制样本损失](https://github.com/stefan-jansen/alphalens-reloaded/blob/main/src/alphalens/utils.py)，适合把信号和收益对齐。这里要在行业内精确匹配沪深名额，同分时平分名额，还要考虑缺经营结果的公司怎样影响其余公司的排名。保留[收入模型](sales-control.zh-CN.md)、[缺失排名算法](profit-ranks.zh-CN.md)和[表头记录](rd-screen.zh-CN.md)，只增加[名额比较](rd-selection.zh-CN.md)和 Java 独立复算。没引入新依赖、数据源或收益归因工具。
+
 ## 2026 年 12 月 29 日
+
+### 表格行与扫描页
+
+[本轮复读](rd-screen.zh-CN.md)在隔离进程中用下文核对过的 PDFium 和 pdfplumber 版本检查列和行。原有的 Poppler 关键词检索无法核对单元格位置。六份扫描件用 [Tesseract 简体中文快速模型](https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd)（Apache-2.0，复查时 45 次提交）和 [LSTM 引擎](https://tesseract-ocr.github.io/tessdoc/Data-Files.html)。小模型适合这批 CPU 任务，文字仍可能认错。[OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF)（MPL-2.0，复查时 4,820 次提交）适合制作可检索的 PDF。这次需要逐页保留空结果和超时记录，直接把原页渲染结果送给 Tesseract。沿用项目里写入回执、固定抽样和有限总体计分的程序。模型权重、年报和提取的文字都不随网页发布。
 
 ### 研发项目表头和分层抽查
 

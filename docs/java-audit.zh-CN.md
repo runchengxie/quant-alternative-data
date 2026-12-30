@@ -6,6 +6,10 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 最后一个名额给谁？
+
+运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=VenueSelectionTest,SelectionAuditTest test`，不需要年报。先看[同分时怎么分](../src/java/src/test/java/filings/model/VenueSelectionTest.java)，再看[各行业的沪深名额](../src/java/src/main/java/filings/model/VenueSelection.java)。[完整复算](rd-selection.zh-CN.md)要用两份私有快照。先核对名单和计算结果，再发布年度汇总。
+
 ## 换页时哪些词还能连在一起？
 
 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=RdHeadingsTest,StatementAuditTest test`。打开 [RdHeadings](../src/java/src/main/java/filings/cn/RdHeadings.java)，先看完整表头怎样跨页匹配，再看同页的 40 字符边界。部分汉字占两个 Java `char`，但计算距离时只算一次。[档案核验](rd-screen.zh-CN.md)逐份与 Python 对照。

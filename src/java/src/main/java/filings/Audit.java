@@ -17,6 +17,7 @@ import filings.us.Vintages;
 import filings.model.ProfitRanks;
 import filings.rd.AnnualAudit;
 import filings.rd.SalesAudit;
+import filings.rd.SelectionAudit;
 import filings.rd.WindowAudit;
 import filings.hk.ReportWindow;
 import java.io.IOException;
@@ -48,6 +49,7 @@ public final class Audit {
             out.println(WindowAudit.HELP);
             out.println(AnnualAudit.HELP);
             out.println(SalesAudit.HELP);
+            out.println(SelectionAudit.HELP);
             out.println(CashAccounts.HELP);
             out.println(ProfitRanks.HELP);
             out.println(InventoryAudit.HELP);
@@ -84,6 +86,7 @@ public final class Audit {
         if (args.length > 0 && args[0].equals("cash-accounts")) return CashAccounts.run(args, out, err);
         if (args.length > 0 && args[0].equals("rd-annual")) return AnnualAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("rd-sales")) return SalesAudit.run(args, out, err);
+        if (args.length > 0 && args[0].equals("rd-selection")) return SelectionAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("rd-window")) return WindowAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("cn-notices")) return NoticeAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("cn-statements")) return StatementAudit.run(args, out, err);
