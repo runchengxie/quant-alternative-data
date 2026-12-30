@@ -2,6 +2,7 @@ package filings.model;
 
 import java.io.IOException;
 import java.io.PrintStream;
+import java.io.Reader;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -60,10 +61,16 @@ public final class ProfitRanks {
     }
 
     static Map<String,TreeMap<Integer,TreeMap<String,Firm>>> read(Path input) throws IOException {
+        try (var reader = Files.newBufferedReader(input)) {
+            return read(reader);
+        }
+    }
+
+    static Map<String,TreeMap<Integer,TreeMap<String,Firm>>> read(Reader reader) throws IOException {
         var panels = new HashMap<String,TreeMap<Integer,TreeMap<String,Firm>>>();
         var format = CSVFormat.DEFAULT.builder().setHeader().setSkipHeaderRecord(true)
                 .setDuplicateHeaderMode(DuplicateHeaderMode.DISALLOW).get();
-        try (var reader = Files.newBufferedReader(input); var rows = format.parse(reader)) {
+        try (var rows = format.parse(reader)) {
             if (!rows.getHeaderNames().equals(HEADER)) throw new IllegalArgumentException();
             for (var r : rows) {
                 if (!r.isConsistent() || !MARKETS.contains(r.get("market"))) throw new IllegalArgumentException();

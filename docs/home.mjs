@@ -1,3 +1,5 @@
+import {cover as cashPairs} from './pair-chart.mjs';
+import {view as pairView,previousList} from './pair-model.mjs';
 import {mount as drawLists} from './rd-selection-chart.mjs';
 import {copy as listCopy} from './rd-selection-copy.mjs';
 import {isRankCover,view as listView} from './rd-selection-model.mjs';
@@ -18,6 +20,7 @@ import {annual,cashLink,companyYear,formatAmount,issuerName,names,signedTotal} f
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
+const pairs=pairView(params,true);
 const earlier=params.get('story')==='growth'||params.has('market')||params.has('year')&&!params.has('company');
 const inventoryCover=params.get('story')==='inventory'||params.has('company')||params.has('metric');
 const profit=choose(params);
@@ -87,7 +90,9 @@ function selectionStory() {
   $('issue-link').textContent=c.issue;
   $('follow').textContent=c.previous;
   $('follow').href='index.html?story=ranks#'+lang;
-  $('newer').hidden=true;
+  $('newer').hidden=false;
+  $('newer').textContent='07 · '+topic('profitPairs',lang).name+' →';
+  $('newer').href='index.html#'+lang;
   drawLists($('comparison'),list,lang,true,({slots,count,sh},link)=>{
     $('headline').replaceChildren(...c.headline(count).map(part=>element('span',part)));
     $('intro').textContent=c.deck(list.year,slots,...sh);
@@ -185,7 +190,8 @@ function frontPage() {
   else if(inventoryCover)inventoryStory();
   else if(profitCover)profitStory();
   else if(isRankCover(params))rankStory();
-  else selectionStory();
+  else if(previousList(params))selectionStory();
+  else cashPairs($('comparison'),pairs,lang);
   $('notes').setAttribute('aria-label',t.notes);
   $('notes').replaceChildren(...stories(lang,decadeData[0].summary,earlier?'growth':inventoryCover?'inventory':'gross').map(story=>{
     const a=element('a'),section=element('div',story.section);

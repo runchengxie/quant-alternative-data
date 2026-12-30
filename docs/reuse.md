@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 30 December 2026
 
+### Close earnings pairs
+
+For [industry peers](profit-pairs.md), keep the existing private profit-rank inputs, sample filters and CSV parser. Reuse the shared audit, playback and table modules. [NetworkX 3.7](https://networkx.org/documentation/stable/release/release_3.7.html) ([BSD-3-Clause](https://github.com/networkx/networkx/blob/main/LICENSE.txt)) supplies a [minimum-weight maximum-cardinality matcher](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.matching.min_weight_matching.html). Use it as an optional [independent reference](../tests/profit_pair_reference.py). All 1,200 synthetic integer graphs gave identical counts and costs. Tie order needs the separate exhaustive test.
+
+[JGraphT](https://github.com/jgrapht/jgrapht) (EPL-2.0 or LGPL-2.1, April 2026 release) also [handles general weighted graphs](https://jgrapht.org/javadoc/org.jgrapht.core/org/jgrapht/alg/matching/blossom/v5/KolmogorovWeightedMatching.html). This problem has one ordered coordinate and a fixed tie rule. Avoid materializing all edges and adding runtime packages. Revisit a general solver before introducing several matching variables or arbitrary forbidden links. The conditional reversal rate has no price input. Factor return packages cannot check it.
+
 ### Korean annual labels
 
 The [English batch files](https://engopendart.fss.or.kr/disclosureinfo/fnltt/dwld/main.do) can change after corrections. The [API guide](https://engopendart.fss.or.kr/guide/detail.do?apiGrpCd=DE003&apiId=AE00034) distinguishes annual code 11011 from quarterly reports. That code cannot be filled in from a file name. Keep the 29 December client review. [opendart-reader](https://github.com/aaron-jang/opendart-reader) (MIT, 32 commits) targets API calls. [DartLab](https://github.com/eddmpython/dartlab) (Apache-2.0, 7,795 commits at review) aligns accounts and topics across years and markets. Revisit it for broader comparisons.

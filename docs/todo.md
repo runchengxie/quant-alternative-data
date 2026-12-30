@@ -2,6 +2,12 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
+## Does cash flow break a close earnings tie?
+
+- [x] [Pair industry peers](profit-pairs.md) before reading cash and outcomes. Java and Python agreed on 4,084 qualifying pairs, including 480 with at least one missing result. Check the optimization against a general matching library and exhaustive cases.
+- [x] [Compare all three markets](profit-pairs.html#en). Leave out individual industries and years and vary the missing outcomes. Split the cash gaps after seeing the first results.
+- [ ] Investigate the 335 unresolved US pairs without changing the original matches. Separate verified filing gaps from changes in issuer or reporting period. Check the exploratory gap bands in new samples before drawing selection or return conclusions.
+
 ## Can all six Korean forecasts be scored without relying on file names?
 
 - [x] [Read the 40 ZIPs independently](kr-annual.md) in Java and Python. In 5,525 complete records, assets and profit lack the annual label while cash carries it. Reproduce the earlier panel and the names and scores in all three screens.

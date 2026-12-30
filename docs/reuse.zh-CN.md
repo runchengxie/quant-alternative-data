@@ -6,6 +6,12 @@
 
 ## 2026 年 12 月 30 日
 
+### 盈利相近的同行
+
+[同行配对](profit-pairs.zh-CN.md)沿用行业排名的私有输入、筛选条件和 CSV 读取程序，复用已有的复核、播放和表格组件。[NetworkX 3.7](https://networkx.org/documentation/stable/release/release_3.7.html)（[BSD 三条款](https://github.com/networkx/networkx/blob/main/LICENSE.txt)）提供[先最大化配对数、再最小化总距离的算法](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.matching.min_weight_matching.html)，用作[独立对照](../tests/profit_pair_reference.py)。1,200 组合成整数输入的配对数量和距离总和都一致。并列时的顺序另用小样本穷举检查。
+
+[JGraphT](https://github.com/jgrapht/jgrapht)（EPL-2.0 或 LGPL-2.1，2026 年 4 月发布过版本）也能[处理通用带权图](https://jgrapht.org/javadoc/org.jgrapht.core/org/jgrapht/alg/matching/blossom/v5/KolmogorovWeightedMatching.html)。这里只按一项排序，并列时有固定顺序，可以省掉构造全部边和新增运行依赖的开销。以后要按多项配对或任意禁止某些组合，先重查通用算法。这里的反超率不涉及价格，因子收益工具无法核对。
+
 ### 韩国年报标注
 
 [英文批量档案](https://engopendart.fss.or.kr/disclosureinfo/fnltt/dwld/main.do)可能因更正而变化。[官方接口说明](https://engopendart.fss.or.kr/guide/detail.do?apiGrpCd=DE003&apiId=AE00034)用 11011 区分年报和季报，不能从文件名补出这个字段。沿用 12 月 29 日的客户端比较。[opendart-reader](https://github.com/aaron-jang/opendart-reader)（MIT，32 次提交）用于请求接口。[DartLab](https://github.com/eddmpython/dartlab)（Apache-2.0，复查时 7,795 次提交）能对齐不同年份、市场的科目和主题，以后扩展跨市场比较时再看。

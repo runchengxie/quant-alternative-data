@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="When a peer earns slightly less but generates more operating cash, who earns more next year? Compare 4,084 pairs in China A shares, the US and Korea.">
+  <title>When profits are close, does cash break the tie? · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="growth-plot.css">
+  <link rel="stylesheet" href="profit-ranks.css?v=ae9ebb619f6b">
+  <link rel="stylesheet" href="pair-chart.css?v=9b28ee29c2c2">
+  <link rel="stylesheet" href="profit-pairs.css?v=a964c809d517">
+  <script type="importmap">{"imports":{"./library.mjs":"./library.mjs?v=ff5a63f9be42","./pair-data.mjs":"./pair-data.mjs?v=1aa68df8f574","./pair-model.mjs":"./pair-model.mjs?v=01b6325b4de1","./pair-copy.mjs":"./pair-copy.mjs?v=e4839b209088","./pair-chart.mjs":"./pair-chart.mjs?v=03bbd0516c15"}}</script>
+  <script type="module" src="navigation.mjs?v=c83adff0c97a"></script>
+  <script type="module" src="profit-pairs.mjs?v=4b5c6f1c9e34"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <article>
+    <div class="rubric" id="rubric"></div>
+    <h1 id="title">When profits are close, does cash break the tie?</h1>
+    <p id="answer">In 1,646 China A pairs, 1,618 US pairs and 820 Korean pairs, the firm with stronger operating cash flow trailed slightly on profit. Compare next year's outcomes, including missing pairs.</p>
+    <section class="rank-paper" aria-labelledby="measure">
+      <div>
+        <figure id="chart" aria-labelledby="measure"></figure>
+        <div class="scrub">
+          <button type="button" id="play">Play</button>
+          <input type="range" id="seek" min="0" max="6" step="1">
+          <output for="seek" id="year"></output>
+        </div>
+      </div>
+      <aside class="detail">
+        <h3 id="focus"></h3>
+        <p id="formation"></p>
+        <p id="status" aria-live="polite"></p>
+        <details>
+          <summary id="start"></summary>
+          <p id="example"></p>
+          <p id="match"></p>
+        </details>
+      </aside>
+    </section>
+    <section>
+      <h2 id="missing"></h2>
+      <div class="rank-paper">
+        <div>
+          <p id="cases"></p>
+          <label id="assumption" for="assume"></label>
+          <div class="scrub scenario">
+            <input type="range" id="assume" min="0" max="100" step="1">
+            <output for="assume" id="assumed"></output>
+          </div>
+          <p id="impact" aria-live="polite"></p>
+        </div>
+        <aside class="detail">
+          <h3 id="threshold"></h3>
+          <p id="caution"></p>
+        </aside>
+      </div>
+    </section>
+    <section>
+      <h2 id="yearly"></h2>
+      <table id="record" aria-labelledby="yearly"></table>
+      <p class="sub" id="how"></p>
+    </section>
+    <section>
+      <h2 id="bands"></h2>
+      <p id="split"></p>
+      <table id="gaps" aria-labelledby="bands"></table>
+      <p class="sub" id="grouped"></p>
+    </section>
+    <section>
+      <h2 id="check"></h2>
+      <p id="changes"></p>
+      <table id="checks" aria-labelledby="check"></table>
+      <p id="omit"></p>
+    </section>
+    <section>
+      <h2 id="explain"></h2>
+      <p id="findings"></p>
+      <p id="limits"></p>
+      <a id="methods"></a>
+    </section>
+  </article>
+  <footer><nav class="pages"></nav></footer>
+</main>
+</body>
+</html>

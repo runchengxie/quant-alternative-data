@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Which two firms belong together?
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=ProfitPairsTest test`. Four firms have scores 0, 3, 4 and 7, and the allowed gap is three. Starting with 3 and 4 loses a pair. Step through [the two saved suffixes](../src/java/src/main/java/filings/model/ProfitPairs.java), then change only the cash flows. Compare [the pairing and outcome signatures](profit-pairs.md). Only the latter can change.
+
 ## When does a shared filing affect a forecast?
 
 Run `mvn -B -ntp -f src/java/pom.xml -Dtest=SubmissionLinksTest,JointReportsTest test` on Java 21. In the [five-company example](../src/java/src/test/java/filings/cash/JointReportsTest.java), one joint filing falls exactly on the outcome cutoff. All five forecasts remain. Only four outcomes qualify so the whole industry drops out of scoring. Compare with [the real filings](sec-joint.md).
