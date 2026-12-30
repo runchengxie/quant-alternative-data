@@ -6,6 +6,10 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 联合申报何时影响预测？
+
+用 Java 21 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=SubmissionLinksTest,JointReportsTest test`。[五家公司的例子](../src/java/src/test/java/filings/cash/JointReportsTest.java)里，一家公司恰好在核对结果的截止日联合申报。五个预测都保留，能查结果的只剩四家，整个行业都无法评分。再对照[真实申报](sec-joint.zh-CN.md)。
+
 ## 复核能找到多少份更正？
 
 用 Java 21 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=JapanReviewsTest test`。在[测试](../src/java/src/test/java/filings/jp/JapanReviewsTest.java)里试着把更正日从 6 月 30 日改到次日。再看两个概率相等的分数怎么分最后一个名额，对照 [2023 年的例子](jp-reviews.html?year=2023#zh)。[复算全部样本](jp-reviews.zh-CN.md)还需要本地年报目录。

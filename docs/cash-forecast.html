@@ -12,9 +12,10 @@
   <link rel="stylesheet" href="navigation.css">
   <link rel="stylesheet" href="growth-plot.css">
   <link rel="stylesheet" href="research.css">
-  <link rel="stylesheet" href="cash-forecast.css">
-  <script type="module" src="navigation.mjs"></script>
-  <script type="module" src="cash-forecast.mjs"></script>
+  <link rel="stylesheet" href="cash-forecast.css?v=9d76b3366840">
+  <script type="importmap">{"imports":{"./library.mjs":"./library.mjs?v=f16942e7d40d","./cash-study.mjs":"./cash-study.mjs?v=01bfad333e43","./cash-forecast-copy.mjs":"./cash-forecast-copy.mjs?v=1ad80ab03e39","./cash-results.mjs":"./cash-results.mjs?v=b079fa0f81cf","./cash-replay.mjs":"./cash-replay.mjs?v=5e8dbca98db5","./sec-joint-data.mjs":"./sec-joint-data.mjs?v=074bce9dc041"}}</script>
+  <script type="module" src="navigation.mjs?v=54518efde991"></script>
+  <script type="module" src="cash-forecast.mjs?v=d229f932ecae"></script>
 </head>
 <body>
 <header>
@@ -29,6 +30,11 @@
     <div class="figure-top"><h2 id="test"></h2><div id="market"></div></div>
     <p id="target"></p>
     <div id="comparison"></div>
+    <div id="joint-control" hidden>
+      <label for="joint" id="joint-label"></label>
+      <select id="joint" aria-describedby="joint-note"></select>
+      <p id="joint-note"></p>
+    </div>
     <div class="split">
       <figure aria-labelledby="test">
         <div class="playbar">
@@ -55,6 +61,21 @@
       </div>
       <aside class="detail" id="range"></aside>
     </div>
+  </section>
+  <section id="joint-section" hidden>
+    <h2 id="clock-title"></h2>
+    <p id="clock-intro"></p>
+    <div class="split">
+      <figure aria-labelledby="extra-title">
+        <h3 id="extra-title"></h3>
+        <div id="extra-key"></div>
+        <div id="extra-bars" role="group" aria-labelledby="extra-title"></div>
+        <figcaption id="extra-caption"></figcaption>
+      </figure>
+      <aside class="detail" id="extra-detail" aria-live="polite" aria-atomic="true"></aside>
+    </div>
+    <p id="peer-story"></p>
+    <div id="joint-method" class="sources"></div>
   </section>
   <section>
     <div class="figure-top"><h2 id="sample"></h2><div id="sample-market"></div></div>

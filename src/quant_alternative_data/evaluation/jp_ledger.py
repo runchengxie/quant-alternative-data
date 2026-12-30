@@ -14,7 +14,7 @@ from io import StringIO
 from pathlib import Path
 
 from ..paths import JAPAN_LEDGER
-from ..storage import git_marker
+from ..storage import outside
 
 START = date(2016, 12, 29)
 END = date(2026, 12, 28)
@@ -500,14 +500,6 @@ def public_counts(result):
         "pilot": count(result["pilot"], pilot_fields),
     }
     return "export const japan = " + json.dumps(public, separators=(",", ":")) + ";"
-
-
-def outside(path):
-    if path.absolute() != path.resolve() or any(
-        git_marker(p) for p in (path.resolve(), *path.resolve().parents)
-    ):
-        raise ValueError("Use a canonical path outside any checkout")
-    return path.resolve()
 
 
 def main():

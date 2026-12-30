@@ -41,6 +41,14 @@ class Bulk(unittest.TestCase):
             row["cik"] = 111
         self.archive("xbrl", "companyfacts", {self.name: row})
 
+    def test_pin_the_receipt_to_the_archive_in_the_study(self):
+        self.pair()
+        with self.assertRaises(ValueError):
+            bulk.checked(self.root, "bulkdata", "submissions", expected_digest="0"*64)
+        path = self.root/"submissions.zip"
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.assertEqual(path, bulk.checked(self.root, "bulkdata", "submissions", expected_digest=digest))
+
     def test_history_and_distinct_receipts(self):
         self.pair()
         result = bulk.run(self.root, self.out)

@@ -20,14 +20,15 @@ BASE = "https://www.sec.gov/Archives/edgar/daily-index/"
 WINDOW = range(2016, 2026)
 
 
-def checked(folder, prefix, name):
+def checked(folder, prefix, name, *, expected_digest=None):
     path = folder / (name + ".zip")
     info = json.loads((folder / (name + ".meta")).read_text())
     if path.is_symlink() or not path.is_file() or path.stat().st_size != info["bytes"]:
         raise ValueError("Invalid bulk archive")
     with path.open("rb") as source:
         digest = hashlib.file_digest(source, "sha256").hexdigest()
-    if (digest != info["sha256"] or info["url"] != BASE + prefix + "/" + path.name
+    if (digest != info["sha256"] or (expected_digest is not None and digest != expected_digest)
+            or info["url"] != BASE + prefix + "/" + path.name
             or datetime.fromisoformat(info["received_at"]).tzinfo is None):
         raise ValueError("Invalid bulk receipt")
     return path

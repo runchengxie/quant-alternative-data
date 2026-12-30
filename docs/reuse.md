@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 30 December 2026
 
+### Shared US annual filings
+
+[Barth, Cram and Nelson (2001)](https://www.gsb.stanford.edu/faculty-research/publications/accruals-prediction-future-cash-flows) examine a broader set of accruals. Our [comparison](sec-joint.md) changes which companies train and test the same three working capital inputs. The [SEC guide, November 2026, p. 130](https://www.sec.gov/files/edgar/filer-information/specifications/xbrl-guide-2026-11-20.pdf#page=130) describes entity dimensions. The [financial statement data sets](https://www.sec.gov/data/financial-statements/aqfs.pdf#page=6) can truncate the list of additional registrants. Keep the full submissions archive and both dates for each filing. It covers the original study numbers without a new download.
+
+Keep the earlier [EdgarTools](https://github.com/dgunning/edgartools) 6.7.0 comparison of 325,860 field positions (MIT, 4,933 commits at review). [Arelle](https://github.com/Arelle/Arelle) (Apache-2.0, 11,108 commits) could inspect contexts in the originals. A parser cannot recover dimensions omitted from an aggregate. For the directory check, use Python's zipfile and the existing Java ZIP and Jackson readers. Keep the two cash models and compare the lists and errors on identical inputs. No additional dependency.
+
 ### Japanese review priorities
 
 [Bryant-Kutcher, Peng and Weber (2013)](https://doi.org/10.1016/j.jaccpubpol.2013.08.003) studied shorter filing deadlines and restatements in the US. Our [Japanese test](jp-reviews.md) measures a change in an issuer's own filing date and counts later amendments, including ones that may only affect text. Keep the existing EDINET ledger, Java window check and [edinet-tools](https://github.com/matthelmer/edinet-tools) 0.9.1 pilot (MIT, 289 commits at review). A document parser cannot resolve two conflicting period starts from the directory alone. Neither ambiguous case enters the test.

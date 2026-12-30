@@ -3,6 +3,7 @@ package filings.cash;
 import filings.model.RankRidge;
 import java.io.IOException;
 import java.io.PrintStream;
+import java.io.Reader;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -134,13 +135,19 @@ public final class CashForecast {
     record Samples(List<CashEntry> cn, List<CashEntry> us) {}
 
     static Samples read(Path path) throws IOException {
+        try (var reader = Files.newBufferedReader(path)) {
+            return read(reader);
+        }
+    }
+
+    static Samples read(Reader reader) throws IOException {
         var format = CSVFormat.RFC4180.builder().setHeader().setSkipHeaderRecord(true)
                 .setDuplicateHeaderMode(DuplicateHeaderMode.DISALLOW).get();
         var keys = new HashSet<String>();
         var joint = new HashMap<String,Boolean>();
         var cn = new ArrayList<CashEntry>();
         var us = new ArrayList<CashEntry>();
-        try (var reader = Files.newBufferedReader(path); var parsed = format.parse(reader)) {
+        try (var parsed = format.parse(reader)) {
             if (!parsed.getHeaderNames().equals(CashEntry.HEADER)) throw new IllegalArgumentException("Bad columns");
             for (var record : parsed) {
                 var row = CashEntry.read(record);

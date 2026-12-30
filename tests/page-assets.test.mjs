@@ -11,6 +11,7 @@ const shortlist=['rd-selection-copy','rd-selection-model','rd-selection-chart','
 const editions={
   index:['home','edition',...shortlist],
   'rd-selection':['rd-selection',...shortlist],
+  'cash-forecast':['cash-forecast','cash-study','cash-forecast-copy','cash-results','cash-replay','sec-joint-data'],
   'rd-screen':['rd-screen','rd-screen-copy','rd-screen-data','rd-pages-data','rd-screen-model'],
   'jp-reviews':['jp-reviews','jp-reviews-copy','jp-reviews-model','jp-reviews-data'],
   'jp-ledger':['jp-ledger','jp-copy','jp-evidence','jp-model']
@@ -19,6 +20,7 @@ const editions={
 // Manual refresh for the static site. No writes during test discovery or normal runs.
 const write=process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url&&
   process.argv.length===3&&process.argv[2]==='--write';
+const styles=(page,entry)=>page==='index'?[entry,'rd-selection']:[entry];
 function refresh(page,entry,imports){
   const source=read(page+'.html');
   const nav='<script type="module" src="navigation.mjs';
@@ -27,10 +29,12 @@ function refresh(page,entry,imports){
   let html=source.replace(/<script type="importmap">\{"imports":\{"\.\/library\.mjs":[^\n<]+\}\}<\/script>\n  /,'');
   assert.ok(!html.includes('type="importmap"')&&html.includes(nav),page);
   html=html.replace(nav,map+'\n  '+nav);
-  for(const name of ['navigation',entry]){
-    const pattern=new RegExp('src="'+name+'\\.mjs(?:\\?v=[a-f0-9]{12})?"','g');
+  const assets=[['src','navigation','mjs'],['src',entry,'mjs'],
+    ...styles(page,entry).map(id=>['href',id,'css'])];
+  for(const [attr,name,ext] of assets){
+    const pattern=new RegExp(attr+'="'+name+'\\.'+ext+'(?:\\?v=[a-f0-9]{12})?"','g');
     assert.equal(html.match(pattern)?.length,1,page+' '+name);
-    html=html.replace(pattern,'src="'+version(name+'.mjs')+'"');
+    html=html.replace(pattern,attr+'="'+version(name+'.'+ext)+'"');
   }
   if(html!==source)writeFileSync(new URL('../docs/'+page+'.html',import.meta.url),html);
 }
@@ -47,6 +51,10 @@ for(const [page,[entry,...helpers]] of Object.entries(editions)){
     const block=html.match(/<script type="importmap">([\s\S]*?)<\/script>/);
     assert.ok(block&&block.index<html.indexOf('<script type="module"'),'Map must precede module scripts');
     assert.deepEqual(JSON.parse(block[1]),{imports});
+    for(const name of styles(page,entry)){
+      const target=version(name+'.css');
+      assert.ok(html.includes('<link rel="stylesheet" href="'+target+'">'),target);
+    }
     for(const name of ['navigation',entry]){
       const target=version(name+'.mjs');
       assert.ok(html.includes('<script type="module" src="'+target+'"></script>'),target);

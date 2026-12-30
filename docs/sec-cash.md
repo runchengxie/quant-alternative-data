@@ -16,6 +16,8 @@ We reopened all 42 rejected histories and checked the pages that intersected the
 
 Of 5,431 candidates, 130 shared an original filing number with another candidate. A wider check against all readable histories in the scan identified another 14. Exclude all 144 from every year, leaving 5,287. This conservative screen cannot resolve all common ownership. The [sensitivity check](cash-forecast.html?market=US&sample=additional&exclude=0&test=extra#en) restores all 144 before recomputing industry ranks and training. It has 734 issuers and 2,613 scored observations.
 
+The [full directory check](sec-joint.md) found four additional candidates with shared filings. Excluding them did not change these scores. [Applying the dates](cash-forecast.html?market=US&sample=additional&joint=dated&test=extra#en) changes both the training data and two test records.
+
 ## How 5,287 became 422
 
 The first column below counts company-years in the nine formation years, including training. The second follows the [2024 forecast](cash-forecast.html?market=US&sample=additional&year=2024#en) to the 2025 outcome.
@@ -67,4 +69,4 @@ node --test tests/cash-forecast.test.mjs
 
 ## Check the interactive page
 
-Open [the US comparison](cash-forecast.html?market=US&sample=additional&test=extra#en) at a 320 px width. Tab to a different comparison, press Enter and then Space to switch it back. Repeat with the two sample selectors. Focus must stay on the selected button after the redraw. The mean gap is +0.0005 points. Move the slider to 2024. The value should be −0.1515 with 422 pairs. Restore shared filings and reload. The setting and year must persist and the note should report 2,613 scored observations.
+Open [the US comparison](cash-forecast.html?market=US&sample=additional&test=extra#en) at a 320 px width. Tab to a different comparison, press Enter and then Space to switch it back. Repeat with the two sample selectors. Focus must stay on the selected button after the redraw. The mean gap is +0.0005 points. Move the slider to 2024. The value should be −0.1515 with 422 pairs. Choose Keep all under Shared 10-K filings and reload. The setting and year must persist and the note should report 2,613 scored observations.

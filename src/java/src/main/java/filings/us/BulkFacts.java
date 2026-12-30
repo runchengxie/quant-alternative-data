@@ -26,16 +26,20 @@ final class BulkFacts implements AutoCloseable {
     private final String received;
     private final ZipFile archive;
 
-    BulkFacts(Path folder) throws IOException {
-        var file = folder.resolve("companyfacts.zip");
-        var receipt = CompanyFacts.receipt(folder.resolve("companyfacts.meta"), file, URL);
+    static void checksum(Path file, String expected) throws IOException {
         var digest = CompanyFacts.digest();
         try (var in = Files.newInputStream(file, LinkOption.NOFOLLOW_LINKS);
              var stream = new DigestInputStream(in, digest)) {
             stream.transferTo(OutputStream.nullOutputStream());
         }
-        if (!HexFormat.of().formatHex(digest.digest()).equals(receipt.get("sha256")))
+        if (!HexFormat.of().formatHex(digest.digest()).equals(expected))
             throw new IOException("SEC bulk checksum mismatch");
+    }
+
+    BulkFacts(Path folder) throws IOException {
+        var file = folder.resolve("companyfacts.zip");
+        var receipt = CompanyFacts.receipt(folder.resolve("companyfacts.meta"), file, URL);
+        checksum(file, receipt.get("sha256"));
         received = receipt.get("received_at");
         archive = new ZipFile(file.toFile());
         if (archive.stream().map(e -> e.getName()).distinct().count() != archive.size()) {

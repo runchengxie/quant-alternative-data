@@ -31,7 +31,7 @@ def normalize_cik(value):
     return text.zfill(10)
 
 
-def _columns(payload, cik):
+def columns(payload, cik):
     """Return the columnar block after checking its owner and that all lengths agree."""
     if not isinstance(payload, dict):
         raise ValueError("payload must be a JSON object")
@@ -82,7 +82,7 @@ def parse(payload, cik):
     cik = normalize_cik(cik)
     if isinstance(payload, (str, bytes)):
         payload = json.loads(payload)
-    block, rows = _columns(payload, cik), {}
+    block, rows = columns(payload, cik), {}
     for number, values in enumerate(zip(*block.values()), 1):
         row = dict(zip(block, values))
         try:

@@ -2,6 +2,14 @@
 from pathlib import Path
 
 
+def outside(path):
+    """Use a canonical local path outside the source checkout for private study files."""
+    resolved = path.resolve()
+    if path.absolute() != resolved or any(git_marker(p) for p in (resolved, *resolved.parents)):
+        raise ValueError("Use a canonical path outside any checkout")
+    return resolved
+
+
 def git_marker(parent):
     marker = parent / ".git"
     if marker.is_symlink():
