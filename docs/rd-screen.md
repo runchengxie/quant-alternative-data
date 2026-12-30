@@ -4,6 +4,8 @@
 
 Shenzhen accounts for 5,240 of 5,249 matches in FY2021–25. Filtering first on a heading would largely choose the exchange before a researcher even ranked projects. Treat a missing table as unknown. Test project milestones separately from [spending and future sales](decade.html?study=rd#en).
 
+On a fixed [FY2024 list](rd-selection.html?year=2024#en), requiring a heading changed 110 of 221 picks. [See how we held the scores fixed](rd-selection.md).
+
 ## Same question, different headings
 
 The [2021 Chinese reporting standard](https://www.csrc.gov.cn/csrc/c101864/c6df1268b5b294448bdec7e010d880a01/content.shtml) asks firms to discuss the purpose, progress and objectives of major R&D projects. The [2025 revision](https://www.csrc.gov.cn/csrc/c101954/c7547588/content.shtml) retains that subject. These provisions do not tell us which words will sit next to each other in extracted text. We make no finding about compliance or why a company chose a layout.

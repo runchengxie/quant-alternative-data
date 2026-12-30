@@ -2,6 +2,7 @@ package filings.rd;
 
 import java.io.IOException;
 import java.io.PrintStream;
+import java.io.Reader;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -51,11 +52,17 @@ public final class WindowAudit {
     }
 
     static TreeMap<String, List<Observation>> read(Path path) throws IOException {
+        try (var reader = Files.newBufferedReader(path)) {
+            return readComponents(reader);
+        }
+    }
+
+    static TreeMap<String, List<Observation>> readComponents(Reader reader) throws IOException {
         var samples = new TreeMap<String, List<Observation>>();
         var seen = new HashSet<List<String>>();
         var format = CSVFormat.RFC4180.builder().setHeader().setSkipHeaderRecord(true)
                 .setDuplicateHeaderMode(DuplicateHeaderMode.DISALLOW).get();
-        try (var reader = Files.newBufferedReader(path); var csv = format.parse(reader)) {
+        try (var csv = format.parse(reader)) {
             if (!INPUT.equals(csv.getHeaderNames())) throw new IllegalArgumentException("Bad header");
             for (var row : csv) {
                 if (!row.isConsistent()) throw new IllegalArgumentException("Missing or extra column");

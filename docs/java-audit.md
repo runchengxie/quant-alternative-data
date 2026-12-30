@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Which stock gets the last place?
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=VenueSelectionTest,SelectionAuditTest test` without filings. Start with [a tied score](../src/java/src/test/java/filings/model/VenueSelectionTest.java), then compare [industry and exchange quotas](../src/java/src/main/java/filings/model/VenueSelection.java). The [full replay](rd-selection.md) uses two private snapshots. Verify identical memberships and arithmetic before publishing annual aggregates.
+
 ## Which words survive a page break?
 
 Run `mvn -B -ntp -f src/java/pom.xml -Dtest=RdHeadingsTest,StatementAuditTest test`. In [RdHeadings](../src/java/src/main/java/filings/cn/RdHeadings.java), follow an exact match across a page boundary and a local match at a 40-character boundary. A single non-BMP character takes two Java `char` values. The [archive check](rd-screen.md) compares results with Python on every layout.

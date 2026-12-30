@@ -4,6 +4,14 @@
 
 立项、进入新研究阶段、重大方法变更和刷新基准时，复查本地负责人和上游工具，记录依据再决定是否切换。没有新增定时联网任务。数据与模型权利另行核对。
 
+## 2026 年 12 月 30 日
+
+### 研发表头与选股
+
+我们在 12 月 29 日（UTC）把两套记录配起来之前查了相关研究。[Sparkline](https://www.sparklinecapital.com/post/international-intangible-value)（2024 年 4 月 16 日）把行业构成和行业内部差异分开看。[Bryzgalova、Lerner、Lettau 和 Pelger](https://doi.org/10.1093/rfs/hhae036)（2025 年 3 月刊）研究财务数据缺失与样本选择。这里把问题换成上市地点。样本、权重和结果来自本项目。保留读不出和无法核对的记录，不填估计值。
+
+[Alphalens Reloaded](https://github.com/stefan-jansen/alphalens-reloaded) 采用 Apache-2.0，复核时有 639 次提交。它能[按组分档并限制样本损失](https://github.com/stefan-jansen/alphalens-reloaded/blob/main/src/alphalens/utils.py)，适合把信号和收益对齐。这里要在行业内精确匹配沪深名额，同分时平分名额，还要考虑缺经营结果的公司怎样影响其余公司的排名。保留[收入模型](sales-control.zh-CN.md)、[缺失排名算法](profit-ranks.zh-CN.md)和[表头记录](rd-screen.zh-CN.md)，只增加[名额比较](rd-selection.zh-CN.md)和 Java 独立复算。没引入新依赖、数据源或收益归因工具。
+
 ## 2026 年 12 月 29 日
 
 ### 研发项目表头和分层抽查
