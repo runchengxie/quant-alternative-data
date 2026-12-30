@@ -114,7 +114,7 @@ function render(){
   coverage();
   write('detail-link',t.detail+' ↗');
   $('detail-link').href=topic('japanMethods',lang).href;
-  document.querySelector('.pages').replaceChildren(...['profitRanks','vintage','revenueGap','korea','coverage','international','overview'].map(key=>{
+  document.querySelector('.pages').replaceChildren(...['japanReview','profitRanks','vintage','revenueGap','korea','coverage','international','overview'].map(key=>{
     const entry=topic(key,lang);
     return Object.assign(el('a',entry.name),{href:entry.href});
   }));

@@ -5,13 +5,13 @@ import json
 import re
 from datetime import date
 from hashlib import sha256
-from math import isclose
 from pathlib import Path
 
 from ..paths import ROOT
 from ..research.cn_rd import holdout
 from . import rd_coverage, rd_inventory, rd_lists, rd_sales
 from .archive_growth import SOURCE
+from .audit_values import verify
 from .profit_inputs import csv_rows, frozen
 from .revenue_continuations import locked
 
@@ -89,20 +89,6 @@ def study(components, reports, proof):
     }
     data, checks = rd_lists.evaluate(panels, membership)
     return {"annual": data, "checks": checks}
-
-
-def verify(expected, actual):
-    if type(expected) is dict and type(actual) is dict and expected.keys() == actual.keys():
-        for key, val in expected.items():
-            verify(val, actual[key])
-    elif type(expected) is list and type(actual) is list and len(expected) == len(actual):
-        for val, other in zip(expected, actual, strict=True):
-            verify(val, other)
-    elif type(expected) is float and type(actual) in (int, float):
-        if not isclose(expected, actual, rel_tol=0, abs_tol=1e-9):
-            raise ValueError("Independent calculations disagree")
-    elif type(expected) != type(actual) or expected != actual:
-        raise ValueError("Independent counts, schema or membership differ")
 
 
 def benchmark(results, prior):

@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## How many amendments would a reviewer find?
+
+With Java 21 run `mvn -B -ntp -f src/java/pom.xml -Dtest=JapanReviewsTest test`. In [the tests](../src/java/src/test/java/filings/jp/JapanReviewsTest.java), try moving a correction across June 30. Then check how two equal probability fractions share the last place. Compare your answer with the [2023 example](jp-reviews.html?year=2023#en). The [full calculation](jp-reviews.md) also needs the private filing ledger.
+
 ## Which stock gets the last place?
 
 Run `mvn -B -ntp -f src/java/pom.xml -Dtest=VenueSelectionTest,SelectionAuditTest test` without filings. Start with [a tied score](../src/java/src/test/java/filings/model/VenueSelectionTest.java), then compare [industry and exchange quotas](../src/java/src/main/java/filings/model/VenueSelection.java). The [full replay](rd-selection.md) uses two private snapshots. Verify identical memberships and arithmetic before publishing annual aggregates.

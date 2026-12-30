@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="A five-year review of Japanese annual reports. Compare prior amendments with filing dates and inspect the chance variation in tied groups.">
+  <title>Which annual reports would you check first? · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="report-plot.css">
+  <link rel="stylesheet" href="jp-reviews.css">
+  <script type="importmap">{"imports":{"./library.mjs":"./library.mjs?v=ab4793232b84","./jp-reviews-copy.mjs":"./jp-reviews-copy.mjs?v=015471706aad","./jp-reviews-model.mjs":"./jp-reviews-model.mjs?v=773a7557ac76","./jp-reviews-data.mjs":"./jp-reviews-data.mjs?v=d3adbf21caba"}}</script>
+  <script type="module" src="navigation.mjs?v=54518efde991"></script>
+  <script type="module" src="jp-reviews.mjs?v=a652db9022e0"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <article>
+    <div id="rubric" class="rubric"></div>
+    <h1 id="title">Which annual reports would you check first?</h1>
+    <p id="answer"></p>
+    <section>
+      <h2 id="compare"></h2>
+      <div class="panel">
+        <figure aria-labelledby="compare" aria-describedby="how">
+          <div id="keys"></div>
+          <div id="bars" role="group"></div>
+          <div id="controls">
+            <button type="button" id="play"></button>
+            <input type="range" id="seek" min="0" max="4" step="1">
+            <output id="year" for="seek"></output>
+          </div>
+          <figcaption id="how"></figcaption>
+        </figure>
+        <aside class="detail" aria-live="polite">
+          <h3 id="sample"></h3>
+          <p id="budget"></p>
+          <div id="found"></div>
+          <p id="follow"></p>
+          <p id="missing"></p>
+        </aside>
+      </div>
+      <p id="definition" class="note"></p>
+    </section>
+    <section>
+      <h2 id="clock"></h2>
+      <p id="shift"></p>
+      <div id="gaps"></div>
+      <p id="cutoff" class="note"></p>
+      <div id="periods"></div>
+      <table id="performance" aria-labelledby="clock"></table>
+      <p id="headline"></p>
+      <p id="loss" class="note"></p>
+      <details>
+        <summary id="omit"></summary>
+        <table id="stability" aria-labelledby="omit"></table>
+        <p class="note" id="keep"></p>
+      </details>
+    </section>
+    <section>
+      <h2 id="equal"></h2>
+      <p id="example"></p>
+      <div class="panel">
+        <figure aria-labelledby="example" aria-describedby="explain">
+          <div id="histogram" aria-hidden="true"></div>
+          <div id="ticks" aria-hidden="true"></div>
+          <label id="label" for="pick"></label>
+          <input id="pick" type="range" min="0" max="38" step="1">
+          <figcaption id="explain"></figcaption>
+        </figure>
+        <aside class="detail" aria-live="polite">
+          <h3 id="tieYear"></h3>
+          <div id="chance"></div>
+          <p id="estimate"></p>
+          <p id="limits"></p>
+        </aside>
+      </div>
+      <p class="note" id="basis"></p>
+    </section>
+    <section>
+      <h2 id="scope"></h2>
+      <p id="timing"></p>
+      <table id="coverage" aria-labelledby="scope"></table>
+      <p class="note" id="warning"></p>
+      <div class="sources"><a id="methods"></a><a id="ledger"></a></div>
+    </section>
+  </article>
+  <footer><nav class="pages"></nav></footer>
+</main>
+</body>
+</html>

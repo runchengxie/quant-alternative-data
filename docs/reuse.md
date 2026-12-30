@@ -6,6 +6,16 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 30 December 2026
 
+### Japanese review priorities
+
+[Bryant-Kutcher, Peng and Weber (2013)](https://doi.org/10.1016/j.jaccpubpol.2013.08.003) studied shorter filing deadlines and restatements in the US. Our [Japanese test](jp-reviews.md) measures a change in an issuer's own filing date and counts later amendments, including ones that may only affect text. Keep the existing EDINET ledger, Java window check and [edinet-tools](https://github.com/matthelmer/edinet-tools) 0.9.1 pilot (MIT, 289 commits at review). A document parser cannot resolve two conflicting period starts from the directory alone. Neither ambiguous case enters the test.
+
+We used [scikit-learn](https://github.com/scikit-learn/scikit-learn) (BSD-3-Clause) offline at 1.9.1 to check all 50 [Brier scores](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html). The current documentation covered 1.10.0 at review. Keep this as an independent calculation. The review list needs exact fractional places, date cutoffs and a tie distribution. Existing Python and Java routines can compute these without a new runtime dependency.
+
+### Returning readers
+
+We reproduced a missing directory by serving the previous topic catalog with the new home page. [Vite](https://github.com/vitejs/vite) (MIT, over 10,000 commits at review) supports [hashed production assets](https://vite.dev/guide/assets.html). Pages currently serves the checked-in files directly. Use [browser import maps](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) and Node’s built-in digest for the affected [pages](layout.md). Revisit bundling if a build becomes necessary or the modules change across the full site.
+
 ### R&D headings and stock selection
 
 We reviewed the design on 29 December UTC before joining the two panels. [Sparkline](https://www.sparklinecapital.com/post/international-intangible-value) (16 April 2024) separates industry composition from differences within industries. [Bryzgalova, Lerner, Lettau and Pelger](https://doi.org/10.1093/rfs/hhae036) (March 2025 issue) study selection and missing financial data. We adapt the question to listing venues. Neither study supplies our weights, observations or results. We leave unreadable and unscored cases visible without imputing data.

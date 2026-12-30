@@ -3,16 +3,12 @@ package filings.model;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.io.UncheckedIOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.DoubleSummaryStatistics;
 import java.util.HashMap;
-import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -60,13 +56,7 @@ public final class ProfitRanks {
     }
 
     static String signature(Stream<String> rows) {
-        try {
-            MessageDigest sha = MessageDigest.getInstance("SHA-256");
-            rows.sorted().forEach(r -> sha.update((r+"\n").getBytes(StandardCharsets.UTF_8)));
-            return HexFormat.of().formatHex(sha.digest());
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException(e);
-        }
+        return filings.AuditValues.signature(rows);
     }
 
     static Map<String,TreeMap<Integer,TreeMap<String,Firm>>> read(Path input) throws IOException {
