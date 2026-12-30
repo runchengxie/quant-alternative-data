@@ -4,6 +4,8 @@
 
 In our China A sample, a company earning slightly less than a peer but generating much more operating cash drew ahead on earnings the following year in 56.7% of comparable pairs, averaging six years. Even assigning all 45 missing results to the other firm leaves 55.0%. The US rate looks higher, yet 335 pairs lack at least one result. The US data allow either choice to win. In Korea a small change in the pairing rule can undo the result.
 
+[A second comparison](profit-spreads.md) keeps the matches and asks how often a profitable peer falls into a loss. It also checks whether wins are large enough to matter to average earnings.
+
 [Checking the same US pairs through August](us-pair-gaps.md) settled just 16 more comparisons. Of 358 missing company results in May, 281 lacked a matching original 10-K in the archive. We keep the original May results here.
 
 All ratios use each company’s own year-end assets. For every $100 of assets, the firm we follow earns up to $1 less in net income than its peer and generates at least $5 more operating cash. Its next year's net income per $100 of next year's assets must exceed its peer's to win. The dollar amounts illustrate ratios and require no currency conversion.

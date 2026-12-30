@@ -96,20 +96,29 @@ public final class ProfitPairs {
         return new Side(f.code(),f.future()==null ? null : units(f.future()));
     }
 
+    /** The floor only filters existing matches. It never enters the optimization. */
+    static List<Edge> contests(Map<String,Firm> firms, int floor) {
+        var result = new ArrayList<Edge>();
+        var eligible = ProfitRanks.peers(List.copyOf(firms.values()));
+        for (var group:groups(eligible).values()) {
+            for (var edge:select(group,PP)) {
+                if (edge.lower().profit()==edge.higher().profit()) continue;
+                var a=firms.get(edge.lower().code());
+                var b=firms.get(edge.higher().code());
+                if (units(a.cash())-units(b.cash())>=floor) result.add(edge);
+            }
+        }
+        return List.copyOf(result);
+    }
+
     public static List<Pair> usPairs(Path input) throws IOException {
         var data = AuditValues.sealed(input,INPUT,20_000_000);
         var book = ProfitRanks.read(new StringReader(new String(data,StandardCharsets.UTF_8))).get("US");
         var result = new ArrayList<Pair>();
         for (int year=2019; year<=2024; year++) {
             var firms = book.get(year);
-            var eligible = ProfitRanks.peers(List.copyOf(firms.values()));
-            for (var group:groups(eligible).values()) {
-                for (var edge:select(group,PP)) {
-                    if (edge.lower().profit()==edge.higher().profit()) continue;
-                    var a=firms.get(edge.lower().code());
-                    var b=firms.get(edge.higher().code());
-                    if (units(a.cash())-units(b.cash())>=5*PP) result.add(new Pair(year,side(a),side(b)));
-                }
+            for (var edge:contests(firms,5*PP)) {
+                result.add(new Pair(year,side(firms.get(edge.lower().code())),side(firms.get(edge.higher().code()))));
             }
         }
         return List.copyOf(result);

@@ -7,13 +7,15 @@ import {createHash} from 'node:crypto';
 const read=name=>readFileSync(new URL('../docs/'+name,import.meta.url),'utf8');
 const version=name=>name+'?v='+createHash('sha256').update(read(name)).digest('hex').slice(0,12);
 
+const spread=['spread-data','spread-model','spread-copy','spread-chart'];
 const peers=['pair-data','pair-model','pair-copy','pair-chart'];
 const shortlist=['rd-selection-copy','rd-selection-model','rd-selection-chart','rd-selection-data'];
 // edition.mjs also reads the original Korean forecast for the home page.
 const koreanForecast=['kr-model','kr-evidence'];
 const editions={
-  index:['home','edition',...peers,...shortlist,...koreanForecast],
-  'profit-pairs':['profit-pairs',...peers,'us-verification','us-pair-data'],
+  index:['home','edition',...peers,...spread,...shortlist,...koreanForecast],
+  'profit-spreads':['profit-spreads','pair-data','pair-model',...spread],
+  'profit-pairs':['profit-pairs',...peers,'spread-data','spread-model','spread-copy','us-verification','us-pair-data'],
   'rd-selection':['rd-selection',...shortlist],
   'cash-forecast':['cash-forecast','cash-study','cash-forecast-copy','cash-results','cash-replay','sec-joint-data'],
   'kr-cash':['kr-cash','kr-copy',...koreanForecast,'kr-annual','kr-annual-data'],
@@ -25,7 +27,8 @@ const editions={
 // Manual refresh for the static site. No writes during test discovery or normal runs.
 const write=process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url&&
   process.argv.length===3&&process.argv[2]==='--write';
-const styles=(page,entry)=>page==='index'?[entry,'rd-selection','pair-chart']:
+const styles=(page,entry)=>page==='index'?[entry,'rd-selection','pair-chart','spread-chart']:
+  page==='profit-spreads'?[entry,'spread-chart','profit-ranks']:
   page==='profit-pairs'?[entry,'pair-chart','profit-ranks']:[entry];
 function refresh(page,entry,imports){
   const source=read(page+'.html');

@@ -43,6 +43,8 @@ export const library = {
   koreaAnnualMethods: ['kr-annual','When a Korean annual report loses its label','韩国年报的哪一栏没写报表类型？','韩国 5525 4089 年报类型 标签 预测 样本 KOSDAQ DART Korean annual label earnings'],
   koreaMethods: ['kr-cash','Korean sample and rank forecasts','韩国盈利预测的样本和算法','韩国 韩股 经营现金流 算法 检验 Korea DART sample methods'],
   profitPairs: ['profit-pairs.html','When profits are close, does cash break the tie?','利润差不多，看现金流吗？','反超 同行 配对 经营现金流 资产 利润率 盈利 选股 美股 沪深 A 股 韩国 peers matching pairs cash flow earnings'],
+  profitSpreads: ['profit-spreads.html','Which peer slips into a loss?','哪家更容易转亏？','转亏 亏损 现金流 同行 配对 盈利 差距 三地 经营现金流 losses peers earnings risk'],
+  spreadMethods: ['profit-spreads','Measuring earnings gaps and loss rates','盈利差距和转亏率怎么算？','转亏 极端值 分母 盈利差距 净领先 缺失 losses paired margins bounds'],
   usPairMethods: ['us-pair-gaps','Why US peers lack earnings results','为什么美股同行缺少次年盈利？','美股 年报 迟交 登记 上市 缺失 核对 通知 10-K SEC filings matched pairs missing outcomes Form 15 Form 25'],
   profitPairMethods: ['profit-pairs','How we paired industry peers','同行配对和缺失结果的算法','行业 配对 Java 现金流 同行 最优匹配 matching missing earnings sensitivity'],
   profitRanks: ['profit-ranks.html','Better forecasts, better picks?','预测更准，选得更好吗？','经营现金流 盈利排名 选股 行业 前五分之一 入选组 缺失结果 沪深 A股 美股 韩国 portfolio selection top fifth operating cash profitability rank prediction China US Korea'],

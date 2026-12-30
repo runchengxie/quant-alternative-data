@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="Across 2,556 pairs of profitable firms, which peer posted a loss next year? Compare earnings gaps and missing outcomes in China A shares, the US and Korea.">
+  <title>Which peer slips into a loss? · Filing Atlas</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="growth-plot.css">
+  <link rel="stylesheet" href="profit-ranks.css?v=ae9ebb619f6b">
+  <link rel="stylesheet" href="spread-chart.css?v=8de846e79a55">
+  <link rel="stylesheet" href="profit-spreads.css?v=d261ed6a31fe">
+  <script type="importmap">{"imports":{"./library.mjs":"./library.mjs?v=c6b509e96f3d","./pair-data.mjs":"./pair-data.mjs?v=1aa68df8f574","./pair-model.mjs":"./pair-model.mjs?v=680455d73ca8","./spread-data.mjs":"./spread-data.mjs?v=9296a0e8c43d","./spread-model.mjs":"./spread-model.mjs?v=dd09a3abfab7","./spread-copy.mjs":"./spread-copy.mjs?v=116d2005e1ae","./spread-chart.mjs":"./spread-chart.mjs?v=568f8856168b"}}</script>
+  <script type="module" src="navigation.mjs?v=d8bbca8f78ae"></script>
+  <script type="module" src="profit-spreads.mjs?v=7785d9a670db"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">Filing Atlas</a>
+  <div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div>
+</header>
+<main>
+  <article>
+    <div class="rubric" id="rubric"></div>
+    <h1 id="title">Which peer slips into a loss?</h1>
+    <p id="answer">Both peers began profitable. Over six years the company with higher cash flow was less likely to turn unprofitable. We compare accounting outcomes in China A shares, the US and Korea.</p>
+    <div id="cohort"></div>
+    <section class="rank-paper" aria-labelledby="measure">
+      <div>
+        <figure id="chart" aria-labelledby="measure"></figure>
+        <div class="scrub">
+          <button type="button" id="play">Play</button>
+          <input type="range" id="seek" min="0" max="6" step="1">
+          <output for="seek" id="year"></output>
+        </div>
+      </div>
+      <aside class="detail">
+        <h3 id="focus"></h3>
+        <p id="basis"></p>
+        <div id="result" aria-live="polite" aria-atomic="true">
+          <div id="direction"></div>
+          <strong id="change"></strong>
+        </div>
+        <p id="status"></p>
+        <details>
+          <summary id="paired"></summary>
+          <dl id="outcomes"></dl>
+          <p id="note"></p>
+        </details>
+      </aside>
+    </section>
+    <section aria-labelledby="annual">
+      <h2 id="annual"></h2>
+      <p id="caveat"></p>
+      <table id="record" aria-labelledby="annual"></table>
+      <p class="sub" id="window"></p>
+      <div id="possible" class="rank-paper">
+        <div>
+          <h3 id="range"></h3>
+          <p id="unseen"></p>
+          <p id="bounds"></p>
+          <p id="outside" class="sub" hidden></p>
+        </div>
+        <aside class="detail">
+          <p id="extreme"></p>
+          <a id="pairs"></a>
+        </aside>
+      </div>
+    </section>
+    <section aria-labelledby="next">
+      <div class="line">
+        <h2 id="next"></h2>
+        <div class="context">
+          <select id="markets"></select>
+          <select id="years"></select>
+        </div>
+      </div>
+      <p id="full"></p>
+      <div class="rubric" id="base"></div>
+      <h3 id="question"></h3>
+      <p id="lead" aria-live="polite"></p>
+      <table id="margins" aria-labelledby="question"></table>
+      <p id="calculation" class="sub"></p>
+      <details id="sensitivity">
+        <summary id="screen"></summary>
+        <p class="sub" id="rule"></p>
+        <table id="floors" aria-labelledby="screen"></table>
+      </details>
+    </section>
+    <section aria-labelledby="headline">
+      <h2 id="headline" tabindex="-1"></h2>
+      <div class="rank-paper">
+        <div>
+          <p id="sizeIntro"></p>
+          <div id="scope" class="rubric"></div>
+          <p id="tail"></p>
+          <table id="caps" aria-labelledby="headline"></table>
+        </div>
+        <aside class="detail">
+          <p id="exception"></p>
+          <button type="button" id="jump"></button>
+        </aside>
+      </div>
+      <details>
+        <summary id="remove"></summary>
+        <p id="repeat"></p>
+        <table id="checks" aria-labelledby="remove"></table>
+      </details>
+    </section>
+    <section>
+      <h2 id="summary"></h2>
+      <p id="limit"></p>
+      <div class="sources">
+        <a id="methods" href="https://github.com/runchengxie/quant-alternative-data/blob/main/docs/profit-spreads.md">See the calculations</a>
+        <a id="back" href="profit-pairs.html">Original comparison</a>
+      </div>
+    </section>
+  </article>
+  <footer><nav class="pages"></nav></footer>
+</main>
+</body>
+</html>

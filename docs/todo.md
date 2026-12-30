@@ -2,6 +2,12 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
+## Does stronger operating cash flow help a profitable peer avoid a loss?
+
+- [x] [Check losses and earnings gaps](profit-spreads.md). Keep each known side in all 2,556 profitable pairs. Compare 4,084 pairs at fixed earnings margins and drop each recurring code and year in turn.
+- [x] Match the Java and Python summaries, test the public missing-outcome bounds independently with NumPy and preserve both [interactive samples](profit-spreads.html#en).
+- [ ] Cross-check the optional NumPy panel replay. Trace large differences to the two net income and asset amounts before interpreting the raw mean. Retain every extreme and publish only reviewed aggregates.
+
 ## Does cash flow break a close earnings tie?
 
 - [x] [Pair industry peers](profit-pairs.md) before reading cash and outcomes. Java and Python agreed on 4,084 qualifying pairs, including 480 with at least one missing result. Check the optimization against a general matching library and exhaustive cases.

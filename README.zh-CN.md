@@ -2,12 +2,13 @@
 
 [English](README.md) · [打开互动图表](https://runchengxie.com/quant-alternative-data/#zh) · [半导体产业图谱](https://runchengxie.com/quant-alternative-data/industry.html#zh)
 
-[两家同行利润差不多，选现金流强的那家吗？](https://runchengxie.com/quant-alternative-data/profit-pairs.html#zh) 在 A 股，每百元资产的经营现金流至少多五元、利润略低的那家，次年反超率平均为 56.7%。美股看起来更高，但 335 对查不全。[比较三地和缺失结果](docs/profit-pairs.zh-CN.md)
+[哪家更容易转亏？](https://runchengxie.com/quant-alternative-data/profit-spreads.html#zh) 沪深 A 股里，两家同行都赚钱，盈利也差不多。经营现金流更强的一边次年转亏率平均为 11.8%，利润更高的一边为 16.2%。[对照美股和韩国](docs/profit-spreads.zh-CN.md)
 
 [把经营现金流加进预测](https://runchengxie.com/quant-alternative-data/profit-ranks.html#zh)，沪深 A 股、美股和韩国的 18 次年度检验，平均误差都缩小了。可在 2024 财年的沪深 A 股样本里，新名单次年的盈利排名反而略低。[看每个行业怎么挑前两成](docs/profit-ranks.zh-CN.md)
 
 ## 其他研究
 
+- [两家同行利润差不多，选现金流强的那家吗？](https://runchengxie.com/quant-alternative-data/profit-pairs.html#zh) 在 A 股，每百元资产的经营现金流至少多五元、利润略低的那家，次年反超率平均为 56.7%。美股看起来更高，但 335 对查不全。[比较三地和缺失结果](docs/profit-pairs.zh-CN.md)
 - [研发表头会改变选股吗？](https://runchengxie.com/quant-alternative-data/rd-selection.html#zh) 2024 财年的 221 个名额里换了 110 个，沪市名额从 102 个降到 1 个。[比较名单](docs/rd-selection.zh-CN.md)
 - [预测毛利，要不要保留其他业务？](https://runchengxie.com/quant-alternative-data/gross-profit.html#zh)在[212 家 A 股公司](docs/gross-profit.zh-CN.md)里，保留其他业务，每百元资产平均少错约 9 分钱。
 - [库存多了，销售跟得上吗？](https://runchengxie.com/quant-alternative-data/inventory.html#zh)在[日股和港股五家公司](docs/inventory.zh-CN.md)的 15 次库存上升中，次年收入增长了 11 次，其中 8 次毛利率也没降。
