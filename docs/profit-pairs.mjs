@@ -5,6 +5,7 @@ import {table} from './research-table.mjs';
 import {evidence} from './pair-data.mjs';
 import {copy} from './pair-copy.mjs';
 import {draw} from './pair-chart.mjs';
+import {filingEvidence} from './us-verification.mjs';
 import {view,sync,result,years,rules,markets,scenario,balance,format,cashBands} from './pair-model.mjs';
 
 const $=id=>document.getElementById(id);
@@ -75,6 +76,15 @@ function show(){
   write('status',t.status(...[r.total,r.known,r.wins,r.losses,r.ties].map(fmt.count)));
   write('cases',t.cases(...[r.missing,r.cashAbsent,r.peerAbsent,r.both].map(fmt.count)));
   assumption(r);
+  filingEvidence(state,lang,timer.seek,()=>{
+    timer.pause();
+    state.market='US';
+    remember();
+    tables();
+    show();
+    $('us-title').focus({preventScroll:true});
+    $('us-title').scrollIntoView({block:'start',behavior:'instant'});
+  });
   for(const [i,row] of Array.from($('record').tBodies[0].rows).entries()){
     row.classList.toggle('current',i===(year===null?years.length:index-1));
   }

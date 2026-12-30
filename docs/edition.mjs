@@ -17,7 +17,7 @@ export function studyLink(year,lang) {
 export const groups=[
   ['profitPairs','selection','profitRanks','gross','korea','business','inventory','mix','investing','sales','cashForecast','cashCases','spending','cash','rd','pilot','changes','network','cases'],
   ['issue','rdScreen','japanReview','japan','vintage','exits','coverage','reading','revenueGap','discussion','international','earnings','releases','markets','universe','evidence'],
-  ['profitPairMethods','selectionMethods','rankMethods','grossMethods','koreaMethods','koreaAnnualMethods','screenMethods','japanReviewMethods','japanMethods','businessMethods','inventoryMethods','mixMethods','rdMethods','salesMethods','cashMethods','forecastMethods','jointMethods','methods','exitMethods','discussionMethods','vintageMethods','dateReview','pairMethods','joinMethods','periodMethods','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
+  ['profitPairMethods','usPairMethods','selectionMethods','rankMethods','grossMethods','koreaMethods','koreaAnnualMethods','screenMethods','japanReviewMethods','japanMethods','businessMethods','inventoryMethods','mixMethods','rdMethods','salesMethods','cashMethods','forecastMethods','jointMethods','methods','exitMethods','discussionMethods','vintageMethods','dateReview','pairMethods','joinMethods','periodMethods','parse','recovery','original','filings','protocol','market','more','reuse','java','setup','backlog']
 ];
 
 export const copy={

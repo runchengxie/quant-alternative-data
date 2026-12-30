@@ -15,17 +15,20 @@ export function reading(counts) {
 }
 
 const sum=arr=>arr.reduce((a,b)=>a+b,0);
-export function combine(rows,rule='main') {
-  const annual=rows.map(r=>reading(r[rule]));
-  const combined=reading(rows[0][rule].map((_,i)=>sum(rows.map(r=>r[rule][i]))));
+export function combineCounts(vectors) {
+  const annual=vectors.map(reading);
+  const combined=reading(vectors[0].map((_,i)=>sum(vectors.map(row=>row[i]))));
   // Totals describe the sample. Never let a bigger year change the weight of a rate.
   for(const name of ['rate','low','high']){
-    combined[name]=annual.some(a=>a[name]===null)?null:sum(annual.map(a=>a[name]))/rows.length;
+    combined[name]=annual.some(a=>a[name]===null)?null:sum(annual.map(a=>a[name]))/annual.length;
   }
+  return {...combined,above:annual.filter(a=>a.low>50).length};
+}
+export function combine(rows,rule='main') {
+  const combined=combineCounts(rows.map(r=>r[rule]));
   const column=rule==='narrow'?0:rule==='wide'?2:1;
   const eligible=sum(rows.map(r=>r.eligible)),pairs=sum(rows.map(r=>r.paired[column]));
-  return {...combined,eligible,pairs,unpaired:eligible-2*pairs,
-    above:annual.filter(a=>a.low>50).length};
+  return {...combined,eligible,pairs,unpaired:eligible-2*pairs};
 }
 export function result(market,year,rule='main') {
   const rows=evidence[market].rows;

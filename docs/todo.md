@@ -6,7 +6,8 @@
 
 - [x] [Pair industry peers](profit-pairs.md) before reading cash and outcomes. Java and Python agreed on 4,084 qualifying pairs, including 480 with at least one missing result. Check the optimization against a general matching library and exhaustive cases.
 - [x] [Compare all three markets](profit-pairs.html#en). Leave out individual industries and years and vary the missing outcomes. Split the cash gaps after seeing the first results.
-- [ ] Investigate the 335 unresolved US pairs without changing the original matches. Separate verified filing gaps from changes in issuer or reporting period. Check the exploratory gap bands in new samples before drawing selection or return conclusions.
+- [x] [Trace the 335 open US pairs](us-pair-gaps.md) under the original identifiers. Extending the outcome check recovered 18 records but resolved just 16 pairs. Keep company notices out of the selection.
+- [ ] Check 38 missing amounts against original statements. Compare entity and reporting changes against separate evidence. Test the exploratory cash gaps in new samples before drawing selection or return conclusions.
 
 ## Can all six Korean forecasts be scored without relying on file names?
 

@@ -14,10 +14,10 @@
   <link rel="stylesheet" href="growth-plot.css">
   <link rel="stylesheet" href="profit-ranks.css?v=ae9ebb619f6b">
   <link rel="stylesheet" href="pair-chart.css?v=9b28ee29c2c2">
-  <link rel="stylesheet" href="profit-pairs.css?v=a964c809d517">
-  <script type="importmap">{"imports":{"./library.mjs":"./library.mjs?v=ff5a63f9be42","./pair-data.mjs":"./pair-data.mjs?v=1aa68df8f574","./pair-model.mjs":"./pair-model.mjs?v=01b6325b4de1","./pair-copy.mjs":"./pair-copy.mjs?v=e4839b209088","./pair-chart.mjs":"./pair-chart.mjs?v=03bbd0516c15"}}</script>
+  <link rel="stylesheet" href="profit-pairs.css?v=b7cf54097d94">
+  <script type="importmap">{"imports":{"./library.mjs":"./library.mjs?v=a0d20813f5a7","./pair-data.mjs":"./pair-data.mjs?v=1aa68df8f574","./pair-model.mjs":"./pair-model.mjs?v=680455d73ca8","./pair-copy.mjs":"./pair-copy.mjs?v=e4839b209088","./pair-chart.mjs":"./pair-chart.mjs?v=03bbd0516c15","./us-verification.mjs":"./us-verification.mjs?v=1c1b1a52f262","./us-pair-data.mjs":"./us-pair-data.mjs?v=7146ddcfdf6d"}}</script>
   <script type="module" src="navigation.mjs?v=c83adff0c97a"></script>
-  <script type="module" src="profit-pairs.mjs?v=4b5c6f1c9e34"></script>
+  <script type="module" src="profit-pairs.mjs?v=8e83a9980d56"></script>
 </head>
 <body>
 <header>
@@ -60,12 +60,35 @@
             <output for="assume" id="assumed"></output>
           </div>
           <p id="impact" aria-live="polite"></p>
+          <button type="button" id="us-more" hidden></button>
         </div>
         <aside class="detail">
           <h3 id="threshold"></h3>
           <p id="caution"></p>
         </aside>
       </div>
+    </section>
+    <section id="us-check" hidden aria-labelledby="us-title">
+      <div class="line">
+        <h2 id="us-title" tabindex="-1"></h2>
+        <select id="us-year"></select>
+      </div>
+      <p id="us-result" aria-live="polite"></p>
+      <table id="us-clock" aria-labelledby="us-title"></table>
+      <p class="sub" id="us-window"></p>
+      <div class="rank-paper">
+        <div>
+          <h3 id="us-why"></h3>
+          <figure id="us-causes" aria-labelledby="us-why"></figure>
+          <p class="sub" id="us-periods"></p>
+        </div>
+        <aside class="detail">
+          <h3 id="us-forms"></h3>
+          <p id="us-notices"></p>
+          <p id="us-limit"></p>
+        </aside>
+      </div>
+      <a id="us-method"></a>
     </section>
     <section>
       <h2 id="yearly"></h2>

@@ -6,6 +6,10 @@
 
 想练习给公司排名和处理缺失结果，可以运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`。[练习题](../src/java/src/test/java/filings/rd/WindowAuditTest.java)使用合成数据。[两地研发研究](rd-markets.zh-CN.md)用 `rd-window` 独立核对分组、中位数和相关系数。
 
+## 为什么补回两条结果，可能只够多判断一对？
+
+运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=PairGapsTest,SubmissionLinksTest test`。从 `oneNewMemberDoesNotNecessarilyGiveANewPair` 跟到 [PairGaps](../src/java/src/main/java/filings/us/PairGaps.java)。先查两家各自的日期和金额，再统计[美股配对](us-pair-gaps.zh-CN.md)。原来的现金流研究仍查到 5 月底。
+
 ## 哪两家公司应该配在一起？
 
 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=ProfitPairsTest test`。四家公司的分数是 0、3、4、7，允许相差三分。先配 3 和 4 就会少一对。单步看[程序怎样保留后面两种最优结果](../src/java/src/main/java/filings/model/ProfitPairs.java)，再只改现金流，对比[配对和胜负指纹](profit-pairs.zh-CN.md)。只有后者可能变化。

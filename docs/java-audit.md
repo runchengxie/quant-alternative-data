@@ -6,6 +6,10 @@ This offline tool verifies CNINFO PDF hashes and extracts US annual facts by ori
 
 To practise ranking firms and handling missing outcomes, run `mvn -B -ntp -f src/java/pom.xml -Dtest=WindowAuditTest test`. The [exercise](../src/java/src/test/java/filings/rd/WindowAuditTest.java) uses synthetic rows. The [two-market study](rd-markets.md) uses `rd-window` to check group assignments, medians and correlations independently.
 
+## Why can two new results settle only one comparison?
+
+Run `mvn -B -ntp -f src/java/pom.xml -Dtest=PairGapsTest,SubmissionLinksTest test`. Trace `oneNewMemberDoesNotNecessarilyGiveANewPair` through [PairGaps](../src/java/src/main/java/filings/us/PairGaps.java). Handle each company's deadline and missing amount separately before counting [US pairs](us-pair-gaps.md). Keep the earlier cash study on its original May window.
+
 ## Which two firms belong together?
 
 Run `mvn -B -ntp -f src/java/pom.xml -Dtest=ProfitPairsTest test`. Four firms have scores 0, 3, 4 and 7, and the allowed gap is three. Starting with 3 and 4 loses a pair. Step through [the two saved suffixes](../src/java/src/main/java/filings/model/ProfitPairs.java), then change only the cash flows. Compare [the pairing and outcome signatures](profit-pairs.md). Only the latter can change.

@@ -2,6 +2,7 @@ package filings.us;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.Month;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.TreeSet;
@@ -27,14 +28,20 @@ final class Statements {
     );
 
     private final Filing report;
+    private final Month through;
     private final EnumMap<Metric,TreeSet<BigDecimal>> values = new EnumMap<>(Metric.class);
 
     Statements(Filing report) {
+        this(report,Month.MAY);
+    }
+
+    Statements(Filing report, Month through) {
         this.report = report;
+        this.through = through;
     }
 
     void add(Metric metric, String start, String end, String filed, String year, String period, BigDecimal value) {
-        if (report == null || !report.xbrl() || !report.inWindow() || !report.form().equals("10-K")) return;
+        if (report == null || !report.xbrl() || !report.inWindow(through) || !report.form().equals("10-K")) return;
         LocalDate date = report.report();
         if (!date.toString().equals(end) || !String.valueOf(date.getYear()).equals(year)
                 || !"FY".equals(period) || !report.filed().toString().equals(filed)) return;

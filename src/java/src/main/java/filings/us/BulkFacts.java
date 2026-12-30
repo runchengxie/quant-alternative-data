@@ -37,8 +37,13 @@ final class BulkFacts implements AutoCloseable {
     }
 
     BulkFacts(Path folder) throws IOException {
+        this(folder,null);
+    }
+
+    BulkFacts(Path folder, String expected) throws IOException {
         var file = folder.resolve("companyfacts.zip");
         var receipt = CompanyFacts.receipt(folder.resolve("companyfacts.meta"), file, URL);
+        if (expected!=null && !expected.equals(receipt.get("sha256"))) throw new IOException("Unexpected Companyfacts snapshot");
         checksum(file, receipt.get("sha256"));
         received = receipt.get("received_at");
         archive = new ZipFile(file.toFile());

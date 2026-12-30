@@ -10,6 +10,19 @@
 #checks tbody tr:first-child {border-bottom:2px solid var(--border)}
 #checks tbody tr:last-child {border-top:2px solid var(--border)}
 #omit {font-size:16px}
+#us-more {border:0;padding:0;text-align:left;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:.25em}
+#us-check .line {align-items:baseline}
+#us-title {margin-bottom:0;scroll-margin-top:2rem}
+#us-check .rank-paper {margin:30px 0 10px}
+#us-causes {margin-top:15px}
+#us-causes .bar {
+  grid-template-columns:minmax(9em,1.45fr) minmax(40px,2fr) 3em;
+  gap:10px;min-height:32px;font:15px/1.4 var(--sans);font-variant-numeric:tabular-nums
+}
+#us-causes .bar i {height:16px}
+#us-causes .bar b {min-width:1px}
+#us-result {max-width:45em}
+#us-clock tbody tr:nth-child(2) th {color:var(--link);font-weight:600}
 .scrub:not(.scenario) {grid-template-columns:auto minmax(0,1fr) 5.5em}
 @media(max-width:940px) {
   section.rank-paper {gap:12px}

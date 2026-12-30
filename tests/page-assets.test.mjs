@@ -13,7 +13,7 @@ const shortlist=['rd-selection-copy','rd-selection-model','rd-selection-chart','
 const koreanForecast=['kr-model','kr-evidence'];
 const editions={
   index:['home','edition',...peers,...shortlist,...koreanForecast],
-  'profit-pairs':['profit-pairs',...peers],
+  'profit-pairs':['profit-pairs',...peers,'us-verification','us-pair-data'],
   'rd-selection':['rd-selection',...shortlist],
   'cash-forecast':['cash-forecast','cash-study','cash-forecast-copy','cash-results','cash-replay','sec-joint-data'],
   'kr-cash':['kr-cash','kr-copy',...koreanForecast,'kr-annual','kr-annual-data'],

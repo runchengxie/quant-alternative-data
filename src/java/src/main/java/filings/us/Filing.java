@@ -2,6 +2,7 @@ package filings.us;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.Month;
 import java.time.ZoneId;
 import java.util.List;
 import org.apache.commons.csv.CSVRecord;
@@ -27,7 +28,13 @@ record Filing(String accession, String form, LocalDate report, LocalDate filed, 
     }
 
     boolean inWindow() {
-        var last = LocalDate.of(report.getYear() + 1, 5, 31);
+        return inWindow(Month.MAY);
+    }
+
+    boolean inWindow(Month through) {
+        if (through!=Month.MAY && through!=Month.AUGUST)
+            throw new IllegalArgumentException("Unexpected original filing window");
+        var last = LocalDate.of(report.getYear() + 1, through, 31);
         var received = accepted.atZone(EASTERN).toLocalDate();
         return filed.isAfter(report) && !filed.isAfter(last)
                 && received.isAfter(report) && !received.isAfter(last);
@@ -36,10 +43,14 @@ record Filing(String accession, String form, LocalDate report, LocalDate filed, 
     record Choice(String status, Filing filing, long amendments) {}
 
     static Choice select(List<Filing> reports) {
-        var amendments = reports.stream().filter(f -> f.inWindow() && f.form.equals("10-K/A")).count();
+        return select(reports, Month.MAY);
+    }
+
+    static Choice select(List<Filing> reports, Month through) {
+        var amendments = reports.stream().filter(f -> f.inWindow(through) && f.form.equals("10-K/A")).count();
         var originals = reports.stream().filter(f -> f.form.equals("10-K")).toList();
         if (originals.isEmpty()) return new Choice("missing", null, amendments);
-        var onTime = originals.stream().filter(Filing::inWindow).toList();
+        var onTime = originals.stream().filter(f -> f.inWindow(through)).toList();
         if (onTime.isEmpty()) return new Choice("outside_window", null, amendments);
         if (onTime.size() > 1) return new Choice("ambiguous", null, amendments);
         var original = onTime.getFirst();
