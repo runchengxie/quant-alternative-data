@@ -1,5 +1,8 @@
 package filings.rd;
 
+import static filings.AuditValues.write;
+import static filings.AuditValues.sealed;
+
 import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonToken;
@@ -13,16 +16,12 @@ import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -39,19 +38,6 @@ public final class SelectionAudit {
             .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION).build();
     private static final Pattern DAY = Pattern.compile(
             "https://static\\.cninfo\\.com\\.cn/finalpage/([0-9-]{10})/[0-9]+\\.(?:pdf|PDF)");
-
-    static byte[] sealed(Path input, String expected, int limit) throws IOException {
-        if (!input.toRealPath().equals(input) || !Files.isRegularFile(input) || Files.size(input)>limit)
-            throw new IllegalArgumentException("Use a canonical input file");
-        byte[] data=Files.readAllBytes(input);
-        try {
-            byte[] digest=MessageDigest.getInstance("SHA-256").digest(data);
-            if (!expected.equals(HexFormat.of().formatHex(digest))) throw new IllegalArgumentException("Changed file");
-        } catch (NoSuchAlgorithmException ex) {
-            throw new IllegalStateException(ex);
-        }
-        return data;
-    }
 
     record Reports(Map<String,String> classes, Set<String> pilot) {
         String category(String symbol,int year) {
@@ -145,29 +131,6 @@ public final class SelectionAudit {
             previous.put(year,LagForecast.examples(formed,paired));
         }
         return annual;
-    }
-
-    private static void write(JsonGenerator g,Object value) throws IOException {
-        switch (value) {
-            case Map<?,?> rows -> {
-                g.writeStartObject();
-                for (var row:rows.entrySet()) {
-                    g.writeFieldName((String)row.getKey());
-                    write(g,row.getValue());
-                }
-                g.writeEndObject();
-            }
-            case List<?> rows -> {
-                g.writeStartArray();
-                for (var row:rows) write(g,row);
-                g.writeEndArray();
-            }
-            case Double d when Double.isFinite(d) -> g.writeNumber(d);
-            case Long n -> g.writeNumber(n);
-            case Integer n -> g.writeNumber(n);
-            case String s -> g.writeString(s);
-            default -> throw new IllegalArgumentException("Unexpected audit value");
-        }
     }
 
     public static int run(String[] args, PrintStream out, PrintStream err) {
