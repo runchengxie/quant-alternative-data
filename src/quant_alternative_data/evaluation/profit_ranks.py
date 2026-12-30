@@ -3,22 +3,18 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 from fractions import Fraction
-from hashlib import sha256
 import json
 from math import floor, fsum, isfinite
 import os
 from pathlib import Path
 
 from ..storage import git_marker
+from .audit_values import canonical, signature
 from . import decade
 from . import profit_inputs as source
 
 MODELS = {"profit":("profit",), "cash":("profit","cash"), "gap":("profit","gap")}
 PRIVATE = ("members","observations","picks")
-
-
-def signature(lines):
-    return sha256("".join(s+"\n" for s in sorted(lines)).encode("utf-8")).hexdigest()
 
 
 def choose(rows, scores):
@@ -133,10 +129,6 @@ def forecast(year, lag, rows, x, history):
         fitted[name] = {code:fsum(weights[k]*v[k] for k in keys) for code,v in x.items()}
         picks[name] = choose(rows,fitted[name])
     return fitted,picks,len(training),max(earlier)
-
-
-def canonical(w):
-    return f"{w.numerator}/{w.denominator}"
 
 
 def year_rows(market, year, rows, x, history):

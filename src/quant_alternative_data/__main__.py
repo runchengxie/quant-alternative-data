@@ -35,6 +35,7 @@ COMMANDS = {
     "kr-cash": "evaluation.kr_cash",
     "profit-ranks": "evaluation.profit_ranks",
     "jp-ledger": "evaluation.jp_ledger",
+    "jp-reviews": "evaluation.jp_reviews",
     "rd-sales": "evaluation.rd_sales",
     "inventory": "evaluation.inventory",
     "inventory-mix": "evaluation.inventory_mix",

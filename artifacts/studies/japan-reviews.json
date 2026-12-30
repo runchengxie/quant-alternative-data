@@ -1,0 +1,17 @@
+{
+  "plan": "a9c5de890f815baae6a62e522c7270bf905da2ffe1e6e29746d98dcda1718c2d",
+  "ties": "03153466c704a209961ddbfbb186071840d34df5c1d987fb8179a16372865e1a",
+  "windows": "44026a6034fb747731f3180d8cb7adc1929c886b8f53cb94f0c163c6d4c849e7",
+  "ambiguity": {
+    "links": 2,
+    "possible": 0,
+    "amendment_changed": 0,
+    "original_changed": 2,
+    "multiple_start": 2,
+    "null_start": 0,
+    "distinct_dates": 2,
+    "other": 0,
+    "parents": 2
+  },
+  "chart": "d3adbf21caba843d5b1a14700168179b8d2edc1b95e123f3273f14528ac366f4"
+}
