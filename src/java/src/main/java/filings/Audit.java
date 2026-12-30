@@ -18,6 +18,7 @@ import filings.exits.NoticeAudit;
 import filings.us.Vintages;
 import filings.model.ProfitRanks;
 import filings.model.ProfitPairs;
+import filings.us.PairGaps;
 import filings.rd.AnnualAudit;
 import filings.rd.SalesAudit;
 import filings.rd.SelectionAudit;
@@ -56,6 +57,7 @@ public final class Audit {
             out.println(CashAccounts.HELP);
             out.println(ProfitRanks.HELP);
             out.println(ProfitPairs.HELP);
+            out.println(PairGaps.HELP);
             out.println(InventoryAudit.HELP);
             out.println(InventoryMix.HELP);
             out.println(CashForecast.HELP);
@@ -81,6 +83,7 @@ public final class Audit {
         if (args.length > 0 && args[0].equals("cn-exits")) return ExitAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("profit-ranks")) return ProfitRanks.run(args, out, err);
         if (args.length > 0 && args[0].equals("profit-pairs")) return ProfitPairs.run(args, out, err);
+        if (args.length > 0 && args[0].equals("us-pair-gaps")) return PairGaps.run(args, out, err);
         if (args.length > 0 && args[0].equals("hk-report-window")) return ReportWindow.run(args, out, err);
         if (args.length > 0 && args[0].equals("inventory-mix")) return InventoryMix.run(args, out, err);
         if (args.length > 0 && args[0].equals("inventory")) return InventoryAudit.run(args, out, err);

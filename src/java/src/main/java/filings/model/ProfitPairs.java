@@ -35,7 +35,7 @@ public final class ProfitPairs {
     record PathNode(Edge edge, PathNode next) {}
     record Solution(int count, long cost, PathNode first) {}
 
-    static long units(double value) {
+    public static long units(double value) {
         // Deliberately use the exact binary input, not a decimal round trip.
         long x = new BigDecimal(value).movePointRight(6).setScale(0, RoundingMode.HALF_EVEN).longValueExact();
         if (x < -1_000_000_000_000_000L || x > 1_000_000_000_000_000L)
@@ -83,10 +83,41 @@ public final class ProfitPairs {
         vector.set(index, vector.get(index)+1);
     }
 
+    static Map<String,List<Point>> groups(List<Firm> eligible) {
+        return eligible.stream().collect(Collectors.groupingBy(Firm::industry,
+                Collectors.mapping(f -> new Point(f.code(),units(f.profit())),Collectors.toList())));
+    }
+
+    /** Primary comparison only. Current inputs determine both members and their order. */
+    public record Side(String cik, Long expected) {}
+    public record Pair(int year, Side cash, Side peer) {}
+
+    private static Side side(Firm f) {
+        return new Side(f.code(),f.future()==null ? null : units(f.future()));
+    }
+
+    public static List<Pair> usPairs(Path input) throws IOException {
+        var data = AuditValues.sealed(input,INPUT,20_000_000);
+        var book = ProfitRanks.read(new StringReader(new String(data,StandardCharsets.UTF_8))).get("US");
+        var result = new ArrayList<Pair>();
+        for (int year=2019; year<=2024; year++) {
+            var firms = book.get(year);
+            var eligible = ProfitRanks.peers(List.copyOf(firms.values()));
+            for (var group:groups(eligible).values()) {
+                for (var edge:select(group,PP)) {
+                    if (edge.lower().profit()==edge.higher().profit()) continue;
+                    var a=firms.get(edge.lower().code());
+                    var b=firms.get(edge.higher().code());
+                    if (units(a.cash())-units(b.cash())>=5*PP) result.add(new Pair(year,side(a),side(b)));
+                }
+            }
+        }
+        return List.copyOf(result);
+    }
+
     static Map<String,Object> annual(int year, Map<String,Firm> firms) {
         var eligible = ProfitRanks.peers(List.copyOf(firms.values()));
-        var groups = eligible.stream().collect(Collectors.groupingBy(Firm::industry,
-                Collectors.mapping(f -> new Point(f.code(),units(f.profit())),Collectors.toList())));
+        var groups = groups(eligible);
         var fixed = new LinkedHashMap<Integer,List<Edge>>();
         for (int cap:CAPS) {
             var matches = new ArrayList<Edge>();

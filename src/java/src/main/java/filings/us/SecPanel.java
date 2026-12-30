@@ -23,10 +23,16 @@ final class SecPanel {
                        Statements values, String acquired) {}
 
     static Map<String, Issuer> read(Path index) throws IOException {
+        try (var reader = Files.newBufferedReader(index)) {
+            return readIndex(reader);
+        }
+    }
+
+    static Map<String, Issuer> readIndex(java.io.Reader reader) throws IOException {
         var issuers = new TreeMap<String, Issuer>();
         var format = CSVFormat.RFC4180.builder().setHeader().setSkipHeaderRecord(true)
                 .setDuplicateHeaderMode(DuplicateHeaderMode.DISALLOW).get();
-        try (var reader = Files.newBufferedReader(index); var rows = format.parse(reader)) {
+        try (var rows = format.parse(reader)) {
             for (var row : rows) {
                 String cik = row.get("cik"), sector = row.get("sic"), audit = row.get("audit");
                 if (!row.isConsistent() || !cik.matches("[0-9]{10}") || cik.equals("0000000000")

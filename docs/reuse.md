@@ -6,6 +6,10 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 30 December 2026
 
+### Missing US peer results
+
+For the [May and August checks](us-pair-gaps.md) we rechecked the [SEC bulk format](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), [EdgarTools](https://github.com/dgunning/edgartools) and [Arelle](https://github.com/Arelle/Arelle). The comparison below still applies. Keep the local Java archive readers and reuse the MIT EdgarTools 6.7.0 Companyfacts parser independently on the same two archives. Both runs for 3,236 company-years agreed on the six annual ledgers. The filing and acceptance dates must be checked separately. Neither parser can identify successor companies or affected securities from notice counts. Reserve Arelle (Apache-2.0, release 2.49.0 dated 17 December) for original filing contexts. No additional download or dependency.
+
 ### Close earnings pairs
 
 For [industry peers](profit-pairs.md), keep the existing private profit-rank inputs, sample filters and CSV parser. Reuse the shared audit, playback and table modules. [NetworkX 3.7](https://networkx.org/documentation/stable/release/release_3.7.html) ([BSD-3-Clause](https://github.com/networkx/networkx/blob/main/LICENSE.txt)) supplies a [minimum-weight maximum-cardinality matcher](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.matching.min_weight_matching.html). Use it as an optional [independent reference](../tests/profit_pair_reference.py). All 1,200 synthetic integer graphs gave identical counts and costs. Tie order needs the separate exhaustive test.

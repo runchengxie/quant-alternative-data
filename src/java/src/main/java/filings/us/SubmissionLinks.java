@@ -36,7 +36,7 @@ public final class SubmissionLinks {
         private SubmissionProblem(String message) { super(message); }
     }
     private static final String BULK = "a3f5e97bb05caab17a1c88096d2521495ad611174edcb1ae7a42cc9d0b8cb39d";
-    private static final String INDEX = "c8f7c463492cb4394c184a32946607f8d5dc5238e8aa1bdae84cab083a0b5c67";
+    static final String INDEX = "c8f7c463492cb4394c184a32946607f8d5dc5238e8aa1bdae84cab083a0b5c67";
     private static final String ASSETS = "5c423da8046ee04041688ae3322117b0bc898ebcbc48257934a88fa53181e0d7";
     private static final String PLACEHOLDER = "34ce53d7a045adf69febfc1b1e864ca1fb0733b7230d35ef84c5f310f77d46fd";
     private static final String URL = "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip";
@@ -239,16 +239,58 @@ public final class SubmissionLinks {
         return result;
     }
 
-    public static Result read(Path folder,Path index,Path coverage,Path stop) throws IOException {
-        var candidates=anchors(index,INDEX,"form","10-K");
-        var assets=anchors(coverage,ASSETS,"state","matched");
-        var targets=new HashSet<>(candidates.keySet());
-        targets.addAll(assets.keySet());
+    static Path verified(Path folder) throws IOException {
         if (!folder.toRealPath().equals(folder)) throw new SubmissionProblem("Expected a canonical folder");
         var file=folder.resolve("submissions.zip");
         if (!BULK.equals(CompanyFacts.receipt(folder.resolve("submissions.meta"),file,URL).get("sha256")))
             throw new SubmissionProblem("Unexpected SEC snapshot");
         BulkFacts.checksum(file,BULK);
+        return file;
+    }
+
+    /** Read every retained page for the selected CIKs, even an unlisted older page. */
+    static Map<String,Map<String,Release>> histories(ZipFile file, Set<String> wanted, Set<String> forms,
+                                                     Path stop) throws IOException {
+        var result = new HashMap<String,Map<String,Release>>();
+        var owners = new HashSet<String>();
+        var seen = new HashSet<String>();
+        var expected = new HashSet<String>();
+        for (var entries=file.entries(); entries.hasMoreElements();) {
+            var entry=entries.nextElement();
+            var name=entry.getName();
+            var owner=NAME.matcher(name);
+            if (!owner.matches() || !wanted.contains(owner.group(1))) continue;
+            if (Files.exists(stop)) throw new SubmissionProblem("Stopped by operator");
+            if (!seen.add(name) || entry.getSize()<1 || entry.getSize()>64L*1024*1024)
+                throw new SubmissionProblem("Invalid selected history");
+            var cik=owner.group(1);
+            var history=owner.group(2)!=null;
+            if (!history) owners.add(cik);
+            var doc=new Document(cik,history);
+            try (var in=file.getInputStream(entry); var p=CompanyFacts.JSON.createParser(in)) {
+                doc.read(p,expected);
+            }
+            var keys=doc.columns.get("accessionNumber");
+            var rows=result.computeIfAbsent(cik,k->new HashMap<>());
+            for (int i=0;i<keys.size();i++) {
+                var value=doc.at(i);
+                if (!forms.contains(value.form())) continue;
+                var prior=rows.putIfAbsent(keys.get(i),value);
+                if (prior!=null && !prior.equals(value))
+                    throw new SubmissionProblem("Conflicting history for a selected company");
+            }
+        }
+        if (!owners.equals(wanted) || !seen.containsAll(expected))
+            throw new SubmissionProblem("Incomplete selected histories");
+        return result;
+    }
+
+    public static Result read(Path folder,Path index,Path coverage,Path stop) throws IOException {
+        var candidates=anchors(index,INDEX,"form","10-K");
+        var assets=anchors(coverage,ASSETS,"state","matched");
+        var targets=new HashSet<>(candidates.keySet());
+        targets.addAll(assets.keySet());
+        var file=verified(folder);
         try (var archive=new ZipFile(file.toFile())) {
             var found=scan(archive,targets,stop);
             return new Result(found.counts(),clocks(found,candidates));

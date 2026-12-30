@@ -58,6 +58,31 @@ class SubmissionLinksTest {
         }
     }
 
+    @Test void matchedHistoryUsesAllSelectedPagesAndHonorsStop(@TempDir Path dir) throws Exception {
+        var name="CIK"+B+".json";
+        var stop=dir.resolve("STOP");
+        try (var file=input(dir.resolve("years.zip"),Map.of(name,MAIN.replace("\"1\"","\"2\""),
+                OLD,RECENT.replace(X,"0000000003-17-000002")))) {
+            var rows=SubmissionLinks.histories(file,Set.of(B),PairFilings.FORMS,stop);
+            assertEquals(2,rows.get(B).size());
+            assertThrows(IOException.class,()->SubmissionLinks.histories(file,Set.of(A),PairFilings.FORMS,stop));
+            Files.createFile(stop);
+            assertThrows(IOException.class,()->SubmissionLinks.histories(file,Set.of(B),PairFilings.FORMS,stop));
+        }
+    }
+
+    @Test void matchedHistoryRejectsMissingPagesAndChangingDates(@TempDir Path dir) throws Exception {
+        var name="CIK"+B+".json";
+        var stop=dir.resolve("STOP");
+        try (var file=input(dir.resolve("missing.zip"),Map.of(name,OTHER))) {
+            assertThrows(IOException.class,()->SubmissionLinks.histories(file,Set.of(B),PairFilings.FORMS,stop));
+        }
+        var other=MAIN.replace("\"1\"","\"2\"");
+        try (var file=input(dir.resolve("conflicting.zip"),Map.of(name,other,OLD,RECENT.replace("05-31","06-01")))) {
+            assertThrows(IOException.class,()->SubmissionLinks.histories(file,Set.of(B),PairFilings.FORMS,stop));
+        }
+    }
+
     @Test void doNotUseASecondFilerWithConflictingClock(@TempDir Path dir) throws Exception {
         try (var file=input(dir.resolve("a.zip"), Map.of("CIK"+A+".json", MAIN,
                 "CIK"+B+".json",OTHER, OLD,RECENT.replace("02:00","05:00")))) {

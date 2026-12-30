@@ -102,11 +102,23 @@ def decisions(cap, left, right):
         yield "large"
 
 
-def annual(year, firms):
+def groups(firms):
     by_sector = defaultdict(list)
     for code, f in firms.items():
         by_sector[f.sector].append((f.profit, code))
-    eligible = [g for g in by_sector.values() if len(g) >= 5]
+    return [g for g in by_sector.values() if len(g) >= 5]
+
+
+def main_pairs(firms):
+    """Fixed pairs in the primary contest, higher cash first."""
+    for group in groups(firms):
+        for a,b in match(group, PP):
+            if "main" in decisions(PP, firms[a], firms[b]):
+                yield a,b
+
+
+def annual(year, firms):
+    eligible = groups(firms)
     fixed = {cap:[edge for g in eligible for edge in match(g, cap)] for cap in CAPS}
     rows = {rule:list(EMPTY) for rule in RULES}
     sectors = defaultdict(lambda: list(EMPTY))

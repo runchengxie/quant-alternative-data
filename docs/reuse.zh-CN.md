@@ -6,6 +6,10 @@
 
 ## 2026 年 12 月 30 日
 
+### 美股配对缺结果
+
+为[核对 5 月和 8 月的差别](us-pair-gaps.zh-CN.md)，复查了[美国证监会的归档格式](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)、[EdgarTools](https://github.com/dgunning/edgartools) 和 [Arelle](https://github.com/Arelle/Arelle)。沿用下文评估。保留本地 Java 归档读取程序，另用 MIT 许可的 EdgarTools 6.7.0 独立读取同一批 Companyfacts。两轮都核对了 3,236 条公司年度记录，六年明细指纹一致。申报日和受理日须分别核实。两套程序都无法根据通知数量判断公司继承关系和涉及的具体证券。Arelle（Apache-2.0，12 月 17 日发布 2.49.0）留给原始报表上下文复核。本次没新增下载或依赖。
+
 ### 盈利相近的同行
 
 [同行配对](profit-pairs.zh-CN.md)沿用行业排名的私有输入、筛选条件和 CSV 读取程序，复用已有的复核、播放和表格组件。[NetworkX 3.7](https://networkx.org/documentation/stable/release/release_3.7.html)（[BSD 三条款](https://github.com/networkx/networkx/blob/main/LICENSE.txt)）提供[先最大化配对数、再最小化总距离的算法](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.matching.min_weight_matching.html)，用作[独立对照](../tests/profit_pair_reference.py)。1,200 组合成整数输入的配对数量和距离总和都一致。并列时的顺序另用小样本穷举检查。

@@ -30,6 +30,8 @@
 
 首页、盈利配对、现金流预测、韩国盈利预测、研发筛选和选股两页、日本研究两页需要同一版目录和相关脚本。修改后在仓库根目录运行 `node tests/page-assets.test.mjs --write`，核对 HTML 差异。不带参数运行 `node tests/page-assets.test.mjs` 只做检查。导入映射放在第一个模块前，给入口脚本和相关样式表单独加版本号。首页也会读韩国预测脚本。浏览器重新加载前仍可能显示旧网页。复查时让浏览器保留旧脚本，打开新网页，核对目录、研究方法和相关专题链接。
 
+查看[美股时间表](profit-pairs.html?market=US&year=2022#zh)，两次分别查全 234 和 240 对。切到六年合计，检查缺失的 358 条里有 257 条查到通知，能打开[核对条件](us-pair-gaps.zh-CN.md)。换市场后用美股入口跳转，焦点应回到这个小节标题。
+
 [本期首页](index.html?pairYear=2024#zh)按市场打开[盈利配对](profit-pairs.html#zh)。选美股，改变缺失假设再刷新。运行 `node tests/profit-pairs.test.mjs` 检查逐年和六年平均的分母。见[配对和边界](profit-pairs.zh-CN.md)。
 
 [研发表头封面](index.html?listYear=2024&listRule=original#zh)展示[表头如何改变名单](rd-selection.html#zh)。检查沪深名额、更换数量、[上期盈利封面](index.html?story=ranks#zh)、语言和年份切换。运行 `node tests/rd-selection.test.mjs` 核对[固定的收入预测](rd-selection.zh-CN.md)。

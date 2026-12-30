@@ -49,8 +49,8 @@ def facts_for_year(facts, year, filing, by_tag=BY_TAG):
         key.upper() for key, v in found.items() if len(v) > 1}
 
 
-def original(rows, year):
-    cutoff = date(year+1, 5, 31)
+def original(rows, year, *, through_august=False):
+    cutoff = date(year+1, 8 if through_august else 5, 31)
 
     def available(row):
         accepted = datetime.fromisoformat(row["accepted"])
@@ -79,7 +79,7 @@ def read_company(folder, cik, by_tag=BY_TAG):
     return parse_facts(raw, cik, by_tag), meta["received_at"]
 
 
-def parse_facts(raw, cik, by_tag, *, allow_no_gaap=False):
+def parse_facts(raw, cik, by_tag, *, allow_no_gaap=False, through_august=False):
     data = json.loads(raw)
     if normalize_cik(data["cik"]) != cik:
         raise ValueError("Wrong Companyfacts CIK")
@@ -93,7 +93,8 @@ def parse_facts(raw, cik, by_tag, *, allow_no_gaap=False):
         raise ValueError("Could not parse Companyfacts")
     # Group once per company. The per-year filing window is enforced separately.
     by_accession = defaultdict(list)
-    for f in facts.query().by_form_type("10-K").as_of(date(2026, 5, 31)).execute():
+    cutoff = date(2026, 8 if through_august else 5, 31)
+    for f in facts.query().by_form_type("10-K").as_of(cutoff).execute():
         if f.concept in by_tag:
             by_accession[f.accession].append(f)
     return by_accession

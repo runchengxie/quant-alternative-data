@@ -36,6 +36,7 @@ COMMANDS = {
     "kr-annual": "evaluation.kr_annual",
     "profit-ranks": "evaluation.profit_ranks",
     "profit-pairs": "evaluation.profit_pairs",
+    "us-pair-gaps": "evaluation.us_pair_gaps",
     "jp-ledger": "evaluation.jp_ledger",
     "jp-reviews": "evaluation.jp_reviews",
     "rd-sales": "evaluation.rd_sales",
