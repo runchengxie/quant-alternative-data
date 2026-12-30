@@ -43,6 +43,7 @@ COMMANDS = {
     "rd-annual": "evaluation.rd_annual",
     "rd-cases": "evaluation.rd_cases",
     "rd-coverage": "evaluation.rd_archive",
+    "rd-pages": "evaluation.rd_pages",
     "exit-evidence": "evaluation.exit_evidence",
     "decade-report": "evaluation.decade_report",
     "decade-sensitivity": "evaluation.decade_sensitivity",
