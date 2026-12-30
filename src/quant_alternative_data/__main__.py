@@ -36,6 +36,7 @@ COMMANDS = {
     "profit-ranks": "evaluation.profit_ranks",
     "jp-ledger": "evaluation.jp_ledger",
     "rd-sales": "evaluation.rd_sales",
+    "rd-selection": "evaluation.rd_selection",
     "inventory": "evaluation.inventory",
     "inventory-mix": "evaluation.inventory_mix",
     "annual-evidence": "evaluation.annual_evidence",

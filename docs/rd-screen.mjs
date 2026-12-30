@@ -145,7 +145,7 @@ function render(){
   write('detail-link',t.detail+' ↗');
   $('investment').href=topic('rd',lang).href;
   write('investment',t.follow+' →');
-  document.querySelector('.pages').replaceChildren(...['profitRanks','gross','discussion','coverage','japan','overview'].map(key=>{
+  document.querySelector('.pages').replaceChildren(...['selection','profitRanks','gross','discussion','coverage','japan','overview'].map(key=>{
     const entry=topic(key,lang);
     return Object.assign(el('a',entry.name),{href:entry.href});
   }));
