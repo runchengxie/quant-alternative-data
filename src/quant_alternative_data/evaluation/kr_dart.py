@@ -81,7 +81,7 @@ def money(cell):
     return None
 
 
-def entries(stream, year, kind):
+def entries(stream, year, kind, *, labels=None, include_early=False):
     field, tag, _ = TAGS[kind]
     tags = (b"ifrs_"+tag, b"ifrs-full_"+tag)
     header = [v.strip() for v in stream.readline().rstrip(b"\r\n").split(b"\t")]
@@ -105,7 +105,15 @@ def entries(stream, year, kind):
             raise ValueError("Annual row differs from header")
         if row[9] != b"KRW" or not re.fullmatch(rb"\[[0-9A-Z]{6}\]", row[1]):
             continue
-        implicit = year >= 2023 and row[8] == b"null"
+        # Count the type field before any exclusion by type or closing date.
+        if labels is not None:
+            if row[8] in REPORT:
+                labels["english" if row[8] == REPORT[0] else "korean"] += 1
+            elif row[8] == b"null":
+                labels["literal"] += 1
+            else:
+                labels["other" if row[8].strip() else "blank"] += 1
+        implicit = (include_early or year >= 2023) and row[8] == b"null"
         if not implicit and row[8] not in REPORT:
             continue
         end = date.fromisoformat(row[7].decode("ascii"))
@@ -118,7 +126,7 @@ def entries(stream, year, kind):
                    field, money(row[current]), money(row[prior]), implicit)
 
 
-def facts(blob, year, kind):
+def facts(blob, year, kind, *, labels=None, include_early=False):
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         files = z.infolist()
         if (not files or len(files)>100 or len(set(z.namelist())) != len(files)
@@ -138,7 +146,7 @@ def facts(blob, year, kind):
                     or name.split("_")[2] not in TAGS[kind][2]):
                 raise ValueError("Unexpected annual statement label")
             with z.open(info) as member:
-                yield from entries(member, year, kind)
+                yield from entries(member, year, kind, labels=labels, include_early=include_early)
             selected += 1
         if kind != "CE" and not selected:
             raise ValueError("No consolidated statement")
@@ -183,27 +191,44 @@ def broad(rows):
             if all(len(fields[k])==1 for k in KIND) and next(iter(fields["assets"]))>0}
 
 
-def extract(root, manifest, expected):
+def annual_rows(root, manifest, expected, *, stop=None, include_early=False):
+    """Stream the complete archive in year groups. Receipt and member checks apply to both studies."""
     inputs = json.loads(frozen(manifest, 65536, expected))
-    seen, annual, wide, coverage = set(), {}, {}, {}
+    seen = set()
     for year in YEARS:
-        items = defaultdict(list)
         current = []
+        labels = Counter()
         for name in sorted(inputs):
             if not name.startswith(str(year)+"_"):
                 continue
+            if stop is not None and stop.exists():
+                raise InterruptedError("Stopped by operator")
             y, kind, blob = archive(root,name,inputs[name])
             if y!=year or (y,kind) in seen:
                 raise ValueError("Repeated or misplaced archive")
             seen.add((y,kind))
-            for row in facts(blob, year, kind):
-                items[row.code].append(row)
-                current.append(row)
+            current.extend(facts(blob, year, kind, labels=labels, include_early=include_early))
         if not all((year,k) in seen for k in (*TAGS,"CE")):
             raise ValueError("Missing annual archive")
+        yield year, current, labels
+    if len(inputs)!=len(seen):
+        raise ValueError("Unexpected archive")
+
+
+def by_code(rows):
+    items = defaultdict(list)
+    for row in rows:
+        items[row.code].append(row)
+    return dict(sorted(items.items()))
+
+
+def extract(root, manifest, expected):
+    annual, wide, coverage = {}, {}, {}
+    for year,current,_ in annual_rows(root,manifest,expected):
+        items = by_code(current)
         broad_year = broad(current)
         wide.update(broad_year)
-        annual[year] = {code:combine(rows) for code,rows in sorted(items.items())}
+        annual[year] = {code:combine(rows) for code,rows in items.items()}
         counts = Counter(a.status for a in annual[year].values())
         eligible = [a for a in annual[year].values() if a.status=="ok"]
         coverage[year] = dict(records=len(items), broad=len(broad_year), status=dict(sorted(counts.items())),
@@ -211,6 +236,4 @@ def extract(root, manifest, expected):
         for code, r in annual[year].items():
             if r.status == "ok" and wide.get((code,f"{year}-12-31")) != (r.assets,r.profit,r.cash):
                 raise ValueError("Listed issuer missing in the broad ledger")
-    if len(inputs)!=len(seen):
-        raise ValueError("Unexpected archive")
     return annual, coverage, wide

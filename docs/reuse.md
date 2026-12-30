@@ -6,6 +6,12 @@ Check local owners and upstream options at intake, new research stages, signific
 
 ## 30 December 2026
 
+### Korean annual labels
+
+The [English batch files](https://engopendart.fss.or.kr/disclosureinfo/fnltt/dwld/main.do) can change after corrections. The [API guide](https://engopendart.fss.or.kr/guide/detail.do?apiGrpCd=DE003&apiId=AE00034) distinguishes annual code 11011 from quarterly reports. That code cannot be filled in from a file name. Keep the 29 December client review. [opendart-reader](https://github.com/aaron-jang/opendart-reader) (MIT, 32 commits) targets API calls. [DartLab](https://github.com/eddmpython/dartlab) (Apache-2.0, 7,795 commits at review) aligns accounts and topics across years and markets. Revisit it for broader comparisons.
+
+For [this test](kr-annual.md) we need exact duplicates, the original label token and missing amounts before aligning accounts. Use the pinned exports with Python's ZIP reader and an independent Java 21 ZIP stream. Reuse Jackson, the existing Korean models and common membership digests. Both readers agree on the same 40 files. No new downloads or dependencies.
+
 ### Shared US annual filings
 
 [Barth, Cram and Nelson (2001)](https://www.gsb.stanford.edu/faculty-research/publications/accruals-prediction-future-cash-flows) examine a broader set of accruals. Our [comparison](sec-joint.md) changes which companies train and test the same three working capital inputs. The [SEC guide, November 2026, p. 130](https://www.sec.gov/files/edgar/filer-information/specifications/xbrl-guide-2026-11-20.pdf#page=130) describes entity dimensions. The [financial statement data sets](https://www.sec.gov/data/financial-statements/aqfs.pdf#page=6) can truncate the list of additional registrants. Keep the full submissions archive and both dates for each filing. It covers the original study numbers without a new download.

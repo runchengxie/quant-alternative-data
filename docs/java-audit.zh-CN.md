@@ -30,6 +30,10 @@
 
 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=ProfitRanksTest test`。从[并列入选和次年结果缺失的例子](../src/java/src/test/java/filings/model/ProfitRanksTest.java)开始。在 [ProfitRanks](../src/java/src/main/java/filings/model/ProfitRanks.java) 里跟着分数权重往下读，看看 `extreme` 每一步有哪些选择。对同一批排名，比较动态规划和[逐对计算](profit-ranks.zh-CN.md)的结果。
 
+## 哪一行能确认这是年报金额？
+
+运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=KoreaAnnualTest test`。先看[第四季度压缩包](../src/java/src/main/java/filings/kr/DartArchive.java)，再看[科目读取](../src/java/src/main/java/filings/kr/DartRows.java)和[同年同公司核对](../src/java/src/main/java/filings/kr/DartYear.java)。[例子](../src/java/src/test/java/filings/kr/KoreaAnnualTest.java)里有一次重复值相同，有一次不同。先筛类型再合并金额。现金流缺失时，仍可用合格的利润和资产核对上一年预测。见[档案复算](kr-annual.zh-CN.md)。
+
 ## 公司第二年改了名，第一年的预测会变吗？
 
 运行 `mvn -B -ntp -f src/java/pom.xml -Dtest=KoreaCashTest test`。从[模拟年报](../src/java/src/test/java/filings/kr/KoreaCashTest.java)入手，跟着 [KoreaCash](../src/java/src/main/java/filings/kr/KoreaCash.java) 筛选同行、计算并列名次，再逐年训练。有一道题把次年的公司名改了。第一年的名单没变，要求同名能给 39 家评分，只要求同代码能给 40 家评分。另一道题让往年的利润全都一样。即使最后一年的排名相关系数是 1，模型从以前的数据里也学不到这层关系。有本地档案可按[离线步骤](kr-cash.zh-CN.md)复算。

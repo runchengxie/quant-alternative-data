@@ -8,10 +8,13 @@ const read=name=>readFileSync(new URL('../docs/'+name,import.meta.url),'utf8');
 const version=name=>name+'?v='+createHash('sha256').update(read(name)).digest('hex').slice(0,12);
 
 const shortlist=['rd-selection-copy','rd-selection-model','rd-selection-chart','rd-selection-data'];
+// edition.mjs also reads the original Korean forecast for the home page.
+const koreanForecast=['kr-model','kr-evidence'];
 const editions={
-  index:['home','edition',...shortlist],
+  index:['home','edition',...shortlist,...koreanForecast],
   'rd-selection':['rd-selection',...shortlist],
   'cash-forecast':['cash-forecast','cash-study','cash-forecast-copy','cash-results','cash-replay','sec-joint-data'],
+  'kr-cash':['kr-cash','kr-copy',...koreanForecast,'kr-annual','kr-annual-data'],
   'rd-screen':['rd-screen','rd-screen-copy','rd-screen-data','rd-pages-data','rd-screen-model'],
   'jp-reviews':['jp-reviews','jp-reviews-copy','jp-reviews-model','jp-reviews-data'],
   'jp-ledger':['jp-ledger','jp-copy','jp-evidence','jp-model']

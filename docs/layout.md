@@ -28,11 +28,13 @@ In the [US cash study](cash-forecast.html?market=US&sample=additional&joint=date
 
 Open the [Japanese review list](jp-reviews.html?year=2023#en). Check the 201 places among 272 reports and the distribution of possible draws. Change the last training year and compare [the five rules](jp-reviews.md).
 
-For the home page, the cash forecast, both R&D selection pages and both Japanese studies, keep the catalog and related modules on the same release. After edits run `node tests/page-assets.test.mjs --write` from the root and review the HTML diff. Run `node tests/page-assets.test.mjs` without the flag for a read-only check. Each import map precedes the first module. Version entry scripts and the cash forecast stylesheet separately. A browser can still use an old HTML page until it reloads. Check that a fresh page with old unversioned modules in cache shows the directory, method links and related pages.
+For the home page, the cash forecast, Korean earnings, both R&D selection pages and both Japanese studies, keep the catalog and related modules on the same release. After edits run `node tests/page-assets.test.mjs --write` from the root and review the HTML diff. Run `node tests/page-assets.test.mjs` without the flag for a read-only check. Each import map precedes the first module. Version page scripts and their stylesheets separately. The home page also reads the Korean forecast modules. A browser can still use an old HTML page until it reloads. Check that a fresh page with old unversioned modules in cache shows the directory, method links and related pages.
 
 The [current cover](index.html?listYear=2024&listRule=original#en) illustrates [how headings affect the list](rd-selection.html#en). Check the exchange counts, switches, [earlier earnings cover](index.html?story=ranks#en), language and year controls. Use `node tests/rd-selection.test.mjs` for the [fixed sales forecasts](rd-selection.md).
 
 The [earnings cover](index.html?rankMarket=CN&rankYear=2024#en) links to the [earnings selection test](profit-ranks.html#en). Check yearly and mean links, ties and the missing-outcome scenario with `node --test --test-isolation=none tests/profit-ranks.test.mjs`. The [gross profit cover](index.html?story=gross#en) keeps its test and sample controls. See the [replay](profit-ranks.md).
+
+Use the keyboard to [change the annual rule](kr-cash.html?view=labels&year=2022#en). Press Space on the last choice. Focus stays there and the six-year count becomes 8,610. Return to the middle choice and confirm 1,609 eligible firms and zero scores in 2022. Missing errors show a dash. Run `node tests/kr-annual.test.mjs` for the [annual label comparison](kr-annual.md).
 
 Open [Korean earnings](kr-cash.html#en), play the years and switch between name and code matching. See [the archive check](kr-cash.md). Run `node tests/kr-cash.test.mjs` for the aggregate fingerprint, matched totals and missing-outcome limits.
 

@@ -4,11 +4,13 @@ import {topic} from './library.mjs';
 import {el,choices} from './growth-plot.mjs';
 import {copy} from './kr-copy.mjs';
 import {korea} from './kr-evidence.mjs';
+import {screens,fields,selectedRule,outcomes,support} from './kr-annual.mjs';
 import {modes,view,sync,sample,forecasts,periods,years,summary,mean,bands,absence} from './kr-model.mjs';
 
 const $=id=>document.getElementById(id);
 const write=(id,value)=>{$(id).textContent=value};
 const state=view(new URLSearchParams(location.search));
+let rule=selectedRule(new URLSearchParams(location.search));
 let t,lang,locale;
 const count=n=>n.toLocaleString(locale);
 const fmt=(n,places=3)=>n.toLocaleString(locale,{minimumFractionDigits:places,maximumFractionDigits:places}).replace('-','−');
@@ -59,7 +61,59 @@ function correlation(rows) {
 function remember(){
   const url=new URL(location.href);
   sync(url.searchParams,state);
+  if(rule==='strict')url.searchParams.delete('labels');else url.searchParams.set('labels',rule);
   history.replaceState(null,'',url);
+}
+
+function panels(){
+  const year=state.year??2022;
+  const clock=$('label-cells');
+  for(const [i,button] of [...$('label-bars').children].entries())
+    button.setAttribute('aria-pressed',String(periods[i]===state.year));
+  write('label-clock',t.labelClock(year,year+1));
+  clock.replaceChildren(el('span'),el('b',year),el('b',year+1));
+  fields.forEach((field,i)=>{
+    clock.append(el('strong',t.labelFields[i]));
+    for(const y of [year,year+1]){
+      const status=support(y,field);
+      clock.append(el('span',t.evidence[status],'evidence-'+status));
+    }
+  });
+  write('label-story',year<2021?t.early:year===2021?t.added:year===2022?t.turn:t.later);
+}
+
+function annualChart(){
+  const rows=outcomes(rule),avg=rows.at(-1);
+  write('label-rule',t.definitions[rule]);
+  write('label-key',t.labelKey(avg.tests,fmt(avg.gain,4)));
+  $('label-header').replaceChildren(...t.labelHead.map(s=>el('span',s)));
+  const bars=$('label-bars');
+  bars.setAttribute('aria-label',t.labelHead.at(-1));
+  bars.replaceChildren(...rows.map(r=>{
+    const score=r.gain===null?'—':fmt(r.gain,4);
+    const b=el('button');
+    b.type='button';
+    b.setAttribute('aria-label',[r.year===null?t.labelOverall:label(r.year),t.labelHead[1],count(r.formed),t.labelHead[2],count(r.scored),
+      r.gain===null?t.labelUnavailable:t.labelHead[3]+' '+score].join(' · '));
+    b.append(el('strong',r.year??t.labelOverall),el('span',count(r.formed)),el('span',count(r.scored)));
+    const line=el('span',undefined,'label-track');
+    if(r.gain!==null){
+      const fill=el('i');
+      fill.style.width=100*r.gain/.8+'%';
+      line.append(fill);
+    }else line.classList.add('unavailable');
+    b.append(line,el('span',score));
+    b.onclick=()=>timer.seek(r.year);
+    return b;
+  }));
+  $('label-options').replaceChildren(choices(screens.map(k=>[k,t.policies[k]]),rule,t.labelMode,k=>{
+    timer.pause();
+    rule=k;
+    remember();
+    annualChart();
+    panels();
+    $('label-options').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  }));
 }
 
 function update() {
@@ -79,6 +133,7 @@ function update() {
   table('bounds',t.bounds,range.map(({low,high,gain},i)=>[t.pairs[i],signed(gain),signed(low),signed(high)]));
   write('why',(range[0].low<0?t.vulnerable:t.robust)+' '+(range[1].low>0?t.direct:t.fragility)+' '+(range[2].low>0?t.relative:t.crossed));
   write('versions',label(r.year)+' · '+t.versions(...[r.same,r.different,r.missing].map(count)));
+  panels();
 }
 
 const timer=player({
@@ -97,6 +152,18 @@ function render(){
   renderAppearance(lang);
   write('switch',lang==='zh'?'English':'中文');
   $('switch').onclick=()=>{location.hash=lang==='zh'?'en':'zh'};
+  write('to-labels',t.toLabels);
+  $('to-labels').onclick=()=>{
+    timer.pause();
+    $('label-title').focus({preventScroll:true});
+    $('label-title').scrollIntoView({block:'start'});
+  };
+  write('label-title',t.labelTitle);
+  write('label-intro',t.labelIntro);
+  write('label-legend',t.labelLegend);
+  write('label-method',t.labelMethod);
+  $('label-method').href=topic('koreaAnnualMethods',lang).href;
+  annualChart();
   for(const id of ['rubric','title','mode','chart','unit','read','context','stress','condition','rangeTitle','post',
     'changes','check','noRevision','mechanism','panel','coverage','expand','note','caution'])write(id,t[id]);
   $('match').replaceChildren(choices(modes.map(k=>[k,t[k]]),state.match,t.mode,match=>{
@@ -129,3 +196,5 @@ window.addEventListener('hashchange',render);
 window.addEventListener('pagehide',timer.pause);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)timer.pause()});
 render();
+if(new URLSearchParams(location.search).get('view')==='labels')
+  requestAnimationFrame(()=>$('label-title').scrollIntoView({block:'start'}));

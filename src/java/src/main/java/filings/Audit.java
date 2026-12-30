@@ -7,6 +7,7 @@ import filings.cash.CashForecast;
 import filings.cash.JointReports;
 import filings.cash.CashPrices;
 import filings.kr.KoreaCash;
+import filings.kr.KoreaAnnual;
 import filings.jp.JapanWindow;
 import filings.jp.JapanReviews;
 import filings.jp.JapanStatements;
@@ -59,6 +60,7 @@ public final class Audit {
             out.println(JointReports.HELP);
             out.println(CashPrices.HELP);
             out.println(KoreaCash.HELP);
+            out.println(KoreaAnnual.HELP);
             out.println(JapanWindow.HELP);
             out.println(JapanReviews.HELP);
             out.println(JapanStatements.HELP);
@@ -81,6 +83,7 @@ public final class Audit {
         if (args.length > 0 && args[0].equals("inventory")) return InventoryAudit.run(args, out, err);
         if (args.length > 0 && args[0].equals("cash-prices")) return CashPrices.run(args, out, err);
         if (args.length > 0 && args[0].equals("kr-cash")) return KoreaCash.run(args, out, err);
+        if (args.length > 0 && args[0].equals("kr-annual")) return KoreaAnnual.run(args, out, err);
         if (args.length > 0 && args[0].equals("jp-window")) return JapanWindow.run(args, out, err);
         if (args.length > 0 && args[0].equals("jp-reviews")) return JapanReviews.run(args, out, err);
         if (args.length > 0 && args[0].equals("jp-statements")) return JapanStatements.run(args, out, err);

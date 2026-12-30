@@ -67,4 +67,36 @@ summary {cursor:pointer;color:var(--link);font-weight:600;margin:12px 0}
   td {display:flex;justify-content:space-between;gap:12px;padding:5px 0}
   td::before {content:attr(data-label);color:var(--muted);font-weight:400;text-align:left}
 }
-@media print {#controls,.choices {display:none}}
+#to-labels {padding:0;margin-top:10px;border:0;border-radius:0;color:var(--link);font:600 14px/1.6 var(--sans);text-align:left}
+#label-title {scroll-margin-top:24px}
+#label-intro {max-width:52em}
+#label-options .choices {margin:0;gap:4px 20px}
+#label-rule {margin:10px 0 16px}
+#label-study {--cols:54px 85px 76px minmax(0,1fr) 60px}
+#label-header,#label-bars button {display:grid;grid-template-columns:var(--cols);gap:12px;align-items:center;
+  font:15px/1.45 var(--sans);font-variant-numeric:tabular-nums;text-align:right;width:100%;padding:10px 5px}
+#label-header {color:var(--muted);font-size:14px;border-bottom:1px solid var(--border);align-items:end}
+#label-header span:last-child {grid-column:4 / -1}
+#label-header span:first-child,#label-bars strong {color:inherit;text-align:left;font-weight:400}
+#label-bars button {border:0;border-radius:0;border-bottom:1px solid var(--rule)}
+#label-bars button:last-child {border-bottom-color:var(--border)}
+#label-bars button:hover,#label-bars button[aria-pressed=true] {background:color-mix(in srgb,var(--ink) 6%,transparent)}
+#label-bars button[aria-pressed=true] strong {font-weight:700;color:var(--link)}
+.label-track {display:block;height:12px;background:var(--track);print-color-adjust:exact}
+.label-track i {display:block;height:100%;background:var(--comparison-hatch);box-shadow:inset 0 0 0 1px var(--bar)}
+.label-track.unavailable {background:none;border-top:1px dashed var(--border);height:0}
+#label-key {margin-top:12px}
+#label-cells {display:grid;grid-template-columns:1.15fr 1fr 1fr;align-items:stretch;margin-top:12px;font-variant-numeric:tabular-nums}
+#label-cells>* {font:14px/1.45 var(--sans);text-align:right;padding:9px 0;border-bottom:1px solid var(--rule)}
+#label-cells strong {text-align:left;color:var(--ink)}
+#label-cells b {font-weight:600}
+#label-cells .evidence-file {color:var(--link);font-weight:600}
+#label-cells .evidence-line {color:var(--bar)}
+#label-study #label-story {color:var(--ink)}
+#label-method {font-weight:600}
+@media(max-width:630px){
+  #label-study {--cols:40px 58px 50px minmax(0,1fr) 55px}
+  #label-header,#label-bars button {gap:5px;font-size:13px;padding:11px 1px}
+  #label-options .choices {gap:5px 14px}
+}
+@media print {#controls,.choices,#to-labels {display:none}}

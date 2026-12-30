@@ -2,6 +2,12 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
+## Can all six Korean forecasts be scored without relying on file names?
+
+- [x] [Read the 40 ZIPs independently](kr-annual.md) in Java and Python. In 5,525 complete records, assets and profit lack the annual label while cash carries it. Reproduce the earlier panel and the names and scores in all three screens.
+- [x] [Compare the three annual rules](kr-cash.html?year=2022&view=labels#en). Requiring an explicit label leaves three tests and 4,089 observations. Extending the file rule to every year adds four observations to the original 8,606.
+- [ ] Check the actual report type and periods against the original filings, including the six additional FY2022 lines. The batch export alone cannot establish the first public version.
+
 ## Does a later joint filing change earlier cash forecasts?
 
 - [x] [Trace the shared 10-K numbers](sec-joint.md) in all the submissions files. Of 148 flagged candidates, four were new to the screen. Count the six observations lost when industry groups became too small.
@@ -36,7 +42,7 @@
 - [ ] Check the selected lists against contemporary filing versions and dated industry membership. Before looking at price outcomes, define investability, delisting proceeds and costs on a new sample.
 
 - [x] [Compare Korean operating cash and next-year profitability](kr-cash.html#en). Verify 40 annual ZIPs and 17,785 broad records. The default rolling sample has 8,606 observations. [Document](kr-cash.md) the code-only check, different comparative amounts and limits for missing outcomes.
-- [ ] Recover first disclosures, amendments and issuer continuity for the Korean sample. Independently review the absent report-type values for 2023–25. Do not use the later snapshot to claim a historical trading return.
+- [ ] Recover first disclosures, amendments and issuer continuity for the Korean sample. Do not use the later snapshot to claim a historical trading return.
 
 - [x] Trace the multi-version code. The product table at [Xiong’an New Power](business-mix.html#en) changed while the amounts in the FY2024 note stayed the same. Keep the three files outside the first sample. See the [sources and calculations](business-mix.md).
 - [x] [Test gross profit persistence](gross-profit.html#en) on separate samples. The evaluation retained 212 of 714 companies. Of 70 firms with peers, 62 kept the same predicted rank. See [selection, paired errors and the later concentration check](gross-profit.md).
