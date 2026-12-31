@@ -91,7 +91,7 @@ export const library = {
   backlog: ['todo','Research backlog','研究待办','roadmap TODO progress 进度 验收'],
   setup: ['getting-started','Run the examples','运行示例','Python install 快速开始']
 };
-export const repo = 'https://github.com/runchengxie/quant-alternative-data';
+export const repo = 'https://github.com/runchengxie/quant-fundamental-research';
 export function topic(key, lang) {
   const [target, en, zh, tags] = library[key];
   const external = !target.includes('.html');

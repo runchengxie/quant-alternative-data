@@ -197,7 +197,7 @@ function render() {
   for (const key of ['title','lead','limit','home','annual','rules']) el(key).textContent = text[key];
   el('home').href = 'index.html#' + lang;
   el('annual').href = 'changes.html#' + lang;
-  el('rules').href = 'https://github.com/runchengxie/quant-alternative-data/blob/main/docs/x1' +
+  el('rules').href = 'https://github.com/runchengxie/quant-fundamental-research/blob/main/docs/x1' +
     (zh ? '.zh-CN' : '') + '.md';
   el('routes').replaceChildren(...routes.map(route => {
     const button = document.createElement('button'), item = text[route.id];

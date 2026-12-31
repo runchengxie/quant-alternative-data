@@ -58,7 +58,7 @@ def build_form(code, org_id, start, end):
 def fetch(opener, form, page, sleep):
     request = urllib.request.Request(
         URL, data=urlencode({**form, "pageNum": page}).encode(),
-        headers={"Accept": "application/json", "User-Agent": "quant-alternative-data/0.1"})
+        headers={"Accept": "application/json", "User-Agent": "quant-fundamental-research/0.1"})
     for delay in (*RETRY_DELAYS, None):
         try:
             with opener.open(request, timeout=45) as response:

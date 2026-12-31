@@ -1,8 +1,8 @@
-# Alternative data research roadmap
+# Quantamental Research roadmap
 
-[简体中文](roadmap.zh-CN.md) · [Backlog and status](todo.md) · [Reuse log](reuse.md) · [Published research](https://runchengxie.com/quant-alternative-data/)
+[简体中文](roadmap.zh-CN.md) · [Backlog and status](todo.md) · [Reuse log](reuse.md) · [Published research](https://runchengxie.com/quant-fundamental-research/)
 
-What can we learn about a business before the change shows up in price, volume or standard financial metrics? Test each lead against subsequent operating results before asking whether investors could have traded on it. Annual reports can reveal project milestones and customer relationships. They can also help verify what happened later.
+We study six research directions: financial reports; business operations and business models; industry and supply chains; alternative data; earnings forecasts and valuation; empirical tests of investment hypotheses. Traditional financial reports and market data are the baseline; alternative data is a sub-direction. What can we learn about a business before the change shows up in price, volume or standard financial metrics? Test each lead against subsequent operating results before asking whether investors could have traded on it. Annual reports can reveal project milestones and customer relationships. They can also help verify what happened later.
 
 ## Start with one product line
 
@@ -25,6 +25,8 @@ We propose industrial automation equipment. Use the [Inovance case](pilot.md) to
 The existing offline exchange covers part of this workflow. Test real video, hiring and procurement cases for missing fields before proposing changes upstream. Specialized regulatory, patent or satellite data can also come directly from authorized archives. Keep source material and credentials with their owners. Publish only cleared evidence and aggregates. This plan activates no collection, schedules or publishing jobs.
 
 ## Research sequence
+
+The sequence below covers the alternative data sub-direction on top of the financial-report and market-data baseline.
 
 | Priority | Backlog | First outcome |
 |---|---|---|

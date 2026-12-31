@@ -39,17 +39,34 @@ def child(root, value):
     return resolved
 
 
+PROJECT_IDS = ("quant-alternative-data", "quant-fundamental-research")
+PROJECTS = frozenset(
+    value for name in PROJECT_IDS for value in (name, f"quant/{name}")
+)
+
+
+def default_config(config_root):
+    new = config_root / "projects/quant-fundamental-research/archive.toml"
+    try:
+        new.lstat()
+    except FileNotFoundError:
+        old = config_root / "projects/quant-alternative-data/archive.toml"
+        if old.is_file():
+            return old
+    return new
+
+
 def load_paths(data_root, config):
     settings = tomllib.loads(config.read_text(encoding="utf-8-sig"))
     project = settings["project"]
-    if project not in ("quant-alternative-data", "quant/quant-alternative-data"):
+    if project not in PROJECTS:
         raise ValueError("Unexpected project")
     if "project_root" in settings:
         value = settings["project_root"]
         if not isinstance(value, str) or not Path(value).is_absolute():
             raise ValueError("project_root must be an absolute path")
         root = Path(value)
-        if (root.name != "quant-alternative-data" or not root.is_dir()
+        if (root.name not in PROJECT_IDS or not root.is_dir()
                 or root.resolve() != root or any(git_marker(p) for p in (root, *root.parents))):
             raise ValueError("Expected an existing canonical project_root outside Git")
     else:
@@ -144,8 +161,8 @@ def main():
         if workspace:
             roots = tomllib.loads(workspace.read_text(encoding="utf-8-sig"))["roots"]
         data = Path(os.getenv("DATA_ROOT") or roots["DATA_ROOT"])
-        config = args.config or (Path(os.getenv("CONFIG_ROOT") or roots["CONFIG_ROOT"])
-                                 / "projects/quant-alternative-data/archive.toml")
+        config = args.config or default_config(
+            Path(os.getenv("CONFIG_ROOT") or roots["CONFIG_ROOT"]))
         if not data.is_absolute() or not config.is_absolute():
             raise ValueError("Provide absolute roots and config")
         paths = load_paths(data, config)

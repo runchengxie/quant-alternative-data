@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from src.quant_alternative_data.collection.archive import (
-    Source, check, fetch, inventory, load_paths, manifest_sources,
+    Source, check, default_config, fetch, inventory, load_paths, manifest_sources,
 )
 
 
@@ -79,10 +79,37 @@ class ArchiveTests(unittest.TestCase):
         c.write_text('project = "quant/quant-alternative-data"\ndevelopment = "tasks/baseline"\n')
         paths = load_paths(self.root, c)
         self.assertEqual(paths.development, self.root/"quant/quant-alternative-data/tasks/baseline")
-        for val in ["../bad", "quant/other", "/outside"]:
+        c.write_text('project = "quant/quant-fundamental-research"\ndevelopment = "tasks/baseline"\n')
+        paths = load_paths(self.root, c)
+        self.assertEqual(paths.development, self.root/"quant/quant-fundamental-research/tasks/baseline")
+        c.write_text('project = "quant-fundamental-research"\ndevelopment = "tasks/baseline"\n')
+        paths = load_paths(self.root, c)
+        self.assertEqual(paths.development, self.root/"quant-fundamental-research/tasks/baseline")
+        for val in ["../bad", "quant/other", "/outside", "quant/quant-alternative-data/extra",
+                    "quant/quant-fundamental-research/extra", "other/quant-fundamental-research"]:
             c.write_text(f'project = "{val}"\n')
             with self.assertRaises(ValueError):
                 load_paths(self.root, c)
+
+    def test_default_config_prefers_new_and_falls_back_to_old(self):
+        config_root = self.root / "config"
+        new = config_root / "projects/quant-fundamental-research/archive.toml"
+        old = config_root / "projects/quant-alternative-data/archive.toml"
+        self.assertEqual(default_config(config_root), new)
+        old.parent.mkdir(parents=True)
+        old.write_text('project = "quant-alternative-data"\n')
+        self.assertEqual(default_config(config_root), old)
+        new.parent.mkdir(parents=True)
+        new.write_text('project = "quant/quant-fundamental-research"\n')
+        self.assertEqual(default_config(config_root), new)
+
+    def test_invalid_new_config_does_not_silently_switch_archives(self):
+        new = self.root / "projects/quant-fundamental-research/archive.toml"
+        old = self.root / "projects/quant-alternative-data/archive.toml"
+        old.parent.mkdir(parents=True)
+        old.touch()
+        new.mkdir(parents=True)
+        self.assertEqual(default_config(self.root), new)
 
     def test_private_project_root_without_workspace_relocation(self):
         config = self.root / "archive.toml"
@@ -90,7 +117,7 @@ class ArchiveTests(unittest.TestCase):
         volume.mkdir(parents=True)
 
         def configure(root, batch="raw/intake"):
-            config.write_text('project = "quant/quant-alternative-data"\n'
+            config.write_text('project = "quant/quant-fundamental-research"\n'
                               'development = "tasks/dev"\n'
                               f'batch = "{batch}"\nproject_root = {json.dumps(str(root))}\n')
 
@@ -110,6 +137,19 @@ class ArchiveTests(unittest.TestCase):
         (volume.parent / ".git").mkdir()
         with self.assertRaises(ValueError):
             load_paths(self.root, config)
+
+        renamed = self.root / "disk2" / "quant-fundamental-research"
+        renamed.mkdir(parents=True)
+        configure(renamed)
+        paths = load_paths(self.root, config)
+        self.assertEqual(paths.project, renamed)
+        self.assertEqual(paths.development, renamed / "tasks/dev")
+        for invalid in ("quant-fundamental-research", self.root,
+                        renamed / "missing/quant-fundamental-research",
+                        self.root / "disk/quant/quant-fundamental-research"):
+            configure(invalid)
+            with self.assertRaises(ValueError):
+                load_paths(self.root, config)
 
     def test_development_registry(self):
         sources = inventory(self.root)

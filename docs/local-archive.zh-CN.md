@@ -4,9 +4,11 @@
 
 在仓库根目录使用 Python 3.11 及以上版本，行情测试需要 IANA 时区数据。实现放在 `src/quant_alternative_data`，测试放在 `tests`。审计入口见[命令对照表](layout.zh-CN.md)。
 
-在当前进程设置 CONFIG_ROOT，或为归档命令附加 `--workspace`，指定 `CONFIG_ROOT/shared/workspace.toml` 的绝对路径。环境变量优先于 [roots] 中的 DATA_ROOT 和 CONFIG_ROOT。把[示例](../config/archive.example.toml)复制到 `CONFIG_ROOT/projects/quant-alternative-data/archive.toml`，按本机情况修改。project 填仓库相对 CODE_ROOT 的路径，可选 `quant-alternative-data` 或 `quant/quant-alternative-data`。归档程序在 DATA_ROOT 下使用相同的相对路径。原件、复核表和任务输出保存在仓库外。其他项目可以直接读取公开摘要。
+在当前进程设置 CONFIG_ROOT，或为归档命令附加 `--workspace`，指定 `CONFIG_ROOT/shared/workspace.toml` 的绝对路径。环境变量优先于 [roots] 中的 DATA_ROOT 和 CONFIG_ROOT。把[示例](../config/archive.example.toml)复制到 `CONFIG_ROOT/projects/quant-fundamental-research/archive.toml`，按本机情况修改。project 填仓库相对 CODE_ROOT 的路径：新标识可用 `quant-fundamental-research` 或 `quant/quant-fundamental-research`，旧标识 `quant-alternative-data` 或 `quant/quant-alternative-data` 仍可用。归档程序在 DATA_ROOT 下使用相同的相对路径。原件、复核表和任务输出保存在仓库外。其他项目可以直接读取公开摘要。
 
-接入独立数据盘时，在本机归档配置中把 `project_root` 设为已存在的绝对目录，末级目录名为 `quant-alternative-data`，使用仓库外的真实路径。仍需保留 project。该设置只覆盖本项目的数据位置。目录不可用时命令会报错，不回退到系统盘。用 `python -m src.quant_alternative_data archive path` 取得实际目录，供采集命令和任务输出使用。迁移时另行更新显式路径和服务参数。
+程序默认读取 `CONFIG_ROOT/projects/quant-fundamental-research/archive.toml`，仅当这个新文件不存在时，才读取已有的 `CONFIG_ROOT/projects/quant-alternative-data/archive.toml`。程序不会隐式创建目录或迁移文件。显式传入 `--config` 时始终优先于以上两个默认位置。切换时请主动新建新配置；如果独立数据盘也要换位置，需单独安排。两个文件同时存在时只读新文件，因此应保留单一配置来源，并另行更新显式路径和服务参数。旧 project 标识保持兼容。
+
+接入独立数据盘时，在本机归档配置中把 `project_root` 设为已存在的绝对目录，末级目录名为 `quant-fundamental-research`，或沿用旧的 `quant-alternative-data`，使用仓库外的真实路径。`quant/` 前缀只用于 project，不用于该末级目录名。仍需保留 project。该设置只覆盖本项目的数据位置。目录不可用时命令会报错，不回退到系统盘。用 `python -m src.quant_alternative_data archive path` 取得实际目录，供采集命令和任务输出使用。
 
 本地读取中断后，先确认设备稳定，再用原先核准的清单[手动核对指定范围](java-audit.zh-CN.md#中断后怎样只查一段)。分段结果只覆盖列明的记录。
 

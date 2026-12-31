@@ -22,6 +22,7 @@ export const groups=[
 
 export const copy={
   en:{
+    brand:'Quantamental Research',
     title:'Investment research from annual reports',feature:'Investment study   02   ↗',
     section:'Mainland China   /   United States',
     headline:['Does R&D ', 'buy growth?'],
@@ -58,6 +59,7 @@ export const copy={
     disclaimer:'Historical research. The results do not establish tradable returns.',top:'Home ↑'
   },
   zh:{
+    brand:'量化基本面研究',
     title:'财报与投资研究',feature:'投资研究　02　↗',section:'沪深 A 股　/　美股',
     headline:['研发投入多，','增长就快吗？'],
     intro:(a,b)=>`扣除行业和当年研发费用率的影响后，三年研发指标较高的一组，次年收入增速的中位数反而更低。2020 至 2024 财年，沪深 A 股${a===5?'年年如此':'有 '+a+' 年如此'}，美股样本中有 ${b} 年出现了这一现象。改用各年的收入做分母后，两地的排名相关性都接近零。`,

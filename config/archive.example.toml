@@ -1,4 +1,4 @@
-project = "quant-alternative-data"
+project = "quant/quant-fundamental-research"
 development = "raw/development"
 batch = "raw/intake"
 manifest = "verified-sources.json"

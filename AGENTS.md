@@ -1,11 +1,11 @@
-# Quant alternative data
+# Quantamental Research
 
 Read the workspace rules and [layout](docs/layout.md) before editing. Track research work in [the backlog](docs/todo.md) and [its translation](docs/todo.zh-CN.md). Keep the READMEs short and put technical instructions in paired docs.
 
 ## Ownership and inputs
 
 - Put Python in `src/quant_alternative_data`. Register commands in `__main__.py` and run them with `python -m src.quant_alternative_data`. Keep Java in `src/java`. Do not restore root launchers.
-- Keep small, reviewed inputs under `artifacts/`. Resolve them through `paths.py`. Keep raw reports, labels and job outputs outside Git under the directory returned by `python -m src.quant_alternative_data archive path` (default `DATA_ROOT/quant/quant-alternative-data`), with a separate directory per task. Default to offline checks. An inventory does not authorize collection, scheduling or publication.
+- Keep small, reviewed inputs under `artifacts/`. Resolve them through `paths.py`. Keep raw reports, labels and job outputs outside Git under the directory returned by `python -m src.quant_alternative_data archive path` (new installations: `DATA_ROOT/quant/quant-fundamental-research`), with a separate directory per task. Keep existing archive roots and the Python import name stable. Default to offline checks. An inventory does not authorize collection, scheduling or publication.
 - Preserve the [CN1 protocol](artifacts/cn1_holdout/protocol.json), its original identifiers, snapshots and study inputs. Never use blind cases for development. A rule change needs a new protocol and unseen sample. See [review procedure](docs/cn1.md).
 - Keep fiscal year, public time, observation time and revisions distinct. Retain missing cases and provenance. Count unique files separately from issuer-years. Keep synthetic examples separate from public evidence on Pages.
 

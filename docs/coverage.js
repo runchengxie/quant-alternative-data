@@ -413,7 +413,7 @@ function render() {
   el('paired').textContent=zh?'万年青的毛利率为什么变了？ →':'Why did the gross margin change? →';
   el('paired').href='reading.html?compare=000789#'+lang;
   el('industry').href = 'industry.html#' + lang;
-  el('methods').href = 'https://github.com/runchengxie/quant-alternative-data/blob/main/docs/research-panel' +
+  el('methods').href = 'https://github.com/runchengxie/quant-fundamental-research/blob/main/docs/research-panel' +
     (zh ? '.zh-CN' : '') + '.md';
   el('reviewLink').href=el('methods').href.replace('research-panel','filing-review');
   drawCash(lang,t);

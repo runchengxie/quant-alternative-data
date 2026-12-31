@@ -44,7 +44,7 @@ function page(name,lang,search="") {
       assert.equal(node.href,'https://static.cninfo.com.cn/finalpage/2026-06-13/1225367349.PDF#page=1');
       continue;
     }
-    const path = node.href.split(/[?#]/)[0].replace('https://github.com/runchengxie/quant-alternative-data/blob/main/','');
+    const path = node.href.split(/[?#]/)[0].replace('https://github.com/runchengxie/quant-fundamental-research/blob/main/','');
     assert.ok(existsSync(path.startsWith('docs/') ? path : 'docs/'+path),path);
   }
   return nodes;
