@@ -2,6 +2,7 @@ package filings;
 
 import filings.cash.CashAccounts;
 import filings.inventory.InventoryAudit;
+import filings.inventory.InventoryResults;
 import filings.inventory.InventoryMix;
 import filings.cash.CashForecast;
 import filings.cash.JointReports;
@@ -62,6 +63,7 @@ public final class Audit {
             out.println(ProfitSpreads.HELP);
             out.println(PairGaps.HELP);
             out.println(InventoryAudit.HELP);
+            out.println(InventoryResults.HELP);
             out.println(InventoryMix.HELP);
             out.println(CashForecast.HELP);
             out.println(JointReports.HELP);
@@ -92,6 +94,7 @@ public final class Audit {
         if (args.length > 0 && args[0].equals("hk-report-window")) return ReportWindow.run(args, out, err);
         if (args.length > 0 && args[0].equals("inventory-mix")) return InventoryMix.run(args, out, err);
         if (args.length > 0 && args[0].equals("inventory")) return InventoryAudit.run(args, out, err);
+        if (args.length > 0 && args[0].equals("inventory-results")) return InventoryResults.run(args, out, err);
         if (args.length > 0 && args[0].equals("cash-prices")) return CashPrices.run(args, out, err);
         if (args.length > 0 && args[0].equals("kr-cash")) return KoreaCash.run(args, out, err);
         if (args.length > 0 && args[0].equals("kr-annual")) return KoreaAnnual.run(args, out, err);

@@ -43,6 +43,7 @@ COMMANDS = {
     "rd-sales": "evaluation.rd_sales",
     "rd-selection": "evaluation.rd_selection",
     "inventory": "evaluation.inventory",
+    "inventory-results": "evaluation.inventory_results",
     "inventory-mix": "evaluation.inventory_mix",
     "annual-evidence": "evaluation.annual_evidence",
     "rd-annual": "evaluation.rd_annual",

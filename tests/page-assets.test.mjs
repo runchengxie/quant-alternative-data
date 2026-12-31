@@ -10,10 +10,13 @@ const version=name=>name+'?v='+createHash('sha256').update(read(name)).digest('h
 const spread=['spread-data','spread-model','spread-copy','spread-chart'];
 const peers=['pair-data','pair-model','pair-copy','pair-chart'];
 const shortlist=['rd-selection-copy','rd-selection-model','rd-selection-chart','rd-selection-data'];
+const stock=['inventory-copy','inventory-model','inventory-data'];
 // edition.mjs also reads the original Korean forecast for the home page.
 const koreanForecast=['kr-model','kr-evidence'];
 const editions={
-  index:['home','edition',...peers,...spread,...shortlist,...koreanForecast],
+  index:['home','edition',...peers,...spread,...shortlist,...koreanForecast,...stock,'inventory-plot'],
+  inventory:['inventory',...stock,'inventory-timing','inventory-results','inventory-plot'],
+  'inventory-mix':['inventory-mix',...stock,'inventory-mix-model','inventory-mix-copy','inventory-notes'],
   'profit-spreads':['profit-spreads','pair-data','pair-model',...spread],
   'profit-pairs':['profit-pairs',...peers,'spread-data','spread-model','spread-copy','us-verification','us-pair-data'],
   'rd-selection':['rd-selection',...shortlist],
@@ -27,7 +30,8 @@ const editions={
 // Manual refresh for the static site. No writes during test discovery or normal runs.
 const write=process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url&&
   process.argv.length===3&&process.argv[2]==='--write';
-const styles=(page,entry)=>page==='index'?[entry,'rd-selection','pair-chart','spread-chart']:
+const styles=(page,entry)=>page==='index'?[entry,'rd-selection','pair-chart','spread-chart','inventory-plot']:
+  page==='inventory'?[entry,'inventory-timing','inventory-plot']:
   page==='profit-spreads'?[entry,'spread-chart','profit-ranks']:
   page==='profit-pairs'?[entry,'pair-chart','profit-ranks']:[entry];
 function refresh(page,entry,imports){

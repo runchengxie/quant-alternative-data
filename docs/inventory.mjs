@@ -1,5 +1,7 @@
 import {inventory,view,sync,windowFor,category,cohort,years,firms,bases,fmt,money,original} from './inventory-model.mjs';
 import {drawPlot} from './inventory-plot.mjs';
+import {drawTiming,endpoint} from './inventory-timing.mjs';
+import {inventoryResults} from './inventory-results.mjs';
 import {copy} from './inventory-copy.mjs';
 import {issuerName,reportsLink,caseLink} from './rd-companies.mjs';
 import {choices,el} from './growth-plot.mjs';
@@ -8,6 +10,7 @@ import {player} from './playback.mjs';
 
 const $=id=>document.getElementById(id);
 const state=view(new URLSearchParams(location.search));
+let sourceYear=endpoint(new URLSearchParams(location.search).get('paper'));
 let t,lang;
 function link(text,href) {
   const a=el('a',text);
@@ -30,7 +33,7 @@ const playback=player({
   status:running=>{
     $('play').textContent=running?t.pause:t.play;
     $('play').setAttribute('aria-pressed',String(running));
-    for(const key of ['result','chosen'])$(key).setAttribute('aria-live',running?'off':'polite');
+    for(const key of ['result','chosen','timingDetail'])$(key).setAttribute('aria-live',running?'off':'polite');
   }
 });
 
@@ -55,7 +58,8 @@ function explain() {
   entry(t.avgDays,r.average_up===undefined?'…':fmt(p.average)+' → '+fmt(r.average));
   if(r.average_up!==undefined&&r.average_up!==(r.group==='both'||r.group==='days'))
     panel.append(el('p',t.flip));
-  panel.append(el('p',t.date(r.published,next.end)));
+  const release=inventoryResults[id].rows.find(d=>d.end===r.end);
+  panel.append(el('p',t.date(release.dated,r.published,next.end)));
   const pages=el('div',undefined,'sources');
   pages.append(link(year+' · '+t.stock+' ↗',original(r,'inventoryPage')),
     link((year+1)+' · '+t.revenue+' ↗',original(next,'incomePage')));
@@ -187,6 +191,7 @@ function reports() {
 
 function set(patch) {
   const companyChanged=patch.id&&state.id!==patch.id;
+  if(patch.year)sourceYear=null;
   Object.assign(state,patch);
   if(patch.id||patch.metric||Object.keys(patch).length===0) {
     drawPlot($('comparison'),state,lang,(next,focus)=>{
@@ -197,6 +202,8 @@ function set(patch) {
   }
   const url=new URL(location.href);
   sync(url.searchParams,state);
+  if(sourceYear)url.searchParams.set('paper',sourceYear);
+  else url.searchParams.delete('paper');
   if(url.href!==location.href)history.replaceState(null,'',url);
   $('scrub').value=state.year;
   $('year').textContent=t.base(state.year);
@@ -205,6 +212,13 @@ function set(patch) {
   });
   explain();
   grid();
+  $('timingFirm').value=state.id;
+  drawTiming($('intervals'),$('timingDetail'),state.id,sourceYear??state.year,lang,t,year=>{
+    playback.pause();
+    sourceYear=endpoint(String(year));
+    set(sourceYear?{}:{year});
+    $('intervals').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  });
   if(companyChanged||Object.keys(patch).length===0) {
     const [title,text]=t.examples[state.id]??[t.chart,t.premise];
     $('chart').textContent=title;
@@ -229,7 +243,7 @@ function render() {
   $('switch').onclick=()=>{location.hash=lang==='zh'?'en':'zh'};
   for(const id of ['rubric','title','answer','chart','premise','explain','matrix','gridLegend','symbols','read',
                     'note21','policyTitle','bridgeText','estimate','note','why','originals','guide','detail',
-                    'reading','limit'])$(id).textContent=t[id];
+                    'reading','limit','timingTitle','timingIntro','timingScale','timingBound','timingLimit'])$(id).textContent=t[id];
   $('scrub').setAttribute('aria-label',t.slider);
   $('scrub').oninput=e=>playback.seek(+e.target.value);
   $('play').onclick=playback.toggle;
@@ -238,9 +252,12 @@ function render() {
     $('comparison').focus({preventScroll:true});
     $('comparison').scrollIntoView({block:'start'});
   };
-  $('records').setAttribute('aria-label',t.select);
-  $('records').replaceChildren(...firms.map(id=>new Option(name(id),id)));
-  $('records').onchange=e=>{playback.pause();set({id:e.target.value})};
+  for(const selector of [$('records'),$('timingFirm')]){
+    selector.setAttribute('aria-label',t.select+' · '+(selector.id==='records'?t.originals:t.timingTitle));
+    selector.replaceChildren(...firms.map(id=>new Option(name(id),id)));
+    selector.onchange=e=>{playback.pause();set({id:e.target.value})};
+  }
+  $('timingMethods').replaceChildren(related('inventoryResultsMethods'));
   $('inside').textContent=topic('mix',lang).name+' →';
   $('methods').replaceChildren(related('mixMethods'),related('inventoryMethods'),
     link(t.more,'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=295247'));
