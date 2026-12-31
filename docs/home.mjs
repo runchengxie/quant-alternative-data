@@ -260,7 +260,7 @@ function render() {
   lang=location.hash==='#zh'?'zh':'en';
   t=copy[lang];
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
-  $('brand').textContent=t.brand;
+  document.querySelector('header .brand').textContent=t.brand;
   document.title=t.brand+' · '+(libraryView?t.library:t.title);
   renderAppearance(lang);
   $('switch').textContent=lang==='zh'?'English':'中文';
