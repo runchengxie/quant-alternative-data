@@ -260,7 +260,8 @@ function render() {
   lang=location.hash==='#zh'?'zh':'en';
   t=copy[lang];
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
-  document.title='Filing Atlas · '+(libraryView?t.library:t.title);
+  document.querySelector('header .brand').textContent=t.brand;
+  document.title=t.brand+' · '+(libraryView?t.library:t.title);
   renderAppearance(lang);
   $('switch').textContent=lang==='zh'?'English':'中文';
   $('switch').onclick=()=>{location.hash=lang==='zh'?'en':'zh'};

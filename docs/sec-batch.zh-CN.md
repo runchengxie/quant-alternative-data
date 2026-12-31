@@ -38,7 +38,7 @@ python3 -B -m src.quant_alternative_data sec-batch \
 ~~~sh
 set -o pipefail
 ssh -o ServerAliveInterval=20 -o ServerAliveCountMax=3 "$HOST" \
-  "bash -lc 'cd \"\$CODE_ROOT/quant/quant-alternative-data\" && python3 -B -m src.quant_alternative_data sec-watch --relay \"\$BATCH\"'" |
+  "bash -lc 'cd \"\$CODE_ROOT/quant/quant-fundamental-research\" && python3 -B -m src.quant_alternative_data sec-watch --relay \"\$BATCH\"'" |
   python3 -B -m src.quant_alternative_data sec-watch --desktop
 ~~~
 

@@ -72,7 +72,7 @@ function render(){
   for(const id of ['home','map','method','status','plotTitle','chartNote','forecast','limits','source']) el(id).textContent=t[id];
   el('home').href='index.html#'+lang;
   el('map').href='galaxy.html#'+lang;
-  el('method').href='https://github.com/runchengxie/quant-alternative-data/blob/main/docs/decade'+(lang==='zh'?'.zh-CN':'')+'.md';
+  el('method').href='https://github.com/runchengxie/quant-fundamental-research/blob/main/docs/decade'+(lang==='zh'?'.zh-CN':'')+'.md';
   el('switch').textContent=lang==='zh'?'English':'中文';
   el('switch').onclick=()=>{location.hash=lang==='zh'?'en':'zh'};
   el('title').textContent=t.title[index];

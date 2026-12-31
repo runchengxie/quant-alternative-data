@@ -1,12 +1,12 @@
-# Alternative data research backlog
+# Quantamental Research backlog
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
 ## Pause point and next priorities (30 December 2026 UTC)
 
-[Alternative data roadmap](roadmap.md) · [Open-source choices](reuse.md#alternative-data-tool-choices) · [R1 through R8](#follow-up-studies)
+[Research roadmap](roadmap.md) · [Open-source choices](reuse.md#alternative-data-tool-choices) · [R1 through R8](#follow-up-studies)
 
-The dated entries below retain earlier work and open questions. Verify the archive first. Prioritize evidence beyond filings for the next new study. This list grants no collection or deployment authorization.
+This backlog spans six research directions: financial reports; business operations and business models; industry and supply chains; alternative data; earnings forecasts and valuation; empirical tests of investment hypotheses. Traditional financial reports and market data are the baseline; alternative data is a sub-direction. The dated entries below retain earlier work and open questions. Verify the archive first. Prioritize evidence beyond filings for the next new study. This list grants no collection or deployment authorization.
 
 - [ ] **Verify the archive.** Check the device and pinned registry before [resuming by range](java-audit.md). The first 6,272 of 12,642 originals passed. Resume the remaining 6,370 at record 6,273 only if the registry and order match. Stop on new errors. P0–P2 still cover historical market completeness.
 - [ ] **Finish existing work.** The announcement comparison for 40 periods across five companies in Japan and Hong Kong is a draft. Verify documents, dates, accounting changes and controls before completing bilingual methods and tests. Revisit the three-market loss panel, 38 US observations missing amounts, Japanese corrections and Korean filing types. Preserve CN1 holdout isolation.
@@ -165,7 +165,7 @@ See the [expanded scan](research-panel.md). The 450-receipt plan is active. The 
 Reproduced the fixed-budget simulation, fiscal-year queries, code exclusion and US receipt gaps. Review five version cases and two misses excluded from the queue. Map source-year filtering is available. Independent review remains open.
 
 
-Track research here. The nine tasks from [issue #4](https://github.com/runchengxie/quant-alternative-data/issues/4) follow in order. The 22 tasks from [issue #6](https://github.com/runchengxie/quant-alternative-data/issues/6) appear under first deliverables (four), follow-up studies (R1–R8 and incremental testing) and cross-asset tests (M1–M9). Issue closure records migration only. Choose one independent deliverable at a time. When checking it off, include the commit, verification results, remaining gaps, data permissions and coverage, timing, reproduction steps and result links. Publish only authorized indexes, methods, examples and aggregates.
+Track research here. The nine tasks from [issue #4](https://github.com/runchengxie/quant-fundamental-research/issues/4) follow in order. The 22 tasks from [issue #6](https://github.com/runchengxie/quant-fundamental-research/issues/6) appear under first deliverables (four), follow-up studies (R1–R8 and incremental testing) and cross-asset tests (M1–M9). Issue closure records migration only. Choose one independent deliverable at a time. When checking it off, include the commit, verification results, remaining gaps, data permissions and coverage, timing, reproduction steps and result links. Publish only authorized indexes, methods, examples and aggregates.
 
 Reconcile the filing universe and missing versions first. The early checkpoint had 1,000 distinct hashes across 468 security codes and 997 issuer-years. Of 388 new pairs, 387 yielded text directly in both years. One report received a separate OCR pass for search and still needs error checking. See [screening notes](x1.md). Complete the 2026 publication window for FY2025 and reconcile missing filings, revisions and costs. The historical pool cannot serve as a market denominator.
 
@@ -203,7 +203,7 @@ These are targets. Measure coverage by fiscal year and test signals by availabil
 |---|---|---|
 | [US1](us1.md) | 20 releases across ten issuers, ten with stated times. Intel and AMD have two quarters of filing comparisons. | Collect remaining originals and filings. Verify Q&A and price permissions. |
 | [CN1](cn1.md) | Ten unseen issuers, three fiscal years and blinded forms are fixed. None of seven Inovance leads confirms delivery for a specific project. | All 30 PDFs passed file checks. Two independent reviews are pending. |
-| [X1](x1.md) | [Semiconductor map](https://runchengxie.com/quant-alternative-data/industry.html#en) shows six unreviewed cases including SmartSens as a buyer from TSMC. Both event windows expired. | Review validity dates and identify unlinked controls. |
+| [X1](x1.md) | [Semiconductor map](https://runchengxie.com/quant-fundamental-research/industry.html#en) shows six unreviewed cases including SmartSens as a buyer from TSMC. Both event windows expired. | Review validity dates and identify unlinked controls. |
 | [M1 and M2](market-baselines.md) | Synthetic prices test time zones, night sessions and contract rolls. | Verify trading calendars and price data permissions before aligning events. |
 
 ## First deliverables
@@ -274,6 +274,7 @@ Start with M1 semiconductor equipment and M2 copper supply chains. All items are
 
 - [ ] M1 Overseas equities. Aggregate overnight US, early Japanese and Korean, and available Hong Kong returns by theme. For semiconductor equipment, does adding customer capex guidance improve supplier rankings over theme returns alone?
 - [ ] M2 Commodity futures. Compare copper, crude oil, gold, silver and processing spreads. Use contemporaneous disclosures of products, input costs and hedges to separate producers from users. Test next-quarter margins and within-industry rankings. Flag rolls and assign night sessions to trading dates.
+  - [ ] Hog supply chain: do spot prices and frozen inventory improve next-quarter margin forecasts for Shuanghui beyond financial statements alone? Record when each observation became public. Separately test whether replacing part of a Shuanghui position with Muyuan reduces drawdowns during price shocks. Compare with replacing the same share with cash, using the same dates, dividends and trading costs.
 - [ ] M3 Equity index futures. Align cash and futures hours and control for dividends and expiry. Test basis changes for index direction and separately compare high- and low-beta stocks.
 - [ ] M4 Sovereign bonds and rates. Test yield and curve slope changes separately. Group by refinancing needs and valuation and compare growth with value.
 - [ ] M5 FX. Compare onshore and offshore renminbi rates and dollar moves. Separate export revenue, imports, foreign debt and hedges. Validate against FX gains and earnings revisions.

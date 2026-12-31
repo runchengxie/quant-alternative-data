@@ -60,7 +60,7 @@
 
 只用 KOSPI 和 KOSDAQ 以韩元计价的合并报表，要求 12 月 31 日结账且当年只有一个结账日。排除[行业代码以 64、65、66 开头的金融企业](https://mods.go.kr/boardDownload.es?bid=12030&list_no=434392&seq=1#page=25)。同年报表里公司名、行业和市场要一致。读取国际财务报告准则标签 Assets、ProfitLoss 和 CashFlowsFromUsedInOperatingActivities。允许重复出现相同值，金额冲突的字段不能用，空白也不能当成零。共 16,290 条可以作为预测输入，另有 122 条只能用作次年结果。
 
-[最初的程序](https://github.com/runchengxie/quant-alternative-data/commit/aaeedabef73c217348152cfe639abf38505fd0c9)沿用[十年研究](decade.zh-CN.md)的排名算法。[追加检查](https://github.com/runchengxie/quant-alternative-data/commit/991a78fda508cbcb684fa564e614c5c671691da1)重建的输入表逐字节相同，首轮每项结果都没变。[校验值](../artifacts/studies/korea-cash.json)对应本地方案和压缩包清单，清单把文件名和下载记录的校验值一一对应。研究网页只提供汇总。
+[最初的程序](https://github.com/runchengxie/quant-fundamental-research/commit/aaeedabef73c217348152cfe639abf38505fd0c9)沿用[十年研究](decade.zh-CN.md)的排名算法。[追加检查](https://github.com/runchengxie/quant-fundamental-research/commit/991a78fda508cbcb684fa564e614c5c671691da1)重建的输入表逐字节相同，首轮每项结果都没变。[校验值](../artifacts/studies/korea-cash.json)对应本地方案和压缩包清单，清单把文件名和下载记录的校验值一一对应。研究网页只提供汇总。
 
 把获准使用的本地档案位置设为 `KR_ARCHIVE`，对应清单设为 `KR_MANIFEST`，另选仓库外的新空目录 `KR_JOB`。都用绝对路径。第一步生成本地输入表。Java 21 独立重建样本，用 QR 分解求解。最后一步 Python 重读压缩包，对照样本指纹、记录数和空值，未四舍五入的统计量相差不能超过 10⁻⁹。这组命令共用读表结果，后续计算各自完成。后来的[年报标注复核](kr-annual.zh-CN.md)还用 Java 独立读取了原压缩包。网页省略了上年数字缺失的少量记录的分组误差。最后一条命令比较其余字段。没有私有档案也能单独跑 Maven、Python 和 Node 测试。
 

@@ -12,14 +12,15 @@
 
 ## 单独建库审阅
 
-使用 Python 3.11 或更高版本。将 `RESEARCH_DESK_CHECKOUT` 设为已安装依赖的可信 [Research Desk 工作目录](https://github.com/runchengxie/research-desk/blob/main/docs/company-events.zh-CN.md)，使用 Node 24.22.2 或更高版本。在 quant-alternative-data 仓库根目录运行以下命令。最后一行显示新建的私有目录，请放在两个仓库之外。整个过程无需下载报告或连接外部服务。
+使用 Python 3.11 或更高版本。将 `RESEARCH_DESK_CHECKOUT` 设为已安装依赖的可信 [Research Desk 工作目录](https://github.com/runchengxie/research-desk/blob/main/docs/company-events.zh-CN.md)，使用 Node 24.22.2 或更高版本。在 quant-fundamental-research 仓库根目录运行以下命令。运行前请按[本地归档说明](local-archive.zh-CN.md)配置归档。命令通过 `archive path` 取得归档目录；若查询失败，命令会停止，不会写入空路径。最后一行显示新建的私有目录，请放在两个仓库之外。整个过程无需下载报告或连接外部服务。
 
 ```sh
 (
 set -eu
 umask 077
-mkdir -p "$DATA_ROOT/quant/quant-alternative-data/tasks"
-RUN=$(mktemp -d "$DATA_ROOT/quant/quant-alternative-data/tasks/annual-review.XXXXXXXX")
+ARCHIVE=$(python3 -B -m src.quant_alternative_data archive path) || exit 1
+mkdir -p "$ARCHIVE/tasks"
+RUN=$(mktemp -d "$ARCHIVE/tasks/annual-review.XXXXXXXX")
 script="$RESEARCH_DESK_CHECKOUT/packages/editorial-workbench/scripts/company-events.ts"
 python3 -B -m src.quant_alternative_data annual-evidence > "$RUN/batch.json"
 node "$script" --store "$RUN/annual.sqlite" --import "$RUN/batch.json"
@@ -41,4 +42,4 @@ printf '%s\n' "$RUN"
 
 只知道披露日期，无法判断这份副本在何时可用。发布时间、首次观察时间和版本生效时间均留空。审阅文件含内部文字。交给[研究核验](event-study.zh-CN.md)的只有不含正文的 `history.json`。其中的 `manifest.sha256` 应与审阅文件的 `history_sha256` 一致。离线测试用两套模拟日历分别检查 32 条日本记录和 16 条香港记录，未验证真实交易时段。
 
-请保留首次导入记录。证据有变时，用同一编号在 Research Desk 追加经复核的版本和真实时间依据，再重新导出两个文件。直接修改第 1 版会触发冲突。quant-alternative-data 维护核过的事实和研究输入，Research Desk 管理编辑更正和反证。
+请保留首次导入记录。证据有变时，用同一编号在 Research Desk 追加经复核的版本和真实时间依据，再重新导出两个文件。直接修改第 1 版会触发冲突。Quantamental Research 维护核过的事实和研究输入，Research Desk 管理编辑更正和反证。

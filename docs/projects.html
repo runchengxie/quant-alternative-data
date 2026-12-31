@@ -48,7 +48,7 @@ s.replaceChildren(...t[i].split('|').map(x=>new Option(x)));s.selectedIndex=inde
 }
 el('bars').innerHTML=values[el('metric').selectedIndex].map((v,i)=>'<div class="bar">'+(2021+i)+'<i><b style="width:'+v*5+'%"></b></i><span>'+v+' / 20</span></div>').join('');
 el('detail').textContent=t[7].split('|')[el('project').selectedIndex]+'　'+t[8];
-const root='https://github.com/runchengxie/quant-alternative-data/blob/main/';
+const root='https://github.com/runchengxie/quant-fundamental-research/blob/main/';
 
 el('changes').href='changes.html#'+lang;
 el('changes').textContent=zh?'年报变化与因子定义 →':'Annual changes and factor definitions →';

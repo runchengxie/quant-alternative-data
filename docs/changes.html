@@ -21,8 +21,8 @@
 </section>
 <section><h2 id="similar"></h2><p id="method"></p><div id="similarity"></div></section>
 <section><h2 id="scope"></h2><p id="limits"></p>
-<nav><a id="sources" href="https://github.com/runchengxie/quant-alternative-data/blob/main/artifacts/studies/cn-expansion-sources.csv"></a>
-<a id="code" href="https://github.com/runchengxie/quant-alternative-data/blob/main/src/quant_alternative_data/research/cn_rd/panel_study.py"></a>
+<nav><a id="sources" href="https://github.com/runchengxie/quant-fundamental-research/blob/main/artifacts/studies/cn-expansion-sources.csv"></a>
+<a id="code" href="https://github.com/runchengxie/quant-fundamental-research/blob/main/src/quant_alternative_data/research/cn_rd/panel_study.py"></a>
 <a id="more"></a><a id="chapters"></a></nav></section>
 </main>
 <script>
@@ -66,7 +66,7 @@ el('map').textContent=lang==='zh'?'半导体案例 →':'Industry map →';
  for(const key of ['title','lead','question','similar','method','scope','limits','sources','code','more','chapters','back']) el(key).textContent=t[key];
  el('chapters').href='discussion.html#'+lang;
  el('back').href='index.html#'+lang;
- el('more').href='https://github.com/runchengxie/quant-alternative-data/blob/main/docs/panel'+(zh?'.zh-CN':'')+'.md';
+  el('more').href='https://github.com/runchengxie/quant-fundamental-research/blob/main/docs/panel'+(zh?'.zh-CN':'')+'.md';
  const menu=el('factor'),idx=Math.max(0,menu.selectedIndex);
  menu.replaceChildren(...t.names.map(n=>new Option(n)));menu.selectedIndex=idx;
  el('similarity').innerHTML=bars([63.8,61.0],100);

@@ -65,7 +65,7 @@ def locate(record, root):
 
 def download(url):
     request = urllib.request.Request(url, headers={
-        "Accept": "application/pdf", "User-Agent": "quant-alternative-data/0.1"})
+        "Accept": "application/pdf", "User-Agent": "quant-fundamental-research/0.1"})
     deadline = time.monotonic() + DEADLINE
     raw = bytearray()
     try:
