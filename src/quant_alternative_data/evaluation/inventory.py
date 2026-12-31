@@ -87,6 +87,18 @@ def register():
         return rd_annual.review(records(source, ",".join(rd_annual.FIELDS)), rd_annual.reference())
 
 
+def read_stock(row, name):
+    """Read the same balance sheet lines in both releases and filings."""
+    pieces = {k: amount(row[k]) for k in ("finished", "work", "materials") if row[k]}
+    if name == "electron":
+        if len(pieces) != 3 or row["inventory"]:
+            raise ValueError("Use all three inventory components, without a duplicate total")
+        return dict(stock=sum(pieces.values()), components=pieces)
+    if pieces:
+        raise ValueError("Use only reported consolidated inventory")
+    return dict(stock=amount(row["inventory"]))
+
+
 def read_year(row, name, ref, note):
     if not row or (row["id"], row["end"], amount(row["sales"])) != (name, ref["end"], ref["sales"]):
         raise ValueError("Check the issuer, fiscal close and revenue against the original register")
@@ -98,15 +110,7 @@ def read_year(row, name, ref, note):
     sales, cost = entry["sales"], entry["cost"]
     if abs(sales - cost - entry["gross"]) > (0 if "document" in entry else 1):
         raise ValueError("Gross profit fails the printed-unit check")
-    pieces = {k: amount(row[k]) for k in ("finished", "work", "materials") if row[k]}
-    if name == "electron":
-        if len(pieces) != 3 or row["inventory"]:
-            raise ValueError("Use all three inventory components, without a duplicate total")
-        entry.update(stock=sum(pieces.values()), components=pieces)
-    else:
-        if pieces:
-            raise ValueError("Use only reported consolidated inventory")
-        entry["stock"] = amount(row["inventory"])
+    entry.update(read_stock(row, name))
     if note:
         entry["note"] = note
         effect = note["effects"]
@@ -124,6 +128,12 @@ def broke(year):
     return year.get("note", {}).get("transition") == "break"
 
 
+def movement(prior, current):
+    amount_up = current["stock"] > prior["stock"]
+    days_up = Fraction(current["stock"], current["cost"]) > Fraction(prior["stock"], prior["cost"])
+    return (("neither", "days"), ("amount", "both"))[amount_up][days_up]
+
+
 def classify(years):
     """Compare fractions, retaining each usable side of a window even if the other side breaks."""
     days = [Fraction(365 * r["stock"], r["cost"]) for r in years]
@@ -137,8 +147,7 @@ def classify(years):
                       if broke(r) or broke(years[i + 1]) else "paired")
         if averages[i] is not None:
             r["average"] = float(averages[i])
-            up = r["stock"] > years[i - 1]["stock"]
-            r["group"] = (("neither", "days"), ("amount", "both"))[up][days[i] > days[i - 1]]
+            r["group"] = movement(years[i - 1], r)
             if averages[i - 1] is not None:
                 r["average_up"] = averages[i] > averages[i - 1]
         if not last and not broke(years[i + 1]):

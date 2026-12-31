@@ -118,8 +118,8 @@ public final class InventoryAudit {
     }
 
     record Components(long finished, long work, long materials) {}
-    record Report(Key key, Figures figures, boolean seam, Figures priorBasis, Components components) {
-        static Report parse(Key key, CSVRecord row, Change change) {
+    record Lines(Figures figures, Components components) {
+        static Lines parse(Key key, CSVRecord row) {
             long sales = positive(row.get("sales")), cost = positive(row.get("cost"));
             var stock = row.get("inventory");
             long total = 0;
@@ -135,6 +135,15 @@ public final class InventoryAudit {
             }
             positive(row.get("income_page"));
             positive(row.get("inventory_page"));
+            return new Lines(new Figures(total,cost,sales),components);
+        }
+    }
+
+    record Report(Key key, Figures figures, boolean seam, Figures priorBasis, Components components) {
+        static Report parse(Key key, CSVRecord row, Change change) {
+            var lines = Lines.parse(key, row);
+            var amounts = lines.figures();
+            long sales = amounts.sales(), cost = amounts.cost(), total = amounts.stock();
             boolean japan = FIRMS.indexOf(key.id())<3;
             require(japan==row.get("report").isEmpty());
             require(Math.abs(sales-cost-positive(row.get("gross"))) <= (japan ? 1 : 0));
@@ -143,7 +152,7 @@ public final class InventoryAudit {
             if (seam && change.cost()!=null) {
                 prior = new Figures(total-change.inventory(),cost-change.cost(),sales-change.sales());
             }
-            return new Report(key,new Figures(total,cost,sales),seam,prior,components);
+            return new Report(key,amounts,seam,prior,lines.components());
         }
     }
 

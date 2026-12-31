@@ -1,0 +1,35 @@
+#timingChart {margin:0;min-width:0}
+#timingScale {margin-bottom:14px}
+.interval {
+  display:grid;grid-template-columns:48px minmax(0,1fr) 71px;align-items:center;gap:16px;
+  width:100%;border:0;border-radius:0;border-bottom:1px solid var(--rule);padding:8px 5px;
+  font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums;text-align:left
+}
+.interval>span:last-child {text-align:right}
+div.interval {color:var(--muted);font-size:14px}
+button.interval:hover,button.interval[aria-pressed=true] {background:color-mix(in srgb,var(--ink) 5%,transparent)}
+button.interval[aria-pressed=true] {font-weight:700;color:var(--link)}
+.interval-track,.timing-ticks {position:relative;display:block;height:18px}
+.timing-ticks span {position:absolute;transform:translateX(-50%);font-size:13px}
+.interval-track {
+  background:linear-gradient(var(--rule),var(--rule)) left center/100% 1px no-repeat,
+    repeating-linear-gradient(to right,var(--rule),var(--rule) 1px,transparent 1px,transparent 25%)
+}
+.interval-track i {
+  position:absolute;display:block;height:14px;top:2px;background:var(--comparison-hatch);
+  border-inline:2px solid var(--bar)
+}
+.interval[aria-pressed=true] .interval-track i {background:var(--print);border-color:var(--print)}
+#timingDetail dl {grid-template-columns:minmax(0,1fr) auto;margin-bottom:16px;font-variant-numeric:tabular-nums}
+#timingDetail dd {margin:0;text-align:right}
+#timingDetail th,#timingDetail td {text-align:right;padding:7px 0 7px 5px}
+#timingDetail th:first-child {text-align:left;padding-left:0;font-weight:400}
+#timingDetail tbody a {text-decoration-color:var(--border);text-underline-offset:3px}
+#timingDetail tbody a:hover {text-decoration-color:currentColor}
+@media(max-width:520px){
+  .interval,div.interval {font-size:14px;grid-template-columns:2.6em minmax(0,1fr) 4em;gap:14px;padding-inline:1px}
+  .timing-ticks span {font-size:11px}
+}
+@media(max-width:389px){
+  #timingDetail table {font-size:12px}
+}
