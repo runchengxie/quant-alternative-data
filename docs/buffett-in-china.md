@@ -19,6 +19,50 @@ During 1956–69, the partnership classified investments by how value might reac
 
 Sanborn illustrates the difference between pricing securities and assembling votes to separate them. At Dempster realization also depended on operators and buyers. Valuing specialized chemical machinery at book ignores this problem.
 
+## How the principles changed the shortlist
+
+The search began with small, cheap, little-followed firms. Two questions changed the list. Can a drugmaker be valued without forecasting research success? Without a board seat, how does a discount close if management does nothing new? Counting GF shares is much easier than determining when Aodong will distribute their proceeds.
+
+### Answer two questions independently
+
+These discussion scales assign higher numbers to less dependence. The initial idea was to prioritize annual reports at 4 or higher on both axes. We have neither screened the whole market this way nor validated 4 over 3. Leave missing evidence blank. Some cases are here because they test a principle.
+
+| Level | Five years without a positive surprise | Management stays the course |
+|---|---|---|
+| 5 | Verifiable existing assets or explicit payment terms | Existing practice delivers adequate returns |
+| 4 | Flat operations support the price | Record of dividends, cheap cancellations or productive reinvestment |
+| 3 | Industry normalization required | Reasonable allocation still requires some rerating |
+| 2 | New products or material earnings growth required | Management must sell assets, change investment or raise payouts |
+| 1 | A breakthrough or policy change decides the outcome | Only control or replacement realizes value |
+
+The original 100% weights were price and margin of safety 20%, earnings quality, cash generation, forecast dependence and minority returns 15% each, understandability 10%, attention and financial resilience 5% each. The [interactive checklist](https://runchengxie.com/quant-fundamental-research/buffett-in-china.html#en) gives questions for each. The same invoice may affect earnings and cash. Addition could count one risk twice. A forced equity issue requires a fresh per-share valuation regardless of the other seven answers.
+
+### Two hypothetical investments
+
+**Cash you can count but cannot collect.** A business worth CNY 1 billion in the market holds 1.5 billion unrestricted cash, owes 200 million, earns 50 million operating profit and pays no dividend. Management plans to spend 1 billion entering unfamiliar territory. Ignoring tax and operating needs, cash less liabilities covers 130% today and 30% after spending. The venture might work, but bridging the remaining 70% now requires valuing it and existing operations. Retaining the old cash floor double counts the investment.
+
+**Uncertain drugs, measurable burn.** A drugmaker has CNY 1 billion usable cash, 100 million liabilities and 50 million annual burn. After three years, 750 million remains net of debt. If fully distributed then, that is worth about 563 million today at 10%. Double the burn and present value falls to 451 million. Without constraints on research spending or distributions, exclude the assumed payout from the floor. Both examples are fictional.
+
+### Where interpretations diverge
+
+**The price of waiting.** [Walter Schloss’s 1994 memo](https://www.valueinvesting.de/wp-content/uploads/walter-schloss-investing-lessons.pdf) favors verifiable asset discounts, checking debt and reassessing value before selling. [Buffett’s 1989 retrospective](https://www.berkshirehathaway.com/letters/1989.html) stresses how weak operations erode a bargain. Pay 70 for 100 without interim distributions. Annualized return falls from 19.5% over two years to 7.4% over five. If only 80 remains after five years, it is 2.7%. Use (proceeds / 70) raised to 1 / years, minus one. Check unit margins after loom replacement at Lutai and deduct shutdown costs from Yingtai’s machinery value.
+
+**When was a sale premature?** [John Huber on Disney in 2014](https://sabercapitalmgt.com/some-thoughts-on-investment-strategies-and-buffetts-1966-disney-investment/) compares the missed rally with reinvestment opportunities. We agree with the comparison but Berkshire’s later overall return cannot trace the actual proceeds. If Anhui Phoenix rerates, update orders and currency effects. Compare holding, switching to Hongcheng and cash over the same period after trading costs. An attractive purchase price alone tells us little about selling today.
+
+**What warrants concentration?** [The January 1966 letter](https://warren-buffett-archive.vercel.app/doc/1966-01-20-buffett-partnership-letter) ties rare weights up to 40% to exceptional confidence in facts and reasoning alongside very low odds of drastic impairment. Suppose three holding companies each represent 10% of a portfolio and each owns the same security worth 80% of its market cap. A 30% fall costs the portfolio 7.2% with full transmission and everything else unchanged. In practice check parent debt, share classes and changing discounts.
+
+**When has the method failed?** [Jeremy Miller’s 2016 collection](https://profilebooks.com/work/warren-buffetts-ground-rules/) helps follow the rules across years. In [ground rule five](https://buffett-letters.com/en/02-letters/partnership/1962-Partnership-Letter-%283%29), Buffett preferred five years with three as a minimum for relative performance and discussed speculative exceptions. [The May 1969 letter](https://www.pragcap.com/wp-content/uploads/2015/07/1969.05.29.pdf) mentions both opportunity and personal circumstances. Use one year as a checkpoint and revisit the portfolio at three and five years. Revalue individual cases immediately on uncollectible bills, tender withdrawal or diversion of expected payouts.
+
+### What would change the decision?
+
+| Initial attraction | Check first | Decision-changing evidence |
+|---|---|---|
+| Deyuan’s low multiple | Zero upside on unapproved products, retain research and selling costs | Upgrade only if mature drugs support price after procurement cuts |
+| Asset-light Qingju | Track the same projects from completion through payment | Discount cash if property settlements realize heavy losses |
+| Tongli margins | Separate customer instalments from supplier finance | Cash resilience after terms normalize strengthens the discount case |
+| Aodong’s holdings | Compare dividends received and passed through | Check completed buybacks, cancellations and dilution instead of relying on ceilings |
+| Rongfeng premium | Model acceptance and residual price | Completion can still lose money. Evaluate by the event deadline without extending the thesis after failure |
+
 ## What other researchers can tell us
 
 - At the [2024 annual meeting](https://www.good-investing.net/berkshire-hathaway-annual-meeting/transcripts/2024-transcript/) Buffett recalled reading transportation manuals and discussed the possibility of 50% returns on small sums. There is no reproducible Chinese portfolio in that answer. Use $1 million to test capacity and leave 50% out of forecasts.

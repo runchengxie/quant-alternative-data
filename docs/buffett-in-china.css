@@ -11,3 +11,8 @@ section label:has(input) {display:grid;grid-template-columns:1fr 45%;gap:1rem;ma
 input {accent-color:var(--bar);min-width:0;width:100%}
 output {display:block;padding:1em;background:var(--track);font-weight:600;font-variant-numeric:tabular-nums}
 @media(max-width:540px){summary span{float:none;display:block}section label:has(input){grid-template-columns:1fr;gap:.25rem}}
+#questions {font:1.18rem/1.7 var(--serif);border-left:3px solid var(--accent);padding-left:1rem}
+#priorities {display:grid;grid-template-columns:minmax(12rem,1fr) 2fr;gap:.7rem}
+#priorities dt {color:var(--bar);font-weight:600}
+#priorities dd {margin:0}
+@media(max-width:540px){#priorities{display:block}#priorities dt{margin-top:1rem}}
