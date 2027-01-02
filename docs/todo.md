@@ -13,14 +13,12 @@ Track investment hypotheses, operating forecasts and portfolio tests here. Start
 The evidence does not establish a reliable hedge for Shuanghui’s input costs through breeder shares. Resume with HOG-05 to identify the exposure in each business.
 
 - [ ] HOG-05 · Reconcile slaughter and processed meat segments to original filings. Separate quarterly from cumulative figures. Check prices, volumes, frozen inventory write-downs and expenses to explain why gross margin and parent earnings may move in opposite directions.
-- [ ] HOG-04 · Add Wens and Haid alongside Muyuan and equal cash weights on matched months. Report losses and drawdowns, isolating months when hog prices surged and Shuanghui fell.
+- [ ] HOG-04 · Add Wens and Haid alongside Muyuan and equal cash weights on matched months. Report losses and drawdowns, isolating months when hog prices surged and Shuanghui fell. During price shocks replace the same share of Shuanghui with Muyuan or cash and include dividends and trading costs in both arms.
 - [ ] HOG-06 · Reconstruct breeding sow inventories by release date, retain revisions and compare hog price forecasts with the last known price.
-- [ ] HOG-07 · Verify supplier coverage and availability dates. Compare earnings forecast errors with and without industry data.
+- [ ] HOG-07 · Verify supplier coverage and availability dates. Compare earnings forecast errors with and without industry data. Check first publication dates and test whether spot hog prices and frozen inventory reduce next-quarter Shuanghui margin forecast error against a filings-only baseline.
 - [ ] HOG-08 · Measure the gap between procurement and live hog futures prices. Account for rolls, margin and trading costs. Separate procurement hedges from shareholder risk.
 - [ ] HOG-01–03 and 09 · Verify historical price release times, freeze rules and retest on unseen periods. Include rebalancing costs, account for overlapping holdings and retain cash controls.
 - [ ] HOG-10 and 11 · Verify disclosure times, suspensions and fills at price limits. Compare full event windows with the two-price sample, explain exclusions and retest after costs.
-
-- [ ] Hog supply chain: do spot prices and frozen inventory improve next-quarter margin forecasts for Shuanghui beyond financial statements alone? Record when each observation became public. Separately test whether replacing part of a Shuanghui position with Muyuan reduces drawdowns during price shocks. Compare with replacing the same share with cash, using the same dates, dividends and trading costs.
 
 Verify data use and redistribution rights before publishing empirical results.
 
