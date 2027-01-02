@@ -4,6 +4,8 @@
 
 How does a business earn money, and what tells us when that is changing? We start with financial statements and market data, then test whether industry and supply chain evidence or alternative data improve earnings forecasts. We evaluate valuation and investment hypotheses separately.
 
+[Buffett in China](https://runchengxie.com/quant-fundamental-research/buffett-in-china.html#en) · What can $1 million earn without a board seat? [Partnership cases and 27 companies](docs/buffett-in-china.md)
+
 [Through the hog cycle](https://runchengxie.com/quant-fundamental-research/hog-cycle.html#en) · Compare a breeder with cash and test a T+1 trade using simulated prices. [Methods and limitations](docs/hog-cycle.md)
 
 Explore the **Filing Atlas** studies below. Next we plan to test whether news, video and procurement evidence from Research Desk help identify actual deliveries. [Roadmap](docs/roadmap.md) · [Strategy backlog](docs/todo.md) · [Engineering backlog](docs/engineering-todo.md)

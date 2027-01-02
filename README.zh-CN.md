@@ -4,6 +4,8 @@
 
 企业靠什么赚钱？哪些迹象能提前告诉我们，生意正在发生变化？我们先用财报和行情做预测，再检验行业、供应链和另类数据能否减少盈利预测误差。估值和投资假设另做检验。
 
+[Buffett in China · 巴菲特在中国](https://runchengxie.com/quant-fundamental-research/buffett-in-china.html#zh) · 100 万美元进不了董事会，靠什么收回投资？[合伙人案例和 27 家公司](docs/buffett-in-china.zh-CN.md)
+
 [穿越猪周期](https://runchengxie.com/quant-fundamental-research/hog-cycle.html#zh) · 用模拟价格比较养殖股和现金，试算 T+1 卖出后的收益。[方法与局限](docs/hog-cycle.zh-CN.md)
 
 下方收录了 Filing Atlas 财报专题。下一步计划从 Research Desk 引入新闻、视频和采购记录，检验产品是否真正交付。[研究路线图](docs/roadmap.zh-CN.md) · [策略待办](docs/todo.zh-CN.md) · [工程待办](docs/engineering-todo.zh-CN.md)

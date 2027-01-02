@@ -1,0 +1,13 @@
+main {max-width:920px}
+h1 {margin-top:.3em;font-size:clamp(38px,7vw,80px)}
+#lead {font:1.25rem/1.6 var(--serif)}
+#list {margin-top:1.5rem}
+details {border-top:1px solid var(--rule);padding:.85rem 0}
+summary {cursor:pointer;font-weight:600}
+summary span {float:right;font:14px/1.8 var(--mono);color:var(--bar)}
+details p {margin-bottom:.6rem}
+details a {font-size:.86rem}
+section label:has(input) {display:grid;grid-template-columns:1fr 45%;gap:1rem;margin:.8em 0}
+input {accent-color:var(--bar);min-width:0;width:100%}
+output {display:block;padding:1em;background:var(--track);font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:540px){summary span{float:none;display:block}section label:has(input){grid-template-columns:1fr;gap:.25rem}}
