@@ -4,6 +4,8 @@
 
 How does a business earn money, and what tells us when that is changing? We start with financial statements and market data, then test whether industry and supply chain evidence or alternative data improve earnings forecasts. We evaluate valuation and investment hypotheses separately.
 
+[Through the hog cycle](https://runchengxie.com/quant-fundamental-research/hog-cycle.html#en) · Compare a breeder with cash and test a T+1 trade using simulated prices. [Methods and limitations](docs/hog-cycle.md)
+
 Explore the **Filing Atlas** studies below. Next we plan to test whether news, video and procurement evidence from Research Desk help identify actual deliveries. [Roadmap](docs/roadmap.md) · [Backlog](docs/todo.md)
 
 [Which peer slips into a loss?](https://runchengxie.com/quant-fundamental-research/profit-spreads.html#en) For profitable China A peers with similar earnings, next-year loss rates averaged 11.8% on the higher-cash side and 16.2% on the higher-profit side. [US and Korean comparisons](docs/profit-spreads.md).

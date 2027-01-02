@@ -2,6 +2,11 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
+## Industry studies · 1 January 2027
+
+- [x] [Hog cycle methods and interactive examples](hog-cycle.md). HOG-01–03 and 09 compare margins, portfolios, rotating weights (exploratory only) and lagged price ranks. HOG-10–11 separate announcement reactions from T+1 holding returns. Discard the original negative-index event windows and double-counted exit day. No licensed quotes published.
+- [ ] HOG-04–08: verify segment definitions against original filings, dated sow counts, supplier coverage and futures rolls before testing new forecasts or hedges. Check release timestamps, suspensions, fills, rights and out-of-sample performance before publishing empirical results.
+
 ## Pause point and next priorities (30 December 2026 UTC)
 
 [Research roadmap](roadmap.md) · [Open-source choices](reuse.md#alternative-data-tool-choices) · [R1 through R8](#follow-up-studies)

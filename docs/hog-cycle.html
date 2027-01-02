@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="light dark">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Through the hog cycle · Quantamental Research</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="hog-cycle.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="hog-cycle.mjs"></script>
+</head>
+<body>
+<header><div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div></header>
+<main class="hog">
+  <div class="article-opening">
+    <small data-copy="series"></small><h1 data-copy="title">Through the hog cycle</h1>
+    <p data-copy="lead"></p>
+  </div>
+  <section>
+    <h2 id="margin" data-copy="business"></h2><p data-copy="cost"></p>
+    <p class="example" data-copy="example"></p>
+  </section>
+  <section>
+    <h2 id="hedge" data-copy="hedge"></h2><p data-copy="explain"></p>
+    <fieldset><legend data-copy="demo"></legend>
+      <label><span data-copy="processor"></span><input id="sh" type="number" min="-100" max="100" step="any" value="-6"></label>
+      <label><span data-copy="breeder"></span><input id="my" type="number" min="-100" max="100" step="any" value="4"></label>
+      <label><span data-copy="weight"></span><input id="w" type="range" min="0" max="100" value="20"><output for="w" id="weight"></output></label>
+      <div id="bars" aria-live="polite"></div>
+    </fieldset>
+    <p data-copy="rank"></p>
+  </section>
+  <section>
+    <h2 id="release" data-copy="event"></h2><p data-copy="window"></p>
+    <ol><li data-copy="notice"></li><li data-copy="buy"></li><li data-copy="sell"></li></ol>
+    <fieldset><legend data-copy="demo"></legend>
+      <label><span data-copy="entry"></span><input id="entry" type="number" min="0.01" step="any" value="10"></label>
+      <label><span data-copy="exit"></span><input id="exit" type="number" min="0.01" step="any" value="10.1"></label>
+      <label><span data-copy="fee"></span><input id="fee" type="number" min="0" max="99" step="any" value="0.2"></label>
+      <p aria-live="polite" id="net"></p>
+    </fieldset>
+    <p data-copy="caveat"></p>
+  </section>
+  <footer><a id="methods" data-copy="method"></a> · <a id="source" data-copy="code"></a></footer>
+  <noscript><a href="hog-cycle.md">Methods</a> · <a href="hog-cycle.zh-CN.md">研究方法</a></noscript>
+</main></body></html>

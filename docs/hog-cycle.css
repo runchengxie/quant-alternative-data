@@ -1,0 +1,17 @@
+.hog {max-width:780px;width:90%;margin:3rem auto 6rem;color:var(--ink);font:17px/1.65 var(--sans)}
+.hog h1,.hog h2 {font-family:var(--serif);line-height:1.2;text-wrap:balance}
+.hog h1 {font-size:clamp(40px,6vw,72px);margin:.3em 0}
+.hog h2 {font-size:clamp(25px,4vw,34px)}
+.hog small,.hog legend {color:var(--accent);font-weight:700}
+.hog section,.hog footer {border-top:1px solid var(--border);margin-top:2rem;padding-top:.4rem}
+.hog fieldset,.hog .example {background:var(--surface);border:1px solid var(--rule);padding:1rem;min-width:0;margin:1.5rem 0}
+.hog label,.hog .row {display:flex;align-items:center;gap:1rem;margin:.6rem 0;flex-wrap:wrap}
+.hog label span {flex:1;min-width:9rem}
+.hog input {max-width:7rem;padding:.4rem;background:var(--paper);color:var(--ink);font:inherit;border:1px solid var(--border);accent-color:var(--bar)}
+.hog #bars {padding-top:1rem;margin-top:1rem;border-top:1px solid var(--rule)}
+.hog .row {font-variant-numeric:tabular-nums;display:grid;grid-template-columns:1fr 1fr 5rem;font-size:.92em;gap:.5rem}
+.hog .track {background:var(--track);height:12px;position:relative}
+.hog .track:before {content:'';position:absolute;left:50%;height:100%;border-left:1px solid var(--ink)}
+.hog .track i {position:absolute;height:100%;background:var(--bar)}
+.hog .row b {text-align:right}
+.hog #net {color:var(--accent);font-weight:bold;overflow-wrap:anywhere}

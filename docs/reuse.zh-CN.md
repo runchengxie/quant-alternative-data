@@ -4,6 +4,10 @@
 
 立项、进入新研究阶段、重大方法变更和刷新基准时，复查本地负责人和上游工具，记录依据再决定是否切换。没有新增定时联网任务。数据与模型权利另行核对。
 
+## 2027 年 1 月 1 日 · 猪周期
+
+沿用[事件研究](event-study.zh-CN.md)的离线入口，分开公告日期与实际收到时间。Desk 导出要求精确时间，只有日期的预告不能冒充这类输入。用 Python 3.11+ 标准库（PSF）的 `bisect` 和 `statistics.linear_regression` 比较两种日期假设并拟合单因子模型。核查了 [statsmodels](https://github.com/statsmodels/statsmodels)（BSD-3-Clause，2027 年 1 月仍活跃）和 [QSTrader](https://github.com/mhallsmoore/qstrader)（MIT，核查时最后推送为 2024 年 6 月）。两者都不能补齐公告时刻或成交记录。本次不新增依赖，不声称能成交，不转载行情。
+
 ## 2026 年 12 月 30 日
 
 ### 另类数据工具选择
