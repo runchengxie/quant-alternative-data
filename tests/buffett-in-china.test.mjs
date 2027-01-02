@@ -32,3 +32,25 @@ test('Paired notes and dated filing links',()=>{
     }
   }
 });
+
+import {priorities,readings} from '../docs/buffett-principles.mjs';
+
+test('The original weights describe research priorities and the readings identify sources',()=>{
+  assert.deepEqual(priorities.map(row=>row[0]),[20,15,15,10,15,15,5,5]);
+  for(const [, ...labels] of priorities) {
+    assert.equal(labels.length,4);
+    assert.ok(labels.every(Boolean));
+  }
+  assert.equal(readings.length,5);
+  for(const item of readings){
+    for(const lang of ['en','zh']){
+      assert.ok(item[lang][0].endsWith(lang==='en'?'?':'？'));
+      assert.ok(item[lang][1].length>40);
+    }
+    assert.ok(item.links.length);
+    for(const [label,url] of item.links){
+      assert.ok(label);
+      assert.equal(new URL(url).protocol,'https:');
+    }
+  }
+});
