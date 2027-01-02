@@ -7,6 +7,7 @@ import sys
 COMMANDS = {
     "release-coverage": "evaluation.release_coverage",
     "event-study": "evaluation.event_study",
+    "hog-cycle": "evaluation.hog_cycle",
     "audit-filings": "research.cn_rd.audit_filings",
     "review-headers": "research.cn_rd.review_headers",
     "milestones": "research.cn_rd.milestones",

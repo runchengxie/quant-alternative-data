@@ -16,6 +16,7 @@ export const industries = [
 
 export const library = {
   overview: ['index.html', 'Overview', '首页', 'home'],
+  hogCycle: ['hog-cycle.html','Through the hog cycle','穿越猪周期','双汇 牧原 温氏 海大 生猪 业绩预告 对冲 Shuanghui Muyuan Haid Wens hedging earnings T+1'],
   investing: ['growth.html','Investment research','投资研究','研发 成长 估值 增长 历史投入 交易信号 中美 A股 美股 投资逻辑 signal valuation growth innovation'],
   inventory: ['inventory.html','Inventory, sales and gross margin','库存、销售与毛利率','存货 备货 库存天数 业绩公告 决算短信 收入 毛利率 日股 港股 Japan Hong Kong results announcement inventory days costs sales margin'],
   mix: ['inventory-mix.html','What filled the warehouse?','仓库里多的是零件，还是成品？','库存构成 存货减值 成品 原材料 备货 供货 爱德万测试 在手订单 inventory mix orders backlog'],
