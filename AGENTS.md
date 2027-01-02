@@ -1,6 +1,6 @@
 # Quantamental Research
 
-Read the workspace rules and [layout](docs/layout.md) before editing. Track research work in [the backlog](docs/todo.md) and [its translation](docs/todo.zh-CN.md). Keep the READMEs short and put technical instructions in paired docs.
+Read the workspace rules and [layout](docs/layout.md) before editing. Maintain only two backlogs, [strategy](docs/todo.md) ([中文](docs/todo.zh-CN.md)) for hypotheses and research tests, and [engineering](docs/engineering-todo.md) ([中文](docs/engineering-todo.zh-CN.md)) for code, data and operations. Track each task once, link dependencies and update both languages together. Keep the READMEs short and put technical instructions in paired docs.
 
 ## Ownership and inputs
 

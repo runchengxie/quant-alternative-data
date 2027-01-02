@@ -1,6 +1,6 @@
 # Quantamental Research roadmap
 
-[简体中文](roadmap.zh-CN.md) · [Backlog and status](todo.md) · [Reuse log](reuse.md) · [Published research](https://runchengxie.com/quant-fundamental-research/)
+[简体中文](roadmap.zh-CN.md) · [Strategy backlog](todo.md) · [Engineering backlog](engineering-todo.md) · [Reuse log](reuse.md) · [Published research](https://runchengxie.com/quant-fundamental-research/)
 
 We study six research directions: financial reports; business operations and business models; industry and supply chains; alternative data; earnings forecasts and valuation; empirical tests of investment hypotheses. Traditional financial reports and market data are the baseline; alternative data is a sub-direction. What can we learn about a business before the change shows up in price, volume or standard financial metrics? Test each lead against subsequent operating results before asking whether investors could have traded on it. Annual reports can reveal project milestones and customer relationships. They can also help verify what happened later.
 
@@ -40,4 +40,4 @@ Use the [existing research list](todo.md#follow-up-studies) for sources and mark
 
 ## Resuming work
 
-Start with the [current backlog](todo.md). Try existing tools for general collection and parsing. Compare versions, missingness, timing and amounts on identical inputs before replacing code. Prioritize critical checks in Java. Add code only for demonstrated gaps. See [open-source choices](reuse.md#alternative-data-tool-choices).
+Start with the [engineering backlog](engineering-todo.md). Try existing tools for general collection and parsing. Compare versions, missingness, timing and amounts on identical inputs before replacing code. Prioritize critical checks in Java. Add code only for demonstrated gaps. See [open-source choices](reuse.md#alternative-data-tool-choices).
