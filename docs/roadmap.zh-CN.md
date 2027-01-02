@@ -1,6 +1,6 @@
 # 量化基本面研究路线图
 
-[English](roadmap.md) · [待办与进度](todo.zh-CN.md) · [工具复用记录](reuse.zh-CN.md) · [已发表研究](https://runchengxie.com/quant-fundamental-research/#zh)
+[English](roadmap.md) · [策略待办](todo.zh-CN.md) · [工程待办](engineering-todo.zh-CN.md) · [工具复用记录](reuse.zh-CN.md) · [已发表研究](https://runchengxie.com/quant-fundamental-research/#zh)
 
 我们研究六个方向：财报、企业经营与商业模式、行业与供应链、另类数据、盈利预测与估值、投资假设实证。传统财报和行情数据是研究基准，另类数据是其中一个子方向。除了行情、成交量和常规财务指标，还有什么信息能让人更早看懂一家公司的经营变化？先拿真实的经营结果检验，再看有没有投资价值。年报可以提供项目进展、客户结构等线索，也能用来核对后来的结果。
 
@@ -40,4 +40,4 @@
 
 ## 收尾与复用
 
-恢复工作先看[当前待办](todo.zh-CN.md)。通用采集与解析先试已有工具。复核同一批资料的版本、缺失值、时间和金额，再决定替换哪些代码。Java 优先用于关键校验。只在现有方法无法回答研究问题时增加实现。具体取舍见[开源对标](reuse.zh-CN.md#另类数据工具选择)。
+恢复工作先看[工程待办](engineering-todo.zh-CN.md)。通用采集与解析先试已有工具。复核同一批资料的版本、缺失值、时间和金额，再决定替换哪些代码。Java 优先用于关键校验。只在现有方法无法回答研究问题时增加实现。具体取舍见[开源对标](reuse.zh-CN.md#另类数据工具选择)。

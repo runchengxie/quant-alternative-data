@@ -1,6 +1,10 @@
-# Quantamental Research backlog
+# Strategy backlog
 
-[简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
+[简体中文](todo.zh-CN.md) · [Engineering backlog](engineering-todo.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
+
+Track investment hypotheses, operating forecasts and portfolio tests here. Start with R3 and R4 when the evidence is ready. Keep data preparation and tooling in the engineering backlog. Each task has one checkbox across the two lists.
+
+<a id="hog"></a>
 
 ## Strategy exploration · Shuanghui and the hog cycle (paused 2 January 2027)
 
@@ -16,19 +20,18 @@ The evidence does not establish a reliable hedge for Shuanghui’s input costs t
 - [ ] HOG-01–03 and 09 · Verify historical price release times, freeze rules and retest on unseen periods. Include rebalancing costs, account for overlapping holdings and retain cash controls.
 - [ ] HOG-10 and 11 · Verify disclosure times, suspensions and fills at price limits. Compare full event windows with the two-price sample, explain exclusions and retest after costs.
 
+- [ ] Hog supply chain: do spot prices and frozen inventory improve next-quarter margin forecasts for Shuanghui beyond financial statements alone? Record when each observation became public. Separately test whether replacing part of a Shuanghui position with Muyuan reduces drawdowns during price shocks. Compare with replacing the same share with cash, using the same dates, dividends and trading costs.
+
 Verify data use and redistribution rights before publishing empirical results.
 
 ## Pause point and next priorities (30 December 2026 UTC)
 
 [Research roadmap](roadmap.md) · [Open-source choices](reuse.md#alternative-data-tool-choices) · [R1 through R8](#follow-up-studies)
 
-This backlog spans six research directions: financial reports; business operations and business models; industry and supply chains; alternative data; earnings forecasts and valuation; empirical tests of investment hypotheses. Traditional financial reports and market data are the baseline; alternative data is a sub-direction. The dated entries below retain earlier work and open questions. Verify the archive first. Prioritize evidence beyond filings for the next new study. This list grants no collection or deployment authorization.
+This backlog spans six research directions: financial reports; business operations and business models; industry and supply chains; alternative data; earnings forecasts and valuation; empirical tests of investment hypotheses. Traditional financial reports and market data are the baseline; alternative data is a sub-direction. The dated entries below retain earlier work and open questions. Verify the archive in the [engineering backlog](engineering-todo.md) first. Prioritize evidence beyond filings for the next new study. This list grants no collection or deployment authorization.
 
-- [ ] **Verify the archive.** Check the device and pinned registry before [resuming by range](java-audit.md). The first 6,272 of 12,642 originals passed. Resume the remaining 6,370 at record 6,273 only if the registry and order match. Stop on new errors. P0–P2 still cover historical market completeness.
 - [ ] **Finish existing work.** The announcement comparison for 40 periods across five companies in Japan and Hong Kong is a draft. Verify documents, dates, accounting changes and controls before completing bilingual methods and tests. Revisit the three-market loss panel, 38 US observations missing amounts, Japanese corrections and Korean filing types. Preserve CN1 holdout isolation.
-- [ ] **Obtain one real event history from Research Desk.** Test a complete export with authorized news, video and procurement evidence. Include syndication, corrections and counterevidence. Document missing fields, reproduce the sample as of each observation date and retain reasons for exclusions.
 - [ ] **Test R3 and R4.** Freeze unseen products and companies. Evaluate text, images and buyer records separately. Report false positives, lead time, missed companies and null results. Use the roadmap to sequence R1, R2, R5–R8 and X1.
-- [ ] **Reduce duplicate development.** Compare tools with existing readers on identical inputs. Record what to keep, replace or stop extending, including rights, maintenance cost and rollback. Require independent replication before moving to returns and costs.
 
 ## Does stronger operating cash flow help a profitable peer avoid a loss?
 
@@ -61,23 +64,9 @@ This backlog spans six research directions: financial reports; business operatio
 - [x] Rebuild the lists in Java, check missing outcomes and [show both formats](rd-selection.html?rule=both#en). Keep the first sales study and the original screen unchanged.
 - [ ] After independent page review, test a content measure on a separate sample. Retain companies without headings and compare with a model that already accounts for exchange and industry. Preserve the reserved issuers and future years.
 
-## Which annual reports support a valid comparison?
-
-- [x] [Test the R&D screen](rd-screen.md) on the 12,642-file inventory after verifying exclusions and filing versions. Count coverage and failures by exchange, industry and year. [Switch headings](rd-screen.html#en). Among 5,249 matches in FY2021–25 outside the pilot issuers, only nine came from Shanghai. Keep registration checks separate from stock codes.
-- [x] Freeze the 69-report draw of hits and misses (15,210 pages), keep the 100 pilot reports separate and test the weighted scorer on synthetic labels.
-- [x] [Read the same 69 PDFs by grid position](rd-screen.md). Eleven of 21 selected reports and eight of 48 others produced a project row. Check all 1,259 image pages from six separate blank layouts. Keep both diagnostics out of the review sheet.
-- [ ] Adjudicate every sampled page. Report weighted document precision and recall with simultaneous intervals. Check page locations and transcriptions against the images. Confirm legal identity where registration evidence is incomplete.
-- [x] [Review 950 A-share codes](revenue-pairs.md). One code had multiple versions and 170 pairs lacked a joint reading. Of 779 numeric pairs, 31 changed. Twelve differences remained in 263 pairs after reference and other checks. [Replay Wannianqing](reading.html?compare=000789#en).
-- [x] [Re-read 1,764 reports](revenue-continuations.md) with a second PDF engine. Join 93 of 102 split tables. Recover 84 pairs, including five differences. [Switch samples and reference dates](reading.html?compare=000789&pages=joined&record=dated#en). Keep the first pass unchanged.
-- [x] [Recheck the remaining 86 pairs](revenue-periods.md). Recover 2 of 19 with two missing rows, 12 of 13 with unconfirmed years and 8 of 10 involving page breaks. [Compare 873 explicit pairs with all 885](reading.html?compare=000789&pages=annual#en).
-- [ ] Of the 64 remaining pairs, 23 have one reading and 41 have none. Have another reader examine accepted and blocked samples. Confirm issuer continuity, consolidation scope, restatement notes and timing before comparing growth.
-- [ ] Repeat one market at a time for Hong Kong, the US, Japan and Korea after checking access rights and local filing definitions. Track eligible issuer-years, revisions and missing receipts by market across the planned ten years before extending to fifteen. Reconcile resumed runs against uninterrupted manifests. Keep unobserved filings out of historical tests.
+## Earlier research checks
 
 ### 29 Dec 2026 UTC
-
-- [x] Check all [3,652 EDINET lists](jp-ledger.md) against their receipts. Compare [two decision times](jp-ledger.html#en) on the 1,279 June 30 filings. Reconcile 30,694 timing records and the 99 archived packages.
-- [x] Trace the two ambiguous links to conflicting period starts on originals outside the sample. [Rank reports for review](jp-reviews.md). Over 2021–25, history helped. Adding a week of slippage showed little benefit.
-- [ ] For Japan, check earnings announcements and actual availability separately. Compare original and corrected amounts. Check whether the [review list](jp-reviews.html#en) also helps find numerical changes using a new independent sample. The pilot only covers early 2017 filings. Revisit rights, historical directory coverage and bulk tools before expanding it.
 
 - [x] [Compare the top fifth in three markets](profit-ranks.html#en). Verify all 66 annual model and delay comparisons, including shared and missing positions. Keep the FY2024 China A reversal and the [post-result sensitivity](profit-ranks.md).
 - [ ] Check the selected lists against contemporary filing versions and dated industry membership. Before looking at price outcomes, define investability, delisting proceeds and costs on a new sample.
@@ -89,21 +78,11 @@ This backlog spans six research directions: financial reports; business operatio
 - [x] [Test gross profit persistence](gross-profit.html#en) on separate samples. The evaluation retained 212 of 714 companies. Of 70 firms with peers, 62 kept the same predicted rank. See [selection, paired errors and the later concentration check](gross-profit.md).
 - [ ] Ask a second reader to verify the business definitions and the differing deductions at Xiong’an New Power. Review unmatched currency and scope evidence on the fixed panel separately. Keep this test frozen and use fresh periods for any rule change.
 
-- [x] [Verify the earlier years](research-panel.md) against the 27 Dec archive. The 1,184 additional PDFs complete FY2016–25 histories for 299 stock codes.
 - [x] [Repeat the US cash forecast](sec-cash.md) outside all 191 pilot issuers. Reconcile 325,860 field positions from 5,431 candidates. Excluding shared filing numbers gives 2,577 scored observations from 720 issuers. [Run the comparison with and without shared filings](cash-forecast.html?market=US&sample=additional&test=extra#en).
 - [x] Reopen all 42 rejected submission histories. Fifty pages disagree with their index on dates, row counts or both. One other issuer has no matching submissions entry in this archive. Keep all of them out.
 - [ ] Resolve the archive inconsistencies against independent dated records. Separately trace the effect of combined captions and later industry codes. Retain the exact-tag forecast and the reserved years unchanged.
 
 ### 28 Dec 2026 UTC
-
-- [x] Reconcile daily TWSE archive digests, members and receipt times by Taipei date with the [offline check](panel.md). Keep the missing December 28 issue date visible. A later historical match cannot replace a missing daily receipt. [Synthetic cases](../tests/test_tw_audit.py) include equal counts with different members and encoded titles.
-- [ ] A diagnostic replay of the mainland annual filing audit completed. Review ambiguous versions, unmapped filings and empty responses separately against originals. Preserve exclusions and require both version and availability time for point-in-time use. See the [market queue](market-queue.md).
-
-- [x] Check annual assets from paired SEC snapshots and separate [private queues by evidence type](market-queue.md).
-- [ ] Review remaining A-share versions and confirm issuer links for Hong Kong and Japan before expanding the study.
-
-- [x] Add a [bounded SEC CompanyFacts downloader and local alerts](sec-batch.md). Keep denials and rate limits out of automatic retries.
-- [ ] Check accession, reporting period and unit coverage before admitting additional ten-year samples to research.
 
 - [x] [Compare inventory and sales](inventory.md) for five manufacturers. Of 30 potential comparisons, 27 survive accounting changes. [Compare both measures on the same 21 cases](inventory.html?company=lenovo&year=2024&basis=average#en).
 - [x] [Trace inventory categories, orders and write-downs](inventory-mix.md). Advantest omits orders after March 2022. No continuous shipment count was found.
@@ -121,71 +100,18 @@ This backlog spans six research directions: financial reports; business operatio
 - [x] Checked [64 dated reports from eight companies](annual-accounts.md) with Java and Python. Kept the original sources, later comparisons and both orders of calculation separate. Added a [local Hong Kong title check](java-audit.md).
 - [ ] Verify the transcribed pages independently, including [Capcom’s simultaneous definitions](spending.html?company=capcom&year=2022#en). Check merger histories and changed fiscal ends before turning an index match into a time series.
 
-- [x] [Replayed all 11,457 discussion records](discussion.md). Reproduced 120 existing matches in 125 pilot pairs. Checked 174 other pairs (135 comparable) and both headings in the [first 18 pairs](discussion.html?code=002736#en). Keep 2021 missing under the original rule.
-- [x] Reopened the [two FY2020 timeouts](discussion.md) with the original section rule. Both titles fall outside it. No change to the 6,311 comparable pairs.
-- [ ] Obtain a second reading of the 18 pairs. Review digit masking, changed section scope and ambiguous boundaries. Require fresh validation before changing the rule.
-
 - [x] [Compare R&D, sales growth and mainland valuations](rd-markets.md). Java and Python agree for all ten market-years. The sign depends on the denominator. Read the [Japan and Hong Kong cases](spending.html#en) including two scopes for one Capcom fiscal year. The front page now opens the investment question. Earlier date and exit evidence remain under data checks.
 - [ ] Reconstruct membership, first filings and comparable R&D definitions for Japan and Hong Kong. Check the rights for each input separately. Keep the eight cases outside any statistical claim.
 - [ ] Reserve FY2026–30 and subsequent operating outcomes. Freeze separate protocols before looking. Document executable exits and check independent data before any claim about returns.
 
-- [x] Verified the [four original schedules](exit-evidence.md) and distinguished [Yihua’s two dates](exits.html?notice=600978#en). Three of six announced starts came after the original observation.
-
-- [x] Replayed the 251 filings and rechecked all 47 where only the total matched. [Four more operating revenue lines matched](statement-recovery.md), bringing the total to 196 of 243. Compare [two annual originals](reading.html?code=600816#en) and [three pairs of reporting vintages](reading.html?compare=002567#en).
-- [x] [Checked all 109 open entries](reading.html?code=000090#en) in 28 reports. Another 75 matched on amount and date. An unclear scope still affects 33 and a heading conflicts with the content in one.
-- [ ] Verify those page readings independently. Check the 43 total-only filings, three unlabelled revenue scopes and one date conflict independently. The reason for the presentation change at 002567 and the eliminations at 000785 remain open.
-
-### 27 Dec 2026 UTC
-
-- [x] [Checked filing dates](filing-review.md) for 5,383 original candidates, traced seven transfer codes and recovered one incomplete file. Replayed 5,459 queries and 2,787 earlier gaps. Compare the [quarterly correction](coverage.html?code=000926#en).
-- [x] [Reconcile filings and study samples](archive-review.md). Rechecked 5,096 announcements and 2,783 early gaps. Matched 53 suspension days by prior code. Added Java inventory checks and Python missing-exit stress tests.
-- [x] [Freeze 174 pairs for the A7 check](discussion.md). Added resumable local extraction, Java section checks and a second calculation with digits masked.
-- [ ] Resolve the 78 version or issuer reviews, including one archived file. Separate transfer-board obligations by date. Verify bulk access terms before restarting.
-- [x] Compared the 125 pilot pairs and replayed the 174 selected pairs. [Results and failure reasons](discussion.md) include all 18 page checks.
-
-- [x] [Audited the timing](event-study.md) of 20 releases by ten US semiconductor companies. Six releases have complete times and verified originals. None was usable from this archive by the first open after publication.
-- [x] Article contents preserve the language. Printing pauses the industry timeline and keeps method links.
-
 ### 26 Dec 2026 UTC
 
-- [x] The [issue](issue.html#en) shares the front-page US sample. Added method notes to articles. See [layout and checks](layout.md).
-- [x] [Research home](index.html#en) supports search by company, ticker, industry and topic. The 3D preview and [network](galaxy.html#en) use the same annual disclosures. The [R&D pilot](projects.html#en) remains available separately.
-- [x] [The front page](index.html#en) compares the same 185 issuers by fiscal year. The [directory](index.html?view=library#en) lists all topics. [Project search](projects.html?project=actuator#en) opens the selected project. See [layout checks](layout.md) and [design sources](reuse.md).
 - [x] [Ten-year study](decade.md) screens structured FY2016–25 mainland financials. R&D and cash protocols at 083f537 and c93a476. Independently recomputed 44 correlation pairs and eight forward tests. Price diagnostics stay local.
 - [x] [International comparison](international.md) covers two database vintaging rules, two HK annual reports and two global-market-research daily receipts. Updated the [reuse log](reuse.md).
-- [x] [US filing dates](us-vintages.md) checked with Java and EdgarTools for 191 issuers, with 186 in the primary study and 185 in the matched comparison. Independently reproduced 54 correlation pairs. [Change the year](vintages.html#en).
-- [x] [Missing exits](exit-evidence.md) replayed 18,326 original assignments. All 176 distinct gaps have dated evidence. [Explore dates](exits.html#en).
-- [x] The [notice directory](exits.html?notice=600747#en) covers 61 companies. Java and Python agree on dates and coverage. Seven main documents appeared later than the relevant exit. The 55 board codes only identify securities.
-- [ ] Seek the first schedules for the other 49 board codes. Verify actual distributions, successor shares, historical trading calendars, eligibility and liquidity. Keep the conflicting Huaye dates.
-- [ ] Check original documents and historical US membership and industries. Build a historical HK universe with peers. Freeze market-specific holdouts and stop rules before further tests. No signal or portfolio release.
-- [x] Completed 10,000 distinct originals, 5,483 index queries and [coverage counts](research-panel.md). Of 5,459 FY2025 queries, 287 were held, 5,096 eligible and 76 unresolved. Follow-up paused at 1,456 of 5,096 after three incomplete HTTP 200 transfers.
-- [x] Rechecked [11,457 originals](research-panel.md) with the Java auditor at 7cd6fd2. DuckDB and Python agreed on all four run lengths. FY2021–25 coverage rose from 263 to 811 codes. No code spans a [full decade](coverage.html?span=10#en).
-- [ ] Verify 659 earlier listings against the original documents and code changes. Review the 63 cases without any matching actual date. Include past delistings separately and retain unknowns.
-- [ ] Keep bulk collection paused. Of 3,638 absent originals from the initial plan, 3,637 pass the new screen. Reuse verified files, throttle one worker and stop on refusal.
-- [x] Finished 1,894 [statement checks](parser-benchmark.md) at `6da5090`.
-- [x] Checked both filings for seven revenue differences. Added playback and year scrubbing.
-- [x] Reconciled the two bases for 002567 and quantified the residual for 000785. Highlight annual graph changes and link prior sources.
-- [x] [Rechecked 251 reports](statement-recovery.md) in groups of 62, 181 and eight on the 045a9a6 baseline. Of 243 revenue gaps, 179 matched via Java, 13 more on direct inspection. [Compare three original pages](reading.html#en). No backfill.
-- [x] [Industry reports](x1.md) extend the 4c5b78d baseline to FY2020–25. Of 78 verified pages, 75 support 458 annual observations and three give context. NetworkX reproduced all 115 directed pairs. [Java and Poppler](java-audit.md) found all selected labels. Manual selection preserves coverage gaps.
-- [ ] Independently review passages and aliases. FY2025 covers five of 16 issuers. Check sources and access terms before filling the other 11 gaps.
 
-Inventory A-share annual reports first. Continue earnings Q&A and R&D milestones as auditable pilots. Pick one market, source and target per experiment. Follow the CN1 checklist below for independent validation of A-share R&D extraction. The original 100 filings remain development data.
+## Tracking earlier issues
 
-[Six-market coverage and expansion](markets.md) · [Ten-year universe and filing intake](universe.md)
-
-See the [expanded scan](research-panel.md). The 450-receipt plan is active. The 1,900-file snapshot produced 879 revenue candidates. The 300503 discrepancy matches the correction table. Review outstanding layouts and new relationships next.
-
-## Task tracking and status on 2026-12-25
-[Coverage and evidence](research-panel.md) · The 1,300-file checkpoint adds a replayable registry comparison and a development-only forecast diagnostic. Keep timing and independent validation open.
-
-Reproduced the fixed-budget simulation, fiscal-year queries, code exclusion and US receipt gaps. Review five version cases and two misses excluded from the queue. Map source-year filtering is available. Independent review remains open.
-
-
-Track research here. The nine tasks from [issue #4](https://github.com/runchengxie/quant-fundamental-research/issues/4) follow in order. The 22 tasks from [issue #6](https://github.com/runchengxie/quant-fundamental-research/issues/6) appear under first deliverables (four), follow-up studies (R1–R8 and incremental testing) and cross-asset tests (M1–M9). Issue closure records migration only. Choose one independent deliverable at a time. When checking it off, include the commit, verification results, remaining gaps, data permissions and coverage, timing, reproduction steps and result links. Publish only authorized indexes, methods, examples and aggregates.
-
-Reconcile the filing universe and missing versions first. The early checkpoint had 1,000 distinct hashes across 468 security codes and 997 issuer-years. Of 388 new pairs, 387 yielded text directly in both years. One report received a separate OCR pass for search and still needs error checking. See [screening notes](x1.md). Complete the 2026 publication window for FY2025 and reconcile missing filings, revisions and costs. The historical pool cannot serve as a market denominator.
-
-[Review of 38 cases](annual-review.md) found full texts for 27, including six with unresolved versions. Eleven lack verified full texts. Three code changes have exchange evidence. The combined plan contains 5,483 queries, excluding a depositary receipt. Receipts, filing obligations and full-year costs remain open.
+The nine tasks from [issue #4](https://github.com/runchengxie/quant-fundamental-research/issues/4) follow in order. The 22 tasks from [issue #6](https://github.com/runchengxie/quant-fundamental-research/issues/6) appear under first deliverables (four), follow-up studies (R1–R8 and incremental testing) and cross-asset tests (M1–M9). Issue closure records migration only. Choose one independent deliverable at a time. When checking it off, include the commit, verification results, remaining gaps, data permissions and coverage, timing, reproduction steps and result links. Publish only authorized indexes, methods, examples and aggregates.
 
 ## Independent CN1 validation and fundamental tests
 
@@ -201,17 +127,12 @@ Original baseline `66191a4`. See the [research map](directions.md), [study desig
 - [ ] Separately test subsequent 12-month industry-adjusted returns, turnover and costs on matured observations. Record suspensions, price limits and other trading restrictions.
 - [ ] Introduce hiring, patents, contract awards, brand and social data one at a time. Rerun benchmarks on identical coverage and synchronize reviewed results and limitations across both languages and the research site.
 
-## Market-wide A-share research and daily updates
+## A-share indicator tests
 
-These are targets. Measure coverage by fiscal year and test signals by availability date. Use the P0 gap report to budget collection and compute.
+See [engineering](engineering-todo.md) for P0–P2 and P5–P6.
 
-- [ ] P0 Inventory existing storage, market data and filing archives. Check security histories, calendars, prices, adjustments, filing indexes and originals. List rights, owners, gaps, duplicates, free space and incremental costs by source and year. Estimate total costs from one measured fiscal year.
-- [ ] P1 Reconstruct issuers required to file each year. Start with FY2016–2025, add FY2011–2015 for fifteen years and assess FY2010 separately. Use historical listing status and reporting duties, including delisted firms, renamings, code changes and multiple listings. Report expected, acquired, parseable and missing issuer counts and rates by year, exchange and industry. Flag unknown denominators. Use the [two top-800 pools](universe.md) only as comparisons.
-- [ ] P2 Archive and parse reports. Keep checksums, pages, corrections and withdrawals by issuer, fiscal year, filing and version. Record publication, first observation and processing completion with time zones. Replay only versions meeting all three conditions before cutoff. Use backfills descriptively or from actual availability onward. Sample across years and layouts, reporting table location, field extraction and year-to-year matching errors separately.
 - [x] P3 Registered 12 indicators in [the study plan](annual-review.md) at 7c8add9. Checks at 231203e verified separation across 60 development, exploration and blind codes. Start with A1. Extraction and forecasting remain in P4.
 - [ ] P4 Measure incremental value. Test operating forecasts first. Require point-in-time evidence for returns. Freeze horizons and rolling out-of-sample windows. On identical dates and securities compare size, valuation, profitability, growth, momentum and available expectations with and without candidate indicators. Report forecast errors, Rank IC before and after industry and size controls, ICIR, decay, turnover and net results. Document multiple testing, delistings, suspensions and null findings. Where timing fails, report coverage gaps only.
-- [ ] P5 Validate daily operation. Agree on versions, fields, owners and acceptance commands with market data, factor evaluation, backtest and daily report projects. Trial incremental runs each trading day and log delays, missing records and parsing failures. Test duplicate imports, corrections, recovery and alerts. Reconcile incremental runs with full rebuilds and prevent stale output from appearing current.
-- [ ] P6 Expand sources and markets. Add interim and quarterly reports, event filings, earnings calls, investor Q&A and site visits. Follow R1–R7 for patents, hiring, tenders and social media. Verify historical subsidiary links. Under the six-market plan assess 15–20 years for the US and ten each for Hong Kong, Japan and Korea. Continue Taiwan intake. Report actual start dates, rights and gaps per market.
 
 ## Pilot status on 2026-12-25
 
@@ -290,7 +211,8 @@ Start with M1 semiconductor equipment and M2 copper supply chains. All items are
 
 - [ ] M1 Overseas equities. Aggregate overnight US, early Japanese and Korean, and available Hong Kong returns by theme. For semiconductor equipment, does adding customer capex guidance improve supplier rankings over theme returns alone?
 - [ ] M2 Commodity futures. Compare copper, crude oil, gold, silver and processing spreads. Use contemporaneous disclosures of products, input costs and hedges to separate producers from users. Test next-quarter margins and within-industry rankings. Flag rolls and assign night sessions to trading dates.
-  - [ ] Hog supply chain: do spot prices and frozen inventory improve next-quarter margin forecasts for Shuanghui beyond financial statements alone? Record when each observation became public. Separately test whether replacing part of a Shuanghui position with Muyuan reduces drawdowns during price shocks. Compare with replacing the same share with cash, using the same dates, dividends and trading costs.
+  - See the [hog supply chain study](#hog).
+
 - [ ] M3 Equity index futures. Align cash and futures hours and control for dividends and expiry. Test basis changes for index direction and separately compare high- and low-beta stocks.
 - [ ] M4 Sovereign bonds and rates. Test yield and curve slope changes separately. Group by refinancing needs and valuation and compare growth with value.
 - [ ] M5 FX. Compare onshore and offshore renminbi rates and dollar moves. Separate export revenue, imports, foreign debt and hedges. Validate against FX gains and earnings revisions.

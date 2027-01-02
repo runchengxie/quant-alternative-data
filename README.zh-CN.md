@@ -6,7 +6,7 @@
 
 [穿越猪周期](https://runchengxie.com/quant-fundamental-research/hog-cycle.html#zh) · 用模拟价格比较养殖股和现金，试算 T+1 卖出后的收益。[方法与局限](docs/hog-cycle.zh-CN.md)
 
-下方收录了 Filing Atlas 财报专题。下一步计划从 Research Desk 引入新闻、视频和采购记录，检验产品是否真正交付。[研究路线图](docs/roadmap.zh-CN.md) · [待办](docs/todo.zh-CN.md)
+下方收录了 Filing Atlas 财报专题。下一步计划从 Research Desk 引入新闻、视频和采购记录，检验产品是否真正交付。[研究路线图](docs/roadmap.zh-CN.md) · [策略待办](docs/todo.zh-CN.md) · [工程待办](docs/engineering-todo.zh-CN.md)
 
 [哪家更容易转亏？](https://runchengxie.com/quant-fundamental-research/profit-spreads.html#zh) 沪深 A 股里，两家同行都赚钱，盈利也差不多。经营现金流更强的一边次年转亏率平均为 11.8%，利润更高的一边为 16.2%。[对照美股和韩国](docs/profit-spreads.zh-CN.md)
 
