@@ -16,6 +16,7 @@ export const industries = [
 
 export const library = {
   overview: ['index.html', 'Overview', '首页', 'home'],
+  buffettChina: ['buffett-in-china.html','Buffett in China','巴菲特在中国','合伙人 北交所 青矩技术 同力股份 吉林敖东 洪城环境 中山公用 920208 920599 000623 600461 000685 Buffett partnership'],
   hogCycle: ['hog-cycle.html','Through the hog cycle','穿越猪周期','双汇 牧原 温氏 海大 生猪 业绩预告 对冲 Shuanghui Muyuan Haid Wens hedging earnings T+1'],
   investing: ['growth.html','Investment research','投资研究','研发 成长 估值 增长 历史投入 交易信号 中美 A股 美股 投资逻辑 signal valuation growth innovation'],
   inventory: ['inventory.html','Inventory, sales and gross margin','库存、销售与毛利率','存货 备货 库存天数 业绩公告 决算短信 收入 毛利率 日股 港股 Japan Hong Kong results announcement inventory days costs sales margin'],

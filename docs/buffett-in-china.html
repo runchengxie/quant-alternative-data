@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="darkreader-lock">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Buffett in China</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="buffett-in-china.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="buffett-in-china.mjs"></script>
+</head>
+<body>
+<header><div class="controls"><select id="appearance" aria-label="Appearance"></select><button id="switch">中文</button></div></header>
+<main>
+  <small>02 JAN 2027　 /　 1956–1969　 /　 A-SHARES</small>
+  <h1>Buffett in China</h1>
+  <p id="lead"></p>
+  <a id="guide"></a>
+  <section>
+    <h2 id="cases"></h2>
+    <p id="basis"></p>
+    <label id="filterLabel" for="filter"></label> <select id="filter"></select>
+    <div id="list"></div>
+  </section>
+  <section>
+    <h2 id="experiment"></h2>
+    <p id="assume"></p>
+    <label><span id="allocation"></span><input id="weight" type="range" min="1" max="100" value="10"></label>
+    <output id="capacity" for="weight"></output>
+  </section>
+  <section>
+    <h2 id="offer"></h2>
+    <p id="terms"></p>
+    <label><span id="filled"></span><input id="take" type="range" min="0" max="100" value="10"></label>
+    <label><span id="rest"></span><input id="move" type="range" min="-50" max="20" value="-5"></label>
+    <output id="result" for="take move"></output>
+    <p id="risk"></p>
+    <a href="https://static.cninfo.com.cn/finalpage/2026-12-28/1225747207.PDF" id="filing"></a>
+  </section>
+</main>
+</body>
+</html>

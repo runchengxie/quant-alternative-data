@@ -4,6 +4,10 @@
 
 Track investment hypotheses, operating forecasts and portfolio tests here. Start with R3 and R4 when the evidence is ready. Keep data preparation and tooling in the engineering backlog. Each task has one checkbox across the two lists.
 
+## Buffett in China · 2 January 2027
+
+- [ ] BIC-01　[27 cases](buffett-in-china.md) show sensitivity to spending dates. Trace Qingju collections and Tongli credit before testing net returns on unseen peers.
+
 <a id="hog"></a>
 
 ## Strategy exploration · Shuanghui and the hog cycle (paused 2 January 2027)

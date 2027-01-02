@@ -4,6 +4,10 @@
 
 Check local owners and upstream options at intake, new research stages, significant method changes and benchmark refreshes. Record evidence and alternatives before switching tools. No scheduled network job is needed. Verify data and model rights separately.
 
+## 2 January 2027 · Buffett in China
+
+Keep the site directory, native forms and [event timing](event-study.md). Reviewed [AKShare](https://github.com/akfamily/akshare) (MIT, [release history](https://github.com/akfamily/akshare/releases)). A feed cannot settle restatements or proration. Check the 27 cases against filings and keep two arithmetic examples without dependencies. Recheck maintenance, versions and data rights before scaling.
+
 ## 1 January 2027 · Hog cycle
 
 Keep the offline CLI and the separation of dates and receipts in [event-study](event-study.md). Its Desk exports require timestamps that a date-only forecast cannot supply. Use Python's `bisect` and `statistics.linear_regression` (Python 3.11+, PSF) for two explicit timing assumptions and one-factor fits. Reviewed [statsmodels](https://github.com/statsmodels/statsmodels) (BSD-3-Clause, active January 2027) and [QSTrader](https://github.com/mhallsmoore/qstrader) (MIT, last push June 2024 at review). Neither a new inference stack nor a portfolio simulator resolves missing notice times or fills. No new dependency, no claim of trade execution, no data redistribution.
