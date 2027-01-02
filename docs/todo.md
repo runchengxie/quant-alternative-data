@@ -2,10 +2,21 @@
 
 [简体中文](todo.zh-CN.md) · [A-share research map](directions.md) · [Existing pilot](pilot.md)
 
-## Industry studies · 1 January 2027
+## Strategy exploration · Shuanghui and the hog cycle (paused 2 January 2027)
 
-- [x] [Hog cycle methods and interactive examples](hog-cycle.md). HOG-01–03 and 09 compare margins, portfolios, rotating weights (exploratory only) and lagged price ranks. HOG-10–11 separate announcement reactions from T+1 holding returns. Discard the original negative-index event windows and double-counted exit day. No licensed quotes published.
-- [ ] HOG-04–08: verify segment definitions against original filings, dated sow counts, supplier coverage and futures rolls before testing new forecasts or hedges. Check release timestamps, suspensions, fills, rights and out-of-sample performance before publishing empirical results.
+- [x] Completed the [first study and interactive examples](hog-cycle.md). Compared operating measures, portfolios, rotation and hog price ranks. Separated announcement reactions from T+1 returns. Discard the earlier results because the event window used future prices and counted part of the exit day twice. Public examples use simulated inputs only.
+
+The evidence does not establish a reliable hedge for Shuanghui’s input costs through breeder shares. Resume with HOG-05 to identify the exposure in each business.
+
+- [ ] HOG-05 · Reconcile slaughter and processed meat segments to original filings. Separate quarterly from cumulative figures. Check prices, volumes, frozen inventory write-downs and expenses to explain why gross margin and parent earnings may move in opposite directions.
+- [ ] HOG-04 · Add Wens and Haid alongside Muyuan and equal cash weights on matched months. Report losses and drawdowns, isolating months when hog prices surged and Shuanghui fell.
+- [ ] HOG-06 · Reconstruct breeding sow inventories by release date, retain revisions and compare hog price forecasts with the last known price.
+- [ ] HOG-07 · Verify supplier coverage and availability dates. Compare earnings forecast errors with and without industry data.
+- [ ] HOG-08 · Measure the gap between procurement and live hog futures prices. Account for rolls, margin and trading costs. Separate procurement hedges from shareholder risk.
+- [ ] HOG-01–03 and 09 · Verify historical price release times, freeze rules and retest on unseen periods. Include rebalancing costs, account for overlapping holdings and retain cash controls.
+- [ ] HOG-10 and 11 · Verify disclosure times, suspensions and fills at price limits. Compare full event windows with the two-price sample, explain exclusions and retest after costs.
+
+Verify data use and redistribution rights before publishing empirical results.
 
 ## Pause point and next priorities (30 December 2026 UTC)
 
