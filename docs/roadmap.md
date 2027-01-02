@@ -4,6 +4,12 @@
 
 We study six research directions: financial reports; business operations and business models; industry and supply chains; alternative data; earnings forecasts and valuation; empirical tests of investment hypotheses. Traditional financial reports and market data are the baseline; alternative data is a sub-direction. What can we learn about a business before the change shows up in price, volume or standard financial metrics? Test each lead against subsequent operating results before asking whether investors could have traded on it. Annual reports can reveal project milestones and customer relationships. They can also help verify what happened later.
 
+| Question | Evidence | Remaining limit |
+|---|---|---|
+| Can breeders hedge Shuanghui input costs? | The [first study](hog-cycle.md) found no reliable hedge. Discard the old event window because it used future prices. | [HOG-05](todo.md#hog) checks segment costs first. Separate shareholder drawdown from company margins. |
+| Do separate working capital items improve cash forecasts? | The sum beat separate items in [six mainland tests](cash-forecast.md). Mean rank errors were 17.804 and 17.963 percentage points respectively. | The US pilot depends on 2022. Operating forecasts do not establish stock returns. |
+| Can we follow R&D annually? | Headers matched [73 of 100 filings](pilot.md). Five consecutive matches retained only 8 of 20 issuers. | [Review misses](exceptions.md) to avoid selecting for stable reporting formats. |
+
 ## Start with one product line
 
 We propose industrial automation equipment. Use the [Inovance case](pilot.md) to design the review, then test it on companies whose outcomes we have not seen. When a product enters validation, how close is it to reaching a customer?
